@@ -608,7 +608,7 @@ for _f in glob.glob(f'{SAL}/*.html'):
     if _n != _t: open(_f, 'w', encoding='utf-8').write(_n)
 
 # Conexion anticipada a MailerLite (caras de testimonios y formulario) y navegacion instantanea al pasar por un enlace
-_PRE = '<link rel="preconnect" href="https://storage.mlcdn.com" crossorigin><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>'
+_PRE = '<link rel="preconnect" href="https://storage.mlcdn.com" crossorigin><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"\\/*"},"eagerness":"moderate"}]}</script>'
 for _f in glob.glob(f'{SAL}/*.html'):
     _t = open(_f, encoding='utf-8').read()
     if 'speculationrules' not in _t and '</head>' in _t:

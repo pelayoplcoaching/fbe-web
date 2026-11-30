@@ -265,6 +265,7 @@ Solo diseño: no cambian textos ni cifras. CSS en `fuente/bella.css` (se añade 
   - Cada vídeo (`_VLD` de videos.py) lleva `uploadDate` con fecha, hora y zona (`vid_hora`: la hora real de publicación, campo `p` de videos.json, leída de YouTube el 25/11/2026 desde su Chrome; 40 de 40 cuadran con `f`) y `description` (`vid_desc`: el título y hasta seis capítulos de videos-extra.json).
 - Dejado sin hacer a propósito (son avisos leves): `review` y `aggregateRating` (no hay reseñas reales y no se inventan), `shippingDetails` y `hasMerchantReturnPolicy` de las guías (son descargas; no se pone una política de envío ni de devoluciones que Pelayo no haya decidido).
 - Pruebas: `videos.mjs` (hora, zona y descripción) y `datos.mjs` (imagen de cada guía, y que exista).
+- 30/11/2026: aviso «Not found (404)» por una sola dirección, `https://fuerzabasadaenevidencia.com/*`: Google leyó como enlace el `"/*"` de las reglas de precarga (`speculationrules` en `_PRE` de interior.py). Ahora va escrito `"\/*"` (en JSON es lo mismo: el navegador lee `/*`, comprobado en Chromium sin avisos). Los otros motivos del informe son a propósito: noindex (pedir-plaza, mi-panel, mis-resultados) y «página alternativa con canónica» (index.html, búsquedas `boletin.html?q=`, `videos.html?t=`).
 
 ## FBE Esencial: página y lanzamiento (24/11/2026)
 - FBE Esencial es la app de atletas sin seguimiento personal, de pago (planes en los docs del proyecto «claude/por-tu-cuenta-plan.md» y «claude/esencial-lanzamiento-enero.md»). La app es otro repositorio y otra conversación: aquí solo la web.
