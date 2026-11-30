@@ -30,7 +30,7 @@ const nb = await p.textContent('#bol-n'); ok(parseInt(nb) >= 5 && parseInt(nb) <
 await p.fill('#bol-q', ''); await p.click('#bol-f button[data-t="suple"]'); await p.waitForTimeout(100);
 ok(parseInt(await p.textContent('#bol-n')) >= 8, 'filtro Suplementos: ' + await p.textContent('#bol-n'));
 ok(await p.evaluate(() => [...document.querySelectorAll('.bol-mes')].filter(m => !m.hidden).every(m => [...document.querySelectorAll('.bol-it[data-m="' + m.dataset.m + '"]')].some(a => !a.hidden))), 'solo se ven los meses con envíos');
-ok(await p.evaluate(() => document.querySelector('.bol-it').getAttribute('href').startsWith('https://preview.mailerlite.io/')), 'cada envío abre su versión web');
+ok(await p.evaluate(() => [...document.querySelectorAll('.bol-it')].every(a => /^(https:\/\/preview\.mailerlite\.io\/|boletin-[a-z0-9-]+\.html$)/.test(a.getAttribute('href')))), 'cada envío abre su versión web o su artículo');
 await p.goto(U + 'newsletter.html'); ok(await p.locator('a[href="boletin.html"]').count() >= 1, 'Newsletter enlaza al archivo');
 console.log('Mis resultados');
 await p.goto(U + 'mis-resultados.html'); await p.evaluate(() => localStorage.removeItem('fbe-resultados')); await p.reload(); await p.waitForTimeout(200);
