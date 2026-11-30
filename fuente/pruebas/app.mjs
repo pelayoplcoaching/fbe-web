@@ -128,12 +128,14 @@ const X = JSON.parse(fs.readFileSync(RAIZ + '/fuente/videos-extra.json', 'utf8')
 c = await ctx(1280, 900); p = await abre(c, 'videos.html');
 const x0 = X[V[0].id];
 ok(await p.locator('#vid-ficha .vf-caps button').count() === x0.c.length && (await p.textContent('#vid-ficha .vf-caps button >> nth=1')).includes(x0.c[1].split(' ').slice(1).join(' ')), `ficha del último vídeo: ${x0.c.length} capítulos`);
-ok((await p.getAttribute('#vid-ficha .vf-guia', 'href')) === `https://${x0.g}.fuerzabasadaenevidencia.com/` && await p.locator('#vid-ficha .vf-chip').count() === x0.r.length, 'con su guía y sus páginas relacionadas');
+ok((await p.getAttribute('#vid-ficha .vf-guia', 'href')) === (x0.g.startsWith('https://') ? x0.g : `https://${x0.g}.fuerzabasadaenevidencia.com/`) && await p.locator('#vid-ficha .vf-chip').count() === x0.r.length, 'con su guía y sus páginas relacionadas');
 await p.evaluate(() => { document.querySelector('#vid-ficha .vf-caps').open = true; }); await p.click('#vid-ficha .vf-caps button >> nth=2'); await p.waitForTimeout(150);
 const seg = x0.c[2].split(' ')[0].split(':').reduce((a, n) => a * 60 + +n, 0);
 ok((await p.evaluate(() => document.querySelector('#vid-dest iframe').src)).includes('start=' + seg), 'pulsar un capítulo reproduce desde ese segundo (' + seg + ')');
 await p.click(`#vid-rej a[data-v="${V[7].id}"]`); await p.waitForTimeout(150);
-ok((await p.getAttribute('#vid-ficha', 'data-v')) === V[7].id && await p.locator('#vid-ficha .vf-caps button').count() === (X[V[7].id].c || []).length, 'al cambiar de vídeo cambia la ficha');
+const seg_ = t => t.split(':').reduce((a, n) => a * 60 + +n, 0);
+const caps7 = (X[V[7].id].c || []).filter(c => seg_(c.split(' ')[0]) < seg_(V[7].d)).length; // se descartan los que pasan de la duración
+ok((await p.getAttribute('#vid-ficha', 'data-v')) === V[7].id && await p.locator('#vid-ficha .vf-caps button').count() === caps7, 'al cambiar de vídeo cambia la ficha');
 const sinCap = V.find(v => !(X[v.id].c || []).length && !(X[v.id].g)); await p.click(`#vid-rej a[data-v="${sinCap.id}"]`); await p.waitForTimeout(150);
 ok(await p.locator('#vid-ficha .vf-caps').count() === 0, 'un vídeo sin capítulos no enseña la lista');
 const mal2 = V.find(v => v.id === 'JCMV2c1fI_Y'); await p.click(`#vid-rej a[data-v="${mal2.id}"]`); await p.waitForTimeout(150);
@@ -143,7 +145,7 @@ await p.goto(U + 'zonas-pulso.html'); ok(await p.locator('#en-video .vc').count(
 await p.goto(U + 'volumen-semanal.html'); ok(await p.locator('#en-video .vc').count() === 2 && await p.evaluate(() => { const a = document.getElementById('en-video'), b = document.querySelector('.bol-cta-s'); return !!(a.compareDocumentPosition(b) & 4); }), 'el bloque va antes de la invitación al boletín');
 await p.goto(U + 'mitos.html'); ok(await p.locator('#artrosis .mito-video').count() === 1 && (await p.getAttribute('#artrosis .mito-video', 'href')) === 'videos.html#v-5_EvJpdr0LQ', 'mito de la artrosis: enlazado con el vídeo de la rodilla');
 await p.goto(U + 'index.html'); await p.waitForTimeout(200);
-ok((await p.getAttribute('#esta-semana .vc a', 'href')) === 'videos.html#v-' + V[0].id && (await p.textContent('#esta-semana .ap-bol b')) === B[0].asunto && (await p.getAttribute('#esta-semana .es-herr', 'href')) === 'tension.html', 'portada «Esta semana»: último vídeo, su herramienta y el último envío');
+ok((await p.getAttribute('#esta-semana .vc a', 'href')) === 'videos.html#v-' + V[0].id && (await p.textContent('#esta-semana .ap-bol b')) === B[0].asunto && (await p.getAttribute('#esta-semana .es-herr', 'href')) === X[V[0].id].r[0], 'portada «Esta semana»: último vídeo, su herramienta y el último envío');
 await c.close();
 
 // ---- Manifiesto y service worker ----

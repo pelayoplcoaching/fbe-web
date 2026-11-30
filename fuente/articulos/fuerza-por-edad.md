@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/205414698299950277
 titulo: ¿Cuánta fuerza deberías tener a los 40, 50 y 60 años?
 corto: Cuánta fuerza deberías tener a los 40, 50 y 60
 desc: Tres medidas con números reales para los 40, los 50 y los 60: la mano, la silla y las flexiones. Y por qué la tabla de fuerza de internet no habla de ti.
+video: z-YvhaX1JMs
 img: web-test-silla
 rel: test-silla.html, prension.html, chequeo.html, tema-envejecer.html
 ---
