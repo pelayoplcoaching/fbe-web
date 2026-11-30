@@ -1,13 +1,13 @@
 // Capturas de la demo de FBE Esencial para el vídeo del 3/1 (solo lectura: sirve dist/ en local).
 import { chromium, devices } from 'playwright';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
-const DIST = path.resolve(process.env.FBE_APP_DIST || 'dist'), OUT = '/tmp/capturas';
+const DIST = path.resolve(process.env.FBE_APP_DIST || 'dist'), OUT = process.env.FBE_OUT || '/tmp/capturas';
 const T = { '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.json':'application/json', '.webmanifest':'application/manifest+json', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.jpg':'image/jpeg', '.woff2':'font/woff2', '.wasm':'application/wasm', '.mp3':'audio/mpeg', '.binarypb':'application/octet-stream', '.data':'application/octet-stream' };
 const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const f = path.join(DIST, u); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(4190);
 const base = 'http://localhost:4190';
 const b = await chromium.launch();
 const nuevo = async () => {
-  const ctx = await b.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, locale: 'es-ES', timezoneId: 'Europe/Madrid', reducedMotion: 'reduce', colorScheme: 'light' });
+  const ctx = await b.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: +(process.env.FBE_ALTO || 844) }, deviceScaleFactor: 3, locale: 'es-ES', timezoneId: 'Europe/Madrid', reducedMotion: 'reduce', colorScheme: 'light' });
   await ctx.clock.install({ time: new Date('2027-01-11T10:00:00+01:00') });
   await ctx.addInitScript(() => { try { localStorage.setItem('fbe-escena-200', '1'); localStorage.setItem('fbe-avisos-apilados', '0'); } catch {} });
   const p = await ctx.newPage(); p.setDefaultTimeout(15000); return { ctx, p };
@@ -109,6 +109,16 @@ if (que === 'todo' || que === 'tomas') {
   await foto(p, '05-semana5-hoy');
   const lec = p.locator('.leccion-esencial');
   if (await lec.count()) { await limpia(p); await lec.evaluate((el) => el.scrollIntoView({ block: 'start' })); await p.evaluate(() => window.scrollBy(0, -76)); await foto(p, '05a-semana5-desde-aqui'); }
+  await p.locator('.tab', { hasText: 'Progreso' }).click(); await p.waitForTimeout(1500); await cerrar(p);
+  await limpia(p); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(600);
+  await foto(p, '06-progreso');
+  fs.writeFileSync(`${OUT}/progreso.html`, await p.content());
+  const dest = p.getByRole('heading', { name: 'Destacados' }).first();
+  if (await dest.count()) { await dest.evaluate((el) => el.scrollIntoView({ block: 'start' })); await p.evaluate(() => window.scrollBy(0, -58)); await foto(p, '06a-progreso-destacados'); }
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300);
+  await p.getByRole('tab', { name: 'Fuerza' }).first().click().catch(async () => { await p.getByText('Fuerza', { exact: true }).first().click(); });
+  await p.waitForTimeout(1200); await limpia(p); await foto(p, '06b-progreso-fuerza');
+  for (const y of [450, 900]) { await p.evaluate((v) => window.scrollTo(0, v), y); await foto(p, `06b-progreso-fuerza-${y}`); }
   await ctx.close();
 }
 await b.close(); srv.close();

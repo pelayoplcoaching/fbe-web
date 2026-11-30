@@ -11,7 +11,7 @@
 # ?esencial=abierto enseña los botones activos antes de abrir). Antes de ESEN_ABRE los botones salen desactivados; pasada la
 # fecha de cierre (o con ESEN_LLENO = True), «plazas cerradas». Tras pagar, Stripe vuelve a esencial-gracias.html (noindex).
 # Capturas: las de la app de los atletas (w3/) hasta tener las de la cuenta de demostración: si existen
-# web-img/esencial-hoy.webp y web-img/esencial-progreso.webp (702 x 1519), entran solas.
+# web-img/esencial-hoy.webp y web-img/esencial-progreso.webp (702 x 1519), entran solas. Desde el 30/11/2026, las de la demo (fuente/capturas-app/).
 # Plan B (si la app no llega al 31/12): ESEN_INICIO = date(2027, 1, 25) y ESEN_CIERRE = date(2027, 1, 24), y cambiar a mano
 # las fechas del bloque de la guía (guia-primeras-semanas/index.html, gracias.html y extra.js).
 import datetime as _dt, shutil as _sh
@@ -50,8 +50,8 @@ def _es_cap(slot, w3, alt):
         im = _Img.open(f'w3/{w3}.webp').convert('RGB'); x0, x1 = 134, 568; im = im.crop((x0, 0, x1, round((x1 - x0) * 1519 / 702)))
         im.save(f'{SAL}/img/{slot}.webp', 'WEBP', quality=88, method=6); w, h = im.size
     return f'<figure class="pa-tel"><img class="pa-cap" src="img/{slot}.webp" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></figure>'
-_ES_HOY = _es_cap('esencial-hoy', 'portada', 'La app en el móvil: la sesión de hoy, con el calentamiento y los ejercicios que tocan')
-_ES_PROG = _es_cap('esencial-progreso', 'fuerza', 'La app en el móvil: tu progreso de fuerza, con la gráfica de cada ejercicio y tus récords')
+_ES_HOY = _es_cap('esencial-hoy', 'portada', 'La app en el móvil: Hoy, con la sesión que toca y el plan de esta semana')
+_ES_PROG = _es_cap('esencial-progreso', 'fuerza', 'La app en el móvil: tu progreso, con lo que ha subido tu fuerza y tus récords')
 
 def _es_plan(n):
     k, nom, para, fm, fa, nm, na, items = n
@@ -96,7 +96,7 @@ _es_cuerpo = f'''
 </div></section>
 <section class="hoja pa-movil-s es-app"><div class="in">
   <div class="sube"><div class="entrada" style="text-align:left;margin-inline:0"><h2>Lo que ves en la app</h2><p>Qué toca hoy, con cada ejercicio, y al acabar, tu progreso: sale solo de lo que apuntas en cada sesión, sin rellenar nada aparte.</p></div>
-    <p class="es-nota">Capturas de la app con la que trabajo con mis atletas.</p></div>
+    <p class="es-nota">Capturas de FBE Esencial, de una cuenta de demostración.</p></div>
   <div class="pa-moviles sube">{_ES_HOY}{_ES_PROG}</div>
 </div></section>
 <section id="frenos"><div class="in"><div class="entrada sube"><h2>Como no reviso yo tu semana, la app lleva cuatro frenos</h2><p>Son reglas solo para FBE Esencial, para que la progresión sea prudente cuando nadie la mira.</p></div>
