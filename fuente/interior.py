@@ -772,3 +772,9 @@ _sw = open(f'{SAL}/sw.js', encoding='utf-8').read()
 _sw = _sw.replace('"fbe.css"', f'"fbe.css?v={_VA}"').replace('"fbe.js"', f'"fbe.js?v={_VA}"')
 assert f'fbe.css?v={_VA}' in _sw and f'fbe.js?v={_VA}' in _sw
 open(f'{SAL}/sw.js', 'w', encoding='utf-8').write(_sw)
+# Enlaces a la portada como «./» y no «index.html» (1/12/2026): Google indexaba las dos direcciones
+# (/ e /index.html) porque todos los enlaces internos (logo, «Inicio», migas, pestañas) iban a index.html.
+for _f in glob.glob(f'{SAL}/*.html'):
+    _t = open(_f, encoding='utf-8').read()
+    _n = _t.replace('href="index.html"', 'href="./"').replace('href="index.html#', 'href="./#')
+    if _n != _t: open(_f, 'w', encoding='utf-8').write(_n)
