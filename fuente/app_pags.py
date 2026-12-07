@@ -140,7 +140,13 @@ pagina('mi-panel.html', 'Mi panel', 'Tu inicio personal en Fuerza Basada en Evid
 
 # ---------------------------------------------------------------------------------------------
 # novedades.html y feed.xml
-NOV_WEB = [('2026-11-25', 'En los medios: entrevista en Telva sobre el VO2 máx y la longevidad', 'medios.html'),
+NOV_WEB = [('2026-11-26', 'En los medios: la entrevista de Telva, también en Gerente.com', 'medios.html'),
+           ('2026-11-25', 'En los medios: entrevista en Telva sobre el VO2 máx y la longevidad', 'medios.html'),
+           ('2026-11-24', 'El boletín, para leer en la web: los envíos, como artículos', 'boletin.html'),
+           ('2026-11-24', 'Recetas con proteína, ahora con foto', 'recetas.html'),
+           ('2026-11-24', 'Semáforo del dolor: señal de alarma nueva para el dolor de hueso', 'semaforo-dolor.html'),
+           ('2026-11-23', 'Quién soy: trayectoria, formación y número de colegiado', 'quien-soy.html#formacion'),
+           ('2026-11-23', 'Programas: ahora son tres, Performance, Elite y Elite Plus', 'programas.html'),
            ('2026-11-22', 'Cinco herramientas nuevas: temporizador, Mi semana activa, pasos al día, tensión en casa y equilibrio', 'herramientas.html'),
            ('2026-11-22', 'Mi panel, favoritos y Mis datos: la web, como una app', 'mi-panel.html'),
            ('2026-11-22', 'Los vídeos, con capítulos y enlazados con su herramienta', 'videos.html'),
