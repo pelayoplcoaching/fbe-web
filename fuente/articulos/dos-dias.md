@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/206102563776366003
 titulo: Solo dos días de gimnasio: lo que se ha medido
 corto: Solo dos días de gimnasio
 desc: Una sola serie por ejercicio y ganaron doce kilos. Lo mínimo para ganar fuerza se ha medido: esto es lo que dice, con su letra pequeña.
+video: HsOL8cev4d4
 img: web-volumen-semanal
 rel: volumen-semanal.html, calculadora-1rm.html, tema-poco-tiempo.html
 ---
