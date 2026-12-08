@@ -52,8 +52,8 @@ ok(await p.$('#nm-aprende a[href="recetas.html"]') !== null && await p.$('.mm a[
 // Móvil
 const m = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); const q = await m.newPage(); q.on('pageerror', e => errs.push(e.message));
 await q.goto(U + 'recetas.html'); await q.addStyleTag({ content: '.js .sube{opacity:1!important;transform:none!important}' }); await q.waitForTimeout(300);
-const sale = await q.evaluate(() => { const w = document.documentElement.clientWidth; return [...document.querySelectorAll('main *')].filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > w + 1 || r.left < -1); }).map(x => x.tagName + '.' + x.className).slice(0, 4); });
-ok(sale.length === 0, 'móvil: nada se sale ' + sale.join(' '));
+const sale = await q.evaluate(() => { const w = document.documentElement.clientWidth; const enCarril = e => { for (e = e.parentElement; e && e !== document.body; e = e.parentElement) { const o = getComputedStyle(e).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; }; return [...document.querySelectorAll('main *')].filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > w + 1 || r.left < -1) && !enCarril(x); }).map(x => x.tagName + '.' + x.className).slice(0, 4); });
+ok(sale.length === 0, 'móvil: nada se sale (salvo dentro de una fila que se desliza, como los filtros) ' + sale.join(' '));
 await q.screenshot({ path: `${SALIDA}/recetas-movil.png`, fullPage: true });
 await p.goto(U + 'recetas.html'); await p.addStyleTag({ content: '.js .sube{opacity:1!important;transform:none!important}' }); await p.waitForTimeout(300); await p.screenshot({ path: `${SALIDA}/recetas-escritorio.png`, fullPage: true });
 ok(errs.length === 0, 'sin errores ' + errs.join('|'));

@@ -163,7 +163,7 @@ _NOV.sort(key=lambda x: (x['f'], {'w': 2, 'v': 1, 'b': 0}[x['k']]), reverse=True
 _MES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 def _nov_li(x, n):
     ext = x['u'].startswith('http')
-    return (f'<li class="nov-i" data-k="{x["k"]}"{" hidden" if n >= 30 else ""}><time datetime="{x["f"]}">{int(x["f"][8:10])} {_MES_V[int(x["f"][5:7]) - 1]}</time>'
+    return (f'<li class="nov-i" data-k="{x["k"]}"{" hidden" if n >= 30 else ""}><time datetime="{x["f"]}"><b>{int(x["f"][8:10])}</b> {_MES_V[int(x["f"][5:7]) - 1]}</time>'
             f'<a href="{x["u"]}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}><small>{x["y"]}{" · " + _ha.escape(x["x"]) if x["x"] else ""}</small><b>{_ha.escape(x["t"])}</b></a></li>')
 def _nov_html():
     out = []; mes = ''

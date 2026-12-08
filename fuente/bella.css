@@ -851,3 +851,360 @@ html.cv-todo section.lenta { content-visibility: visible; }
 .calc + .es-garantia { margin-top: 1.4rem; }
 .contraste .es-aviso, .contraste .es-garantia { border-color: var(--tinta-2); }
 .es-aviso span a, .calc a[href^="mailto:"] { overflow-wrap: anywhere; }
+/* =====================================================================================
+   100 MEJORAS VISUALES (7/12/2026), bloques A-E, numeradas 1-100. Solo diseno: no cambian textos ni cifras.
+   Nada continuo: todo es al pasar el raton, al pulsar o al aparecer, y se apaga con prefers-reduced-motion y con .quieto.
+   ===================================================================================== */
+/* --- A. Articulos del boletin (1-25) --- */
+/* 1. "Todos los envios del boletin": se veia blanco sobre blanco en claro (.enl es para el hero oscuro) */
+.art-mas .enl { display: inline-flex; align-items: center; gap: .45rem; color: var(--acento); font-weight: 650; font-size: .95rem; text-decoration: none; }
+.art-mas .enl::after { content: "\2192"; transition: transform .2s; }
+.art-mas .enl:hover { text-decoration: underline; text-underline-offset: .22em; }
+.art-mas .enl:hover::after { transform: translateX(3px); }
+/* 2. Ficha del video: la duracion en una pastilla aparte (antes "8:53" se quedaba sola en otra linea) */
+.art-vid small { text-transform: uppercase; letter-spacing: .08em; font-size: .66rem; color: var(--acento); }
+.art-vid-d { justify-self: start; display: inline-flex; margin-top: .45rem; padding: .22rem .5rem; border-radius: 99px; background: color-mix(in srgb, var(--marca) 10%, transparent); font: 600 .7rem/1 var(--mono); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.art-vid > span:last-child { display: grid; }
+/* 3. Ficha del video: borde de color y halo en el boton de reproducir al pasar el raton */
+.art-vid { position: relative; overflow: hidden; background: linear-gradient(var(--sup), var(--sup)) padding-box, linear-gradient(135deg, color-mix(in srgb, var(--marca-clara) 60%, var(--linea)), var(--linea) 60%) border-box; border: 1px solid transparent; }
+.art-vid-i { box-shadow: 0 .5rem 1.2rem -.5rem var(--marca); transition: box-shadow .25s, transform .25s; }
+.art-vid:hover .art-vid-i { box-shadow: 0 0 0 6px color-mix(in srgb, var(--marca) 18%, transparent), 0 .5rem 1.2rem -.4rem var(--marca); transform: scale(1.06); }
+/* 4. Entradilla: el primer parrafo, mas grande y con mas contraste */
+.art > p:first-child { font-size: clamp(1.15rem, 1.6vw, 1.28rem); line-height: 1.6; color: var(--tinta); }
+/* 5. Letra capital en el primer parrafo (pantallas anchas) */
+@media (min-width: 760px) {
+  .art > p:first-child::first-letter { float: left; margin: .62rem .55rem 0 -.04em; font-size: 3.3em; line-height: .7; font-weight: 800; font-stretch: 112%; color: var(--marca); }
+}
+/* 6. Una sola columna: texto, listas, citas y recuadros con el mismo ancho (antes cada cosa acababa en un sitio) */
+.art > *, .art p, .art li { max-width: none; }
+/* 7. Cuerpo con mas contraste */
+.art p, .art .art-puntos li { color: color-mix(in srgb, var(--tinta) 78%, var(--tinta-2)); }
+/* 8. Sin palabras sueltas al final de parrafos y titulos */
+.art p, .art li { text-wrap: pretty; }
+.art h2, .art h3, .hero.mini h1 { text-wrap: balance; }
+/* 9. Titulos de seccion con un filete fino arriba */
+.art h2 { position: relative; margin-top: 2.2rem; padding-top: 1.4rem; scroll-margin-top: 5.5rem; }
+.art h2::after { content: ""; position: absolute; left: 0; top: 0; width: 3.2rem; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--marca), transparent); }
+.art > h2:first-child { margin-top: 0; }
+/* 10. Ancla "#" al pasar el raton por cada titulo */
+.art-ancla { margin-left: .2rem; font: 600 .8em/1 var(--mono); color: var(--marca-clara); text-decoration: none !important; opacity: 0; transition: opacity .2s; }
+.art h2:hover .art-ancla, .art-ancla:focus-visible { opacity: 1; }
+@media (hover: none) { .art-ancla { display: none; } }
+/* 11. Indice "En este articulo" en el lateral, con la seccion en la que estas */
+.art-indice { padding: 1rem 1.1rem; border: 1px solid var(--linea); border-radius: 1rem; background: var(--sup); }
+.art-indice ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .1rem; counter-reset: ai; }
+.art-indice li { counter-increment: ai; }
+.art-indice a { background-image: none !important; position: relative; display: grid; grid-template-columns: 1.6rem 1fr; gap: .2rem; padding: .38rem .5rem .38rem .3rem; border-radius: .6rem; color: var(--tinta-2); font-size: .9rem; line-height: 1.3; text-decoration: none; transition: background-color .2s, color .2s; }
+.art-indice a::before { content: counter(ai, decimal-leading-zero); font: 600 .68rem/1.9 var(--mono); color: var(--tinta-2); opacity: .7; }
+.art-indice a:hover { background: color-mix(in srgb, var(--marca) 8%, transparent); color: var(--tinta); }
+.art-indice a[aria-current="true"] { background: color-mix(in srgb, var(--marca) 12%, transparent); color: var(--tinta); font-weight: 650; }
+.art-indice a[aria-current="true"]::before { color: var(--acento); opacity: 1; }
+.art-indice a[aria-current="true"]::after { content: ""; position: absolute; left: -1.1rem; top: .45rem; bottom: .45rem; width: 3px; border-radius: 0 3px 3px 0; background: var(--marca); }
+/* 12. Cifras clave como fichas con el numero grande */
+.art .art-cifras { margin: .2rem 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .7rem; }
+.art-cifras li { position: relative; display: grid; align-content: start; gap: .35rem; padding: 1rem 1.05rem 1.05rem; border: 1px solid var(--linea); border-radius: 1rem; background: radial-gradient(120% 90% at 0 0, color-mix(in srgb, var(--marca) 9%, transparent), transparent 60%), var(--sup); overflow: hidden; }
+.art-cifras li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--marca), var(--marca-clara)); }
+.art-cifras b { font-size: clamp(1.3rem, 2.1vw, 1.55rem); line-height: 1.1; font-weight: 800; font-stretch: 104%; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.art-cifras b strong { font-weight: inherit; }
+.art-cifras span { font-size: .93rem; line-height: 1.4; color: var(--tinta-2); }
+/* 13. Lista numerada: una linea une los pasos y el numero lleva degradado */
+.art-lista { position: relative; }
+.art-lista li::before { background: linear-gradient(135deg, var(--marca), var(--marca-2, var(--marca))); box-shadow: 0 .35rem .8rem -.35rem var(--marca); }
+.art-lista li:not(:last-child)::after { content: ""; position: absolute; left: 1.83rem; top: 2.8rem; bottom: -1.05rem; width: 2px; background: linear-gradient(color-mix(in srgb, var(--marca) 35%, transparent), transparent); }
+.art-lista li strong { color: var(--tinta); }
+/* 14. Cita con comillas grandes */
+.art-cita { position: relative; padding: 1.3rem 1.4rem 1.3rem 3.6rem; }
+.art-cita::before { content: "\201C"; position: absolute; left: 1rem; top: .55rem; font: 800 3.4rem/1 Georgia, serif; color: color-mix(in srgb, var(--marca) 55%, transparent); }
+.art-cita p { font-size: clamp(1.12rem, 1.7vw, 1.25rem); }
+/* 15. "La evidencia" en un recuadro propio */
+.art-evid { position: relative; display: grid; gap: .9rem; margin: 1.2rem 0 .4rem; padding: 0 1.3rem 1.3rem; border: 1px solid color-mix(in srgb, var(--marca) 22%, var(--linea)); border-radius: 1.2rem; background: linear-gradient(180deg, color-mix(in srgb, var(--marca) 6%, var(--sup)), var(--sup) 7rem); }
+.art-evid > h2 { margin: 0 -1.3rem .1rem; padding: 1.05rem 1.3rem .95rem; border-bottom: 1px dashed color-mix(in srgb, var(--marca) 25%, var(--linea)); font-size: 1.15rem; }
+.art-evid > h2::after { display: none; }
+.art-evid > h2::before { content: ""; flex: none; width: 1.15rem; height: 1.15rem; align-self: center; background: var(--acento); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E") center/contain no-repeat; }
+.art-evid p { font-size: 1rem; line-height: 1.65; }
+.art-evid p > strong:first-child { color: var(--tinta); }
+/* 16. DOI, PubMed y "Leer el articulo completo" como botones pequenos con flecha */
+.art-evid a[href^="http"] { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; padding: .32rem .7rem; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--marca) 30%, var(--linea)); background: var(--sup); font: 600 .78rem/1.3 var(--mono); color: var(--acento); text-decoration: none; overflow-wrap: anywhere; transition: border-color .2s, background-color .2s; }
+.art-evid a[href^="http"]::after { content: "\2197"; flex: none; }
+.art-evid a[href^="http"]:hover { border-color: var(--marca); background: color-mix(in srgb, var(--marca) 8%, var(--sup)); }
+/* 17. "Esta semana te propongo una sola cosa" como tarjeta de tarea */
+.art .art-tarea { position: relative; padding: 1.1rem 1.2rem 1.1rem 3.5rem; border-radius: 1rem; border: 1px solid color-mix(in srgb, var(--oro) 45%, var(--linea)); background: color-mix(in srgb, var(--oro) 10%, var(--sup)); color: var(--tinta); }
+.art .art-tarea::before { content: ""; position: absolute; left: 1.1rem; top: 1.15rem; width: 1.45rem; height: 1.45rem; border-radius: .45rem; border: 2px solid color-mix(in srgb, var(--oro) 80%, var(--tinta)); background: var(--sup); }
+.art .art-tarea::after { content: ""; position: absolute; left: 1.52rem; top: 1.32rem; width: .45rem; height: .8rem; border: solid color-mix(in srgb, var(--oro) 80%, var(--tinta)); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+/* 18. Posdata */
+.art .art-pd { padding-left: 1rem; border-left: 2px dashed color-mix(in srgb, var(--marca) 45%, var(--linea)); font-size: 1rem; font-style: italic; }
+.art .art-pd strong { font-style: normal; font-family: var(--mono); font-size: .85em; letter-spacing: .04em; color: var(--acento); }
+/* 19. Pie "Este texto salio en el boletin..." como tarjeta con icono de sobre */
+.art .art-orig { position: relative; margin-top: 1.6rem !important; padding: .95rem 1.1rem .95rem 3.2rem; border: 1px solid var(--linea); border-radius: 1rem; background: var(--sup); }
+.art .art-orig::before { content: ""; position: absolute; left: 1.05rem; top: 50%; width: 1.3rem; height: 1.3rem; margin-top: -.65rem; background: var(--acento); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* 20. "Pruebalo tu": separadores y flecha que avanza al pasar el raton */
+.art-rel ul { gap: 0; }
+.art-rel li + li { border-top: 1px solid var(--linea); }
+.art-rel a { background-image: none !important; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .55rem 0; }
+.art-rel a::after { content: "\2192"; color: var(--acento); transition: transform .2s; }
+.art-rel a:hover { text-decoration: none; }
+.art-rel a:hover::after { transform: translateX(3px); }
+/* 21. El lateral ya no es un "aside" dentro del contenido (aviso de accesibilidad); mismo aspecto */
+.art-lado { align-self: start; }
+/* 22. Enlaces del texto: subrayado fino que se engrosa al pasar el raton */
+.art p a, .art li a { text-decoration-thickness: 1px; text-underline-offset: .2em; transition: text-decoration-thickness .15s, color .15s; }
+.art p a:hover, .art li a:hover { text-decoration-thickness: 2px; }
+/* 23. Subtitulos con marcador */
+.art h3 { display: flex; align-items: center; gap: .55rem; }
+.art h3::before { content: ""; flex: none; width: .55rem; height: .55rem; border-radius: 2px; background: var(--marca); transform: rotate(45deg); }
+/* 24. Impresion: negro sobre blanco y la direccion de cada enlace de fuentes */
+@media print {
+  .art p, .art li, .art-cifras span { color: #000 !important; }
+  .art-evid, .art-cifras li, .art .art-tarea, .art-lista li, .art-cita, .art .art-orig { background: none !important; border-color: #999 !important; box-shadow: none !important; }
+  .art-evid a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; }
+  .art-ancla, .art-indice { display: none !important; }
+}
+/* 25. Modo oscuro */
+[data-theme="dark"] .art > p:first-child::first-letter { color: var(--marca-clara); }
+[data-theme="dark"] .art-evid { border-color: color-mix(in srgb, var(--marca-clara) 22%, var(--linea)); background: linear-gradient(180deg, color-mix(in srgb, var(--marca-clara) 8%, var(--sup)), var(--sup) 7rem); }
+[data-theme="dark"] .art-evid a[href^="http"] { border-color: color-mix(in srgb, var(--marca-clara) 30%, var(--linea)); }
+[data-theme="dark"] .art-cifras li::before { background: linear-gradient(90deg, var(--marca-clara), var(--marca)); }
+[data-theme="dark"] .art .art-tarea { background: color-mix(in srgb, var(--oro) 9%, var(--sup)); border-color: color-mix(in srgb, var(--oro) 35%, var(--linea)); }
+[data-theme="dark"] .art .art-tarea::before, [data-theme="dark"] .art .art-tarea::after { border-color: var(--oro); }
+[data-theme="dark"] .art-cita::before { color: color-mix(in srgb, var(--marca-clara) 60%, transparent); }
+[data-theme="dark"] .art-indice a[aria-current="true"]::after, [data-theme="dark"] .art h2::after { background: var(--marca-clara); }
+.contraste .art-evid, .contraste .art-cifras li, .contraste .art .art-tarea, .contraste .art-indice, .contraste .art .art-orig { border-color: var(--tinta-2); background: var(--sup); }
+@media (prefers-reduced-motion: reduce) { .art-mas .enl::after, .art-vid-i, .art-ancla, .art-indice a, .art-evid a[href^="http"], .art-rel a::after, .art p a, .art li a { transition: none; } .art-vid:hover .art-vid-i, .art-mas .enl:hover::after, .art-rel a:hover::after { transform: none; } }
+.quieto .art-vid-i, .quieto .art-mas .enl::after, .quieto .art-rel a::after { transition: none; transform: none !important; }
+/* --- B. Archivo del boletin y Novedades (26-40) --- */
+/* 26. Archivo: etiqueta "Articulo" con icono en los envios que se leen en la web */
+.bol-tags .bt-art { --k: var(--acento); display: inline-flex; align-items: center; gap: .3rem; color: #fff; background: linear-gradient(135deg, var(--marca), var(--marca-2, var(--marca))); }
+.bol-tags .bt-art::before { content: ""; width: .7rem; height: .7rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* 27. Archivo: flecha recta en los articulos (se quedan en la web) y en diagonal en los correos (MailerLite) */
+.bol-it[href^="boletin-"]::after { content: "\2192"; }
+/* 28. (en articulos.py) los enlaces a articulos ya no anuncian "se abre en una pestana nueva" a los lectores de pantalla */
+/* 29. Archivo: la fecha de los articulos, con el color de la marca */
+.bol-it[href^="boletin-"] time { background: color-mix(in srgb, var(--marca) 16%, var(--sup)); border-color: color-mix(in srgb, var(--marca) 40%, transparent); }
+[data-theme="dark"] .bol-it[href^="boletin-"] time { background: color-mix(in srgb, var(--marca-clara) 16%, var(--sup)); }
+/* 30. Archivo: el titulo del envio no se parte en palabras sueltas */
+.bol-txt b, .nov-i b { text-wrap: pretty; }
+/* 31. Novedades: fecha en dos pisos, el dia grande */
+.nov-i time { display: grid; justify-items: end; gap: .1rem; line-height: 1; }
+.nov-i time b { font: 800 1.2rem/1 var(--mono); color: var(--tinta); letter-spacing: 0; }
+/* 32. Novedades: icono del tipo junto a la etiqueta (video, boletin, web) */
+.nov-i small { display: inline-flex; align-items: center; gap: .4rem; }
+.nov-i small::before { content: ""; flex: none; width: .85rem; height: .85rem; background: var(--k); -webkit-mask: var(--ki) center/contain no-repeat; mask: var(--ki) center/contain no-repeat; }
+.nov-i[data-k="v"] { --ki: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l13-7.5z'/%3E%3C/svg%3E"); }
+.nov-i[data-k="b"] { --ki: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E"); }
+.nov-i[data-k="w"] { --ki: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.4 7.1L22 12l-7.6 2.9L12 22l-2.4-7.1L2 12l7.6-2.9z'/%3E%3C/svg%3E"); }
+/* 33. Novedades: al pasar el raton, sombra del color de su tipo */
+.nov-l .nov-i[data-k] a:hover { box-shadow: 0 .7rem 1.6rem -1rem var(--k), var(--sombra-s); }
+/* 34. Novedades: flecha que aparece al pasar el raton (en diagonal si sale de la web) */
+.nov-l .nov-i[data-k] a { position: relative; padding-right: 2.2rem; }
+.nov-i a > b::after { content: "\2192"; position: absolute; right: .95rem; top: 50%; margin-top: -.6em; font: 700 .9rem/1.2 var(--mono); color: var(--k); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
+.nov-i a[target="_blank"] > b::after { content: "\2197"; }
+.nov-i a:hover > b::after, .nov-i a:focus-visible > b::after { opacity: 1; transform: none; }
+/* 35. Novedades: el contador, en una pastilla */
+.nov-cab .vid-cuenta { justify-self: start; padding: .4rem .7rem; border-radius: 99px; border: 1px solid var(--linea); background: var(--sup); font-variant-numeric: tabular-nums; }
+/* 36. Novedades: "Ver mas" con flecha hacia abajo */
+.nov-mas { display: flex; align-items: center; gap: .5rem; box-shadow: 0 .6rem 1.3rem -.7rem var(--marca); }
+.nov-mas::after { content: "\2193"; font-family: var(--mono); transition: transform .2s; }
+.nov-mas:hover::after { transform: translateY(2px); }
+/* 37. Novedades: cada filtro con el punto de color de su tipo */
+#nov-f button[data-k]:not([data-k=""])::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; vertical-align: .08em; background: var(--ambar); }
+#nov-f button[data-k="v"]:not([data-k=""])::before { background: var(--rojo); } #nov-f button[data-k="w"]:not([data-k=""])::before { background: var(--verde); }
+#nov-f button[aria-pressed="true"]:not([data-k=""])::before { background: #fff; }
+/* 38. Archivo: al llegar con el buscador, el envio resaltado con un borde de marca */
+.bol-it:has(mark.res) { border-color: color-mix(in srgb, var(--marca) 45%, var(--linea)); }
+/* 39. Archivo y Novedades: cabecera de mes con la cifra en tabulares */
+.bol-mes, .nov-mes { font-variant-numeric: tabular-nums; }
+/* 40. Modo oscuro y contraste alto de lo nuevo */
+[data-theme="dark"] .nov-i time b { color: var(--tinta); }
+[data-theme="dark"] .bol-tags .bt-art { color: var(--noche); background: var(--marca-clara); }
+.contraste .bol-tags .bt-art { background: var(--tinta); color: var(--sup); }
+@media (prefers-reduced-motion: reduce) { .nov-i a > b::after, .nov-mas::after { transition: none; } .nov-i a:hover > b::after, .nov-mas:hover::after { transform: none; } }
+.quieto .nov-i a > b::after, .quieto .nov-mas::after { transition: none; transform: none !important; }
+/* --- C. Quien soy (trayectoria) y Recetas (41-60) --- */
+/* 41. Trayectoria: cada area con su color (Medicina, Fuerza, Nutricion, Docencia) en el filete de arriba y el icono */
+.tray-g { --k: var(--marca); position: relative; overflow: hidden; }
+.tray-g[data-a="1"] { --k: var(--rojo); } .tray-g[data-a="2"] { --k: var(--verde); } .tray-g[data-a="3"] { --k: var(--oro); }
+.tray-g::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--k), color-mix(in srgb, var(--k) 25%, transparent)); }
+.tray-g h3 .sec-ic { background: linear-gradient(135deg, var(--k), color-mix(in srgb, var(--k) 55%, var(--marca))); box-shadow: 0 .45rem 1rem -.55rem var(--k); }
+.tray-g[data-a="3"] h3 .sec-ic { color: var(--noche); }
+/* 42. Trayectoria: linea de tiempo que une los anos, con un nodo en cada paso */
+.tray-g ol { position: relative; }
+.tray-g li { position: relative; }
+.tray-g li::before { content: ""; position: absolute; left: -.95rem; top: calc(.95rem + .35em); width: .5rem; height: .5rem; border-radius: 50%; background: var(--sup); border: 2px solid var(--k); transition: background-color .2s, box-shadow .2s; }
+.tray-g li:first-child::before { top: .35em; }
+.tray-g ol::before { content: ""; position: absolute; left: calc(-.95rem + .3rem - 1px); top: .6em; bottom: .6em; width: 2px; background: linear-gradient(color-mix(in srgb, var(--k) 45%, transparent), color-mix(in srgb, var(--k) 8%, transparent)); }
+.tray-g ol { margin-left: .95rem; }
+/* 43. El numero de colegiado, con sello de verificacion */
+.tray-g li[data-col] b { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.tray-g li[data-col] b::after { content: ""; flex: none; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/72% no-repeat; }
+.tray-g li[data-col] { padding-bottom: .1rem; }
+/* 44. Los anos, en una pastilla con el color del area */
+.tray-a { justify-self: start; padding: .2rem .45rem; border-radius: .4rem; background: color-mix(in srgb, var(--k, var(--marca)) 10%, transparent); color: color-mix(in srgb, var(--k, var(--marca)) 75%, var(--tinta)); font-variant-numeric: tabular-nums; }
+/* 45. Al pasar el raton por un paso, su nodo se enciende; la tarjeta toma el color de su area */
+.tray-g li:hover::before { background: var(--k); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k) 18%, transparent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .tray-g:hover { border-color: color-mix(in srgb, var(--k) 45%, var(--linea)); } }
+/* 46. "Otra formacion clinica": la fila se ilumina al pasar el raton y el simbolo va en un circulo */
+.tray-mas summary { transition: background-color .2s; }
+.tray-mas summary:hover { background: color-mix(in srgb, var(--marca) 6%, transparent); }
+.tray-mas summary::after { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--marca) 35%, var(--linea)); line-height: 1; }
+/* 47. Trayectoria en movil: la linea de tiempo un poco mas pegada */
+@media (max-width: 560px) { .tray-g ol { margin-left: .8rem; } .tray-g li::before { left: -.8rem; } .tray-g ol::before { left: calc(-.8rem + .3rem - 1px); } }
+/* 48. Trayectoria: modo oscuro y contraste alto */
+[data-theme="dark"] .tray-a { color: color-mix(in srgb, var(--k, var(--marca-clara)) 55%, var(--tinta)); background: color-mix(in srgb, var(--k, var(--marca-clara)) 16%, transparent); }
+[data-theme="dark"] .tray-g[data-a="0"] { --k: var(--marca-clara); }
+.contraste .tray-a { background: none; color: var(--tinta); padding-left: 0; }
+/* 49. Recetas: la foto se acerca un poco al pasar el raton (recortada por la tarjeta) */
+.rec.con-img { overflow: hidden; }
+.rec-img { transition: transform .5s cubic-bezier(.2, .7, .2, 1), filter .5s; }
+@media (hover: hover) { .rec.con-img:hover .rec-img { transform: scale(1.035); filter: saturate(1.08); } }
+/* 50. Recetas: la tarjeta se eleva y toma el borde de la marca al pasar el raton */
+.rec { transition: border-color .25s, box-shadow .25s, transform .25s; }
+@media (hover: hover) { .rec:hover { border-color: color-mix(in srgb, var(--marca) 40%, var(--linea)); box-shadow: var(--sombra-s); transform: translateY(-2px); } }
+/* 51. Recetas: la proteina, la cifra que importa, destacada en su casilla */
+.rec .mc div:nth-child(2) { background: color-mix(in srgb, var(--marca) 11%, var(--fondo)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--marca) 25%, transparent); }
+.rec .mc div:nth-child(2) b { color: var(--acento); }
+/* 52. Recetas: cifras de calorias, proteina y minutos mas marcadas */
+.rec .mc b { font-size: 1.12rem; font-weight: 800; }
+.rec .mc span { text-transform: uppercase; letter-spacing: .06em; font-size: .62rem; font-family: var(--mono); }
+/* 53. Recetas: el truco con icono de bombilla */
+.rec-tr { position: relative; padding-left: 2.2rem; }
+.rec-tr::before { content: ""; position: absolute; left: .62rem; top: .62rem; width: 1rem; height: 1rem; background: var(--oro-t); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* 54. Recetas: "Anadir a mi dia" con un + y, ya anadida, con una marca */
+.rec-b { display: flex; align-items: center; justify-content: center; gap: .45rem; font-weight: 700; transition: background-color .2s, border-color .2s, color .2s; }
+.rec-b::before { content: "+"; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: color-mix(in srgb, var(--marca) 14%, transparent); font: 700 .95rem/1 var(--mono); }
+.rec-b[aria-pressed="true"]::before { content: "\2713"; background: rgba(255, 255, 255, .22); }
+.rec-b:hover { background: color-mix(in srgb, var(--marca) 7%, transparent); }
+.rec.en .rec-b:hover { background: var(--marca); }
+/* 55. Recetas en movil: los filtros en una sola fila que se desliza (antes ocupaban tres lineas) */
+@media (max-width: 640px) {
+  .rec-barra .rec-f { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1rem; padding: .15rem 1rem .5rem; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent); mask: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent); }
+  .rec-barra .rec-f::-webkit-scrollbar { display: none; }
+  .rec-barra .rec-f button { flex: none; scroll-snap-align: start; }
+}
+/* 56. Recetas: las etiquetas (vegana, rapida...) con un punto delante */
+.rec-et li { display: inline-flex; align-items: center; gap: .3rem; }
+.rec-et li::before { content: ""; width: .32rem; height: .32rem; border-radius: 50%; background: var(--acento); opacity: .7; }
+/* 57. Recetas: velo suave al pie de la foto para que se funda con la tarjeta */
+.rec.con-img { position: relative; }
+.rec.con-img .rec-img { -webkit-mask: linear-gradient(#000 82%, rgba(0, 0, 0, .78)); mask: linear-gradient(#000 82%, rgba(0, 0, 0, .78)); }
+/* 58. Recetas: el titulo cambia al color de la marca al pasar el raton */
+.rec h3 { transition: color .2s; text-wrap: balance; }
+@media (hover: hover) { .rec:hover h3 { color: var(--acento); } }
+/* 59. "Tu dia": la cifra de proteina mas grande y en tabulares */
+.rec-anillo b { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+/* 60. Recetas: modo oscuro, contraste alto y sin movimiento */
+[data-theme="dark"] .rec .mc div:nth-child(2) { background: color-mix(in srgb, var(--marca-clara) 13%, var(--fondo)); }
+[data-theme="dark"] .rec-b::before { background: color-mix(in srgb, var(--marca-clara) 18%, transparent); }
+.contraste .rec .mc div:nth-child(2) { box-shadow: inset 0 0 0 1px var(--tinta); }
+@media (prefers-reduced-motion: reduce) { .rec, .rec-img, .rec h3, .tray-g li::before, .tray-mas summary, .rec-b { transition: none; } .rec:hover, .rec.con-img:hover .rec-img { transform: none; } }
+.quieto .rec, .quieto .rec-img { transition: none; transform: none !important; }
+/* --- D. Videos, portada, Aprende y paginas de tema (61-80) --- */
+/* 61. Capitulos del video en columnas que se leen de arriba abajo: la linea de tiempo sigue el orden */
+@media (min-width: 700px) {
+  .vf-caps ol { display: block; columns: 3 17rem; column-gap: .8rem; }
+  .vf-caps li { break-inside: avoid; }
+}
+/* 62. Capitulos: el tiempo se rellena de color al pasar el raton */
+.vf-caps time { transition: background-color .2s, color .2s, border-color .2s; }
+.vf-caps button:hover time { background: color-mix(in srgb, var(--acento) 12%, var(--sup)); }
+/* 63. "Leer el envio" con flecha recta cuando el envio ya se lee en la web (Esta semana, Aprende, Mi panel) */
+.ap-bol[href^="boletin-"] span::after { content: " \2192"; }
+/* 64. ...y la flecha avanza al pasar el raton */
+.ap-bol span::after { display: inline-block; transition: transform .2s; }
+.ap-bol:hover span::after { transform: translate(2px, -2px); }
+.ap-bol[href^="boletin-"]:hover span::after { transform: translateX(3px); }
+/* 65. "Esta semana": la tarjeta del boletin con el contenido centrado (sin hueco abajo) */
+#esta-semana .ap-bol { align-content: center; }
+/* 66-67. (en articulos.py) la invitacion al boletin de cada articulo habla de su tema, y sus enlaces van a los articulos */
+/* 68. "Lo ultimo que he escrito": flecha recta si se lee en la web, en diagonal si abre el correo */
+.bol-cta-l a { position: relative; padding-right: 2rem; }
+.bol-cta-l a::after { content: "\2197"; position: absolute; right: .8rem; top: 50%; margin-top: -.6em; font: 700 .85rem/1.2 var(--mono); color: var(--acento); opacity: .55; transition: opacity .2s, transform .2s; }
+.bol-cta-l a[href^="boletin-"]::after { content: "\2192"; }
+.bol-cta-l a:hover::after { opacity: 1; transform: translateX(2px); }
+/* 69. "Pruebalo tu" del video: el icono se tine al pasar el raton */
+.vf-chip .pn-ki { transition: background-color .2s, color .2s; }
+.vf-chip:hover .pn-ki { background: var(--marca); color: #fff; }
+/* 70. Guia del video: el icono de descarga baja un poco al pasar el raton */
+.vf-guia::before { transition: background-position .25s cubic-bezier(.3, 1.5, .5, 1); }
+.vf-guia:hover::before { background-position: 50% 66%, 0 0; }
+/* 71. Tarjetas de video: titulos sin palabras sueltas */
+.vc-tx b, .ap-bol b, .es-t b { text-wrap: balance; }
+/* 72. Paginas de tema: flecha recta en los envios que se leen en la web, en diagonal en los correos */
+.tm-bol a { position: relative; padding-right: 2.2rem; }
+.tm-bol a::after { content: "\2197"; position: absolute; right: .9rem; top: 50%; margin-top: -.6em; font: 700 .85rem/1.2 var(--mono); color: var(--acento); opacity: .55; transition: opacity .2s, transform .2s; }
+.tm-bol a[href^="boletin-"]::after { content: "\2192"; }
+/* 73. Paginas de tema: el envio se desplaza un poco y la flecha se enciende al pasar el raton */
+.tm-bol a { transition: border-color .2s, transform .2s, box-shadow .2s; }
+@media (hover: hover) { .tm-bol a:hover { transform: translateX(2px); box-shadow: var(--sombra-s); } .tm-bol a:hover::after { opacity: 1; } }
+/* 74. Paginas de tema: la fecha de los envios en pastilla */
+.tm-bol time { justify-self: start; padding: .15rem .45rem; border-radius: .4rem; background: color-mix(in srgb, var(--marca) 9%, transparent); }
+/* 75. Capitulos en movil: la lista empieza alineada con el titulo */
+@media (max-width: 699px) { .vf-caps ol { padding-left: .35rem; } }
+/* 76. Ficha del video: "Pruebalo tu" y la guia separados con aire */
+#vid-ficha > * + * { margin-top: .2rem; }
+/* 77. Mi panel y Aprende: el titulo del envio cambia al color de la marca al pasar el raton */
+.ap-bol b { transition: color .2s; }
+.ap-bol:hover b { color: var(--acento); }
+/* 78. Boletin al pie de cada pagina: la fecha en tabulares y el titulo sin cortes raros */
+.bol-cta-l time { font-variant-numeric: tabular-nums; }
+.bol-cta-l b { text-wrap: pretty; }
+/* 79. Modo oscuro */
+[data-theme="dark"] .vf-chip:hover .pn-ki { background: var(--marca-clara); color: var(--noche); }
+[data-theme="dark"] .tm-bol time { background: color-mix(in srgb, var(--marca-clara) 14%, transparent); }
+/* 80. Sin movimiento */
+@media (prefers-reduced-motion: reduce) { .vf-caps time, .ap-bol span::after, .bol-cta-l a::after, .vf-chip .pn-ki, .vf-guia::before, .tm-bol a, .tm-bol a::after, .ap-bol b { transition: none; } .ap-bol:hover span::after, .ap-bol[href^="boletin-"]:hover span::after, .bol-cta-l a:hover::after, .tm-bol a:hover { transform: none; } .vf-guia:hover::before { background-position: center, 0 0; } }
+.quieto .ap-bol span::after, .quieto .bol-cta-l a::after, .quieto .vf-guia::before, .quieto .tm-bol a { transition: none; transform: none !important; }
+.quieto .vf-guia:hover::before { background-position: center, 0 0; }
+/* --- E. Remates generales (81-100) --- */
+/* 81. Cabeceras en movil: "Compartir" y "Guardar" en la misma fila (antes uno debajo del otro en articulos, recetas, herramientas...) */
+@media (max-width: 760px) {
+  .hero .txt:has(> .compartir-b):not(:has(> .metas)) { display: block; }
+  .hero .txt:has(> .compartir-b):not(:has(> .metas)) > .firma { width: fit-content; max-width: 100%; }
+  .hero .txt:has(> .compartir-b):not(:has(> .metas)) > .compartir-b { display: inline-flex; vertical-align: middle; }
+}
+/* 82. Escritorio: aire entre "Compartir" y "Guardar" (estaban pegados) */
+.hero .txt > .compartir-b + .compartir-b { margin-left: .55rem; }
+/* 83. Seleccion de texto legible sobre la cabecera oscura */
+.hero ::selection { background: #fff; color: var(--noche); }
+/* 84. Miga de pan en una sola linea en movil, con puntos suspensivos si no cabe */
+@media (max-width: 560px) { .hero .miga { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; } }
+/* 85. Titulos de cabecera equilibrados en todas las paginas */
+.hero h1 { text-wrap: balance; }
+/* 86. Anillo de enfoque visible en los enlaces del articulo, su indice y sus fichas */
+.art a:focus-visible, .art-indice a:focus-visible, .art-rel a:focus-visible, .art-mas .enl:focus-visible, .art-vid:focus-visible { outline: 3px solid var(--marca-clara); outline-offset: 3px; border-radius: .4rem; }
+/* 87. Impresion: fuera la barra de pestanas, los avisos y el boton de subir */
+@media print { .tabs, .aviso-app, .arriba, .arriba-n, .app-atras { display: none !important; } }
+/* 88. Alto contraste de Windows: lo nuevo se sigue viendo (filetes y nodos dibujados con el color del sistema) */
+@media (forced-colors: active) {
+  .art-cifras li::before, .tray-g::before, .art h2::after { background: CanvasText; }
+  .tray-g li::before, .tray-g ol::before, .art-lista li:not(:last-child)::after { background: CanvasText; border-color: CanvasText; }
+  .art-evid a[href^="http"], .bol-tags .bt-art, .art .art-tarea { border: 1px solid CanvasText; }
+  .art-indice a[aria-current="true"] { outline: 2px solid Highlight; }
+}
+/* 89. "Mas contraste" del sistema: bordes marcados en lo nuevo */
+@media (prefers-contrast: more) {
+  .art-evid, .art-cifras li, .art .art-tarea, .art-indice, .art .art-orig, .tray-g, .rec { border-color: var(--tinta-2); }
+  .art p, .art li, .nov-i small, .tray-g li small { color: var(--tinta); }
+}
+/* 90. Articulo en movil: sin el indice al final (alli no sirve) */
+@media (max-width: 860px) { .art-indice { display: none; } }
+/* 91. Articulo en tableta: el video y "Pruebalo tu" en dos columnas */
+@media (min-width: 600px) and (max-width: 860px) { .art-lado { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .art-lado .art-mas { grid-column: 1 / -1; } }
+/* 92. Articulo en movil: cifras clave en dos columnas y la ultima, si queda sola, a todo lo ancho */
+@media (max-width: 560px) { .art .art-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .art-cifras li:last-child:nth-child(odd) { grid-column: 1 / -1; } .art-cifras li { padding: .85rem .9rem .9rem; } }
+/* 93. Articulo en movil: lista numerada con menos sangria */
+@media (max-width: 560px) { .art-lista li { padding: .9rem .95rem .9rem 3rem; } .art-lista li::before { left: .8rem; top: .9rem; width: 1.5rem; height: 1.5rem; font-size: .78rem; } .art-lista li:not(:last-child)::after { left: 1.53rem; top: 2.5rem; } }
+/* 94. Articulo en movil: cita y tarea con menos relleno */
+@media (max-width: 560px) { .art-cita { padding: 1.05rem 1.05rem 1.05rem 2.9rem; } .art-cita::before { left: .7rem; font-size: 2.7rem; } .art .art-tarea { padding: 1rem 1rem 1rem 3.1rem; } .art .art-tarea::before { left: .9rem; } .art .art-tarea::after { left: 1.32rem; } .art-evid { padding: 0 1rem 1.05rem; } .art-evid > h2 { margin: 0 -1rem .1rem; padding: .95rem 1rem .85rem; } }
+/* 95. Listas de las paginas de texto con vinetas del color de la marca */
+.prosa ul:not([class]) li::marker, .prosa ol:not([class]) li::marker { color: var(--acento); font-weight: 700; }
+/* 96. Movil con la barra de pestanas abajo: al saltar a un campo, a un ancla o con el tabulador, lo que buscas ya no queda tapado por la barra */
+@media (max-width: 760px) { html:has(body.con-tabs) { scroll-padding-bottom: 6.5rem; } }
+@media (display-mode: standalone) { html { scroll-padding-bottom: 6.5rem; } }
+/* 97. Modo oscuro: fotos de recetas e ilustraciones de los articulos algo atenuadas para que no deslumbren */
+[data-theme="dark"] .rec-img, [data-theme="dark"] .art-s img { filter: brightness(.92); }
+/* 98. Enlaces del texto del articulo que salen de la web, con una flecha en diagonal */
+.art p a[href^="http"]::after, .art li a[href^="http"]::after { content: "\2197"; display: inline-block; margin-left: .12em; font-size: .8em; text-decoration: none; }
+/* 99. Archivo y Novedades en movil: etiquetas mas compactas */
+@media (max-width: 560px) { .bol-tags span { font-size: .56rem; padding: .18rem .38rem; } .nov-i small { letter-spacing: .05em; } }
+/* 100. Impresion de articulos: las tarjetas no se parten entre dos paginas */
+@media print { .art-cifras li, .art .art-tarea, .art-lista li, .art-cita, .art-evid p, .tray-g li { break-inside: avoid; } .art h2 { break-after: avoid; } }

@@ -29,13 +29,36 @@ def _art_inl(s):
         return f'<a href="{u}"' + (' rel="noopener"' if ext else '') + f'>{t}</a>'
     return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', _a, s)
 
-def _art_html(md):
+import unicodedata as _aud
+def _art_id(t):
+    t = _aud.normalize('NFD', re.sub(r'<[^>]+>|\*\*', '', t)).encode('ascii', 'ignore').decode().lower()
+    return 's-' + (re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:40] or 'x')
+_ART_FUENTE = re.compile(r'doi\.org|doi:|pubmed|\(\d{4}\)|^\[[^\]]+\]\(https?://', re.I)
+def _art_cifras(items):
+    # (mejora 12) puntos que empiezan por una cifra en negrita: fichas con el número grande
+    if not 2 <= len(items) <= 4: return None
+    out = []
+    for x in items:
+        m = re.match(r'\*\*([^*]{1,22})\*\*\s*(.*)$', x)
+        if not m or not re.search(r'\d', m.group(1)): return None
+        out.append((m.group(1).rstrip(':').strip(), m.group(2)))
+    return out
+def _art_html(md, indice=None):
     out, lista = [], []
+    bloques = [b.strip() for b in re.split(r'\n\s*\n', md) if b.strip()]
+    # (mejora 15) «La evidencia»: desde su título hasta el último bloque con una cita o un DOI, en un recuadro
+    ev_ini = ev_fin = -1
+    for i, b in enumerate(bloques):
+        if b.startswith('## ') and re.sub(r'[*¿?]', '', b[3:]).strip().lower().startswith('la evidencia'):
+            j = i + 1; ult = -1
+            while j < len(bloques) and not bloques[j].startswith('## '):
+                if _ART_FUENTE.search(bloques[j]): ult = j
+                j += 1
+            if ult > i: ev_ini, ev_fin = i, ult
+            break
     def cierra():
         if lista: out.append('<ol class="art-lista">' + ''.join(f'<li>{_art_inl(x)}</li>' for x in lista) + '</ol>'); lista.clear()
-    for b in re.split(r'\n\s*\n', md):
-        b = b.strip()
-        if not b: continue
+    for n, b in enumerate(bloques):
         if re.match(r'\d+\.\s', b):
             for l in b.splitlines():
                 l = l.strip()
@@ -44,16 +67,33 @@ def _art_html(md):
             continue
         cierra()
         if all(l.strip().startswith('- ') for l in b.splitlines()):
-            out.append('<ul class="art-puntos">' + ''.join(f'<li>{_art_inl(l.strip()[2:])}</li>' for l in b.splitlines()) + '</ul>'); continue
-        if b.startswith('### '): out.append(f'<h3>{_art_inl(b[4:])}</h3>')
-        elif b.startswith('## '): out.append(f'<h2>{_art_inl(b[3:])}</h2>')
+            items = [l.strip()[2:] for l in b.splitlines()]
+            cf = _art_cifras(items)
+            if cf: out.append('<ul class="art-cifras">' + ''.join(f'<li><b>{_art_inl(c)}</b><span>{_art_inl(r)}</span></li>' for c, r in cf) + '</ul>')
+            else: out.append('<ul class="art-puntos">' + ''.join(f'<li>{_art_inl(x)}</li>' for x in items) + '</ul>')
+        elif b.startswith('### '): out.append(f'<h3>{_art_inl(b[4:])}</h3>')
+        elif b.startswith('## '):
+            # (mejoras 9-11) id para el índice y ancla «#» al pasar el ratón
+            t = _art_inl(b[3:]); i_ = _art_id(b[3:])
+            if indice is not None: indice.append((i_, re.sub(r'<[^>]+>', '', t)))
+            out.append(f'<h2 id="{i_}">{t}<a class="art-ancla" href="#{i_}" aria-label="Enlace a esta sección">#</a></h2>')
         elif b.startswith('> '): out.append(f'<blockquote class="art-cita"><p>{_art_inl(b[2:])}</p></blockquote>')
-        else: out.append(f'<p>{_art_inl(" ".join(x.strip() for x in b.splitlines()))}</p>')
+        else:
+            txt = " ".join(x.strip() for x in b.splitlines())
+            plano = re.sub(r'\*\*', '', txt)
+            cl = ' class="art-tarea"' if plano.startswith('Esta semana te propongo') else ' class="art-pd"' if plano.startswith('P. D.') else ''
+            out.append(f'<p{cl}>{_art_inl(txt)}</p>')
+        if n == ev_ini: out[-1] = '<div class="art-evid">' + out[-1]
+        if n == ev_fin: out[-1] += '</div>'
     cierra()
     return '\n'.join(out)
 
 def _art_min(md): return max(2, round(len(re.findall(r'\w+', md)) / 200))
 _ART_VID = {v['id']: v for v in json.load(open('videos.json', encoding='utf-8'))}
+# (mejora 11) índice del lateral: marca la sección en la que estás (aria-current, que el recorte de CSS conserva)
+ART_IND_JS = r"""<script>(function(){var L=[].slice.call(document.querySelectorAll('.art-indice a'));if(!L.length)return;var H=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),pend=0;
+function marca(){pend=0;var k=-1;for(var i=0;i<H.length;i++){if(H[i]&&H[i].getBoundingClientRect().top<innerHeight*.35)k=i}L.forEach(function(a,i){if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+addEventListener('scroll',function(){if(!pend){pend=1;requestAnimationFrame(marca)}},{passive:true});marca()})();</script>"""
 _ART_T = {u: (t, ic) for u, _s, ic, t, *_ in HERR_MAS}
 def _art_rel(u):
     if u.startswith('http'): return ('Calcular mi número de proteína', 'balanza') if 'calculadoradeproteina' in u else (u, 'enlace')
@@ -78,20 +118,24 @@ for a in ART:
     v_html = ''
     if vid:
         v_html = (f'<a class="art-vid sube" href="videos.html#v-{vid["id"]}"><span class="art-vid-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>'
-                  f'<span><small>Te lo explico en vídeo · {vid["d"]}</small><b>{_ah.escape(vid["t"])}</b></span></a>')
+                  f'<span><small>Te lo explico en vídeo</small><b>{_ah.escape(vid["t"])}</b><span class="art-vid-d"><span class="oculto">Duración: </span>{vid["d"]}</span></span></a>')
     rel = ''.join(f'<li><a href="{u}"' + (' rel="noopener"' if u.startswith('http') else '') + f'>{_ah.escape(_art_rel(u)[0])}</a></li>' for u in a['rel'])
-    tema = None
-    for u in a['rel']:
+    # (mejora 66) si el artículo enlaza una página de tema, la invitación al boletín usa ese tema; si no, el de su primera herramienta
+    tema = next((t for u in a['rel'] for t in TEMAS if u.split('#')[0] == f"tema-{t['id']}.html"), None)
+    for u in ([] if tema else a['rel']):
         tema = _bc_tema(u.split('#')[0])
         if tema: break
+    ind = []; art_h = _art_html(a['cuerpo'], ind)
+    ind_h = (f'<nav class="art-indice sube" aria-label="En este artículo"><p class="art-rel-t">En este artículo</p><ol>'
+             + ''.join(f'<li><a href="#{i_}">{_ah.escape(t, quote=False)}</a></li>' for i_, t in ind) + '</ol></nav>') if len(ind) >= 2 else ''
     cuerpo = f'''<section class="art-s"><div class="in art-in">
 <article class="art prosa">
-{_art_html(a['cuerpo'])}
+{art_h}
 <p class="art-orig">Este texto salió en el boletín del {fecha_es(f)}. <a href="{a['u']}" rel="noopener">Ver el correo original</a>.</p>
 </article>
-<aside class="art-lado">{v_html}{f'<div class="art-rel sube"><p class="art-rel-t">Pruébalo tú</p><ul>{rel}</ul></div>' if rel else ''}
-<p class="art-mas"><a class="enl" href="boletin.html">Todos los envíos del boletín</a></p></aside>
-</div></section>
+<div class="art-lado">{v_html}{ind_h}{f'<div class="art-rel sube"><p class="art-rel-t">Pruébalo tú</p><ul>{rel}</ul></div>' if rel else ''}
+<p class="art-mas"><a class="enl" href="boletin.html">Todos los envíos del boletín</a></p></div>
+</div></section>{ART_IND_JS if ind_h else ''}
 {_bc_bloque(tema)}'''
     pagina(arch, corto, a['desc'], _ah.escape(a['titulo']), f'Del boletín del {fecha_es(f)} · lectura de {_art_min(a["cuerpo"])} minutos', cuerpo,
            padre=('newsletter.html', 'Boletín'))
@@ -114,10 +158,19 @@ for a in ART:
 # En toda la web, el enlace a la versión de MailerLite de un envío con artículo pasa a ser el artículo
 _ART_U = {a['u']: a['arch'] for a in ART}
 for _f in _ag.glob(f'{SAL}/*.html'):
-    if os.path.basename(_f).startswith('boletin-'): continue
+    _es_art = os.path.basename(_f).startswith('boletin-') and os.path.basename(_f) != 'boletin.html'
     _t = open(_f, encoding='utf-8').read(); _n = _t
     for u, ar in _ART_U.items():
-        if u in _n: _n = re.sub(r'href="' + re.escape(u) + r'"(\s+target="_blank")?(\s+rel="noopener")?', f'href="{ar}"', _n)
+        if u not in _n: continue
+        if _es_art:
+            # (mejora 67) dentro de un artículo, «Lo último que he escrito» va a los artículos; «Ver el correo original» se queda en MailerLite
+            _n = re.sub(r'(<a class="bol-cta-a" )href="' + re.escape(u) + r'"(\s+target="_blank")?(\s+rel="noopener")?', r'\1' + f'href="{ar}"', _n)
+        else: _n = re.sub(r'href="' + re.escape(u) + r'"(\s+target="_blank")?(\s+rel="noopener")?', f'href="{ar}"', _n)
+    # (mejora 28) el artículo se abre en la misma pestaña: fuera el aviso «se abre en una pestaña nueva»
+    _n = re.sub(r'(<a [^>]*href="boletin-[a-z0-9-]+\.html"[^>]*>(?:(?!</a>).)*?)<span class="oculto"> \(se abre en una pestaña nueva\)</span>', r'\1', _n, flags=re.S)
+    # (mejora 26) en el archivo, los envíos que se leen en la web llevan la etiqueta «Artículo»
+    if os.path.basename(_f) == 'boletin.html':
+        _n = re.sub(r'(<a class="bol-it" href="boletin-[a-z0-9-]+\.html"[^>]*>(?:(?!</a>).)*?<span class="bol-tags">)', r'\1<span class="bt-art">Artículo</span>', _n, flags=re.S)
     if _n != _t: open(_f, 'w', encoding='utf-8').write(_n)
 # buscador y sitemap
 _ix = json.load(open(f'{SAL}/buscar.json', encoding='utf-8'))

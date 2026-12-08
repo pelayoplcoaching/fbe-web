@@ -2,7 +2,7 @@ import { chromium, servir, RAIZ, SALIDA, paginas } from './comun.mjs';
 await servir(RAIZ, 4255);
 const b = await chromium.launch(); const U = 'http://localhost:4255/'; let fallos = 0;
 const ok = (c, m) => { console.log((c ? '  ✔ ' : '  ✘ ') + m); if (!c) fallos++; };
-async function pag(f, w = 1280, mov = 'no-preference') { const ctx = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: mov, permissions: ['clipboard-read', 'clipboard-write'] }); const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto(U + f); await p.waitForTimeout(300); return p; }
+async function pag(f, w = 1280, mov = 'no-preference') { const ctx = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: mov, permissions: ['clipboard-read', 'clipboard-write'] }); const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto(U + f); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); await p.waitForTimeout(300); return p; }  // sin desplazamiento suave: si no, el clic forzado cae donde estaba el elemento antes de llegar
 const txt = (p, s) => p.locator(s).innerText();
 const set = async (p, s, v) => { await p.fill(s, String(v)); await p.dispatchEvent(s, 'input'); };
 const clip = p => p.evaluate(() => navigator.clipboard.readText());
