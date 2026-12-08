@@ -108,6 +108,8 @@ export function datosPago(n, p, v, ahora, cond = CONDICIONES) {
     const imp = IMPORTES[`${n}-${p}`], cada = p === 'm' ? 'mes' : 'año';
     c.set('custom_text[terms_of_service_acceptance][message]', `He leído y acepto las [condiciones de contratación](${WEB}condiciones.html). Entiendo que hoy no pago nada, que el lunes 11 de enero de 2027 se me cobrarán ${imp} y que la suscripción se renovará sola cada ${cada} hasta que me dé de baja.`);
     c.set('custom_text[submit][message]', `Hoy no pagas nada. El lunes 11 de enero de 2027 te cobraremos ${imp} y después ${imp} cada ${cada} hasta que te des de baja. Puedes cancelar sin coste antes del primer cobro.`);
+    // Revisión del 8/12: al quitar la casilla de privacidad, la información básica tiene que seguir a la vista (art. 13 RGPD, art. 11 LOPDGDD)
+    c.set('custom_text[after_submit][message]', `Responsable: Pelayo Fernández Cidón. Uso tus datos para gestionar tu reserva y tu suscripción y para enviarte los correos del servicio. Más información y tus derechos en la [política de privacidad](${WEB}privacidad.html).`);
   }
   for (const [k, val] of Object.entries(meta)) { c.set(`subscription_data[metadata][${k}]`, val); c.set(`metadata[${k}]`, val); }
   return c;

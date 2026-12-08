@@ -1302,3 +1302,8 @@ html.contraste .pend, html.contraste .cond-aviso { background: none; border-colo
 .cond-dl dt { font-weight: 600; color: var(--tinta); }
 .cond-dl dd { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .cond-dl > div { grid-template-columns: minmax(0, 1fr); } .cond-dl dt { font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); } }
+.cond-mas { margin-top: 2.4rem; padding: 0 1.2rem; border: 1px dashed var(--linea); border-radius: 1rem; background: color-mix(in srgb, var(--sup) 70%, transparent); }
+.cond-mas > summary { cursor: pointer; padding: 1rem 0; font-weight: 600; color: var(--tinta-2); }
+.cond-mas > summary:focus-visible { outline: 3px solid var(--marca-clara); outline-offset: 2px; border-radius: .4rem; }
+.cond-mas h3 { margin-top: 1.6rem; scroll-margin-top: 6rem; }
+@media print { .cond-mas { display: none !important; } }

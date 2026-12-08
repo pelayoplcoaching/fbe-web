@@ -15,12 +15,17 @@ if (borrador) {
   ok(!lee('sw.js').includes('condiciones'), 'borrador: fuera de la caché sin conexión');
   const enl = paginas().filter(p => p !== 'condiciones' && lee(p + '.html').includes('condiciones.html'));
   ok(enl.length === 0, 'borrador: ninguna página la enlaza' + (enl.length ? ' (' + enl.join(', ') + ')' : ''));
-  const n = (h.match(/class="pend"/g) || []).length, cab = h.match(/(\d+) marcas en (\d+) puntos/);
+  const n = (h.split('<details class="cond-mas">')[0].match(/class="pend"/g) || []).length, cab = h.match(/(\d+) marcas en (\d+) puntos/);
   ok(n > 0 && cab && +cab[1] === n, `el aviso cuenta los pendientes (${n})`);
 } else {
   ok(!h.includes('class="pend"'), 'publicada: sin pendientes');
 }
-ok((h.match(/<h2 id="/g) || []).length === 19, '19 apartados con ancla');
+const nh2 = (h.match(/<h2 id="/g) || []).length;
+ok(nh2 === 15, `15 apartados con ancla en la primera versión: 13 comunes, FBE Esencial y el formulario (${nh2})`);
+ok(!/una vez por persona/.test(h) && /desde que reservas o, si te suscribes después del lanzamiento, desde que te suscribes/.test(h), 'garantía sin «una vez por persona» y desistimiento también para quien se suscriba después');
+ok(!/Desistir del contrato aquí|44\/2026/.test(h), 'sin la frase condicional del enlace «Desistir del contrato aquí»');
+ok(/Resend envía los correos de confirmación/.test(h) && /Resend para enviarte los correos que confirman tus solicitudes y reservas/.test(lee('privacidad.html')), 'Resend en datos personales y en la política de privacidad');
+if (borrador) ok(/<details class="cond-mas">/.test(h) && /<h3 id="programas">/.test(h), 'borrador: programas, Puesta a punto, guías y Revisión plegados al final, fuera del índice');
 ok(['960 €', '1.920 €', '3.200 €', '540 €', '1.080 €', '1.800 €'].every(x => h.includes(x)), 'tarifas semestral y anual de los programas, de TARIFA');
 ok(['14,99 €', '149 €', '19,99 €', '199 €', '29,99 €', '299 €'].every(x => h.includes(x)) && h.includes('Fundador, Entrenamiento y nutrición'), 'precios y modalidades de FBE Esencial');
 ok(/Garantía de 14 días.<\/strong> Cuenta desde el primer cobro/.test(h) && /la reserva ya es el contrato/.test(h) && /30 días de antelación/.test(h) && /15 días antes de cada renovación, mensual o anual/.test(h), 'las cinco decisiones de Pelayo (C8, C9, C10, C11, C13)');
@@ -33,7 +38,7 @@ for (const w of [390, 1280]) {
   const p = await b.newPage({ viewport: { width: w, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto('http://localhost:4623/condiciones.html'); await p.waitForTimeout(400);
   const d = await p.evaluate(() => ({ des: document.documentElement.scrollWidth > innerWidth + 1, ind: document.querySelectorAll('.indice-p a').length, copia: (document.querySelector('.cond-form .copiar-c') || {}).dataset?.c || '' }));
-  ok(!d.des && d.ind === 19 && errs.length === 0, `${w} px: sin desbordes, índice de 19 y sin errores`);
+  ok(!d.des && d.ind === 15 && errs.length === 0, `${w} px: sin desbordes, índice de 15 y sin errores`);
   if (w === 390) ok(/Táchese lo que no proceda/.test(d.copia) && /Fernández de los Ríos 63/.test(d.copia) && !/</.test(d.copia), 'el botón copia el formulario modelo en texto');
   await p.close();
 }
@@ -53,6 +58,7 @@ r = await (await F.confirmar('sk', 'cs_test_abc', Date.now(), true)).json();
 const env = llam.find(x => x.u.includes('resend'));
 const cuerpo = env && JSON.parse(env.o.body);
 ok(r.ok && cuerpo && cuerpo.to[0] === 'ana@ejemplo.com' && env.o.headers['Idempotency-Key'] === 'reserva-cs_test_abc', 'con las condiciones: correo a quien reserva, sin repetir (clave de idempotencia)');
+{ const k = F.datosPago('nut', 'a', 'lista', Date.now(), true); ok(/Responsable: Pelayo Fernández Cidón/.test(k.get('custom_text[after_submit][message]') || '') && /privacidad\.html/.test(k.get('custom_text[after_submit][message]')), 'con las condiciones: línea de privacidad bajo el botón de pago'); }
 ok(cuerpo && cuerpo.attachments[0].path.endsWith('/condiciones.pdf') && /199 € cada año/.test(cuerpo.text) && cuerpo.reply_to === 'pelayofbe@fuerzabasadaenevidencia.com', 'adjunta el PDF, importe anual y responde al correo público');
 llam.length = 0; ses.status = 'open';
 r = await (await F.confirmar('sk', 'cs_test_abc', Date.now(), true)).json();
