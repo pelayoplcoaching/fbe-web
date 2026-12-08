@@ -10,6 +10,7 @@
 # No inventar datos: lo que falta va como pendiente.
 COND_BORRADOR = True
 COND_VERSION = 'Borrador del 8 de diciembre de 2026, pendiente de revisión profesional'
+COND_FECHA = None        # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
 COND_TEL = None          # C1: numero virtual que desvia a su movil (lo contrata Pelayo)
 # Servicios que entran en la version publicada. Revision del 8/12 (respuesta a la nota del borrador): la primera version
 # puede salir solo con la parte comun y FBE Esencial; programas, Puesta a punto, guias y Revision entran cuando Pelayo
@@ -73,7 +74,7 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <li>{_C_PASO3}</li>
 <li>Antes de pagar puedes revisar y corregir tus datos en la propia página de pago. Si ves un error después, escríbenos y lo corregimos.</li>
 <li>En las 24 horas siguientes recibes un correo de confirmación con el resumen de tu compra y estas condiciones en PDF.</li></ol>
-<p>Se aplica la versión de estas condiciones vigente el día en que contratas. Archivo del contrato: {_pend('C14', 'PDF en el correo de confirmación, versiones fechadas guardadas y, si lo eliges, copia a petición.')}</p>
+<p>Se aplica la versión de estas condiciones vigente el día en que contratas. Guardamos una copia fechada de cada versión. Te enviamos estas condiciones en PDF con el correo de confirmación y, si nos la pides, te mandamos una copia de la versión que aceptaste.</p>
 <h2>Precios e impuestos</h2>
 <p>Los precios están en euros e incluyen el IVA.{" " + _conf("C15", "Régimen de IVA de la Puesta a punto.") if _hay("puesta") else ""} Ves el precio total antes de pagar y no hay gastos añadidos. Los precios de cada servicio están en su apartado. Un cambio de precio nunca afecta a lo que ya has pagado.</p>
 <h2>Pago</h2>
@@ -102,9 +103,9 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <p>Tratamos tus datos para prestar el servicio que contratas. Los datos de salud solo se tratan con tu consentimiento explícito, que das en una casilla aparte y puedes retirar. {_lista(_C_PROV)}. Tienes todos los detalles en la <a href="privacidad.html">política de privacidad</a>. Solo te enviaremos comunicaciones comerciales si lo aceptas o si son sobre servicios parecidos a los que contrataste, y podrás darte de baja en cada correo.</p>
 <h2>Atención al cliente y reclamaciones</h2>
 <ul class="marcas"><li>Escríbenos a {CM}{f' o llámanos al {COND_TEL}' if COND_TEL else ' o llámanos ' + _pend('C1', 'al teléfono de contacto.')}. Te daremos un número de referencia y te responderemos en un máximo de 15 días.</li>
-<li>Tenemos hojas de reclamaciones oficiales de la Comunidad de Madrid a tu disposición: {_pend('C16', 'cómo pedirlas (recomendado: tener las oficiales y enviarte el impreso por correo).')}</li>
+<li>Tenemos hojas de reclamaciones oficiales de la Comunidad de Madrid a tu disposición: pídelas en {CM} y te enviamos el impreso por correo.</li>
 <li>También puedes acudir a la oficina municipal de información al consumidor (OMIC) o a los servicios de consumo de tu comunidad autónoma.</li>
-<li>Arbitraje de consumo: {_pend('C16', 'adherirse o no (es voluntario y gratuito para ti).')}</li></ul>
+<li>No estamos adheridos a ningún sistema de arbitraje de consumo.</li></ul>
 <h2>Ley aplicable y tribunales</h2>
 <p>Estas condiciones se rigen por la ley española. Si vives en otro país de la Unión Europea, conservas la protección que te dan las leyes obligatorias de tu país. Puedes reclamar ante los tribunales de tu domicilio.</p>
 <h2>Cambios en estas condiciones</h2>
@@ -190,10 +191,12 @@ if COND_BORRADOR:
                    f'Lo marcado en amarillo está pendiente de decidir o de confirmar antes de publicar: {len(_cond_p)} marcas en {len(_cod_vistos)} puntos.'
                    + (f' Al final, plegado, lo que todavía no entra ({len(_cond_p_mas)} pendientes más).' if _cond_p_mas else '') + '</p>'
                    '<ul>' + ''.join(f'<li><a class="cond-p" href="#{_i}">{_tp} · {_c}</a></li>' for _c, (_i, _tp) in _cod_vistos.items()) + '</ul></div></div></section>')
+elif not COND_FECHA:
+    raise SystemExit('condiciones.py: falta COND_FECHA (fecha de la versión publicada) para guardar su copia fechada')
 elif _cond_p:
     raise SystemExit(f'condiciones.py: quedan {len(_cond_p)} pendientes y COND_BORRADOR es False: no se puede publicar así ({", ".join(_cod_vistos)})')
 
-open(f'{SAL}/condiciones.html', 'w', encoding='utf-8').write(f"""{cabeza('condiciones.html', 'Condiciones de contratación', 'Cómo se contratan los servicios de pago de Fuerza Basada en Evidencia, qué pagas, qué recibes y qué derechos tienes.', '<meta name="robots" content="noindex">' if COND_BORRADOR else '')}
+open(f'{SAL}/condiciones.html', 'w', encoding='utf-8').write(f"""{cabeza('condiciones.html', 'Condiciones de contratación', 'Cómo se contratan los servicios de pago de Fuerza Basada en Evidencia, qué pagas, qué recibes y qué derechos tienes.', ('<meta name="robots" content="noindex">' if COND_BORRADOR else '') + f'<meta name="fbe-cond" content="{"borrador" if COND_BORRADOR else COND_FECHA}">')}
 {cabecera()}
 <header class="hero mini t-condiciones" id="inicio">{ANILLOS}{ilus("web-condiciones") or AGUA}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / Condiciones de contratación</span><h1>Condiciones de contratación</h1><p class="sub">Cómo contratas, qué pagas, qué recibes y qué derechos tienes en cada servicio de pago.</p></div></div></header>
 <main id="contenido">{_COND_AVISO}{_COND_TXT}</main>

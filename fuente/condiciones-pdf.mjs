@@ -16,4 +16,10 @@ await p.addStyleTag({ content: '.cab, .tabs, .fijo, .pie, footer, .compartir-b, 
 await p.pdf({ path: path.join(raiz, 'condiciones.pdf'), format: 'A4', margin: { top: '18mm', bottom: '18mm', left: '16mm', right: '16mm' }, printBackground: false,
   displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: '<div style="font-size:8px;width:100%;text-align:center;color:#666">Condiciones de contratación · Fuerza Basada en Evidencia · <span class="pageNumber"></span>/<span class="totalPages"></span></div>' });
 await b.close();
+// C14: copia fechada de cada versión publicada (no se sobrescribe nunca: es la que aceptaron quienes contrataron con ella)
+const ver = (fs.readFileSync(html, 'utf8').match(/<meta name="fbe-cond" content="([^"]+)">/) || [])[1];
+if (ver && /^\d{4}-\d{2}-\d{2}$/.test(ver)) {
+  const fv = path.join(raiz, `condiciones-${ver}.pdf`);
+  if (!fs.existsSync(fv)) { fs.copyFileSync(path.join(raiz, 'condiciones.pdf'), fv); console.log('copia fechada: ' + path.basename(fv)); }
+}
 console.log('condiciones.pdf: ' + Math.round(fs.statSync(path.join(raiz, 'condiciones.pdf')).size / 1024) + ' KB');

@@ -31,6 +31,8 @@ ok(['14,99 €', '149 €', '19,99 €', '199 €', '29,99 €', '299 €'].ever
 ok(/Garantía de 14 días.<\/strong> Cuenta desde el primer cobro/.test(h) && /la reserva ya es el contrato/.test(h) && /30 días de antelación/.test(h) && /15 días antes de cada renovación, mensual o anual/.test(h), 'las cinco decisiones de Pelayo (C8, C9, C10, C11, C13)');
 ok(/Lo pierdes si te das de baja o si un cobro falla/.test(h) && /Lo conservas si cambias entre mensual y anual/.test(h), 'precio de fundador: cuándo se pierde y cuándo se conserva');
 ok(!/@gmail/i.test(h) && h.includes('colegiado n.º 282875610'), 'sin Gmail y con el número de colegiado');
+ok(/copia fechada de cada versión/.test(h) && /te enviamos el impreso por correo/.test(h) && /No estamos adheridos a ningún sistema de arbitraje/.test(h), 'archivo del contrato (C14), hojas de reclamaciones y arbitraje (C16), como decidió Pelayo');
+ok(/<meta name="fbe-cond" content="(borrador|\d{4}-\d{2}-\d{2})">/.test(h), 'la página dice su versión (para la copia fechada del PDF)');
 ok(fs.existsSync(RAIZ + '/condiciones.pdf') && fs.statSync(RAIZ + '/condiciones.pdf').size > 50000, 'condiciones.pdf existe');
 
 const s = await servir(RAIZ, 4623); const b = await chromium.launch();
@@ -58,7 +60,7 @@ r = await (await F.confirmar('sk', 'cs_test_abc', Date.now(), true)).json();
 const env = llam.find(x => x.u.includes('resend'));
 const cuerpo = env && JSON.parse(env.o.body);
 ok(r.ok && cuerpo && cuerpo.to[0] === 'ana@ejemplo.com' && env.o.headers['Idempotency-Key'] === 'reserva-cs_test_abc', 'con las condiciones: correo a quien reserva, sin repetir (clave de idempotencia)');
-{ const k = F.datosPago('nut', 'a', 'lista', Date.now(), true); ok(/Responsable: Pelayo Fernández Cidón/.test(k.get('custom_text[after_submit][message]') || '') && /privacidad\.html/.test(k.get('custom_text[after_submit][message]')), 'con las condiciones: línea de privacidad bajo el botón de pago'); }
+{ const k = F.datosPago('nut', 'a', 'lista', Date.now(), true); ok(/Responsable: Pelayo Fernández Cidón/.test(k.get('custom_text[after_submit][message]') || '') && /privacidad\.html/.test(k.get('custom_text[after_submit][message]')), 'con las condiciones: línea de privacidad bajo el botón de pago'); ok(k.get('submit_type') === 'pay' && !F.datosPago('nut', 'a', 'lista', Date.now(), false).has('submit_type'), 'con las condiciones: botón de pago de Stripe (sin ellas, como hoy)'); }
 ok(cuerpo && cuerpo.attachments[0].path.endsWith('/condiciones.pdf') && /199 € cada año/.test(cuerpo.text) && cuerpo.reply_to === 'pelayofbe@fuerzabasadaenevidencia.com', 'adjunta el PDF, importe anual y responde al correo público');
 llam.length = 0; ses.status = 'open';
 r = await (await F.confirmar('sk', 'cs_test_abc', Date.now(), true)).json();
