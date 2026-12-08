@@ -4,7 +4,7 @@ fecha: 2026-11-01
 u: https://preview.mailerlite.io/preview/1626427/emails/200126774435120676
 titulo: Vas a volver al gimnasio con 45 años y una rodilla que opina. Lo que te falta no es tiempo: es orden.
 corto: Volver al gimnasio a los 40: lo que te falta no es tiempo, es orden.
-desc: Treinta a sesenta minutos de fuerza a la semana concentran el beneficio. Cuatro patrones, por cada empuje un tirón y dos días de 2 × 8-12 para volver a entrenar a los 40.
+desc: De 30 a 60 minutos de fuerza a la semana concentran el beneficio. Cuatro patrones, un tirón por cada empuje y dos días de 2 × 8-12 para volver a los 40.
 video: V_F0dKynTys
 img: web-paron
 rel: empieza-aqui.html#paron, paron.html, test-silla.html, tema-poco-tiempo.html

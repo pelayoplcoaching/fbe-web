@@ -4,7 +4,7 @@ fecha: 2026-10-11
 u: https://preview.mailerlite.io/preview/1626427/emails/200118752239420831
 titulo: Tu hora de gimnasio no compensa ocho horas de silla. Diez sentadillas cada cuarenta y cinco minutos, sí.
 corto: Tu hora de gimnasio no compensa ocho horas de silla.
-desc: Caminar diez minutos después de comer, levantarte cada media hora, el famoso 52 % del sóleo y el orden de los platos: qué baja de verdad el azúcar de después de comer.
+desc: Caminar diez minutos después de comer, levantarte cada media hora, el famoso 52 % del sóleo y el orden de los platos: qué baja de verdad el azúcar.
 video: DY3y0rTOQqc
 img: web-semana-activa
 rel: semana-activa.html, pasos.html, tema-nutricion.html

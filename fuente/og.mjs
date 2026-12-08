@@ -20,7 +20,7 @@ if (fs.existsSync(LF)) {
   const L = JSON.parse(fs.readFileSync(LF, 'utf8')), esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
   for (const it of L) {
-    const st = it.f.replace(/^og\//, '').replace(/\.jpg$/, ''), wi = `web-img/web-${st}.webp`;
+    const st = it.f.replace(/^og\//, '').replace(/\.jpg$/, ''), wi = it.i ? `web-img/${it.i}.webp` : `web-img/web-${st}.webp`;  // it.i: ilustración propia (artículos del boletín)
     const im = fs.existsSync(wi) ? 'data:image/webp;base64,' + fs.readFileSync(wi).toString('base64') : fondo;
     await pg.setContent(`${letra}<body style="margin:0;width:1200px;height:630px;overflow:hidden;background:radial-gradient(900px 520px at 85% 25%,#3b2ba6 0%,transparent 62%),#140B3A;color:#fff;font-family:Archivo,Arial,sans-serif;position:relative">
 ${im ? `<img src="${im}" style="position:absolute;right:0;top:0;height:100%;width:60%;object-fit:cover;object-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)">` : ''}

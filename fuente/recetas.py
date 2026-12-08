@@ -43,11 +43,13 @@ O.addEventListener('change',ordena);
 var M=D.getElementById('rec-meta'),A=D.querySelector('.rec-anillo .a'),P=D.getElementById('rec-p'),S=D.getElementById('rec-sum'),L=D.getElementById('rec-lista'),VA=D.getElementById('rec-vaciar'),MT=D.getElementById('rec-meta-t');
 function suma(){var p=0,k=0,li='';cards.forEach(function(c){var en=st.sel.indexOf(c.dataset.c)>=0,b=c.querySelector('.rec-b');c.classList.toggle('en',en);b.setAttribute('aria-pressed',en?'true':'false');b.textContent=en?'En tu día':'Añadir a mi día';if(en){p+=+c.dataset.p;k+=+c.dataset.k;li+='<li><a href="#'+c.id+'">'+c.querySelector('h3').textContent+'</a><b>'+nf(c.dataset.p)+' g</b></li>'}});
   var m=Math.max(20,Math.min(400,+st.meta||140));MT.textContent=nf(m);P.textContent=nf(p)+' g';if(A)A.style.strokeDashoffset=(213.6*(1-Math.min(1,p/m))).toFixed(1);
-  S.textContent=!st.sel.length?'Añade recetas a tu día y mira cómo se llena.':(p>=m?'Proteína del día, cumplida · '+nf(k)+' kcal':nf(k)+' kcal · te faltan '+nf(m-p)+' g');L.innerHTML=li;VA.hidden=!st.sel.length}
+  S.textContent=!st.sel.length?'Añade recetas a tu día y mira cómo se llena.':(p>=m?'Proteína del día, cumplida · '+nf(k)+' kcal':nf(k)+' kcal · te faltan '+nf(m-p)+' g');L.innerHTML=li;VA.hidden=!st.sel.length;var PL=D.getElementById('rec-pill');if(PL){PL.hidden=!st.sel.length;PL.querySelector('b').textContent=nf(p)+' de '+nf(m)+' g'}}
 cards.forEach(function(c){c.querySelector('.rec-b').addEventListener('click',function(){var i=st.sel.indexOf(c.dataset.c);if(i>=0)st.sel.splice(i,1);else st.sel.push(c.dataset.c);guarda();suma()})});
 M.value=st.meta;M.addEventListener('input',function(){var v=parseFloat(String(M.value).replace(',','.'));if(v>0){st.meta=v;guarda();suma()}});
 VA.addEventListener('click',function(){st.sel=[];guarda();suma();VA.blur()});
-ordena();filtra();suma()})();"""
+ordena();filtra();suma();
+/* (análisis 8/12/2026) en móvil, «Tu día» va detrás de las recetas: el aviso flotante se esconde cuando el panel ya se ve */
+var DI=D.querySelector('.rec-dia'),PL2=D.getElementById('rec-pill');if(window.IntersectionObserver&&DI&&PL2)new IntersectionObserver(function(e){PL2.setAttribute('data-ver',e[0].isIntersecting?'1':'0')}).observe(DI)})();"""
 _rec_cuerpo = f'''
 <section class="rec-s"><div class="in">
   <div class="rec-barra sube"><div class="rec-f fases claras" id="rec-f" role="group" aria-label="Filtrar las recetas">{''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if not k else "false"}">{t}</button>' for k, t in _REC_F)}</div>
@@ -55,6 +57,7 @@ _rec_cuerpo = f'''
   <div class="rec-lay">
     <div><h2 class="oculto">Las recetas</h2><p class="rec-n" id="rec-n" role="status">{len(REC)} recetas</p>
       <div class="rec-rej" id="rec-rej">{''.join(_rec_tarj(r) for r in REC)}</div>
+      <a class="rec-pill" id="rec-pill" href="#rec-dia-h" hidden><span>Tu día</span><b>0 g</b></a>
       <p class="rec-vacio" id="rec-vacio" hidden>Ninguna de estas diez cumple todo eso a la vez. Quita algún filtro: en la app hay más de 500.</p></div>
     <aside class="rec-dia" aria-labelledby="rec-dia-h"><h2 id="rec-dia-h">Tu día</h2>
       <div class="rec-anillo"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="f"/><circle cx="40" cy="40" r="34" class="a"/></svg><div><b id="rec-p">0 g</b><small>de <span id="rec-meta-t">140</span> g de proteína</small></div></div>

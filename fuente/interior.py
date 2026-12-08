@@ -1,5 +1,6 @@
 # ---------- páginas interiores (v3) ----------
 import json
+import html as _ht  # (análisis 8/12/2026) títulos largos sin la coletilla del sitio
 WEB = 'https://fuerzabasadaenevidencia.com/'
 ML = 'https://storage.mlcdn.com/account_image/1626427/'
 FOTO = ML + '9IMbm5EtFHhfSdYJ65FBb9koyf2wl2C5kufOmYtZ.png'
@@ -37,7 +38,7 @@ def sigue(arch, padre=None):
     return f'<nav class="sigue" aria-label="Seguir leyendo"><div class="in"><a href="{a[0]}"><small>Anterior</small><b>{a[1]}</b></a><a class="der" href="{b[0]}"><small>Siguiente</small><b>{b[1]}</b></a></div></nav>'
 def cabeza(arch, titulo, desc, extra=''):
     return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{titulo} · Fuerza Basada en Evidencia</title><meta name="description" content="{desc}">
+<title>{titulo if len(_ht.unescape(titulo)) > 36 else titulo + ' · Fuerza Basada en Evidencia'}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{WEB}{arch}"><meta name="theme-color" content="#140B3A"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png">
 <meta property="og:image" content="{WEB}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Fuerza Basada en Evidencia"><meta property="og:title" content="{titulo} · Fuerza Basada en Evidencia"><meta property="og:description" content="{desc}"><meta property="og:url" content="{WEB}{arch}">
@@ -454,7 +455,7 @@ if os.environ.get('FBE_CORREO'):
 <h2>Cuánto tiempo los conservamos</h2>
 <p>Al tratarse de un servicio prestado por un médico, la documentación clínica (analíticas, historial y prescripción) se conserva durante un mínimo de 5 años desde la finalización del servicio, conforme a la Ley 41/2002 de autonomía del paciente. Los datos de facturación se conservan durante los plazos exigidos por la normativa fiscal. El resto de datos se eliminan cuando dejan de ser necesarios o cuando lo solicitas.</p>
 <h2>Con quién compartimos tus datos</h2>
-<p>No compartimos tus datos con terceros con fines comerciales. Trabajamos únicamente con proveedores tecnológicos que actúan como encargados del tratamiento y cumplen el RGPD (como MailerLite para email, GitHub para alojar esta web, Netlify para recibir el formulario de contacto, Notion para gestionar las solicitudes, Calendly para reservas, Stripe para pagos y Umami para contar visitas). Algunos de estos proveedores pueden alojar datos fuera del Espacio Económico Europeo; en esos casos, el tratamiento se ampara en garantías adecuadas como las cláusulas contractuales tipo aprobadas por la Comisión Europea.</p>
+<p>No compartimos tus datos con terceros con fines comerciales. Trabajamos únicamente con proveedores tecnológicos que actúan como encargados del tratamiento y cumplen el RGPD (como MailerLite para email, GitHub para alojar esta web, Netlify para recibir el formulario de contacto, Notion para gestionar las solicitudes, Resend para enviarte el correo que confirma que tu solicitud ha llegado, Calendly para reservas, Stripe para pagos y Umami para contar visitas). Algunos de estos proveedores pueden alojar datos fuera del Espacio Económico Europeo; en esos casos, el tratamiento se ampara en garantías adecuadas como las cláusulas contractuales tipo aprobadas por la Comisión Europea.</p>
 <h2>Estadísticas de visitas</h2>
 <p>Para saber cuántas personas visitan cada página y desde dónde llegan, esta web usa Umami, un contador de visitas que no usa cookies ni guarda nada en tu dispositivo. No recoge tu nombre ni tu email, no guarda tu dirección IP (solo la usa para saber el país) y no te sigue de una web a otra. Cuenta las páginas vistas, la web desde la que llegas, el tipo de dispositivo y de navegador, el país y algunos clics, como los de «Pedir plaza». Si tu navegador pide no ser rastreado, no cuenta tu visita. Lo que escribes en las calculadoras no se envía nunca: se queda en tu navegador.</p>
 <h2>Tus derechos</h2>
@@ -701,7 +702,7 @@ _TAM = {'tool-tira-img': (100, 280), 'ilus': (360, 600), 'herr-mini-img': (320, 
         'ev-ilus': (320, 320), 'pa-para-ilus': (320, 320), 'tres-img': (360, 360), 'foto-i': (320, 320), 'espera-img': (340, 360), 'foto-b': (320, 330),
         'herr-cap': (360, 600), 'pa-logo': (28, 28), 'foto-p': (360, 450), 'foto-c': (300, 230), 'pa-autor-foto': (110, 150), 'pro-logo': (66, 66),
         'pro-guia': (90, 115), 'pro-img': (360, 460), 'banner': (360, 1120), 'lema-fondo': (440, 1440), 'vid-fondo': (360, 1120), 'pase': (300, 330),
-        'mr-vacio-img': (360, 420), 'instala-img': (150, 180), 'herr-img': (360, 620), 'ap-tema-img': (240, 240), 'ap-ruta-img': (96, 96), 'pn-cielo-img': (480, 960), 'ap-t-img': (240, 480)}
+        'mr-vacio-img': (360, 420), 'instala-img': (150, 180), 'herr-img': (360, 620), 'ap-tema-img': (240, 240), 'ap-ruta-img': (96, 96), 'pn-cielo-img': (480, 960), 'ap-t-img': (240, 480), 'rec-img': (360, 400)}
 _TAM_P = {'retrato xl': (200, 370), 'retrato': (120, 180), 'tel atras': (310, 310), 'tel plano': (310, 310), 'tel': (310, 310), 'm dos': (80, 80), 'm': (240, 240), 'pos': (360, 900)}
 _PORTADA_HTML = [False]
 _VAR = {}
@@ -768,6 +769,8 @@ for _f in glob.glob(f'{SAL}/*.html'):
     _n = _re.sub(r'href="fbe\.css(\?v=[0-9a-f]+)?"', f'href="fbe.css?v={_VA}"', _t)
     _n = _re.sub(r'src="fbe\.js(\?v=[0-9a-f]+)?"', f'src="fbe.js?v={_VA}"', _n)
     if _n != _t: open(_f, 'w', encoding='utf-8').write(_n)
+# (8/12/2026) Se probó sacar el código de la portada a un archivo diferido (portada.js): con Lighthouse en móvil el bloqueo
+# subía de 230-560 ms a 820-1.440 ms, así que se deja dentro de la página.
 _sw = open(f'{SAL}/sw.js', encoding='utf-8').read()
 _sw = _sw.replace('"fbe.css"', f'"fbe.css?v={_VA}"').replace('"fbe.js"', f'"fbe.js?v={_VA}"')
 assert f'fbe.css?v={_VA}' in _sw and f'fbe.js?v={_VA}' in _sw

@@ -24,6 +24,53 @@ const NUEVO = '🆕 Nuevo (formulario enviado)';
 
 const linea = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
+// Correo de confirmacion a quien pide plaza (analisis del 8/12/2026, con el OK de Pelayo). Solo se manda si en Netlify
+// existe la variable RESEND_KEY (una clave de Resend con permiso de envio; la pone Pelayo, nunca va en el codigo).
+// Remitente: RESEND_DE (por defecto, el correo publico de la web) en un dominio verificado en Resend. Si falla, el
+// formulario sigue igual: la fila de Notion ya esta creada y se vuelve a la pagina de gracias.
+const WEB_FBE = 'https://fuerzabasadaenevidencia.com/';
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export function correoConfirmacion(f) {
+  const nombre = f.nombre.split(' ')[0] || f.nombre;
+  const asunto = 'He recibido tu solicitud · Fuerza Basada en Evidencia';
+  const texto = [
+    `Hola, ${nombre}:`, '',
+    'Gracias por contarme tu caso: tu solicitud ha llegado bien.', '',
+    'Cómo sigue:',
+    '1. Leo lo que me has contado. Te respondo yo.',
+    '2. Antes de empezar hacemos una videollamada gratuita de 20 minutos.', '',
+    'Trabajo con un grupo pequeño: si ahora no hay plaza, entras en la lista de espera.', '',
+    `Mientras tanto, puedes ver los programas: ${WEB_FBE}programas.html`, '',
+    'Pelayo Fernández Cidón',
+    'Médico internista · Fuerza Basada en Evidencia',
+    WEB_FBE, '',
+    'Si no has rellenado tú el formulario, ignora este correo.',
+  ].join('\n');
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1d1b2e;max-width:560px">
+<p>Hola, ${esc(nombre)}:</p>
+<p>Gracias por contarme tu caso: tu solicitud ha llegado bien.</p>
+<p style="margin-bottom:.3em"><b>Cómo sigue</b></p>
+<ol style="margin-top:0;padding-left:1.3em"><li>Leo lo que me has contado. Te respondo yo.</li><li>Antes de empezar hacemos una videollamada gratuita de 20 minutos.</li></ol>
+<p>Trabajo con un grupo pequeño: si ahora no hay plaza, entras en la lista de espera.</p>
+<p>Mientras tanto, puedes ver <a href="${WEB_FBE}programas.html" style="color:#593EDE">los programas</a>.</p>
+<p style="margin-top:1.6em"><b>Pelayo Fernández Cidón</b><br>Médico internista · Fuerza Basada en Evidencia<br><a href="${WEB_FBE}" style="color:#593EDE">fuerzabasadaenevidencia.com</a></p>
+<p style="font-size:13px;color:#6b6880;margin-top:2em">Si no has rellenado tú el formulario, ignora este correo.</p></div>`;
+  return { asunto, texto, html };
+}
+async function mandaConfirmacion(f) {
+  const clave = Netlify.env.get('RESEND_KEY');
+  if (!clave) return 'sin clave';
+  const de = Netlify.env.get('RESEND_DE') || 'Pelayo · FBE <pelayofbe@fuerzabasadaenevidencia.com>';
+  const c = correoConfirmacion(f);
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', signal: AbortSignal.timeout(5000),
+    headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: de, to: [f.correo], reply_to: 'pelayofbe@fuerzabasadaenevidencia.com', subject: c.asunto, text: c.texto, html: c.html }),
+  });
+  if (!r.ok) { console.error('Resend respondio', r.status, (await r.text()).slice(0, 300)); return 'fallo'; }
+  return 'enviado';
+}
+
 export function webDeVuelta(req) {
   const origen = req.headers.get('origin') || '';
   if (WEBS[origen]) return WEBS[origen];
@@ -100,5 +147,6 @@ export default async (req) => {
     console.error('No se pudo hablar con Notion', e);
     return ir('pedir-plaza.html?error=2');
   }
+  try { await mandaConfirmacion(f); } catch (e) { console.error('No se pudo mandar la confirmacion', e); }
   return ir('gracias-plaza.html');
 };

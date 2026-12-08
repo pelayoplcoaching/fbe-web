@@ -111,8 +111,10 @@ def _art_rel(u):
             if m[0] == mid: return f'Mito: {m[2]}', 'libro'
     return nombres.get(b, b), 'libro'
 
-for a in ART:
+_ART_OG = []
+for _k, a in enumerate(ART):
     arch = a['arch']; f = a['fecha']
+    sig = ART[_k + 1] if _k + 1 < len(ART) else ART[0]  # (análisis 8/12/2026) el siguiente (más antiguo; tras el último, el más reciente)
     corto = a.get('corto') or a['titulo']
     vid = _ART_VID.get(a.get('video', ''))
     v_html = ''
@@ -132,6 +134,7 @@ for a in ART:
 <article class="art prosa">
 {art_h}
 <p class="art-orig">Este texto salió en el boletín del {fecha_es(f)}. <a href="{a['u']}" rel="noopener">Ver el correo original</a>.</p>
+{f'<a class="art-sig sube" href="{sig["arch"]}"><small>Siguiente artículo</small><b>{_ah.escape(sig["titulo"])}</b><span>Del boletín del {fecha_es(sig["fecha"])}</span></a>' if sig is not a else ''}
 </article>
 <div class="art-lado">{v_html}{ind_h}{f'<div class="art-rel sube"><p class="art-rel-t">Pruébalo tú</p><ul>{rel}</ul></div>' if rel else ''}
 <p class="art-mas"><a class="enl" href="boletin.html">Todos los envíos del boletín</a></p></div>
@@ -143,18 +146,26 @@ for a in ART:
     # miga Inicio / Boletín / Archivo / artículo, y «Anterior» al archivo
     h = h.replace('<a href="newsletter.html">Boletín</a> / ', '<a href="newsletter.html">Boletín</a> / <a href="boletin.html">Archivo</a> / ', 1)
     h = re.sub(r'(<nav class="sigue"[^>]*><div class="in"><a href=")newsletter\.html("><small>Anterior</small><b>)[^<]*', r'\1boletin.html\2Archivo del boletín', h, count=1)
+    if sig is not a: h = re.sub(r'(<nav class="sigue".*?<a class="der" href=")[^"]*("><small>Siguiente</small><b>)[^<]*', lambda m: m.group(1) + sig['arch'] + m.group(2) + _ah.escape(sig.get('corto') or sig['titulo']), h, count=1, flags=re.S)
     if a.get('img') and os.path.exists(f"web-img/{a['img']}.webp"):
         h = re.sub(r'<div class="marca-agua">.*?</svg></div>', ilus(a['img']), h, count=1, flags=re.S)
     fi = (f'<p class="firma">{FIRMA_FOTO}<span class="firma-t"><span class="firma-q">Por <a href="quien-soy.html">Pelayo Fernández Cidón</a>, médico internista</span>'
           f'<span class="firma-m"><span class="firma-f">Publicado el <time datetime="{f}" title="{fecha_es(f)}">{_dmy(f)}</time></span><a class="firma-e" href="evidencia.html">Cómo trabajo la evidencia</a></span></span></p>')
     h = re.sub(r'(<header class="hero mini[^>]*>.*?<p class="sub">.*?</p>)', lambda m: m.group(1) + fi, h, count=1, flags=re.S)
     ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': corto[:110], 'description': a['desc'], 'url': WEB + arch, 'mainEntityOfPage': WEB + arch,
-          'datePublished': f, 'dateModified': f, 'inLanguage': 'es', 'author': PERSONA, 'image': WEB + 'og.png',
+          'datePublished': f, 'dateModified': f, 'inLanguage': 'es', 'author': PERSONA, 'image': f"{WEB}og/{arch[:-5]}.jpg",
           'publisher': {'@type': 'Organization', 'name': 'Fuerza Basada en Evidencia', 'url': WEB, 'logo': {'@type': 'ImageObject', 'url': WEB + 'icono-512.png'}},
           'isPartOf': {'@type': 'Blog', 'name': 'Boletín de Fuerza Basada en Evidencia', 'url': WEB + 'boletin.html'}}
     h = h.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script></head>', 1)
+    # (análisis 8/12/2026) imagen propia al compartir: og/boletin-<slug>.jpg con su título y su ilustración (la dibuja og.mjs)
+    h = h.replace(f'<meta property="og:image" content="{WEB}og.png">', f'<meta property="og:image" content="{WEB}og/{arch[:-5]}.jpg">', 1)
+    _ART_OG.append({'f': f'og/{arch[:-5]}.jpg', 't': a['titulo'], 's': (a['desc'] if len(a['desc']) <= 150 else a['desc'][:147].rsplit(' ', 1)[0] + '…'),
+                    'e': f'Boletín · {fecha_es(f)}', **({'i': a['img']} if a.get('img') and os.path.exists(f"web-img/{a['img']}.webp") else {})})
     open(p, 'w', encoding='utf-8').write(h)
 
+_olf = f'{SAL}/og/lista.json'
+_ol = [x for x in (json.load(open(_olf, encoding='utf-8')) if os.path.exists(_olf) else []) if not x['f'].startswith('og/boletin-')]
+open(_olf, 'w', encoding='utf-8').write(json.dumps(_ol + _ART_OG, ensure_ascii=False))
 # En toda la web, el enlace a la versión de MailerLite de un envío con artículo pasa a ser el artículo
 _ART_U = {a['u']: a['arch'] for a in ART}
 for _f in _ag.glob(f'{SAL}/*.html'):
@@ -171,6 +182,9 @@ for _f in _ag.glob(f'{SAL}/*.html'):
     # (mejora 26) en el archivo, los envíos que se leen en la web llevan la etiqueta «Artículo»
     if os.path.basename(_f) == 'boletin.html':
         _n = re.sub(r'(<a class="bol-it" href="boletin-[a-z0-9-]+\.html"[^>]*>(?:(?!</a>).)*?<span class="bol-tags">)', r'\1<span class="bt-art">Artículo</span>', _n, flags=re.S)
+        # (análisis 8/12/2026) filtro «En la web»: los artículos llevan también el tema «art»
+        _n = re.sub(r'(<a class="bol-it" href="boletin-[a-z0-9-]+\.html" data-t=")([^"]*)"', r'\1\2 art"', _n)
+        _n = re.sub(r'(<div class="fases claras" id="bol-f"[^>]*>.*?)</div>', lambda m: m.group(1) + f'<button type="button" data-t="art" aria-pressed="false">En la web<em>{len(ART)}</em></button></div>', _n, count=1, flags=re.S)
     if _n != _t: open(_f, 'w', encoding='utf-8').write(_n)
 # buscador y sitemap
 _ix = json.load(open(f'{SAL}/buscar.json', encoding='utf-8'))

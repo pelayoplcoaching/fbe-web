@@ -152,3 +152,11 @@
   }, true);
   addEventListener('hashchange', todo);
 })();
+/* (analisis 8/12/2026) Filas que se deslizan en la portada en movil: si de verdad se deslizan, se pueden mover con el teclado y tienen nombre */
+(function () {
+  var D = document, L = [].slice.call(D.querySelectorAll('.bento, .ciencia .rej, .testi')); if (!L.length) return;
+  function mira() { L.forEach(function (e) { var s = e.scrollWidth > e.clientWidth + 4, h = e.closest('section') && e.closest('section').querySelector('h2');
+    if (s) { e.setAttribute('tabindex', '0'); e.setAttribute('role', 'region'); e.setAttribute('aria-label', (h ? h.textContent.trim() + ': ' : '') + 'desliza para ver más'); }
+    else if (e.getAttribute('role') === 'region') { e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); } }); }
+  mira(); addEventListener('resize', function () { clearTimeout(mira.t); mira.t = setTimeout(mira, 200); });
+})();

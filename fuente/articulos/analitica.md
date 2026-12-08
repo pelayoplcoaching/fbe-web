@@ -4,7 +4,7 @@ fecha: 2026-11-08
 u: https://preview.mailerlite.io/preview/1626427/emails/203564707292906514
 titulo: Mi lipoproteína (a) es <7. Me la pedí yo. A ti no te la piden, y una de cada cinco personas la tiene alta sin saberlo.
 corto: Mi lipoproteína (a) es <7. Me la pedí yo.
-desc: Normal es estadística, óptimo es opinión. Los análisis que cambian decisiones, cómo sacar tu ApoB con una resta y por qué tu historial vale más que una analítica suelta.
+desc: Los análisis que cambian decisiones, cómo sacar tu ApoB con una resta y por qué tu historial vale más que una analítica suelta.
 video: _epaDiCRfGo
 img: web-revision-medica
 rel: revision-medica.html, tema-envejecer.html, glosario.html

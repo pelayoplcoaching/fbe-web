@@ -140,7 +140,9 @@ pagina('mi-panel.html', 'Mi panel', 'Tu inicio personal en Fuerza Basada en Evid
 
 # ---------------------------------------------------------------------------------------------
 # novedades.html y feed.xml
-NOV_WEB = [('2026-11-26', 'En los medios: la entrevista de Telva, también en Gerente.com', 'medios.html'),
+NOV_WEB = [('2026-12-08', 'Archivo del boletín: filtro para leer los artículos en la web, y «Siguiente artículo»', 'boletin.html'),
+           ('2026-12-08', 'Recetas en el móvil: primero las recetas, con la proteína del día siempre a mano', 'recetas.html'),
+           ('2026-11-26', 'En los medios: la entrevista de Telva, también en Gerente.com', 'medios.html'),
            ('2026-11-25', 'En los medios: entrevista en Telva sobre el VO2 máx y la longevidad', 'medios.html'),
            ('2026-11-24', 'El boletín, para leer en la web: los envíos, como artículos', 'boletin.html'),
            ('2026-11-24', 'Recetas con proteína, ahora con foto', 'recetas.html'),

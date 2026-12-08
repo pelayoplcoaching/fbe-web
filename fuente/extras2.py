@@ -66,7 +66,7 @@ for _f in glob.glob(f'{SAL}/*.html'):
         for _u, _n in re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', _m.group(1)):
             _els.append({'@type': 'ListItem', 'position': _k, 'name': _txt(_n), 'item': WEB + ('' if _u == 'index.html' else _u)}); _k += 1
         _h1 = re.search(r'<h1[^>]*>(.*?)</h1>', _t, re.S)
-        _tt = re.search(r'<title>(.*?) · ', _t)
+        _tt = re.search(r'<title>(.*?)(?: · Fuerza Basada en Evidencia)?</title>', _t, re.S)
         _els.append({'@type': 'ListItem', 'position': _k, 'name': _txt(_tt.group(1)) if _tt else _txt(_h1.group(1)), 'item': WEB + _b})
         _add += _ld({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': _els})
     if _b in _HERR_T:
@@ -89,7 +89,7 @@ for _b in dict.fromkeys([u for u, _ in PAGS] + ['pauta-activa.html', 'esencial.h
     _sub = re.search(r'<p class="sub">(.*?)</p>', _t, re.S)
     _mg = re.search(r'<span class="miga">(.*?)</span>', _t, re.S)
     _miga = re.findall(r'<a href="[^"]+"[^>]*>(.*?)</a>', _mg.group(1)) if _mg else []
-    _tit = re.search(r'<title>(.*?) · ', _t); _tit = _txt(_tit.group(1)) if _tit else ''
+    _tit = re.search(r'<title>(.*?)(?: · Fuerza Basada en Evidencia)?</title>', _t, re.S); _tit = _txt(_tit.group(1)) if _tit else ''
     _et = 'Herramienta gratuita' if _b in _HERR_T else (_txt(_miga[-1]) if len(_miga) > 1 else (_tit if _h1 and _norm(_tit).strip('. ') not in _norm(_txt(_h1.group(1))) else ''))
     _s = _txt(_sub.group(1)) if _sub else ''
     if len(_s) > 150: _s = _s[:147].rsplit(' ', 1)[0] + '…'

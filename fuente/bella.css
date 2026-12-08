@@ -1076,7 +1076,8 @@ html.cv-todo section.lenta { content-visibility: visible; }
 .rec.en .rec-b:hover { background: var(--marca); }
 /* 55. Recetas en movil: los filtros en una sola fila que se desliza (antes ocupaban tres lineas) */
 @media (max-width: 640px) {
-  .rec-barra .rec-f { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1rem; padding: .15rem 1rem .5rem; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent); mask: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent); }
+  .rec-barra .rec-f { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1rem; padding: .15rem 1rem .5rem; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000, #000 calc(100% - 1.5rem), transparent); mask: linear-gradient(90deg, #000, #000 calc(100% - 1.5rem), transparent); }
+  .rec-s .rec-barra .rec-f.fases { padding-left: 1rem; padding-right: 1rem; }
   .rec-barra .rec-f::-webkit-scrollbar { display: none; }
   .rec-barra .rec-f button { flex: none; scroll-snap-align: start; }
 }
@@ -1208,3 +1209,66 @@ html.cv-todo section.lenta { content-visibility: visible; }
 @media (max-width: 560px) { .bol-tags span { font-size: .56rem; padding: .18rem .38rem; } .nov-i small { letter-spacing: .05em; } }
 /* 100. Impresion de articulos: las tarjetas no se parten entre dos paginas */
 @media print { .art-cifras li, .art .art-tarea, .art-lista li, .art-cita, .art-evid p, .tray-g li { break-inside: avoid; } .art h2 { break-after: avoid; } }
+/* =====================================================================================
+   ANALISIS DEL 8/12/2026: lo que salio al medir la web (Lighthouse y recorrido en movil).
+   ===================================================================================== */
+/* 1. Herramientas y articulos en movil: cabecera compacta para que la herramienta (o el texto) asome en la primera pantalla.
+   Mismos textos; solo cambian tamanos y huecos. */
+@media (max-width: 560px) {
+  .hero.mini:has(.firma) .in { padding-top: 1.4rem; padding-bottom: 1.5rem; }
+  .hero.mini:has(.firma) .miga { margin-bottom: .7rem; }
+  .hero.mini:has(.firma) h1 { font-size: clamp(1.75rem, 8vw, 2.05rem); line-height: 1.06; }
+  .hero.mini:has(.firma) .sub { margin-top: .7rem; font-size: 1rem; line-height: 1.5; }
+  .hero.mini:has(.firma) .firma { margin-top: .8rem; padding: .3rem .7rem .3rem .3rem; gap: .55rem; font-size: .78rem; }
+  .hero.mini:has(.firma) .firma-foto { width: 2.1rem; height: 2.1rem; }
+  .hero.mini:has(.firma) .firma-m { gap: 0 .6rem; font-size: .62rem; line-height: 1.35; }
+  .hero.mini:has(.firma) .firma-c, .hero.mini:has(.firma) .firma-e { min-height: 24px; }
+  /* Compartir y Guardar como dos botones redondos con su icono (el nombre sigue ahi para lectores de pantalla) */
+  .hero.mini:has(.firma) .txt > .compartir-b { width: 2.75rem; height: 2.75rem; padding: 0; justify-content: center; margin-top: .8rem; border-radius: 50%; }
+  .hero.mini:has(.firma) .txt > .compartir-b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hero.mini:has(.firma) .txt > .compartir-b svg { width: 1.1rem; height: 1.1rem; }
+  .hero.mini:has(.firma) .txt > .compartir-b + .compartir-b { margin-left: .45rem; }
+  .hero.mini:has(.firma) .marca-agua, .hero.mini:has(.firma) .anillos { opacity: .55; }
+  main:has(> section > .in > .tool-form, > section > .in > .tool) > section:first-child { padding-top: 1.6rem; }
+}
+/* 4. Hueco reservado para "Compartir" y "Guardar": en moviles lentos aparecian tarde y empujaban el texto 60 px (salto de contenido) */
+.hero.mini .txt:not(:has(.cta)):not(:has(> .compartir-b))::after { content: ""; display: block; height: calc(2.58rem + 1.2rem); }
+@media (max-width: 560px) { .hero.mini:has(.firma) .txt:not(:has(.cta)):not(:has(> .compartir-b))::after { height: calc(2.75rem + .8rem); } }
+/* 2. Recetas en movil: primero las recetas y "Tu dia" detras; un aviso flotante lleva la cuenta y salta al panel */
+@media (max-width: 980px) {
+  .rec-dia { order: 2; }
+  .rec-pill { position: fixed; z-index: 40; left: 50%; bottom: calc(6.2rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: inline-flex; align-items: center; gap: .55rem; padding: .6rem 1rem .6rem .75rem; border-radius: 99px; background: var(--noche); color: #fff; font-weight: 650; font-size: .9rem; text-decoration: none; box-shadow: 0 .8rem 2rem -.6rem rgba(10, 6, 30, .55), inset 0 0 0 1px rgba(164, 156, 255, .35); transition: opacity .2s, transform .2s; }
+  .rec-pill span { font: 700 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--marca-clara); }
+  .rec-pill b { font-variant-numeric: tabular-nums; }
+  .rec-pill::after { content: "\2193"; font-family: var(--mono); color: var(--marca-clara); }
+  .rec-pill[data-ver="1"] { opacity: 0; pointer-events: none; transform: translate(-50%, .5rem); }
+  body:not(.con-tabs) .rec-pill { bottom: calc(1.2rem + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 981px) { .rec-pill { display: none !important; } }
+.rec-pill[hidden] { display: none !important; }
+.rec-dia { scroll-margin-top: 5.5rem; }
+/* 8. "Siguiente articulo" al final de cada articulo */
+.art .art-sig { display: grid; gap: .25rem; margin-top: 1.2rem; padding: 1.1rem 3rem 1.15rem 1.2rem; position: relative; border-radius: 1.1rem; border: 1px solid color-mix(in srgb, var(--marca) 30%, var(--linea)); background: linear-gradient(120deg, color-mix(in srgb, var(--marca) 8%, var(--sup)), var(--sup)); color: var(--tinta); text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.art .art-sig small { font: 700 .66rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--acento); }
+.art .art-sig b { font-size: 1.12rem; line-height: 1.3; text-wrap: balance; }
+.art .art-sig span { font-size: .85rem; color: var(--tinta-2); }
+.art .art-sig::after { content: "\2192"; position: absolute; right: 1.1rem; top: 50%; margin-top: -.65em; font: 700 1.1rem/1.3 var(--mono); color: var(--acento); transition: transform .2s; }
+@media (hover: hover) { .art .art-sig:hover { border-color: var(--marca); box-shadow: var(--sombra-s); transform: translateY(-2px); } .art .art-sig:hover::after { transform: translateX(3px); } }
+.art .art-sig:focus-visible { outline: 3px solid var(--marca-clara); outline-offset: 3px; }
+[data-theme="dark"] .art .art-sig { background: linear-gradient(120deg, color-mix(in srgb, var(--marca-clara) 10%, var(--sup)), var(--sup)); border-color: color-mix(in srgb, var(--marca-clara) 28%, var(--linea)); }
+@media print { .art .art-sig, .rec-pill { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .art .art-sig, .art .art-sig::after, .rec-pill { transition: none; } .art .art-sig:hover, .art .art-sig:hover::after { transform: none; } }
+.quieto .art .art-sig { transition: none; transform: none !important; }
+.quieto .rec-pill { transition: none; transform: translateX(-50%) !important; }
+/* 12. Portada en movil (35 pantallas a lo largo): las tarjetas de "Los detalles", "Basada en evidencia", "Historias reales"
+   pasan a una fila que se desliza con el dedo. Todo el contenido sigue ahi; la portada se acorta unos 4.000 px.
+   La siguiente tarjeta asoma para que se vea que hay mas. luz.js les da foco con teclado y nombre cuando de verdad se deslizan. */
+@media (max-width: 760px) {
+  .bento, .ciencia .rej, .testi { display: flex; gap: .85rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; margin-left: -20px; margin-right: -20px; padding: .3rem 20px 1rem; scroll-padding-left: 20px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000, #000 calc(100% - 1.6rem), transparent); mask: linear-gradient(90deg, #000, #000 calc(100% - 1.6rem), transparent); }
+  .bento { align-items: flex-start; }
+  .bento::-webkit-scrollbar, .ciencia .rej::-webkit-scrollbar, .testi::-webkit-scrollbar { display: none; }
+  .bento > *, .ciencia .rej > *, .testi > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }
+  .bento > *:hover, .ciencia .rej > *:hover, .testi > *:hover { translate: none; transform: none; }
+  .bento:focus-visible, .ciencia .rej:focus-visible, .testi:focus-visible { outline: 3px solid var(--marca-clara); outline-offset: -3px; border-radius: 1rem; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) { .bento, .ciencia .rej, .testi { scroll-behavior: smooth; } }

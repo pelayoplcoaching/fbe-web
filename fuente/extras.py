@@ -82,7 +82,7 @@ document.querySelectorAll('.glos-letras a').forEach(function(a){a.addEventListen
 if('IntersectionObserver' in window){var ls={};document.querySelectorAll('.glos-letras a').forEach(function(a){ls[a.getAttribute('href').slice(1)]=a});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(ls).forEach(function(k){ls[k].classList.toggle('aqui',k===e.target.id)});var a=ls[e.target.id],nv=a&&a.parentNode;if(nv&&nv.scrollWidth>nv.clientWidth+4)nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}})},{rootMargin:'-25% 0px -65% 0px'});Object.keys(ls).forEach(function(k){var t=document.getElementById(k);if(t)io.observe(t)})}
 pinta();})();'''
 SEC_SIG['glosario.html'] = (('mitos.html', 'Mitos y evidencia'), ('herramientas.html', 'Herramientas'))
-pagina('glosario.html', 'Glosario de fuerza', f'{len(GLOS)} términos de fuerza, nutrición y salud explicados en dos líneas: RIR, RPE, 1RM, volumen, sarcopenia, escala de Borg, metaanálisis y más, con su herramienta para probarlo.',
+pagina('glosario.html', 'Glosario de fuerza', f'{len(GLOS)} términos de fuerza, nutrición y salud en dos líneas: RIR, RPE, 1RM, volumen, sarcopenia, escala de Borg, metaanálisis y más, con su herramienta para probarlo.',
        'Glosario de fuerza.', f'{len(GLOS)} palabras que salen por toda la web, explicadas en dos líneas y con un enlace para probarlo o leer más.', f'''
 <section><div class="in">
   <div class="empieza sube glos-caja"><div><h2>Busca un término</h2><p id="glos-n" role="status">{len(GLOS)} términos</p>
