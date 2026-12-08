@@ -1272,3 +1272,33 @@ html.cv-todo section.lenta { content-visibility: visible; }
   .bento:focus-visible, .ciencia .rej:focus-visible, .testi:focus-visible { outline: 3px solid var(--marca-clara); outline-offset: -3px; border-radius: 1rem; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) { .bento, .ciencia .rej, .testi { scroll-behavior: smooth; } }
+
+/* ===== CONDICIONES DE CONTRATACION (8/12/2026): condiciones.html, borrador oculto hasta el OK del gestor ===== */
+.cond-aviso-s { padding-bottom: 0; }
+.cond-aviso { padding: 1.1rem 1.25rem; border-radius: 1.1rem; background: color-mix(in srgb, var(--ambar) 12%, var(--sup)); border: 1px solid color-mix(in srgb, var(--ambar) 45%, transparent); border-left: 4px solid var(--ambar); }
+.cond-aviso p { margin: 0 0 .7rem; line-height: 1.6; }
+.cond-aviso ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.cond-aviso a { display: inline-block; padding: .25rem .7rem; border-radius: 99px; font-family: var(--mono); font-size: .74rem; color: var(--tinta); text-decoration: none; background: var(--sup); border: 1px solid color-mix(in srgb, var(--ambar) 45%, transparent); }
+.cond-aviso a:hover { border-color: var(--ambar); }
+.pend { display: inline; padding: .1rem .4rem; border-radius: .35rem; background: color-mix(in srgb, var(--ambar) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ambar) 50%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; scroll-margin-top: 7rem; }
+.pend b { font-family: var(--mono); font-size: .72em; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--ambar) 70%, var(--tinta)); }
+.pend:target { background: color-mix(in srgb, var(--ambar) 30%, transparent); }
+.cond-tm { margin: 1rem 0 1.4rem; overflow-x: auto; border: 1px solid var(--linea); border-radius: 1rem; background: var(--sup); }
+.cond-tm:focus-visible { outline: 3px solid var(--marca-clara); outline-offset: 2px; }
+.cond-t { width: 100%; border-collapse: collapse; font-size: .96rem; }
+.cond-t th, .cond-t td { padding: .7rem .9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); line-height: 1.55; }
+.cond-t tbody tr:last-child th, .cond-t tbody tr:last-child td { border-bottom: 0; }
+.cond-t thead th { font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); background: color-mix(in srgb, var(--lila) 60%, transparent); }
+.cond-t tbody th { font-weight: 600; color: var(--tinta); min-width: 9rem; }
+.cond-form { margin-top: 1rem; padding: 1.2rem 1.3rem; border: 1px dashed var(--linea); border-radius: 1rem; background: var(--sup); }
+.cond-form ul { padding-left: 1.2rem; }
+.cond .indice-p ol { counter-reset: ip; }
+@media (min-width: 1100px) { .cond .indice-p { max-height: calc(100vh - 7rem); overflow-y: auto; overscroll-behavior: contain; } }
+@media print { .cond-aviso-s, .cond .copiar-c { display: none !important; } .pend { background: none; box-shadow: none; } .cond-dl > div, .cond-t tr { break-inside: avoid; } .prosa-priv h2 { break-after: avoid; } }
+html.contraste .pend, html.contraste .cond-aviso { background: none; border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.cond-dl { margin: 1rem 0 1.4rem; border: 1px solid var(--linea); border-radius: 1rem; background: var(--sup); overflow: hidden; }
+.cond-dl > div { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); gap: .3rem 1rem; padding: .75rem 1rem; border-bottom: 1px solid var(--linea); }
+.cond-dl > div:last-child { border-bottom: 0; }
+.cond-dl dt { font-weight: 600; color: var(--tinta); }
+.cond-dl dd { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .cond-dl > div { grid-template-columns: minmax(0, 1fr); } .cond-dl dt { font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); } }

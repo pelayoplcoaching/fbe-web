@@ -21,6 +21,11 @@ export const PRECIOS = {
   'nut-a': 'price_1UfNOxAf1PxT1FDleKe1AY3C',  // Entrenamiento y nutrición, 199 € al año
 };
 const NOMBRES = { ent: 'Entrenamiento', nut: 'Entrenamiento y nutrición' };
+const IMPORTES = { 'ent-m': '14,99 €', 'ent-a': '149 €', 'nut-m': '19,99 €', 'nut-a': '199 €' };  // los mismos de PRECIOS
+// CONDICIONES (8/12/2026): textos de la casilla y del botón con las condiciones de contratación (revisión de esa fecha, parte D).
+// Se queda en false hasta que se publique condiciones.html con el OK de su gestor; entonces, true (y en Stripe, con su OK,
+// la dirección de «condiciones» de la cuenta pasa de privacidad.html a condiciones.html).
+export const CONDICIONES = false;
 export const FECHAS = {
   abre: Date.parse('2026-12-15T00:00:00+01:00'),    // reservas de la lista de espera (invitaciones del martes 15/12)
   video: Date.parse('2027-01-03T00:00:00+01:00'),   // desde el vídeo del domingo 3 de enero, las plazas del vídeo
@@ -81,7 +86,7 @@ export function sinPlaza(o, v) {
   return o.vivas + o.abiertos >= PLAZAS[v] ? 'casi' : null;
 }
 
-export function datosPago(n, p, v, ahora) {
+export function datosPago(n, p, v, ahora, cond = CONDICIONES) {
   const meta = { programa: 'esencial', tanda: TANDA, ventana: v, nivel: n, pago: p };
   const c = new URLSearchParams({
     mode: 'subscription',
@@ -92,15 +97,71 @@ export function datosPago(n, p, v, ahora) {
     'subscription_data[description]': `FBE Esencial · ${NOMBRES[n]} · precio de fundador`,
     payment_method_collection: 'always',
     locale: 'es',
-    success_url: WEB + 'esencial-gracias.html',
+    success_url: WEB + 'esencial-gracias.html' + (cond ? '?s={CHECKOUT_SESSION_ID}' : ''),
     cancel_url: WEB + 'esencial.html#precios',
     expires_at: String(Math.floor(ahora / 1000) + 31 * 60),  // Stripe pide al menos 30 minutos
     'consent_collection[terms_of_service]': 'required',
     'custom_text[terms_of_service_acceptance][message]': 'Acepto la [política de privacidad](https://fuerzabasadaenevidencia.com/privacidad.html) y que el lunes 11 de enero de 2027 se cobre la primera cuota, que se renovará sola hasta que me dé de baja.',
     'custom_text[submit][message]': 'Hoy no se cobra nada. El primer cobro es el lunes 11 de enero de 2027, el día que empezamos todos. Puedes darte de baja cuando quieras.',
   });
+  if (cond) {
+    const imp = IMPORTES[`${n}-${p}`], cada = p === 'm' ? 'mes' : 'año';
+    c.set('custom_text[terms_of_service_acceptance][message]', `He leído y acepto las [condiciones de contratación](${WEB}condiciones.html). Entiendo que hoy no pago nada, que el lunes 11 de enero de 2027 se me cobrarán ${imp} y que la suscripción se renovará sola cada ${cada} hasta que me dé de baja.`);
+    c.set('custom_text[submit][message]', `Hoy no pagas nada. El lunes 11 de enero de 2027 te cobraremos ${imp} y después ${imp} cada ${cada} hasta que te des de baja. Puedes cancelar sin coste antes del primer cobro.`);
+  }
   for (const [k, val] of Object.entries(meta)) { c.set(`subscription_data[metadata][${k}]`, val); c.set(`metadata[${k}]`, val); }
   return c;
+}
+
+// Correo de confirmación de la reserva (8/12/2026; condiciones, parte D y E: confirmación en soporte duradero, art. 98.7
+// TRLGDCU). Solo con CONDICIONES = true. Stripe vuelve a esencial-gracias.html?s=<id de la sesión>; la página llama a
+// ?confirmar=<id>; aquí se lee la sesión en Stripe (tiene que estar terminada, ser de la tanda y de los dos últimos días)
+// y se manda con Resend (RESEND_KEY, la misma de Pedir plaza), con las condiciones en PDF. Resend no repite el envío con la
+// misma clave de idempotencia (24 h), así que recargar la página no manda dos correos.
+const PORTAL = 'https://billing.stripe.com/p/login/9B6bJ0ccQ4exeMxcsKbV601';
+const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export function correoReserva(s) {
+  const m = s.metadata || {}, k = `${m.nivel}-${m.pago}`, imp = IMPORTES[k], cada = m.pago === 'm' ? 'mes' : 'año';
+  const nom = ((s.customer_details && s.customer_details.name) || '').trim().split(/\s+/)[0];
+  const lineas = [
+    `Tu reserva de FBE Esencial (${NOMBRES[m.nivel]}, pago ${m.pago === 'm' ? 'mensual' : 'anual'}) está hecha. Hoy no se te ha cobrado nada.`,
+    `Primer cobro: lunes 11 de enero de 2027, ${imp}. Después, ${imp} cada ${cada}, con el precio de fundador, hasta que te des de baja.`,
+    `Puedes cancelar sin ningún coste antes del primer cobro desde el portal de clientes: ${PORTAL}`,
+    'Garantía de 14 días desde el primer cobro: si en esos días decides que no es para ti, te devuelvo el primer cobro entero.',
+    'Antes del 11 de enero te escribo a este correo con el acceso a la app.',
+    'Te adjunto las condiciones de contratación en PDF. También están en ' + WEB + 'condiciones.html',
+  ];
+  const texto = `Hola${nom ? ', ' + nom : ''}:\n\n${lineas.join('\n\n')}\n\nPelayo Fernández Cidón\nMédico internista · Fuerza Basada en Evidencia\n${WEB}\n`;
+  const p = (t) => `<p style="margin:0 0 14px">${t}</p>`;
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#151423;max-width:560px">`
+    + p(`Hola${nom ? ', ' + esc(nom) : ''}:`) + p(esc(lineas[0]))
+    + `<ul style="margin:0 0 14px;padding-left:20px"><li style="margin-bottom:6px"><b>Primer cobro:</b> lunes 11 de enero de 2027, ${imp}.</li><li style="margin-bottom:6px"><b>Después:</b> ${imp} cada ${cada}, con el precio de fundador, hasta que te des de baja.</li><li style="margin-bottom:6px"><b>Cancelar sin coste</b> antes del primer cobro: desde el <a href="${PORTAL}" style="color:#593ede">portal de clientes</a>.</li><li><b>Garantía de 14 días</b> desde el primer cobro: si no es para ti, te devuelvo el primer cobro entero.</li></ul>`
+    + p(esc(lineas[4])) + p(`Te adjunto las <a href="${WEB}condiciones.html" style="color:#593ede">condiciones de contratación</a> en PDF.`)
+    + `<p style="margin:22px 0 0"><b>Pelayo Fernández Cidón</b><br>Médico internista · Fuerza Basada en Evidencia<br><a href="${WEB}" style="color:#593ede">fuerzabasadaenevidencia.com</a></p></div>`;
+  return { asunto: 'Tu plaza en FBE Esencial está reservada', texto, html };
+}
+export async function confirmar(clave, id, ahora, cond = CONDICIONES) {
+  if (!cond || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(id || '')) return json({ ok: false });
+  const rk = Netlify.env.get('RESEND_KEY');
+  if (!clave || !rk) { console.error('Falta STRIPE_KEY o RESEND_KEY para el correo de la reserva'); return json({ ok: false }); }
+  try {
+    const s = await stripe(clave, 'GET', `/v1/checkout/sessions/${id}`);
+    const correo = s.customer_details && s.customer_details.email;
+    if (s.status !== 'complete' || !s.metadata || s.metadata.tanda !== TANDA || s.created * 1000 < ahora - 2 * 864e5 || !correo) return json({ ok: false });
+    const c = correoReserva(s);
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${rk}`, 'Content-Type': 'application/json', 'Idempotency-Key': `reserva-${id}` },
+      body: JSON.stringify({ from: Netlify.env.get('RESEND_DE') || 'Pelayo · FBE <pelayofbe@fuerzabasadaenevidencia.com>', to: [correo], reply_to: 'pelayofbe@fuerzabasadaenevidencia.com',
+        subject: c.asunto, text: c.texto, html: c.html, attachments: [{ filename: 'condiciones-de-contratacion-FBE.pdf', path: WEB + 'condiciones.pdf' }] }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) { console.error('Resend respondio', r.status, (await r.text()).slice(0, 300)); return json({ ok: false }); }
+    return json({ ok: true });
+  } catch (e) {
+    console.error('No se pudo mandar el correo de la reserva:', e.message);
+    return json({ ok: false });
+  }
 }
 
 const json = (o) => new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -126,6 +187,7 @@ export default async (req) => {
   const u = new URL(req.url), ahora = Date.now(), v = ventana(ahora);
   const clave = Netlify.env.get('STRIPE_KEY');
   if (u.searchParams.has('comprobar')) return comprobar(clave, v, ahora);
+  if (u.searchParams.has('confirmar')) return confirmar(clave, u.searchParams.get('confirmar'), ahora);
   const ir = (estado) => new Response(null, { status: 303, headers: { Location: `${WEB}esencial.html?esencial=${estado}#precios` } });
   const n = u.searchParams.get('n'), p = u.searchParams.get('p');
   if (!PRECIOS[`${n}-${p}`]) return ir('error');

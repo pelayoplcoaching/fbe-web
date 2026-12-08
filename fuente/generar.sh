@@ -15,6 +15,7 @@ fi
 F=${FBE_FUENTE:-/tmp/fnt/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2}
 if [ ! -f "$F" ]; then (mkdir -p /tmp/fnt && cd /tmp/fnt && npm i @fontsource-variable/archivo --silent >/dev/null 2>&1) || true; fi
 if [ -f "$F" ]; then FBE_FUENTE="$F" node og.mjs; else node og.mjs; fi
+node condiciones-pdf.mjs || true   # condiciones.pdf: las condiciones de contratación en PDF (para el correo de la reserva)
 cd ..
 if [ -f CNAME ] && [ "${FBE_PRUEBAS:-}" != "1" ]; then FBE_PUBLICAR=1; echo "Dominio ($(cat CNAME)): web publicada, sin noindex"; fi
 if [ "${FBE_PUBLICAR:-}" != "1" ]; then

@@ -13,6 +13,9 @@ ok(c.get('line_items[0][price]') === F.PRECIOS['nut-a'] && c.get('mode') === 'su
 ok(c.get('subscription_data[metadata][ventana]') === 'lista' && c.get('metadata[tanda]') === F.TANDA && c.get('subscription_data[metadata][nivel]') === 'nut', 'la suscripción y el pago llevan tanda, ventana y nivel');
 ok(+c.get('expires_at') - ahora / 1000 >= 1800 && c.get('success_url').endsWith('/esencial-gracias.html') && c.get('cancel_url').endsWith('/esencial.html#precios'), 'el pago caduca a los 31 min y vuelve a gracias o a precios');
 ok(/11 de enero de 2027/.test(c.get('custom_text[submit][message]')) && c.get('consent_collection[terms_of_service]') === 'required', 'Stripe avisa de la fecha del primer cobro y pide aceptar');
+{ const k = F.datosPago('ent', 'm', 'lista', ahora, true), t = k.get('custom_text[terms_of_service_acceptance][message]'), s = k.get('custom_text[submit][message]');
+  ok(!F.CONDICIONES, 'los textos de las condiciones siguen apagados hasta publicar condiciones.html');
+  ok(/condiciones\.html/.test(t) && /14,99 €/.test(t) && /cada mes/.test(t) && /14,99 € cada mes/.test(s) && t.length < 1200 && s.length < 1200, 'con las condiciones: casilla y botón con enlace, importe y renovación'); }
 // El precio mensual solo se puede reservar si el 11/1 cae dentro del primer mes (lo exige Stripe)
 ok(F.FECHAS.abre + 31 * 864e5 > F.FECHAS.ancla, 'el día que abren las reservas, el 11/1 está a menos de un mes');
 ok(F.sinPlaza({ vivas: 20, abiertos: 0 }, 'lista') === 'lleno-lista' && F.sinPlaza({ vivas: 20, abiertos: 0 }, 'video') === 'lleno' && F.sinPlaza({ vivas: 19, abiertos: 1 }, 'video') === 'casi' && F.sinPlaza({ vivas: 19, abiertos: 0 }, 'lista') === null, 'llenas, casi (pagos a medias) o con plaza');

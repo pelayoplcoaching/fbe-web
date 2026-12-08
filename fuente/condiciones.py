@@ -1,0 +1,170 @@
+# ===== condiciones.html: condiciones de contratacion (8/12/2026) =====
+# Texto de la revision «Condiciones de contratación FBE · revisión y texto propuesto» (doc de Claude del 8/12/2026, parte B),
+# con las cinco decisiones urgentes de FBE Esencial que Pelayo eligio ese dia (las recomendadas: C8 A, C9 A, C10 B+C, C11 A, C13 A)
+# y los datos que ya estaban en la web (tarifas, modalidades de Esencial, enlaces).
+# COND_BORRADOR = True: pagina lista pero OCULTA hasta que su gestor de el visto bueno: noindex, sin enlazar desde ninguna pagina,
+# fuera del sitemap, del buscador y de la cache sin conexion, con aviso de borrador y lo pendiente marcado en amarillo.
+# Al publicarla (solo con su OK): resolver todos los pendientes (el generador se para si queda alguno), COND_BORRADOR = False,
+# fecha de la version en COND_VERSION, y despues: enlace en el pie, en Stripe (con su OK) y junto a cada boton de pago,
+# y la casilla de la reserva de FBE Esencial (CONDICIONES en fuente/formularios/funciones/esencial.mjs).
+# No inventar datos: lo que falta va como pendiente.
+COND_BORRADOR = True
+COND_VERSION = 'Borrador del 8 de diciembre de 2026, pendiente de revisión profesional'
+COND_TEL = None          # C1: numero virtual que desvia a su movil (lo contrata Pelayo)
+
+_cond_p = []             # (codigo, id) de cada pendiente, para el resumen de arriba
+def _pend(cod, txt, tipo='Pendiente'):
+    i = f'pend-{len(_cond_p) + 1}'; _cond_p.append((cod, i, tipo))
+    return f'<span class="pend" id="{i}"><b>{tipo} · {cod}</b> {txt}</span>'
+def _conf(cod, txt): return _pend(cod, txt, 'A confirmar')
+
+_C_PORTAL = f'<a href="{ESEN_PORTAL}" rel="noopener">portal de clientes</a>'
+_C_ESEN = 'esencial.html'
+_C_PRIMER = _es_f(ESEN_INICIO)                           # lunes 11 de enero
+_C_PRIMER_A = f'{_C_PRIMER} de {ESEN_INICIO.year}'
+def _c_tabla(cab, filas, nombre):
+    return (f'<div class="cond-tm" tabindex="0" role="region" aria-label="{nombre}"><table class="cond-t"><thead><tr>' + ''.join(f'<th scope="col">{c}</th>' for c in cab) + '</tr></thead><tbody>'
+            + ''.join('<tr>' + ''.join((f'<th scope="row">{c}</th>' if j == 0 else f'<td>{c}</td>') for j, c in enumerate(f)) + '</tr>' for f in filas) + '</tbody></table></div>')
+def _c_dl(filas): return '<dl class="cond-dl">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in filas) + '</dl>'
+_C_DATOS = _c_dl([
+    ('Titular', 'Pelayo Fernández Cidón, médico especialista en Medicina Interna'),
+    ('NIF', '71777712W'),
+    ('Domicilio', 'Fernández de los Ríos 63, 28015 Madrid'),
+    ('Correo', CM),
+    ('Teléfono', COND_TEL or _pend('C1', 'Número de teléfono virtual que desvía a tu móvil, sin tarificación adicional, con horario de atención.')),
+    ('Colegio profesional', f'{COLEGIO}, colegiado n.º {COLEGIADO}'),
+    ('Título y Estado donde se expidió', _pend('Dato', 'Título de Medicina y de especialista en Medicina Interna y Estado donde se expidieron.')),
+    ('Normas profesionales', 'Código de Deontología Médica y Estatutos del Colegio de Médicos de Madrid. ' + _pend('Dato', 'Enlace a esas normas.')),
+    ('Seguro de responsabilidad civil', _pend('Dato', 'Aseguradora y ámbito geográfico; confirmar que cubre la actividad online, la Puesta a punto y clientes en la UE.')),
+])
+_C_PROG = _c_tabla(('Programa', 'Trimestral', 'Semestral (10 % menos)', 'Anual (20 % menos)'),
+                   [(p[2], *[_eur(_tf_precio(p[0], per)[0]) for per in TF_PER]) for p in P], 'Precios de los programas')
+_C_ESEN_T = _c_tabla(('Tarifa', 'Mensual', 'Anual'),
+                     [(f'Fundador, {n[1]}', _es_eur(n[3]), _es_eur(n[4])) for n in ESEN_NIV] + [(f'Normal, {n[1]}', _es_eur(n[5]), _es_eur(n[6])) for n in ESEN_NIV], 'Precios de FBE Esencial')
+
+_COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
+<p class="act"><small>{COND_VERSION}</small></p>
+<p>Estas condiciones explican cómo contratas los servicios de pago de fuerzabasadaenevidencia.com, qué pagas, qué recibes y qué derechos tienes. Se aplican junto con la descripción de cada servicio en su página. Nada de lo que aquí se dice limita los derechos que te da la ley como consumidor.</p>
+<h2>Quién presta el servicio</h2>
+{_C_DATOS}
+<h2>A quién se aplican</h2>
+<ul class="marcas"><li>A los cinco servicios de pago: programas Performance, Elite y Elite Plus; Puesta a punto; guías en PDF; FBE Esencial; y Revisión de evidencia. Las guías gratuitas, el boletín y las herramientas no se rigen por estas condiciones.</li>
+<li>FBE Esencial es solo para mayores de 18 años que residan en España o en la Unión Europea. Resto de servicios: {_pend('C2', 'edad mínima y países (recomendado: el mismo criterio que FBE Esencial).')}</li>
+<li>El contrato se celebra en español.</li></ul>
+<h2>Cómo se contrata</h2>
+<ol><li>Eliges el servicio y lees su página: qué incluye, precio total, duración y, si la hay, renovación.</li>
+<li>Marcas la casilla de aceptación de estas condiciones y, cuando corresponda, la de inicio inmediato o descarga.</li>
+<li>Pagas en la página de pago de Stripe (Puesta a punto y FBE Esencial) o en la de MailerLite, que también usa Stripe (guías y Revisión de evidencia). Programas: {_pend('C3', 'cómo y cuándo se paga.')}</li>
+<li>Antes de pagar puedes revisar y corregir tus datos en la propia página de pago. Si ves un error después, escríbenos y lo corregimos.</li>
+<li>En las 24 horas siguientes recibes un correo de confirmación con el resumen de tu compra y estas condiciones en PDF.</li></ol>
+<p>Se aplica la versión de estas condiciones vigente el día en que contratas. Archivo del contrato: {_pend('C14', 'PDF en el correo de confirmación, versiones fechadas guardadas y, si lo eliges, copia a petición.')}</p>
+<h2>Precios e impuestos</h2>
+<p>Los precios están en euros e incluyen el IVA. {_conf('C15', 'Régimen de IVA de la Puesta a punto.')} Ves el precio total antes de pagar y no hay gastos añadidos. Los precios de cada servicio están en su apartado. Un cambio de precio nunca afecta a lo que ya has pagado.</p>
+<h2>Pago</h2>
+<p>Los pagos los procesa Stripe, también los que haces desde páginas de MailerLite. En las suscripciones, el cobro se hace en la tarjeta que dejas al contratar, al empezar cada periodo. Recibes el justificante de cada cobro por correo.</p>
+<h2>Derecho de desistimiento</h2>
+<p>Tienes 14 días naturales para desistir sin dar explicaciones, salvo en los casos que se indican en cada servicio. El plazo empieza el día en que contratas.</p>
+<ul class="marcas"><li><strong>Cómo hacerlo.</strong> Escribe a {CM} diciendo que desistes, con o sin el formulario modelo del final. Basta con enviarlo antes de que acabe el plazo. Te confirmaremos la recepción por correo. {_conf('RDL 44/2026', 'A partir del 25 de enero de 2027, también con el enlace «Desistir del contrato aquí» de la web, si se convalida.')}</li>
+<li><strong>Devolución.</strong> Te devolvemos todo lo pagado en un máximo de 14 días naturales desde que recibimos tu decisión, por el mismo medio de pago y sin coste para ti.</li>
+<li><strong>Si pediste empezar antes.</strong> Si nos pediste expresamente que el servicio empezara dentro de esos 14 días y luego desistes, pagas solo la parte ya prestada hasta ese momento.</li>
+<li><strong>Cuándo no hay desistimiento.</strong> No lo hay en el contenido digital que descargas tras pedirlo y aceptar que pierdes este derecho, ni en un servicio que ya se ha completado a petición tuya. Cada servicio indica si le afecta.</li></ul>
+<h2>Garantías</h2>
+<p>Las guías, la app de FBE Esencial y la Revisión de evidencia deben coincidir con lo que describe su página y funcionar bien. Si no es así, tienes derecho a que lo corrijamos y, si no es posible, a una rebaja del precio o a la devolución. Respondemos de los fallos de una guía durante dos años desde que la recibes, y de los de la app y la Revisión durante todo el tiempo que estés suscrito.</p>
+<p>La garantía de 14 días de FBE Esencial es un compromiso adicional y no sustituye a estos derechos.</p>
+<h2>Duración, renovaciones y bajas</h2>
+<ul class="marcas"><li>FBE Esencial y la Revisión de evidencia se renuevan solas por el mismo periodo hasta que te des de baja.</li>
+<li>Te avisamos por correo al menos 15 días antes de cada renovación, mensual o anual, con la fecha, el importe y cómo darte de baja.</li>
+<li>Puedes darte de baja cuando quieras, de la misma forma en que contrataste y sin coste. La baja de FBE Esencial se hace desde el {_C_PORTAL} de Stripe y vale hasta el final del periodo pagado. Revisión de evidencia: {_pend('C12', 'cómo se da de baja (recomendado: portal de Stripe y enlace en cada número, efectiva al final del mes pagado).')}</li>
+<li>Programas: {_pend('C4', 'si se renuevan solos (recomendado: no; al acabar te ofrezco renovar y solo pagas si aceptas).')}</li></ul>
+<h2>Alcance del servicio y responsabilidad</h2>
+<ul class="marcas"><li>Presto estos servicios como médico especialista en Medicina Interna colegiado en Madrid, sujeto al Código de Deontología Médica. {_conf('C15', 'Naturaleza sanitaria de la Puesta a punto.')}</li>
+<li>Los servicios no sustituyen la consulta con tu médico ni la atención urgente. Si notas síntomas durante el ejercicio, para y consulta a tu médico; en una urgencia, llama al 112.</li>
+<li>Te comprometes a informar con veracidad de tu estado de salud, lesiones y medicación, y de cualquier cambio. Los planes se basan en lo que nos cuentas.</li>
+<li>Los resultados dependen de muchos factores y no se pueden garantizar.</li>
+<li>Respondo de los daños que cause mi actuación según la ley. Ninguna cláusula de estas condiciones excluye esa responsabilidad.</li></ul>
+<h2>Datos personales</h2>
+<p>Tratamos tus datos para prestar el servicio que contratas. Los datos de salud solo se tratan con tu consentimiento explícito, que das en una casilla aparte y puedes retirar. Stripe y MailerLite intervienen como proveedores de pago y de envío de correos. Tienes todos los detalles en la <a href="privacidad.html">política de privacidad</a>. Solo te enviaremos comunicaciones comerciales si lo aceptas o si son sobre servicios parecidos a los que contrataste, y podrás darte de baja en cada correo.</p>
+<h2>Atención al cliente y reclamaciones</h2>
+<ul class="marcas"><li>Escríbenos a {CM}{f' o llámanos al {COND_TEL}' if COND_TEL else ' o llámanos ' + _pend('C1', 'al teléfono de contacto.')}. Te daremos un número de referencia y te responderemos en un máximo de 15 días.</li>
+<li>Tenemos hojas de reclamaciones oficiales de la Comunidad de Madrid a tu disposición: {_pend('C16', 'cómo pedirlas (recomendado: tener las oficiales y enviarte el impreso por correo).')}</li>
+<li>También puedes acudir a la oficina municipal de información al consumidor (OMIC) o a los servicios de consumo de tu comunidad autónoma.</li>
+<li>Arbitraje de consumo: {_pend('C16', 'adherirse o no (es voluntario y gratuito para ti).')}</li></ul>
+<h2>Ley aplicable y tribunales</h2>
+<p>Estas condiciones se rigen por la ley española. Si vives en otro país de la Unión Europea, conservas la protección que te dan las leyes obligatorias de tu país. Puedes reclamar ante los tribunales de tu domicilio.</p>
+<h2>Cambios en estas condiciones</h2>
+<p>Una nueva versión se aplica a los contratos que se hagan después de publicarla. Si tienes una suscripción activa, te avisaremos por correo con 30 días de antelación y podrás darte de baja sin coste antes de que se aplique. El precio de fundador de FBE Esencial no cambia mientras sigas suscrito.</p>
+<h2 id="programas">Programas Performance, Elite y Elite Plus</h2>
+<ul class="marcas"><li><strong>Qué incluyen.</strong> Plan a medida en la app y revisión semanal. Elite añade nutrición. Elite Plus añade una videollamada semanal de 20 minutos. El detalle está en la página de <a href="programas.html">Programas</a>.</li>
+<li><strong>Precio.</strong> Tarifas válidas {TF_VIG}, IVA incluido:</li></ul>
+{_C_PROG}
+<ul class="marcas"><li><strong>Cómo y cuándo se paga.</strong> {_pend('C3', 'recomendado: pago único por adelantado del periodo elegido.')}</li>
+<li><strong>Renovación.</strong> {_pend('C4', 'recomendado: no se renuevan solos.')}</li>
+<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que contratas. Si quieres empezar dentro de ese plazo, te pediremos que lo solicites expresamente; si luego desistes, pagas solo la parte ya prestada. {_pend('C6', 'cómo se calcula esa parte (recomendado: por días transcurridos sobre el total del periodo).')}</li>
+<li><strong>Si dejas el programa antes de que acabe el periodo.</strong> {_pend('C5', 'recomendado: te devolvemos la parte no prestada; las semanas hechas se cobran a la tarifa trimestral prorrateada.')} {_conf('C5', 'Qué devolución es obligatoria (art. 62.3 TRLGDCU).')}</li></ul>
+<h2 id="puesta-a-punto">Puesta a punto</h2>
+<ul class="marcas"><li><strong>Qué incluye.</strong> Lectura de tu analítica e historial, una videollamada de 30 minutos, tu plan en menos de 7 días {_pend('C17', 'desde cuándo cuentan (recomendado: desde que recibimos tu analítica e historial completos).')} y una ronda de dudas por correo en los 7 días siguientes.</li>
+<li><strong>Precio.</strong> {TF_PP} €, pago único mediante enlace de pago de Stripe.</li>
+<li><strong>Tus datos de salud.</strong> Antes de enviarnos tu analítica e historial te pediremos tu consentimiento explícito en una casilla aparte.</li>
+<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que pagas. Como el servicio se presta en pocos días, para empezar dentro de ese plazo necesitamos que lo pidas expresamente. Si desistes antes de terminar, pagas solo la parte ya prestada. {_pend('C6', 'cómo se calcula (recomendado: por fases, con el porcentaje de cada una).')} Cuando el servicio está completo, tras la ronda de dudas, ya no puedes desistir.</li>
+<li>{_conf('C15', 'Si este servicio es asistencia sanitaria, este apartado cambia.')}</li></ul>
+<h2 id="guias">Guías en PDF</h2>
+<ul class="marcas"><li><strong>Precio.</strong> El que indica cada guía en su página (5,99 € la mayoría), IVA incluido. Se paga en la página de pago de MailerLite.</li>
+<li><strong>Entrega.</strong> Descarga del PDF al completar el pago.</li>
+<li><strong>Desistimiento.</strong> {_pend('C7', 'casilla de renuncia antes de pagar y confirmación en el correo de compra, si la página de MailerLite lo permite; si no, 14 días para desistir con devolución.')}</li>
+<li><strong>Si el archivo falla.</strong> Si no se abre o no coincide con la descripción, escríbenos y te lo arreglamos o te devolvemos el dinero.</li></ul>
+<h2 id="esencial">FBE Esencial</h2>
+<ul class="marcas"><li><strong>Qué es.</strong> Una app sin seguimiento personal, en dos modalidades: {ESEN_NIV[0][1]} y {ESEN_NIV[1][1]}. Lo que incluye cada una está en la <a href="{_C_ESEN}">página de FBE Esencial</a>.</li>
+<li><strong>Para quién.</strong> Mayores de 18 años que residan en España o en la Unión Europea.</li>
+<li><strong>Precio.</strong> IVA incluido:</li></ul>
+{_C_ESEN_T}
+<ul class="marcas"><li><strong>Reserva y primer cobro.</strong> Al reservar dejas tu tarjeta y no pagas nada, pero la reserva ya es el contrato. El primer cobro se hace el {_C_PRIMER_A}, el día en que empiezas a usar la app, y después la suscripción se renueva sola cada mes o cada año. Hasta el primer cobro puedes cancelar sin ningún coste desde el {_C_PORTAL} o escribiéndonos.</li>
+<li><strong>Precio de fundador.</strong> Lo mantienes mientras sigas suscrito, también en cada renovación. Lo pierdes si te das de baja o si un cobro falla y no se resuelve tras los reintentos. Lo conservas si cambias entre mensual y anual o de modalidad: escríbenos y lo cambiamos. Si vuelves después de darte de baja, pagas la tarifa normal.</li>
+<li><strong>Garantía de 14 días.</strong> Cuenta desde el primer cobro (el {_C_PRIMER_A} si reservas en esta tanda). Si en esos 14 días decides que no es para ti, te devolvemos el primer cobro entero, sea mensual o anual. Pídelo por correo a {CM}; te lo devolvemos en un máximo de 14 días naturales, por el mismo medio de pago. Se puede usar una vez por persona.</li>
+<li><strong>Baja.</strong> Desde el {_C_PORTAL} de Stripe, cuando quieras. Vale hasta el final del periodo pagado y hasta entonces mantienes el acceso.</li>
+<li><strong>Aviso de renovación.</strong> Te avisamos por correo al menos 15 días antes de cada renovación, mensual o anual.</li>
+<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que reservas. Si desistes, te devolvemos todo lo pagado.</li></ul>
+<h2 id="revision">Revisión de evidencia</h2>
+<ul class="marcas"><li><strong>Qué incluye.</strong> Un número al mes por correo.</li>
+<li><strong>Precio.</strong> 0,99 € al mes, IVA incluido, a partir del número 2, que sale el 29 de enero de 2027. Se paga con Stripe en la página de MailerLite.</li>
+<li><strong>Renovación y aviso.</strong> Se renueva sola cada mes. Te avisamos por correo al menos 15 días antes de cada renovación.</li>
+<li><strong>Baja y desistimiento.</strong> {_pend('C12', 'recomendado: baja desde el portal de Stripe y desde un enlace en cada número; si desistes en 14 días, te devolvemos los 0,99 €.')}</li></ul>
+<h2 id="formulario">Formulario modelo de desistimiento</h2>
+<div class="cond-form"><p>Solo tienes que rellenar y enviar este formulario si quieres desistir del contrato.</p>
+<p>A la atención de Pelayo Fernández Cidón, Fernández de los Ríos 63, 28015 Madrid, {CM}:</p>
+<p>Por la presente le comunico/comunicamos (*) que desisto de mi/desistimos de nuestro (*) contrato de prestación del siguiente servicio (*):</p>
+<ul><li>Pedido el/recibido el (*):</li><li>Nombre del consumidor o de los consumidores:</li><li>Domicilio del consumidor o de los consumidores:</li><li>Firma del consumidor o de los consumidores (solo si el formulario se presenta en papel):</li><li>Fecha:</li></ul>
+<p>(*) Táchese lo que no proceda.</p>
+<p><button type="button" class="copiar-c" data-l="Copiar el formulario" data-c="">Copiar el formulario</button></p></div>
+</div></div></section>"""
+
+# Indice y anclas como en la politica de privacidad (mismo estilo y mismo guion, _JS_PRIV)
+_tits_c = _rp.findall(r'<h2(?: id="([^"]+)")?>([^<]+)</h2>', _COND_TXT)
+for _i, _t in _tits_c:
+    _s = _i or _slug(_t)
+    _ab = f'<h2 id="{_i}">' if _i else '<h2>'
+    _COND_TXT = _COND_TXT.replace(f'{_ab}{_t}</h2>', f'<h2 id="{_s}">{_t}<a class="ancla" href="#{_s}" aria-label="Enlace a este apartado">#</a></h2>', 1)
+_IND_C = '<nav class="indice-p" aria-label="En esta página"><p>En esta página</p><ol>' + ''.join(f'<li><a href="#{_i or _slug(_t)}">{_t}</a></li>' for _i, _t in _tits_c) + '</ol></nav>'
+_COND_TXT = _COND_TXT.replace('<section class="cond"><div class="in"><div class="prosa">', '<section class="cond"><div class="in priv-rejilla">' + _IND_C + '<div class="prosa prosa-priv">', 1)
+# Texto del formulario para el boton de copiar (sin etiquetas)
+_cf = _rp.search(r'<div class="cond-form">(.*?)<p><button', _COND_TXT, _rp.S).group(1)
+_cf_txt = _ht.unescape(_rp.sub(r'<[^>]+>', '', _rp.sub(r'</(p|li)>', '\n', _cf.replace('<li>', '- ')))).strip()
+_cf_txt = _rp.sub(r'\n{2,}', '\n\n', _cf_txt).replace('"', '&quot;')
+_COND_TXT = _COND_TXT.replace('data-c="">Copiar el formulario', f'data-c="{_cf_txt}">Copiar el formulario', 1)
+
+# Resumen de lo pendiente (solo en el borrador)
+_cod_vistos = {}
+for _c, _i, _tp in _cond_p: _cod_vistos.setdefault(_c, (_i, _tp))
+_COND_AVISO = ''
+if COND_BORRADOR:
+    _COND_AVISO = (f'<section class="cond-aviso-s"><div class="in"><div class="cond-aviso" role="note"><p><b>Borrador para revisión profesional.</b> Esta página no está enlazada desde la web ni es todavía la versión vigente. '
+                   f'Lo marcado en amarillo está pendiente de decidir o de confirmar: {len(_cond_p)} marcas en {len(_cod_vistos)} puntos.</p>'
+                   '<ul>' + ''.join(f'<li><a class="cond-p" href="#{_i}">{_tp} · {_c}</a></li>' for _c, (_i, _tp) in _cod_vistos.items()) + '</ul></div></div></section>')
+elif _cond_p:
+    raise SystemExit(f'condiciones.py: quedan {len(_cond_p)} pendientes y COND_BORRADOR es False: no se puede publicar así ({", ".join(_cod_vistos)})')
+
+open(f'{SAL}/condiciones.html', 'w', encoding='utf-8').write(f"""{cabeza('condiciones.html', 'Condiciones de contratación', 'Cómo se contratan los servicios de pago de Fuerza Basada en Evidencia, qué pagas, qué recibes y qué derechos tienes.', '<meta name="robots" content="noindex">' if COND_BORRADOR else '')}
+{cabecera()}
+<header class="hero mini t-condiciones" id="inicio">{ANILLOS}{ilus("web-condiciones") or AGUA}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / Condiciones de contratación</span><h1>Condiciones de contratación</h1><p class="sub">Cómo contratas, qué pagas, qué recibes y qué derechos tienes en cada servicio de pago.</p></div></div></header>
+<main id="contenido">{_COND_AVISO}{_COND_TXT}</main>
+{PIE}
+<script src="fbe.js"></script>{_JS_PRIV.replace("b.textContent = 'Copiar'", "b.textContent = b.getAttribute('data-l')")}</body></html>""")

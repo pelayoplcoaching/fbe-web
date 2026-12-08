@@ -550,6 +550,7 @@ exec(open('herramientas.py', encoding='utf-8').read())  # cinco calculadoras de 
 exec(open('secciones.py', encoding='utf-8').read())  # Empieza aquí, Vídeos, Para profesionales y Mitos y evidencia (21/11/2026)
 exec(open('tarifas.py', encoding='utf-8').read())  # tarifas.html: precios de los tres programas; sin enlazar, noindex y fuera del sitemap (23/11/2026)
 exec(open('esencial.py', encoding='utf-8').read())  # esencial.html: FBE Esencial; oculta hasta el 3/1/2027 (sin enlazar, noindex, fuera del sitemap y del buscador) (24/11/2026)
+if os.environ.get('FBE_CORREO'): exec(open('condiciones.py', encoding='utf-8').read())  # condiciones.html: condiciones de contratación; borrador oculto hasta el OK de su gestor (8/12/2026)
 exec(open('app_pags.py', encoding='utf-8').read())  # la web como app (1): Aprende, Mi panel, Novedades y RSS, Ayuda y Sin conexión (22/11/2026)
 exec(open('formacion.py', encoding='utf-8').read())  # «Trayectoria y formación» en Quién soy, del CV y del carnet de colegiado (23/11/2026)
 exec(open('extras.py', encoding='utf-8').read())  # Glosario, archivo del boletín, Mis resultados, buscador y web instalable (21/11/2026)

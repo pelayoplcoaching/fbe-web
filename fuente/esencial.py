@@ -140,6 +140,11 @@ open(f'{SAL}/esencial.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial.
 <script src="fbe.js"></script></body></html>''')
 
 # ===== esencial-gracias.html: aquí vuelve Stripe tras reservar. noindex, fuera del sitemap, del buscador y de la caché. =====
+# Correo de confirmación (8/12/2026): con las condiciones activas (CONDICIONES en esencial.mjs), Stripe vuelve con ?s=<id de la
+# sesión>; la página pide a la función que mande el correo (ella comprueba la sesión en Stripe) y quita el id de la dirección.
+_ES_CONF_JS = ("<script>(function(){var m=location.search.match(/[?&]s=(cs_(?:test|live)_[A-Za-z0-9]+)/);if(!m)return;"
+               f"try{{fetch('{ESEN_FN}?confirmar='+m[1],{{mode:'no-cors',keepalive:true}})}}catch(e){{}}"
+               "try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}})();</script>")
 open(f'{SAL}/esencial-gracias.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial-gracias.html', 'Plaza reservada', 'Tu plaza de FBE Esencial está reservada.', '<meta name="robots" content="noindex">')}
 {cabecera()}
 <header class="hero mini t-esencial" id="inicio">{ANILLOS}{ilus("web-esencial-gracias") or AGUA}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / <a href="esencial.html">FBE Esencial</a> / Plaza reservada</span>{SELLO}<h1>Plaza reservada.</h1><p class="sub">Gracias por apuntarte a FBE Esencial. Hoy no se te ha cobrado nada: el primer cobro es el {_es_f(ESEN_INICIO)}, el día que empezamos todos.</p></div></div></header>
@@ -154,4 +159,4 @@ open(f'{SAL}/esencial-gracias.html', 'w', encoding='utf-8').write(f'''{cabeza('e
 </div></section>
 </main>
 {PIE}
-<script src="fbe.js"></script></body></html>''')
+<script src="fbe.js"></script>{_ES_CONF_JS}</body></html>''')

@@ -1,0 +1,67 @@
+// Condiciones de contratación (8/12/2026): página oculta mientras es borrador, pendientes marcados, datos de la web,
+// PDF para el correo, y el correo de confirmación de la reserva de FBE Esencial (función de Netlify, sin red).
+import { chromium, servir, RAIZ, paginas } from './comun.mjs';
+import fs from 'fs';
+let mal = 0; const ok = (c, m) => { console.log((c ? '  ✔ ' : '  ✘ ') + m); if (!c) mal++; };
+const lee = f => fs.readFileSync(RAIZ + '/' + f, 'utf8');
+const h = lee('condiciones.html');
+const borrador = h.includes('class="cond-aviso"');
+
+console.log('Página');
+if (borrador) {
+  ok(h.includes('name="robots" content="noindex"'), 'borrador: noindex');
+  ok(!lee('sitemap.xml').includes('condiciones'), 'borrador: fuera del sitemap');
+  ok(!lee('buscar.json').includes('condiciones.html'), 'borrador: fuera del buscador');
+  ok(!lee('sw.js').includes('condiciones'), 'borrador: fuera de la caché sin conexión');
+  const enl = paginas().filter(p => p !== 'condiciones' && lee(p + '.html').includes('condiciones.html'));
+  ok(enl.length === 0, 'borrador: ninguna página la enlaza' + (enl.length ? ' (' + enl.join(', ') + ')' : ''));
+  const n = (h.match(/class="pend"/g) || []).length, cab = h.match(/(\d+) marcas en (\d+) puntos/);
+  ok(n > 0 && cab && +cab[1] === n, `el aviso cuenta los pendientes (${n})`);
+} else {
+  ok(!h.includes('class="pend"'), 'publicada: sin pendientes');
+}
+ok((h.match(/<h2 id="/g) || []).length === 19, '19 apartados con ancla');
+ok(['960 €', '1.920 €', '3.200 €', '540 €', '1.080 €', '1.800 €'].every(x => h.includes(x)), 'tarifas semestral y anual de los programas, de TARIFA');
+ok(['14,99 €', '149 €', '19,99 €', '199 €', '29,99 €', '299 €'].every(x => h.includes(x)) && h.includes('Fundador, Entrenamiento y nutrición'), 'precios y modalidades de FBE Esencial');
+ok(/Garantía de 14 días.<\/strong> Cuenta desde el primer cobro/.test(h) && /la reserva ya es el contrato/.test(h) && /30 días de antelación/.test(h) && /15 días antes de cada renovación, mensual o anual/.test(h), 'las cinco decisiones de Pelayo (C8, C9, C10, C11, C13)');
+ok(/Lo pierdes si te das de baja o si un cobro falla/.test(h) && /Lo conservas si cambias entre mensual y anual/.test(h), 'precio de fundador: cuándo se pierde y cuándo se conserva');
+ok(!/@gmail/i.test(h) && h.includes('colegiado n.º 282875610'), 'sin Gmail y con el número de colegiado');
+ok(fs.existsSync(RAIZ + '/condiciones.pdf') && fs.statSync(RAIZ + '/condiciones.pdf').size > 50000, 'condiciones.pdf existe');
+
+const s = await servir(RAIZ, 4623); const b = await chromium.launch();
+for (const w of [390, 1280]) {
+  const p = await b.newPage({ viewport: { width: w, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://localhost:4623/condiciones.html'); await p.waitForTimeout(400);
+  const d = await p.evaluate(() => ({ des: document.documentElement.scrollWidth > innerWidth + 1, ind: document.querySelectorAll('.indice-p a').length, copia: (document.querySelector('.cond-form .copiar-c') || {}).dataset?.c || '' }));
+  ok(!d.des && d.ind === 19 && errs.length === 0, `${w} px: sin desbordes, índice de 19 y sin errores`);
+  if (w === 390) ok(/Táchese lo que no proceda/.test(d.copia) && /Fernández de los Ríos 63/.test(d.copia) && !/</.test(d.copia), 'el botón copia el formulario modelo en texto');
+  await p.close();
+}
+await b.close(); s.close();
+
+console.log('Correo de la reserva de FBE Esencial');
+const F = await import(RAIZ + '/fuente/formularios/funciones/esencial.mjs?' + Math.random());
+const c = F.correoReserva({ metadata: { nivel: 'ent', pago: 'm' }, customer_details: { name: 'Ana López', email: 'ana@ejemplo.com' } });
+ok(/Hola, Ana:/.test(c.texto) && /11 de enero de 2027, 14,99 €/.test(c.texto) && /14,99 € cada mes/.test(c.texto) && /billing\.stripe\.com/.test(c.texto) && /Garantía de 14 días desde el primer cobro/.test(c.texto), 'texto: fecha, importe, renovación, portal y garantía');
+const fetch0 = globalThis.fetch, llam = [];
+globalThis.Netlify = { env: { get: k => ({ RESEND_KEY: 'r' })[k] } };
+const ses = { id: 'cs_test_abc', status: 'complete', created: Math.floor(Date.now() / 1000) - 60, metadata: { tanda: F.TANDA, nivel: 'nut', pago: 'a' }, customer_details: { name: 'Ana', email: 'ana@ejemplo.com' } };
+globalThis.fetch = async (u, o = {}) => { llam.push({ u, o }); if (u.includes('api.stripe.com')) return new Response(JSON.stringify(ses), { status: 200 }); return new Response('{"id":"x"}', { status: 200 }); };
+let r = await (await F.confirmar('sk', 'cs_test_abc', Date.now(), false)).json();
+ok(!r.ok && llam.length === 0, 'con las condiciones apagadas no manda nada');
+r = await (await F.confirmar('sk', 'cs_test_abc', Date.now(), true)).json();
+const env = llam.find(x => x.u.includes('resend'));
+const cuerpo = env && JSON.parse(env.o.body);
+ok(r.ok && cuerpo && cuerpo.to[0] === 'ana@ejemplo.com' && env.o.headers['Idempotency-Key'] === 'reserva-cs_test_abc', 'con las condiciones: correo a quien reserva, sin repetir (clave de idempotencia)');
+ok(cuerpo && cuerpo.attachments[0].path.endsWith('/condiciones.pdf') && /199 € cada año/.test(cuerpo.text) && cuerpo.reply_to === 'pelayofbe@fuerzabasadaenevidencia.com', 'adjunta el PDF, importe anual y responde al correo público');
+llam.length = 0; ses.status = 'open';
+r = await (await F.confirmar('sk', 'cs_test_abc', Date.now(), true)).json();
+ok(!r.ok && !llam.some(x => x.u.includes('resend')), 'un pago sin terminar no recibe correo');
+llam.length = 0;
+r = await (await F.confirmar('sk', 'cualquier-cosa', Date.now(), true)).json();
+ok(!r.ok && llam.length === 0, 'un id raro no llega ni a Stripe');
+globalThis.fetch = fetch0;
+const g = lee('esencial-gracias.html');
+ok(/confirmar=/.test(g) && /replaceState/.test(g), 'la página de gracias pide el correo y quita el id de la dirección');
+
+console.log(mal ? `${mal} fallos` : 'todo correcto'); process.exit(mal ? 1 : 0);
