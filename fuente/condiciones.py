@@ -43,8 +43,9 @@ _C_DATOS = _c_dl([
     ('Teléfono', COND_TEL or _pend('C1', 'Número de teléfono virtual que desvía a tu móvil, sin tarificación adicional, con horario de atención.')),
     ('Colegio profesional', f'{COLEGIO}, colegiado n.º {COLEGIADO}'),
     # Título de Medicina: de la foto del título que mandó Pelayo el 8/12/2026 (Universidad de Oviedo, 21/7/2016). Solo título, universidad,
-    # año y país: nunca la fecha ni el lugar de nacimiento ni los números de registro que salen en el título.
-    ('Títulos y Estado donde se expidieron', 'Graduado en Medicina por la Universidad de Oviedo (2016), título expedido en España. ' + _pend('Dato', 'Título de especialista en Medicina Interna: año y Estado donde se expidió.')),
+    # año y país: nunca la fecha ni el lugar de nacimiento ni los números de registro que salen en el título. Especialista en
+    # Medicina Interna: título expedido en España en 2022 (lo dijo Pelayo el 8/12/2026).
+    ('Títulos y Estado donde se expidieron', 'Graduado en Medicina por la Universidad de Oviedo (2016) y especialista en Medicina Interna (2022); los dos títulos, expedidos en España.'),
     # Normas: el Código de Deontología Médica de 2022 en la web del Consejo General (cgcom.es) y los Estatutos del Colegio, en el BOCM
     # núm. 39 de 15/2/2024 (Resolución de 1/2/2024, texto íntegro; lo pasó Pelayo el 8/12/2026 y se comprobó que el enlace abre).
     ('Normas profesionales', '<a href="https://www.cgcom.es/sites/main/files/files/2022-03/codigo_deontologia_medica.pdf" rel="noopener">Código de Deontología Médica (2022)</a> del Consejo General de Colegios Oficiales de Médicos y <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2024/02/15/BOCM-20240215-36.PDF" rel="noopener">Estatutos del Ilustre Colegio Oficial de Médicos de Madrid</a> (BOCM núm. 39, de 15 de febrero de 2024).'),
