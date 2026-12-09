@@ -11,7 +11,9 @@
 COND_BORRADOR = True
 COND_VERSION = 'Borrador del 8 de diciembre de 2026, pendiente de revisión profesional'
 COND_FECHA = None        # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
-COND_TEL = None          # C1: numero virtual que desvia a su movil (lo contrata Pelayo)
+COND_TEL = '623 762 105'   # C1: linea de Pepephone en eSIM en su movil (la contrato Pelayo el 9/12/2026; solo para FBE)
+COND_HORARIO = 'de lunes a viernes, de 17:00 a 19:00, hora de Madrid'   # el que dio Pelayo el 9/12/2026
+_C_TEL = f'<a href="tel:+34{COND_TEL.replace(" ", "")}">{COND_TEL}</a> ({COND_HORARIO})' if COND_TEL else None
 # Servicios que entran en la version publicada. Revision del 8/12 (respuesta a la nota del borrador): la primera version
 # puede salir solo con la parte comun y FBE Esencial; programas, Puesta a punto, guias y Revision entran cuando Pelayo
 # decida sus puntos (C2-C7, C12, C15, C17). En el borrador salen plegados al final, con sus pendientes aparte.
@@ -40,7 +42,7 @@ _C_DATOS = _c_dl([
     ('NIF', '71777712W'),
     ('Domicilio', 'Fernández de los Ríos 63, 28015 Madrid'),
     ('Correo', CM),
-    ('Teléfono', COND_TEL or _pend('C1', 'Número de teléfono virtual que desvía a tu móvil, sin tarificación adicional, con horario de atención.')),
+    ('Teléfono', _C_TEL or _pend('C1', 'Número de teléfono virtual que desvía a tu móvil, sin tarificación adicional, con horario de atención.')),
     ('Colegio profesional', f'{COLEGIO}, colegiado n.º {COLEGIADO}'),
     # Título de Medicina: de la foto del título que mandó Pelayo el 8/12/2026 (Universidad de Oviedo, 21/7/2016). Solo título, universidad,
     # año y país: nunca la fecha ni el lugar de nacimiento ni los números de registro que salen en el título. Especialista en
@@ -107,7 +109,7 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <h2>Datos personales</h2>
 <p>Tratamos tus datos para prestar el servicio que contratas. Los datos de salud solo se tratan con tu consentimiento explícito, que das en una casilla aparte y puedes retirar. {_lista(_C_PROV)}. Tienes todos los detalles en la <a href="privacidad.html">política de privacidad</a>. Solo te enviaremos comunicaciones comerciales si lo aceptas o si son sobre servicios parecidos a los que contrataste, y podrás darte de baja en cada correo.</p>
 <h2>Atención al cliente y reclamaciones</h2>
-<ul class="marcas"><li>Escríbenos a {CM}{f' o llámanos al {COND_TEL}' if COND_TEL else ' o llámanos ' + _pend('C1', 'al teléfono de contacto.')}. Te daremos un número de referencia y te responderemos en un máximo de 15 días.</li>
+<ul class="marcas"><li>Escríbenos a {CM}{f' o llámanos al {_C_TEL}' if _C_TEL else ' o llámanos ' + _pend('C1', 'al teléfono de contacto.')}. Te daremos un número de referencia y te responderemos en un máximo de 15 días.</li>
 <li>Tenemos hojas de reclamaciones oficiales de la Comunidad de Madrid a tu disposición: pídelas en {CM} y te enviamos el impreso por correo.</li>
 <li>También puedes acudir a la oficina municipal de información al consumidor (OMIC) o a los servicios de consumo de tu comunidad autónoma.</li>
 <li>No estamos adheridos a ningún sistema de arbitraje de consumo.</li></ul>
@@ -193,7 +195,7 @@ for _c, _i, _tp in _cond_p: _cod_vistos.setdefault(_c, (_i, _tp))
 _COND_AVISO = ''
 if COND_BORRADOR:
     _COND_AVISO = (f'<section class="cond-aviso-s"><div class="in"><div class="cond-aviso" role="note"><p><b>Borrador para revisión profesional.</b> Esta página no está enlazada desde la web ni es todavía la versión vigente. '
-                   f'Lo marcado en amarillo está pendiente de decidir o de confirmar antes de publicar: {len(_cond_p)} marcas en {len(_cod_vistos)} puntos.'
+                   f'Lo marcado en amarillo está pendiente de decidir o de confirmar antes de publicar: {len(_cond_p)} marca{"s" if len(_cond_p) != 1 else ""} en {len(_cod_vistos)} punto{"s" if len(_cod_vistos) != 1 else ""}.'
                    + (f' Al final, plegado, lo que todavía no entra ({len(_cond_p_mas)} pendientes más).' if _cond_p_mas else '') + '</p>'
                    '<ul>' + ''.join(f'<li><a class="cond-p" href="#{_i}">{_tp} · {_c}</a></li>' for _c, (_i, _tp) in _cod_vistos.items()) + '</ul></div></div></section>')
 elif not COND_FECHA:

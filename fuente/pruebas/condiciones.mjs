@@ -15,7 +15,7 @@ if (borrador) {
   ok(!lee('sw.js').includes('condiciones'), 'borrador: fuera de la caché sin conexión');
   const enl = paginas().filter(p => p !== 'condiciones' && lee(p + '.html').includes('condiciones.html'));
   ok(enl.length === 0, 'borrador: ninguna página la enlaza' + (enl.length ? ' (' + enl.join(', ') + ')' : ''));
-  const n = (h.split('<details class="cond-mas">')[0].match(/class="pend"/g) || []).length, cab = h.match(/(\d+) marcas en (\d+) puntos/);
+  const n = (h.split('<details class="cond-mas">')[0].match(/class="pend"/g) || []).length, cab = h.match(/(\d+) marcas? en (\d+) puntos?/);
   ok(n > 0 && cab && +cab[1] === n, `el aviso cuenta los pendientes (${n})`);
 } else {
   ok(!h.includes('class="pend"'), 'publicada: sin pendientes');
