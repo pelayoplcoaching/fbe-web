@@ -1,5 +1,6 @@
 // Capturas de la demo de FBE Esencial para el vídeo del 3/1 (solo lectura: sirve dist/ en local).
-import { chromium, devices } from 'playwright';
+let pw; try { pw = await import('playwright'); } catch { pw = await import('/opt/npm-tools/node_modules/playwright/index.mjs'); }
+const { chromium, devices } = pw;
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const DIST = path.resolve(process.env.FBE_APP_DIST || 'dist'), OUT = process.env.FBE_OUT || '/tmp/capturas';
 const T = { '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.json':'application/json', '.webmanifest':'application/manifest+json', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.jpg':'image/jpeg', '.woff2':'font/woff2', '.wasm':'application/wasm', '.mp3':'audio/mpeg', '.binarypb':'application/octet-stream', '.data':'application/octet-stream' };
