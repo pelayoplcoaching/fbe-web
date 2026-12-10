@@ -19,6 +19,10 @@ from PIL import Image as _Img
 ESEN_INICIO = _dt.date(2027, 1, 11)      # lunes de la semana 1: empiezan todos
 ESEN_CIERRE = _dt.date(2027, 1, 10)      # domingo: último día para reservar (o antes, si se llenan)
 ESEN_ABRE = _dt.date(2026, 12, 15)      # martes: abren las reservas de la lista de espera (invitaciones de ese día)
+# Decisión de Pelayo (10/12/2026): las reservas solo se abren con las condiciones de contratación publicadas. Si no lo están,
+# ESEN_ABRE = None (la página dice «muy pronto» y los botones no se activan) y, A LA VEZ, abre: Infinity en FECHAS de
+# fuente/formularios/funciones/esencial.mjs (si no, se podría reservar con el enlace directo de la función). Con la fecha nueva,
+# las dos fechas otra vez, juntas.
 ESEN_VIDEO = _dt.date(2027, 1, 3)        # domingo del vídeo: abren las 20 plazas del vídeo
 ESEN_PLAZAS = 20                         # por ventana: 20 para la lista de espera y 20 para el vídeo (las cuenta la función)
 ESEN_LLENO = False                       # True si se llenan antes del cierre
@@ -88,9 +92,12 @@ _es_cierra = f'{ESEN_CIERRE.isoformat()}T23:59:59+01:00'
 def _es_aviso(k, t, u, boton=''):
     return f'<div class="es-cerrado es-aviso sube" data-aviso="{k}"{" id=" + chr(34) + "es-cerrado" + chr(34) if k == "cerrado" else ""} hidden><b>{t}</b><span>{u}</span>{boton}</div>'
 _ES_BOL = '<a class="btn peq" href="newsletter.html#alta">Apuntarme al boletín</a>'
+_ES_ABRE_ISO = f'{ESEN_ABRE.isoformat()}T00:00:00+01:00' if ESEN_ABRE else '9999-12-31T00:00:00+01:00'   # sin fecha: nunca se activan los botones
+_ES_PRONTO = f'Desde el {_es_f(ESEN_ABRE, False)}' if ESEN_ABRE else 'Muy pronto'
 _ES_AVISOS = ''.join([
     _es_aviso('cerrado', 'Las plazas de esta tanda están cerradas.', 'Aviso en el boletín cuando abra la siguiente.', _ES_BOL),
-    _es_aviso('pronto', f'Las reservas abren el {_es_f(ESEN_ABRE)}.', f'Ese día ya puedes reservar tu plaza. Empezamos todos el {_es_f(ESEN_INICIO)}.'),
+    _es_aviso('pronto', f'Las reservas abren el {_es_f(ESEN_ABRE)}.' if ESEN_ABRE else 'Las reservas abren muy pronto.',
+              f'Ese día ya puedes reservar tu plaza. Empezamos todos el {_es_f(ESEN_INICIO)}.' if ESEN_ABRE else f'Cuando abran, podrás reservar tu plaza en esta misma página. Empezamos todos el {_es_f(ESEN_INICIO)}.'),
     _es_aviso('casi', 'Ahora mismo no quedan plazas libres.', 'Hay reservas a medias: si alguna no se termina, su plaza vuelve a quedar libre en media hora.', '<a class="btn peq" href="esencial.html#precios">Volver a probar</a>'),
     _es_aviso('lleno', f'Las {ESEN_PLAZAS} plazas ya están reservadas.', 'Aviso en el boletín cuando abra la siguiente tanda.', _ES_BOL),
     _es_aviso('lleno-lista', f'Las {ESEN_PLAZAS} plazas de la lista de espera ya están reservadas.', f'El {_es_f(ESEN_VIDEO)}, con el vídeo, se abren {ESEN_PLAZAS} plazas más para empezar el mismo día. Lo aviso en el boletín.', _ES_BOL),
@@ -108,7 +115,7 @@ _es_cuerpo = f'''
 <section id="frenos"><div class="in"><div class="entrada sube"><h2>Como no reviso yo tu semana, la app lleva cuatro frenos</h2><p>Son reglas solo para FBE Esencial, para que la progresión sea prudente cuando nadie la mira.</p></div>
   <ol class="es-frenos sube"><li><b>Parte de lo que hiciste</b><span>Si un día mueves menos peso del previsto, la semana siguiente parte de lo que hiciste, no de lo previsto.</span></li><li><b>Pregunta si ve una errata</b><span>Si un dato parece mal apuntado, te pregunta antes de preparar la semana. Si lo confirmas, se usa.</span></li><li><b>No sube a costa de repeticiones</b><span>Si al subir el peso fueras a quedarte por debajo de tu mínimo de repeticiones, no lo sube: antes suma repeticiones.</span></li><li><b>Baja si te atascas</b><span>Si dos semanas seguidas te quedas por debajo de tu rango, baja un escalón el peso para volver a él.</span></li></ol>
 </div></section>
-<section class="hoja" id="precios" data-abre="{ESEN_ABRE.isoformat()}T00:00:00+01:00" data-cierra="{_es_cierra}" data-pronto="Desde el {_es_f(ESEN_ABRE, False)}"{' data-lleno="1"' if ESEN_LLENO else ''}><div class="in">
+<section class="hoja" id="precios" data-abre="{_ES_ABRE_ISO}" data-cierra="{_es_cierra}" data-pronto="{_ES_PRONTO}"{' data-lleno="1"' if ESEN_LLENO else ''}><div class="in">
   <div class="tf-barra sube"><div><h2>Precio de fundador</h2><p>Lo mantienes mientras sigas suscrito. Si te das de baja y vuelves, pagas el normal.</p></div>
     <div class="tf-per" id="es-per" role="group" aria-label="Forma de pago"><button type="button" data-p="m" aria-pressed="true">Mensual</button><button type="button" data-p="a" aria-pressed="false">Anual<small>2 meses gratis</small></button></div></div>
   {_ES_AVISOS}

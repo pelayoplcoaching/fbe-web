@@ -14,6 +14,8 @@ COND_VERSION = 'Borrador del 10 de diciembre de 2026, pendiente de revisión pro
 # dentro del texto (art. 98.7: el PDF del correo es la prueba de lo contratado), dispositivos y cuestionario de salud como
 # pendientes, plazo de desistimiento con la fórmula del modelo oficial, «cualquier otro medio», baja de la suscripción con la
 # garantía, aviso por correo si falla un cobro, primer párrafo según los servicios incluidos y la baja del anual «a confirmar».
+# Cuestionario de salud decidido por Pelayo ese mismo día: si no puede empezar porque el médico no da el visto bueno, se devuelve
+# lo pagado y se da de baja, aunque hayan pasado los 14 días de la garantía.
 COND_FECHA = None        # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
 COND_TEL = '623 762 105'   # C1: linea de Pepephone en eSIM en su movil (la contrato Pelayo el 9/12/2026; solo para FBE)
 COND_HORARIO = 'de lunes a viernes, de 17:00 a 19:00, hora de Madrid'   # el que dio Pelayo el 9/12/2026
@@ -155,7 +157,7 @@ _C_SERV_F = {
 <li><strong>Qué incluye {ESEN_NIV[1][1]}:</strong> {_c_items(ESEN_NIV[1][7])}.</li>
 <li><strong>Qué no incluye:</strong> {_C_ESEN_NO}.</li>
 <li><strong>Dónde funciona.</strong> {_pend('Dispositivos', 'en qué dispositivos o navegadores funciona la app (una línea, con el dato de la app).')}</li>
-<li><strong>Cuestionario de salud.</strong> Antes de empezar contestas unas preguntas de salud. Si sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo. {_pend('Cuestionario', 'qué pasa con lo pagado si por ese motivo no puedes empezar (recomendado: «te devolvemos lo pagado y damos de baja tu suscripción, aunque hayan pasado los 14 días de la garantía»).')}</li>
+<li><strong>Cuestionario de salud.</strong> Antes de empezar contestas unas preguntas de salud. Si sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo. Si por ese motivo no puedes empezar, te devolvemos lo pagado y damos de baja tu suscripción, aunque hayan pasado los 14 días de la garantía.</li>
 <li><strong>Para quién.</strong> Mayores de 18 años que residan en España o en la Unión Europea.</li>
 <li><strong>Precio.</strong> IVA incluido:</li></ul>
 {_C_ESEN_T}
