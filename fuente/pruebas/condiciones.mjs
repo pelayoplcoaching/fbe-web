@@ -22,7 +22,15 @@ if (borrador) {
 }
 const nh2 = (h.match(/<h2 id="/g) || []).length;
 ok(nh2 === 15, `15 apartados con ancla en la primera versión: 13 comunes, FBE Esencial y el formulario (${nh2})`);
-ok(!/una vez por persona/.test(h) && /desde que reservas o, si te suscribes después del lanzamiento, desde que te suscribes/.test(h), 'garantía sin «una vez por persona» y desistimiento también para quien se suscriba después');
+ok(!/una vez por persona/.test(h) && /del día en que reservas o, si te suscribes después del lanzamiento, del día en que te suscribes/.test(h), 'garantía sin «una vez por persona» y desistimiento también para quien se suscriba después');
+// Tercera revisión (10/12/2026): plazo con la fórmula del modelo oficial, cualquier otro medio, baja con la garantía,
+// aviso si falla un cobro y qué incluye y qué no cada modalidad dentro del texto, igual que la página de venta
+const es = lee('esencial.html');
+ok(/El plazo vence a los 14 días naturales del día en que/.test(h) && !/El plazo empieza el día/.test(h) && /cualquier otro medio que deje clara tu decisión/.test(h)
+   && /y damos de baja tu suscripción/.test(h) && /si un cobro falla, te avisamos por correo/.test(h), 'tercera revisión: plazo, cualquier medio, baja con la garantía y aviso de cobro fallido');
+ok(/Qué incluye Entrenamiento:<\/strong> plantilla según tu objetivo/.test(h) && /Qué incluye Entrenamiento y nutrición:<\/strong> todo lo de Entrenamiento/.test(h)
+   && /Qué no incluye:<\/strong> chat conmigo \(no hay mensajes uno a uno\)/.test(h) && es.includes('<b>Chat conmigo</b><span>No hay mensajes uno a uno.</span>'), 'qué incluye y qué no, igual que la página de FBE Esencial');
+ok(es.includes('Si en los 14 días siguientes al primer cobro no te convence') && !es.includes('en los primeros 14 días'), 'la página de FBE Esencial dice que la garantía cuenta desde el primer cobro, como las condiciones');
 ok(!/Desistir del contrato aquí|44\/2026/.test(h), 'sin la frase condicional del enlace «Desistir del contrato aquí»');
 ok(/Resend envía los correos de confirmación/.test(h) && /Resend para enviarte los correos que confirman tus solicitudes y reservas/.test(lee('privacidad.html')), 'Resend en datos personales y en la política de privacidad');
 if (borrador) ok(/<details class="cond-mas">/.test(h) && /<h3 id="programas">/.test(h), 'borrador: programas, Puesta a punto, guías y Revisión plegados al final, fuera del índice');

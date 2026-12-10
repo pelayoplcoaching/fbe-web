@@ -9,7 +9,11 @@
 # y la casilla de la reserva de FBE Esencial (CONDICIONES en fuente/formularios/funciones/esencial.mjs).
 # No inventar datos: lo que falta va como pendiente.
 COND_BORRADOR = True
-COND_VERSION = 'Borrador del 8 de diciembre de 2026, pendiente de revisión profesional'
+COND_VERSION = 'Borrador del 10 de diciembre de 2026, pendiente de revisión profesional'
+# 10/12/2026: cambios de la tercera revisión (la que Pelayo pegó en la conversación ese día): qué incluye y qué no cada modalidad
+# dentro del texto (art. 98.7: el PDF del correo es la prueba de lo contratado), dispositivos y cuestionario de salud como
+# pendientes, plazo de desistimiento con la fórmula del modelo oficial, «cualquier otro medio», baja de la suscripción con la
+# garantía, aviso por correo si falla un cobro, primer párrafo según los servicios incluidos y la baja del anual «a confirmar».
 COND_FECHA = None        # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
 COND_TEL = '623 762 105'   # C1: linea de Pepephone en eSIM en su movil (la contrato Pelayo el 9/12/2026; solo para FBE)
 COND_HORARIO = 'de lunes a viernes, de 17:00 a 19:00, hora de Madrid'   # el que dio Pelayo el 9/12/2026
@@ -21,6 +25,9 @@ COND_SERV = ['esencial']
 _C_NOM = {'programas': 'programas Performance, Elite y Elite Plus', 'puesta': 'Puesta a punto', 'guias': 'guías en PDF', 'esencial': 'FBE Esencial', 'revision': 'Revisión de evidencia'}
 def _hay(*ss): return any(x in COND_SERV for x in ss)
 def _lista(xs): xs = list(xs); return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' y ' + xs[-1]
+_C_QUE = 'los servicios de pago de fuerzabasadaenevidencia.com' if len(COND_SERV) == 5 else _lista(_C_NOM[x] for x in COND_SERV)
+def _c_min(x): return x[0].lower() + x[1:]
+def _c_items(xs): xs = [_c_min(x) for x in xs]; return xs[0] if len(xs) == 1 else '; '.join(xs[:-1]) + '; y ' + xs[-1]
 
 _cond_p, _cond_p_mas = [], []   # pendientes de lo que se publica / de los servicios que aun no entran
 _cond_dest = _cond_p
@@ -68,7 +75,7 @@ _C_SUS = [t for k, t in (('esencial', 'FBE Esencial'), ('revision', 'la Revisió
 _C_PROV = ['Stripe gestiona los pagos', 'Resend envía los correos de confirmación'] + (['MailerLite envía los correos de las guías y de la Revisión de evidencia'] if _hay('guias', 'revision') else [])
 _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <p class="act"><small>{COND_VERSION}</small></p>
-<p>Estas condiciones explican cómo contratas los servicios de pago de fuerzabasadaenevidencia.com, qué pagas, qué recibes y qué derechos tienes. Se aplican junto con la descripción de cada servicio en su página. Nada de lo que aquí se dice limita los derechos que te da la ley como consumidor.</p>
+<p>Estas condiciones explican cómo contratas {_C_QUE}, qué pagas, qué recibes y qué derechos tienes. Se aplican junto con la descripción de cada servicio en su página. Nada de lo que aquí se dice limita los derechos que te da la ley como consumidor.</p>
 <h2>Quién presta el servicio</h2>
 {_C_DATOS}
 <h2>A quién se aplican</h2>
@@ -87,8 +94,8 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <h2>Pago</h2>
 <p>Los pagos los procesa Stripe{", también los que haces desde páginas de MailerLite" if _C_PAGO_ML else ""}. En las suscripciones, el cobro se hace en la tarjeta que dejas al contratar, al empezar cada periodo. Recibes el justificante de cada cobro por correo.</p>
 <h2>Derecho de desistimiento</h2>
-<p>Tienes 14 días naturales para desistir sin dar explicaciones{", salvo en los casos que se indican en cada servicio" if _hay("programas", "puesta", "guias") else ""}. El plazo empieza el día en que contratas{"" if len(COND_SERV) > 1 else "; en FBE Esencial, el día en que reservas o te suscribes"}.</p>
-<ul class="marcas"><li><strong>Cómo hacerlo.</strong> Escribe a {CM} diciendo que desistes, con o sin el formulario modelo del final. Basta con enviarlo antes de que acabe el plazo. Te confirmaremos la recepción por correo.</li>
+<p>Tienes derecho a desistir en un plazo de 14 días naturales sin dar explicaciones{", salvo en los casos que se indican en cada servicio" if _hay("programas", "puesta", "guias") else ""}. El plazo vence a los 14 días naturales del día en que {"reservas o te suscribes" if COND_SERV == ["esencial"] else "contratas (en FBE Esencial, del día en que reservas o te suscribes)" if _hay("esencial") else "contratas"}.</p>
+<ul class="marcas"><li><strong>Cómo hacerlo.</strong> Escribe a {CM} diciendo que desistes, con o sin el formulario modelo del final, o avísanos por cualquier otro medio que deje clara tu decisión. Basta con que lo envíes antes de que acabe el plazo. Te confirmaremos la recepción por correo.</li>
 <li><strong>Devolución.</strong> Te devolvemos todo lo pagado en un máximo de 14 días naturales desde que recibimos tu decisión, por el mismo medio de pago y sin coste para ti.</li>
 {"<li><strong>Si pediste empezar antes.</strong> Si nos pediste expresamente que el servicio empezara dentro de esos 14 días y luego desistes, pagas solo la parte ya prestada hasta ese momento.</li>" if _hay("programas", "puesta") else ""}
 {"<li><strong>Cuándo no hay desistimiento.</strong> No lo hay en el contenido digital que descargas tras pedirlo y aceptar que pierdes este derecho, ni en un servicio que ya se ha completado a petición tuya. Cada servicio indica si le afecta.</li>" if _hay("puesta", "guias") else ""}</ul>
@@ -119,6 +126,8 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <p>Una nueva versión se aplica a los contratos que se hagan después de publicarla. Si tienes una suscripción activa, te avisaremos por correo con 30 días de antelación y podrás darte de baja sin coste antes de que se aplique. El precio de fundador de FBE Esencial no cambia mientras sigas suscrito.</p>
 """
 
+# Lo que no incluye FBE Esencial: lo mismo que «Lo que no lleva» de su página (ESEN_NO, esencial.py)
+_C_ESEN_NO = _c_items(f'{t} ({_c_min(d).rstrip(".")})' for t, d in ESEN_NO)
 # Apartado de cada servicio. Los que no entran en COND_SERV no se publican; en el borrador salen plegados al final.
 _C_SERV_F = {
     'programas': lambda: f"""<h2 id="programas">Programas Performance, Elite y Elite Plus</h2>
@@ -141,16 +150,21 @@ _C_SERV_F = {
 <li><strong>Desistimiento.</strong> {_pend('C7', 'casilla de renuncia antes de pagar y confirmación en el correo de compra, si la página de MailerLite lo permite; si no, 14 días para desistir con devolución.')}</li>
 <li><strong>Si el archivo falla.</strong> Si no se abre o no coincide con la descripción, escríbenos y te lo arreglamos o te devolvemos el dinero.</li></ul>""",
     'esencial': lambda: f"""<h2 id="esencial">FBE Esencial</h2>
-<ul class="marcas"><li><strong>Qué es.</strong> Una app sin seguimiento personal, en dos modalidades: {ESEN_NIV[0][1]} y {ESEN_NIV[1][1]}. Lo que incluye cada una está en la <a href="{_C_ESEN}">página de FBE Esencial</a>.</li>
+<ul class="marcas"><li><strong>Qué es.</strong> Una app sin seguimiento personal, en dos modalidades: {ESEN_NIV[0][1]} y {ESEN_NIV[1][1]}. Lo mismo se explica en la <a href="{_C_ESEN}">página de FBE Esencial</a>.</li>
+<li><strong>Qué incluye {ESEN_NIV[0][1]}:</strong> {_c_items(ESEN_NIV[0][7])}.</li>
+<li><strong>Qué incluye {ESEN_NIV[1][1]}:</strong> {_c_items(ESEN_NIV[1][7])}.</li>
+<li><strong>Qué no incluye:</strong> {_C_ESEN_NO}.</li>
+<li><strong>Dónde funciona.</strong> {_pend('Dispositivos', 'en qué dispositivos o navegadores funciona la app (una línea, con el dato de la app).')}</li>
+<li><strong>Cuestionario de salud.</strong> Antes de empezar contestas unas preguntas de salud. Si sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo. {_pend('Cuestionario', 'qué pasa con lo pagado si por ese motivo no puedes empezar (recomendado: «te devolvemos lo pagado y damos de baja tu suscripción, aunque hayan pasado los 14 días de la garantía»).')}</li>
 <li><strong>Para quién.</strong> Mayores de 18 años que residan en España o en la Unión Europea.</li>
 <li><strong>Precio.</strong> IVA incluido:</li></ul>
 {_C_ESEN_T}
 <ul class="marcas"><li><strong>Reserva y primer cobro.</strong> Al reservar dejas tu tarjeta y no pagas nada, pero la reserva ya es el contrato. El primer cobro se hace el {_C_PRIMER_A}, el día en que empiezas a usar la app, y después la suscripción se renueva sola cada mes o cada año. Hasta el primer cobro puedes cancelar sin ningún coste desde el {_C_PORTAL} o escribiéndonos.</li>
-<li><strong>Precio de fundador.</strong> Lo mantienes mientras sigas suscrito, también en cada renovación. Lo pierdes si te das de baja o si un cobro falla y no se resuelve tras los reintentos. Lo conservas si cambias entre mensual y anual o de modalidad: escríbenos y lo cambiamos. Si vuelves después de darte de baja, pagas la tarifa normal.</li>
-<li><strong>Garantía de 14 días.</strong> Cuenta desde el primer cobro (el {_C_PRIMER_A} si reservas en esta tanda). Si en esos 14 días decides que no es para ti, te devolvemos el primer cobro entero, sea mensual o anual. Pídelo por correo a {CM}; te lo devolvemos en un máximo de 14 días naturales, por el mismo medio de pago.</li>
-<li><strong>Baja.</strong> Desde el {_C_PORTAL} de Stripe, cuando quieras. Vale hasta el final del periodo pagado y hasta entonces mantienes el acceso.</li>
+<li><strong>Precio de fundador.</strong> Lo mantienes mientras sigas suscrito, también en cada renovación. Lo pierdes si te das de baja o si un cobro falla y no se resuelve tras los reintentos; si un cobro falla, te avisamos por correo para que puedas resolverlo. Lo conservas si cambias entre mensual y anual o de modalidad: escríbenos y lo cambiamos. Si vuelves después de darte de baja, pagas la tarifa normal.</li>
+<li><strong>Garantía de 14 días.</strong> Cuenta desde el primer cobro (el {_C_PRIMER_A} si reservas en esta tanda). Si en esos 14 días decides que no es para ti, te devolvemos el primer cobro entero, sea mensual o anual, y damos de baja tu suscripción. Pídelo por correo a {CM}; te lo devolvemos en un máximo de 14 días naturales, por el mismo medio de pago.</li>
+<li><strong>Baja.</strong> Desde el {_C_PORTAL} de Stripe, cuando quieras. Vale hasta el final del periodo pagado y hasta entonces mantienes el acceso. En el plan anual, la baja no devuelve los meses que quedan. {_conf('Anual', 'que no devolver los meses que quedan del plan anual es válido (art. 62.3 TRLGDCU).')}</li>
 <li><strong>Aviso de renovación.</strong> Te avisamos por correo al menos 15 días antes de cada renovación, mensual o anual.</li>
-<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que reservas o, si te suscribes después del lanzamiento, desde que te suscribes. Si desistes, te devolvemos todo lo pagado.</li></ul>""",
+<li><strong>Desistimiento.</strong> Puedes desistir sin dar explicaciones. El plazo vence a los 14 días naturales del día en que reservas o, si te suscribes después del lanzamiento, del día en que te suscribes. Si desistes, te devolvemos todo lo pagado.</li></ul>""",
     'revision': lambda: f"""<h2 id="revision">Revisión de evidencia</h2>
 <ul class="marcas"><li><strong>Qué incluye.</strong> Un número al mes por correo.</li>
 <li><strong>Precio.</strong> 0,99 € al mes, IVA incluido, a partir del número 2, que sale el 29 de enero de 2027. Se paga con Stripe en la página de MailerLite.</li>

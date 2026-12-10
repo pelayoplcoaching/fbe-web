@@ -39,6 +39,12 @@ ESEN_NIV = [
     ('nut', 'Entrenamiento y nutrición', 'Lo mismo, con tu plan de nutrición y tu menú en la misma app.', 19.99, 199, 29.99, 299,
      ['Todo lo de Entrenamiento', 'Plan de nutrición con ajuste cada semana', 'Menú semanal con las recetas del recetario']),
 ]
+# Lo que no lleva (pagina y condiciones de contratacion, que lo copian para que el PDF del correo diga lo mismo)
+ESEN_NO = [('Chat conmigo', 'No hay mensajes uno a uno.'), ('Revisión semanal', 'Nadie mira tu semana antes de que llegue: la prepara la app.'),
+           ('Ajustes a medida', 'No cambio ejercicios ni pautas para tu caso concreto.')]
+_ES_NO_LI = ''.join(f'<li><i>{ico("no")}</i><b>{t}</b><span>{d}</span></li>' for t, d in ESEN_NO)
+# Garantia (pagina y gracias): cuenta desde el primer cobro, como dicen las condiciones (C8 A, 8/12/2026; frase cambiada el 10/12/2026)
+ESEN_GAR = 'Si en los 14 días siguientes al primer cobro no te convence, te devuelvo el dinero entero.'
 
 def _es_cap(slot, w3, alt):
     # Captura de la cuenta de demostración (web-img/<slot>.webp) si existe; si no, la de la app de los atletas (w3/),
@@ -108,11 +114,11 @@ _es_cuerpo = f'''
   {_ES_AVISOS}
   <div class="planes es-planes">{"".join(_es_plan(n) for n in ESEN_NIV)}</div>
   <div class="es-seguros sube"><div class="es-garantia es-hoy"><i>{ico("candado")}</i><div><b>Hoy no pagas nada</b><span>Reservas con tu tarjeta y el primer cobro es el {_es_f(ESEN_INICIO)}. Si te das de baja antes, no se cobra nada.</span></div></div>
-    <div class="es-garantia"><i>{ico("medalla")}</i><div><b>Garantía de 14 días</b><span>Si en los primeros 14 días no te convence, te devuelvo el dinero entero.</span></div></div></div>
+    <div class="es-garantia"><i>{ico("medalla")}</i><div><b>Garantía de 14 días</b><span>{ESEN_GAR}</span></div></div></div>
   <p class="tf-nota sube" style="text-align:center">Todos los precios llevan el IVA incluido. {ESEN_PLAZAS} plazas, hasta el {_es_f(ESEN_CIERRE)} o hasta que se llenen. Para mayores de 18 años que vivan en España o en otro país de la UE.</p>
 </div></section>
 <section id="no-lleva"><div class="in"><div class="entrada sube"><h2>Lo que no lleva</h2><p>Para que sepas desde el principio qué es y qué no es.</p></div>
-  <ul class="es-no sube"><li><i>{ico("no")}</i><b>Chat conmigo</b><span>No hay mensajes uno a uno.</span></li><li><i>{ico("no")}</i><b>Revisión semanal</b><span>Nadie mira tu semana antes de que llegue: la prepara la app.</span></li><li><i>{ico("no")}</i><b>Ajustes a medida</b><span>No cambio ejercicios ni pautas para tu caso concreto.</span></li></ul>
+  <ul class="es-no sube">{_ES_NO_LI}</ul>
   <div class="calc sube" style="margin-top:2rem"><div><h3>¿Prefieres que lo revise yo cada semana?</h3><p>Eso son los programas con seguimiento: plan a medida, revisión semanal y contacto conmigo por la app. <b>Desde {DESDE} € al trimestre.</b></p></div><div><a class="btn claro" href="programas.html">Ver los programas</a></div></div>
 </div></section>
 <section class="hoja" id="fechas"><div class="in dos">
@@ -152,7 +158,7 @@ open(f'{SAL}/esencial-gracias.html', 'w', encoding='utf-8').write(f'''{cabeza('e
 <section><div class="in"><div class="entrada sube"><h2>Cómo sigue</h2></div><div class="caja-s sube"><ol class="pasitos hecho1"><li>Has reservado tu plaza con tu tarjeta. Hoy no se ha cobrado nada.</li><li>Antes del {_es_f(ESEN_INICIO)} te escribo al correo que has dejado al reservar para darte acceso a la app.</li><li>En la app rellenas el cuestionario: tu objetivo, tus días, tu material y unas preguntas de salud.</li><li>El {_es_f(ESEN_INICIO)} se cobra la primera cuota y empiezas la semana 1.</li></ol></div></div></section>
 <section class="hoja"><div class="in">
   <div class="calc sube"><div><h3>¿Te has equivocado o quieres darte de baja?</h3><p>Desde tu suscripción, con el correo con el que reservaste, puedes darte de baja o cambiar la tarjeta. Si te das de baja antes del {_es_f(ESEN_INICIO, False)}, no se cobra nada. Para cambiar de nivel o de forma de pago, escríbeme a {_CCM}.</p></div><div><a class="btn claro" href="{ESEN_PORTAL}" rel="noopener">Ir a mi suscripción</a></div></div>
-  <div class="es-garantia sube"><i>{ico("medalla")}</i><div><b>Garantía de 14 días</b><span>Si en los primeros 14 días no te convence, te devuelvo el dinero entero.</span></div></div>
+  <div class="es-garantia sube"><i>{ico("medalla")}</i><div><b>Garantía de 14 días</b><span>{ESEN_GAR}</span></div></div>
 </div></section>
 <section><div class="in"><div class="entrada sube"><h2>Mientras tanto</h2></div>
   <div class="tarj-g sube">{tarj_sigue("revision-medica.html", "herr-revision", "¿Necesito revisión médica antes de entrenar?")}{tarj_sigue("guia-primeras-semanas/", "web-guias", "La guía «Cómo empezar»")}{tarj_sigue("videos.html", "web-videos", "Mis vídeos")}</div>
