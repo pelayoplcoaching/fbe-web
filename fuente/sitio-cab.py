@@ -23,6 +23,8 @@ os.environ.setdefault('FBE_CORREO', 'pelayofbe@fuerzabasadaenevidencia.com')
 def _ent(t): return ''.join('&#%d;' % ord(ch) if ch in '@.' else ch for ch in t)
 PRIV = 'privacidad.html' if os.environ.get('FBE_CORREO') else 'https://fbe-politica_de_privacidad.mailerpage.io'
 TERM = 'https://storage.googleapis.com/mailerlite-uploads-prod/1626427/HiBsw8Jed1HGMWBAioHtfU42FmBM9BSXBGOiafMN.pdf'
+# Politica de privacidad de la app de atletas (la misma para FBE Equipo y FBE Esencial, con apartados propios de Esencial; 10/12/2026)
+PRIV_APP = 'https://atletas.fuerzabasadaenevidencia.com/privacidad.html'
 REDES = [('Instagram', 'https://www.instagram.com/fuerzabasadaenevidencia/'), ('YouTube', 'https://www.youtube.com/@FuerzaBasadaEnEvidencia'), ('X', 'https://x.com/PelayoPLcoach'), ('Threads', 'https://www.threads.com/@fuerzabasadaenevidencia')]
 PAGS = [('quien-soy.html', 'Quién soy'), ('programas.html', 'Programas'), ('puesta-a-punto.html', 'Puesta a punto'), ('guias.html', 'Guías'), ('newsletter.html', 'Boletín'), ('herramientas.html', 'Herramientas'), ('dudas.html', 'Dudas')]
 def nav_simple(act=''): return ''.join(f'<a href="{u}"{" class=\"aqui\" aria-current=\"page\"" if u == act else ""}>{t}</a>' for u, t in PAGS)

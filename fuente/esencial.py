@@ -49,6 +49,8 @@ ESEN_NO = [('Chat conmigo', 'No hay mensajes uno a uno.'), ('Revisión semanal',
 _ES_NO_LI = ''.join(f'<li><i>{ico("no")}</i><b>{t}</b><span>{d}</span></li>' for t, d in ESEN_NO)
 # Garantia (pagina y gracias): cuenta desde el primer cobro, como dicen las condiciones (C8 A, 8/12/2026; frase cambiada el 10/12/2026)
 ESEN_GAR = 'Si en los 14 días siguientes al primer cobro no te convence, te devuelvo el dinero entero.'
+# Plan anual (cuarta revisión, 10/12/2026): la misma frase que las condiciones, junto a los precios y en la casilla de pago del anual
+ESEN_ANUAL = 'En el plan anual, la baja no devuelve los meses que quedan.'
 
 def _es_cap(slot, w3, alt):
     # Captura de la cuenta de demostración (web-img/<slot>.webp) si existe; si no, la de la app de los atletas (w3/),
@@ -122,7 +124,7 @@ _es_cuerpo = f'''
   <div class="planes es-planes">{"".join(_es_plan(n) for n in ESEN_NIV)}</div>
   <div class="es-seguros sube"><div class="es-garantia es-hoy"><i>{ico("candado")}</i><div><b>Hoy no pagas nada</b><span>Reservas con tu tarjeta y el primer cobro es el {_es_f(ESEN_INICIO)}. Si te das de baja antes, no se cobra nada.</span></div></div>
     <div class="es-garantia"><i>{ico("medalla")}</i><div><b>Garantía de 14 días</b><span>{ESEN_GAR}</span></div></div></div>
-  <p class="tf-nota sube" style="text-align:center">Todos los precios llevan el IVA incluido. {ESEN_PLAZAS} plazas, hasta el {_es_f(ESEN_CIERRE)} o hasta que se llenen. Para mayores de 18 años que vivan en España o en otro país de la UE.</p>
+  <p class="tf-nota sube" style="text-align:center">Todos los precios llevan el IVA incluido. {ESEN_ANUAL} {ESEN_PLAZAS} plazas, hasta el {_es_f(ESEN_CIERRE)} o hasta que se llenen. Para mayores de 18 años que vivan en España o en otro país de la UE.</p>
 </div></section>
 <section id="no-lleva"><div class="in"><div class="entrada sube"><h2>Lo que no lleva</h2><p>Para que sepas desde el principio qué es y qué no es.</p></div>
   <ul class="es-no sube">{_ES_NO_LI}</ul>

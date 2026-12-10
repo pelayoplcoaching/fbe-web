@@ -15,7 +15,9 @@ ok(+c.get('expires_at') - ahora / 1000 >= 1800 && c.get('success_url').endsWith(
 ok(/11 de enero de 2027/.test(c.get('custom_text[submit][message]')) && c.get('consent_collection[terms_of_service]') === 'required', 'Stripe avisa de la fecha del primer cobro y pide aceptar');
 { const k = F.datosPago('ent', 'm', 'lista', ahora, true), t = k.get('custom_text[terms_of_service_acceptance][message]'), s = k.get('custom_text[submit][message]');
   ok(!F.CONDICIONES, 'los textos de las condiciones siguen apagados hasta publicar condiciones.html');
-  ok(/condiciones\.html/.test(t) && /14,99 €/.test(t) && /cada mes/.test(t) && /14,99 € cada mes/.test(s) && t.length < 1200 && s.length < 1200, 'con las condiciones: casilla y botón con enlace, importe y renovación'); }
+  ok(/condiciones\.html/.test(t) && /14,99 €/.test(t) && /cada mes/.test(t) && /14,99 € cada mes/.test(s) && t.length < 1200 && s.length < 1200, 'con las condiciones: casilla y botón con enlace, importe y renovación');
+  const ta = F.datosPago('nut', 'a', 'lista', ahora, true).get('custom_text[terms_of_service_acceptance][message]');
+  ok(!/no se devuelven los meses/.test(t) && /no se devuelven los meses que quedan/.test(ta) && ta.length < 1200, 'con las condiciones: en el anual, la casilla dice que la baja no devuelve los meses que quedan'); }
 // El precio mensual solo se puede reservar si el 11/1 cae dentro del primer mes (lo exige Stripe)
 ok(F.FECHAS.abre + 31 * 864e5 > F.FECHAS.ancla, 'el día que abren las reservas, el 11/1 está a menos de un mes');
 ok(F.sinPlaza({ vivas: 20, abiertos: 0 }, 'lista') === 'lleno-lista' && F.sinPlaza({ vivas: 20, abiertos: 0 }, 'video') === 'lleno' && F.sinPlaza({ vivas: 19, abiertos: 1 }, 'video') === 'casi' && F.sinPlaza({ vivas: 19, abiertos: 0 }, 'lista') === null, 'llenas, casi (pagos a medias) o con plaza');

@@ -74,7 +74,10 @@ _C_PASO3 = ('Confirmas el pedido en ' + ' o en '.join(([f'la página de pago de 
             + (f' Programas: {_pend("C3", "cómo y cuándo se paga.")}' if _hay('programas') else ''))
 _C_GAR = [t for k, t in (('guias', 'las guías'), ('esencial', 'la app de FBE Esencial'), ('revision', 'la Revisión de evidencia')) if _hay(k)]
 _C_SUS = [t for k, t in (('esencial', 'FBE Esencial'), ('revision', 'la Revisión de evidencia')) if _hay(k)]
-_C_PROV = ['Stripe gestiona los pagos', 'Resend envía los correos de confirmación'] + (['MailerLite envía los correos de las guías y de la Revisión de evidencia'] if _hay('guias', 'revision') else [])
+_C_PROV = (['Stripe gestiona los pagos', 'Resend envía los correos de confirmación'] + (['MailerLite envía los correos de las guías y de la Revisión de evidencia'] if _hay('guias', 'revision') else [])
+           + (['Supabase guarda los datos de la app en servidores de Fráncfort (Unión Europea)'] if _hay('esencial') else []))
+# Política de privacidad de la app: PRIV_APP (sitio-cab.py)
+_C_PRIV_APP = f' y, para lo que guardas en la app, en la <a href="{PRIV_APP}" rel="noopener">política de privacidad de la app</a>' if _hay('esencial') else ''
 _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <p class="act"><small>{COND_VERSION}</small></p>
 <p>Estas condiciones explican cómo contratas {_C_QUE}, qué pagas, qué recibes y qué derechos tienes. Se aplican junto con la descripción de cada servicio en su página. Nada de lo que aquí se dice limita los derechos que te da la ley como consumidor.</p>
@@ -116,7 +119,7 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <li>Los resultados dependen de muchos factores y no se pueden garantizar.</li>
 <li>Respondo de los daños que cause mi actuación según la ley. Ninguna cláusula de estas condiciones excluye esa responsabilidad.</li></ul>
 <h2>Datos personales</h2>
-<p>Tratamos tus datos para prestar el servicio que contratas. Los datos de salud solo se tratan con tu consentimiento explícito, que das en una casilla aparte y puedes retirar. {_lista(_C_PROV)}. Tienes todos los detalles en la <a href="privacidad.html">política de privacidad</a>. Solo te enviaremos comunicaciones comerciales si lo aceptas o si son sobre servicios parecidos a los que contrataste, y podrás darte de baja en cada correo.</p>
+<p>Tratamos tus datos para prestar el servicio que contratas. Los datos de salud solo se tratan con tu consentimiento explícito, que das en una casilla aparte y puedes retirar. {_lista(_C_PROV)}. Tienes todos los detalles en la <a href="privacidad.html">política de privacidad</a>{_C_PRIV_APP}. Solo te enviaremos comunicaciones comerciales si lo aceptas o si son sobre servicios parecidos a los que contrataste, y podrás darte de baja en cada correo.</p>
 <h2>Atención al cliente y reclamaciones</h2>
 <ul class="marcas"><li>Escríbenos a {CM}{f' o llámanos al {_C_TEL}' if _C_TEL else ' o llámanos ' + _pend('C1', 'al teléfono de contacto.')}. Te daremos un número de referencia y te responderemos en un máximo de 15 días.</li>
 <li>Tenemos hojas de reclamaciones oficiales de la Comunidad de Madrid a tu disposición: pídelas en {CM} y te enviamos el impreso por correo.</li>
@@ -128,6 +131,10 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <p>Una nueva versión se aplica a los contratos que se hagan después de publicarla. Si tienes una suscripción activa, te avisaremos por correo con 30 días de antelación y podrás darte de baja sin coste antes de que se aplique. El precio de fundador de FBE Esencial no cambia mientras sigas suscrito.</p>
 """
 
+# Dónde funciona la app (dato de la conversación de la app, sacado de su código y de Supabase; lo pasó Pelayo el 10/12/2026)
+_C_DISP = ('FBE Esencial es una app web: se abre en el navegador y se puede añadir a la pantalla de inicio, sin instalar nada de ninguna tienda. '
+           'Funciona en iPhone y iPad con iOS 15 o posterior, en Safari; en Android, con Chrome u otro navegador actualizado; y en el ordenador, '
+           'con Chrome, Edge, Firefox o Safari actualizados. En iPhone y iPad, los avisos al móvil necesitan iOS 16.4 o posterior y la app añadida a la pantalla de inicio.')
 # Lo que no incluye FBE Esencial: lo mismo que «Lo que no lleva» de su página (ESEN_NO, esencial.py)
 _C_ESEN_NO = _c_items(f'{t} ({_c_min(d).rstrip(".")})' for t, d in ESEN_NO)
 # Apartado de cada servicio. Los que no entran en COND_SERV no se publican; en el borrador salen plegados al final.
@@ -156,7 +163,7 @@ _C_SERV_F = {
 <li><strong>Qué incluye {ESEN_NIV[0][1]}:</strong> {_c_items(ESEN_NIV[0][7])}.</li>
 <li><strong>Qué incluye {ESEN_NIV[1][1]}:</strong> {_c_items(ESEN_NIV[1][7])}.</li>
 <li><strong>Qué no incluye:</strong> {_C_ESEN_NO}.</li>
-<li><strong>Dónde funciona.</strong> {_pend('Dispositivos', 'en qué dispositivos o navegadores funciona la app (una línea, con el dato de la app).')}</li>
+<li><strong>Dónde funciona.</strong> {_C_DISP}</li>
 <li><strong>Cuestionario de salud.</strong> Antes de empezar contestas unas preguntas de salud. Si sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo. Si por ese motivo no puedes empezar, te devolvemos lo pagado y damos de baja tu suscripción, aunque hayan pasado los 14 días de la garantía.</li>
 <li><strong>Para quién.</strong> Mayores de 18 años que residan en España o en la Unión Europea.</li>
 <li><strong>Precio.</strong> IVA incluido:</li></ul>
@@ -164,7 +171,7 @@ _C_SERV_F = {
 <ul class="marcas"><li><strong>Reserva y primer cobro.</strong> Al reservar dejas tu tarjeta y no pagas nada, pero la reserva ya es el contrato. El primer cobro se hace el {_C_PRIMER_A}, el día en que empiezas a usar la app, y después la suscripción se renueva sola cada mes o cada año. Hasta el primer cobro puedes cancelar sin ningún coste desde el {_C_PORTAL} o escribiéndonos.</li>
 <li><strong>Precio de fundador.</strong> Lo mantienes mientras sigas suscrito, también en cada renovación. Lo pierdes si te das de baja o si un cobro falla y no se resuelve tras los reintentos; si un cobro falla, te avisamos por correo para que puedas resolverlo. Lo conservas si cambias entre mensual y anual o de modalidad: escríbenos y lo cambiamos. Si vuelves después de darte de baja, pagas la tarifa normal.</li>
 <li><strong>Garantía de 14 días.</strong> Cuenta desde el primer cobro (el {_C_PRIMER_A} si reservas en esta tanda). Si en esos 14 días decides que no es para ti, te devolvemos el primer cobro entero, sea mensual o anual, y damos de baja tu suscripción. Pídelo por correo a {CM}; te lo devolvemos en un máximo de 14 días naturales, por el mismo medio de pago.</li>
-<li><strong>Baja.</strong> Desde el {_C_PORTAL} de Stripe, cuando quieras. Vale hasta el final del periodo pagado y hasta entonces mantienes el acceso. En el plan anual, la baja no devuelve los meses que quedan. {_conf('Anual', 'que no devolver los meses que quedan del plan anual es válido (art. 62.3 TRLGDCU).')}</li>
+<li><strong>Baja.</strong> Desde el {_C_PORTAL} de Stripe, cuando quieras. Vale hasta el final del periodo pagado y hasta entonces mantienes el acceso. {ESEN_ANUAL} {_conf('Anual', 'que no devolver los meses que quedan del plan anual es válido (art. 62.3 TRLGDCU).')}</li>
 <li><strong>Aviso de renovación.</strong> Te avisamos por correo al menos 15 días antes de cada renovación, mensual o anual.</li>
 <li><strong>Desistimiento.</strong> Puedes desistir sin dar explicaciones. El plazo vence a los 14 días naturales del día en que reservas o, si te suscribes después del lanzamiento, del día en que te suscribes. Si desistes, te devolvemos todo lo pagado.</li></ul>""",
     'revision': lambda: f"""<h2 id="revision">Revisión de evidencia</h2>

@@ -31,6 +31,12 @@ ok(/El plazo vence a los 14 días naturales del día en que/.test(h) && !/El pla
 ok(/Qué incluye Entrenamiento:<\/strong> plantilla según tu objetivo/.test(h) && /Qué incluye Entrenamiento y nutrición:<\/strong> todo lo de Entrenamiento/.test(h)
    && /Qué no incluye:<\/strong> chat conmigo \(no hay mensajes uno a uno\)/.test(h) && es.includes('<b>Chat conmigo</b><span>No hay mensajes uno a uno.</span>'), 'qué incluye y qué no, igual que la página de FBE Esencial');
 ok(es.includes('Si en los 14 días siguientes al primer cobro no te convence') && !es.includes('en los primeros 14 días'), 'la página de FBE Esencial dice que la garantía cuenta desde el primer cobro, como las condiciones');
+// Datos de la app (10/12/2026): dónde funciona, Supabase en Fráncfort y la política de privacidad de la app, en las condiciones y en la privacidad de la web
+const pv = lee('privacidad.html');
+ok(/Funciona en iPhone y iPad con iOS 15 o posterior/.test(h) && !/Pendiente · Dispositivos/.test(h) && /Supabase guarda los datos de la app en servidores de Fráncfort/.test(h)
+   && h.includes('atletas.fuerzabasadaenevidencia.com/privacidad.html'), 'condiciones: dónde funciona la app, Supabase y la política de privacidad de la app');
+ok(/<h2[^>]*>La app de atletas y FBE Esencial/.test(pv) && /Supabase para guardar los datos de la app de atletas/.test(pv) && pv.includes('atletas.fuerzabasadaenevidencia.com/privacidad.html')
+   && /casilla aparte antes de darnos esos datos/.test(pv) && !/al reservar el servicio marcando la casilla/.test(pv), 'privacidad: apartado de la app y FBE Esencial, Supabase y consentimiento en casilla aparte');
 ok(!/Desistir del contrato aquí|44\/2026/.test(h), 'sin la frase condicional del enlace «Desistir del contrato aquí»');
 ok(/Resend envía los correos de confirmación/.test(h) && /Resend para enviarte los correos que confirman tus solicitudes y reservas/.test(lee('privacidad.html')), 'Resend en datos personales y en la política de privacidad');
 if (borrador) ok(/<details class="cond-mas">/.test(h) && /<h3 id="programas">/.test(h), 'borrador: programas, Puesta a punto, guías y Revisión plegados al final, fuera del índice');
