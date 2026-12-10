@@ -1,0 +1,209 @@
+[
+ {
+  "archivo": "bienvenida-1.html",
+  "key": "bienvenida",
+  "n": 1,
+  "cuando": "Día 1",
+  "asunto": "Soy Pelayo. Esto es lo que te va a llegar",
+  "pre": "Un correo cada domingo y, estas dos semanas, cuatro más para que sepas por dónde empezar.",
+  "bytes": 6270
+ },
+ {
+  "archivo": "bienvenida-2.html",
+  "key": "bienvenida",
+  "n": 2,
+  "cuando": "Día 4",
+  "asunto": "¿Cuál de estos seis es tu caso?",
+  "pre": "Nunca he entrenado, tomo medicación, me duele algo… Elige el tuyo.",
+  "bytes": 7245
+ },
+ {
+  "archivo": "bienvenida-3.html",
+  "key": "bienvenida",
+  "n": 3,
+  "cuando": "Día 7",
+  "asunto": "Si solo vas a ver tres vídeos, que sean estos",
+  "pre": "Ninguno pasa de nueve minutos.",
+  "bytes": 6480
+ },
+ {
+  "archivo": "bienvenida-4.html",
+  "key": "bienvenida",
+  "n": 4,
+  "cuando": "Día 10",
+  "asunto": "Diez minutos y una silla: tu punto de partida",
+  "pre": "Cuatro pruebas que puedes hacer hoy en casa, gratis.",
+  "bytes": 6714
+ },
+ {
+  "archivo": "bienvenida-5.html",
+  "key": "bienvenida",
+  "n": 5,
+  "cuando": "Día 13",
+  "asunto": "Si quieres que lo hagamos juntos",
+  "pre": "Tres programas, una videollamada gratis de 20 minutos y un grupo pequeño.",
+  "bytes": 7037
+ },
+ {
+  "archivo": "fsn-1.html",
+  "key": "fsn",
+  "n": 1,
+  "cuando": "Día 1",
+  "asunto": "Las tres medidas, esta semana",
+  "pre": "Una silla, el suelo y, si tienes, un dinamómetro.",
+  "bytes": 6541
+ },
+ {
+  "archivo": "fsn-2.html",
+  "key": "fsn",
+  "n": 2,
+  "cuando": "Día 4",
+  "asunto": "Por qué las tablas de internet te llaman principiante",
+  "pre": "El fallo no está en tu fuerza, sino en con quién te comparan.",
+  "bytes": 6408
+ },
+ {
+  "archivo": "fsn-3.html",
+  "key": "fsn",
+  "n": 3,
+  "cuando": "Día 8",
+  "asunto": "Si alguna te ha salido por debajo",
+  "pre": "Tres pasos y una buena noticia: la fuerza responde a cualquier edad.",
+  "bytes": 6818
+ },
+ {
+  "archivo": "dos-1.html",
+  "key": "dos",
+  "n": 1,
+  "cuando": "Día 1",
+  "asunto": "Tus dos días, esta semana",
+  "pre": "Cuatro pasos para que la primera semana ya cuente.",
+  "bytes": 6268
+ },
+ {
+  "archivo": "dos-2.html",
+  "key": "dos",
+  "n": 2,
+  "cuando": "Día 4",
+  "asunto": "Corta y floja a la vez, no",
+  "pre": "Lo que más se incumple cuando entrenas poco.",
+  "bytes": 6287
+ },
+ {
+  "archivo": "dos-3.html",
+  "key": "dos",
+  "n": 3,
+  "cuando": "Día 8",
+  "asunto": "¿Y cuándo un tercer día?",
+  "pre": "Una regla para progresar y dos casos en los que sí merece la pena.",
+  "bytes": 6431
+ },
+ {
+  "archivo": "navidad-1.html",
+  "key": "navidad",
+  "n": 1,
+  "cuando": "Día 1",
+  "asunto": "Los kilos que mueves, apuntados hoy",
+  "pre": "Tres cosas para que diciembre no te cueste músculo.",
+  "bytes": 6353
+ },
+ {
+  "archivo": "navidad-2.html",
+  "key": "navidad",
+  "n": 2,
+  "cuando": "Día 3",
+  "asunto": "Días y series, sí. Kilos, no",
+  "pre": "Lo único que no se negocia para mantener.",
+  "bytes": 6309
+ },
+ {
+  "archivo": "navidad-3.html",
+  "key": "navidad",
+  "n": 3,
+  "cuando": "Lunes 4 de enero",
+  "asunto": "El 7 de enero no retomas donde lo dejaste",
+  "pre": "Una regla para la primera semana y lo que no hay que hacer.",
+  "bytes": 6248
+ },
+ {
+  "archivo": "padres-1.html",
+  "key": "padres",
+  "n": 1,
+  "cuando": "Día 1",
+  "asunto": "Quince segundos y una silla de la cocina",
+  "pre": "Un juego de sobremesa, no un examen. Hazla tú primero.",
+  "bytes": 6830
+ },
+ {
+  "archivo": "padres-2.html",
+  "key": "padres",
+  "n": 2,
+  "cuando": "Día 4",
+  "asunto": "Las dos últimas tienen que costar",
+  "pre": "Cuánto hacer de los cuatro ejercicios y cómo conseguir que no lo dejen.",
+  "bytes": 6650
+ },
+ {
+  "archivo": "padres-3.html",
+  "key": "padres",
+  "n": 3,
+  "cuando": "Día 8",
+  "asunto": "Si el cronómetro pasó de 15 segundos",
+  "pre": "Cribado, no diagnóstico. Qué hacer con el resultado.",
+  "bytes": 6428
+ },
+ {
+  "archivo": "mes-1.html",
+  "key": "mes",
+  "n": 1,
+  "cuando": "Día 1",
+  "asunto": "¿Cuándo cae tu sesión 18?",
+  "pre": "Apunta tus marcas del primer día y haz una cuenta con tu calendario.",
+  "bytes": 6253
+ },
+ {
+  "archivo": "mes-2.html",
+  "key": "mes",
+  "n": 2,
+  "cuando": "Día 4",
+  "asunto": "El que lo deja en febrero",
+  "pre": "Lo deja justo antes de que empiece lo bueno.",
+  "bytes": 6473
+ },
+ {
+  "archivo": "mes-3.html",
+  "key": "mes",
+  "n": 3,
+  "cuando": "Día 8",
+  "asunto": "Si este año solo miras el peso",
+  "pre": "Te va a parecer un año perdido. Lo que conviene mirar.",
+  "bytes": 6366
+ },
+ {
+  "archivo": "semanas-1.html",
+  "key": "semanas",
+  "n": 1,
+  "cuando": "Día 1",
+  "asunto": "Antes del primer día",
+  "pre": "Cuatro cosas, y ninguna es elegir la rutina perfecta.",
+  "bytes": 6732
+ },
+ {
+  "archivo": "semanas-2.html",
+  "key": "semanas",
+  "n": 2,
+  "cuando": "Día 8",
+  "asunto": "Vas a fallar una sesión. Seguro",
+  "pre": "Tres cosas que van a pasar y cómo distinguir una molestia de un dolor.",
+  "bytes": 6575
+ },
+ {
+  "archivo": "semanas-3.html",
+  "key": "semanas",
+  "n": 3,
+  "cuando": "Día 26",
+  "asunto": "Tus marcas de la semana 4",
+  "pre": "Tu punto de partida para todo lo que venga, y cómo seguir.",
+  "bytes": 6286
+ }
+]
