@@ -1,8 +1,17 @@
 // FBE Esencial: la función de reserva (plazas, ventanas y pago de Stripe, con Stripe simulado) y los estados de la página
 import { chromium, servir, RAIZ, SALIDA } from './comun.mjs';
 import * as F from '../formularios/funciones/esencial.mjs';
+import { readFileSync } from 'node:fs';
 let mal = 0; const ok = (c, m) => { console.log((c ? '  ✔ ' : '  ✘ ') + m); if (!c) mal++; };
 const D = (t) => Date.parse(t);
+// Apertura sin fecha (decisión de Pelayo del 10/12/2026: abrir solo con las condiciones publicadas). La página y la función tienen
+// que ir a la par; el resto de la prueba mira la lógica de las ventanas con la fecha que estaba prevista (15/12).
+const SIN_FECHA = !isFinite(F.FECHAS.abre), PAG_SIN_FECHA = /data-pronto="Muy pronto"/.test(readFileSync(`${RAIZ}/esencial.html`, 'utf8'));
+ok(SIN_FECHA === PAG_SIN_FECHA, `la página y la función, a la par: ${SIN_FECHA ? 'las dos sin fecha de apertura' : 'las dos con fecha'}`);
+if (SIN_FECHA) {
+  ok(['2026-12-20T12:00:00+01:00', '2027-01-05T12:00:00+01:00'].every(t => F.ventana(D(t)) === 'pronto'), 'sin fecha de apertura: la función no abre ninguna ventana');
+  F.FECHAS.abre = D('2026-12-15T00:00:00+01:00');
+}
 
 // ---- La función, sin red: Stripe simulado ----
 ok(['2026-12-14T23:59:59+01:00', '2026-12-15T00:00:00+01:00', '2027-01-02T23:59:59+01:00', '2027-01-03T00:00:00+01:00', '2027-01-10T23:59:59+01:00', '2027-01-11T00:00:00+01:00']
@@ -86,9 +95,11 @@ const est = (p) => p.evaluate(() => {
   return { e: s.getAttribute('data-estado') || '', v: v.join(','), bs };
 });
 let p = await pagina('', { fecha: '2026-12-01T10:00:00+01:00' }); let e = await est(p);
-ok(e.e === 'pronto' && e.v === 'pronto' && e.bs.every(x => x.dis && x.t === 'Desde el 15 de diciembre' && !x.h), 'antes del 15/12: aviso de cuándo abren y botones desactivados');
+ok(e.e === 'pronto' && e.v === 'pronto' && e.bs.every(x => x.dis && x.t === (PAG_SIN_FECHA ? 'Muy pronto' : 'Desde el 15 de diciembre') && !x.h), 'antes de abrir: aviso de cuándo abren y botones desactivados');
+if (PAG_SIN_FECHA) ok(await p.$eval('[data-aviso="pronto"]', x => /abren muy pronto/.test(x.textContent)), 'sin fecha: «Las reservas abren muy pronto»');
 await p.locator('#precios').screenshot({ path: `${SALIDA}/esencial-pronto.png` }); await p.context().close();
-p = await pagina('', { fecha: '2026-12-20T10:00:00+01:00' }); e = await est(p);
+if (PAG_SIN_FECHA) { p = await pagina('', { fecha: '2026-12-20T10:00:00+01:00' }); e = await est(p); ok(e.e === 'pronto' && e.bs.every(x => x.dis && !x.h), 'sin fecha: el 20/12 sigue sin abrir'); await p.context().close(); }
+p = await pagina(PAG_SIN_FECHA ? '?esencial=abierto' : '', { fecha: '2026-12-20T10:00:00+01:00' }); e = await est(p);
 ok(e.e === '' && e.v === '' && e.bs.every(x => !x.dis && x.t === 'Reservar plaza' && /functions\/esencial\?n=(ent|nut)&p=m$/.test(x.h)), 'con las reservas abiertas: botones a la función, pago mensual');
 await p.click('#es-per [data-p="a"]'); e = await est(p);
 const precios = await p.$$eval('.es-v', x => x.map(y => y.textContent).join(' '));

@@ -27,7 +27,9 @@ const IMPORTES = { 'ent-m': '14,99 €', 'ent-a': '149 €', 'nut-m': '19,99 €
 // la dirección de «condiciones» de la cuenta pasa de privacidad.html a condiciones.html).
 export const CONDICIONES = false;
 export const FECHAS = {
-  abre: Date.parse('2026-12-15T00:00:00+01:00'),    // reservas de la lista de espera (invitaciones del martes 15/12)
+  // Reservas de la lista de espera: sin fecha desde el 10/12/2026 (estaba previsto el 15/12). Pelayo decidió abrirlas solo con las
+  // condiciones de contratación publicadas; entonces, Date.parse('AAAA-MM-DDT00:00:00+01:00') aquí y ESEN_ABRE en esencial.py, juntas.
+  abre: Infinity,
   video: Date.parse('2027-01-03T00:00:00+01:00'),   // desde el vídeo del domingo 3 de enero, las plazas del vídeo
   cierra: Date.parse('2027-01-11T00:00:00+01:00'),  // último momento: domingo 10 de enero a las 23:59
   ancla: Date.parse('2027-01-11T09:00:00+01:00'),   // primer cobro: lunes 11 de enero (a las 9, para que sea día 11 en toda la UE)

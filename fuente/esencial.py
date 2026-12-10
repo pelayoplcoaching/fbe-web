@@ -18,11 +18,11 @@ import datetime as _dt, shutil as _sh
 from PIL import Image as _Img
 ESEN_INICIO = _dt.date(2027, 1, 11)      # lunes de la semana 1: empiezan todos
 ESEN_CIERRE = _dt.date(2027, 1, 10)      # domingo: último día para reservar (o antes, si se llenan)
-ESEN_ABRE = _dt.date(2026, 12, 15)      # martes: abren las reservas de la lista de espera (invitaciones de ese día)
-# Decisión de Pelayo (10/12/2026): las reservas solo se abren con las condiciones de contratación publicadas. Si no lo están,
-# ESEN_ABRE = None (la página dice «muy pronto» y los botones no se activan) y, A LA VEZ, abre: Infinity en FECHAS de
-# fuente/formularios/funciones/esencial.mjs (si no, se podría reservar con el enlace directo de la función). Con la fecha nueva,
-# las dos fechas otra vez, juntas.
+ESEN_ABRE = None      # sin fecha desde el 10/12/2026 (estaba previsto el martes 15/12, con las invitaciones de ese día)
+# Decisión de Pelayo (10/12/2026): las reservas solo se abren con las condiciones de contratación publicadas (falta el seguro de RC
+# y el visto bueno de su gestor). Con ESEN_ABRE = None la página dice «Las reservas abren muy pronto» y los botones no se activan,
+# y en FECHAS de fuente/formularios/funciones/esencial.mjs va abre: Infinity (si no, se podría reservar con el enlace directo de
+# la función). Al publicar las condiciones: la fecha nueva aquí (_dt.date(...)) y en la función, las dos juntas.
 ESEN_VIDEO = _dt.date(2027, 1, 3)        # domingo del vídeo: abren las 20 plazas del vídeo
 ESEN_PLAZAS = 20                         # por ventana: 20 para la lista de espera y 20 para el vídeo (las cuenta la función)
 ESEN_LLENO = False                       # True si se llenan antes del cierre
