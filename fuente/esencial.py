@@ -170,7 +170,8 @@ open(f'{SAL}/esencial.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial.
 # ===== esencial-reserva.html (11/12/2026): el último paso de la reserva, en la propia web =====
 # noindex, fuera del sitemap, del buscador y de la caché sin conexión, en TAB_VENTA y sin «Guardar». Lee ?n=ent|nut&p=m|a, pide a
 # la función una sesión de pago (?sesion=1; con ?prueba=1, una de prueba que no cuenta como plaza) y monta el formulario de la
-# tarjeta de Stripe. La casilla y el botón son de la página: Stripe no deja poner «Reservar con obligación de pago» en el suyo.
+# tarjeta de Stripe con Stripe.js «dahlia» (js.stripe.com/dahlia/stripe.js, la misma versión que la API de la sesión: la v3 de siempre
+# es la antigua y no trae initCheckoutElementsSdk; así falló la primera prueba de Pelayo, el 11/12/2026). La casilla y el botón son de la página: Stripe no deja poner «Reservar con obligación de pago» en el suyo.
 # Si la función dice que no hay plaza o que no está abierto, enseña el mismo aviso que esencial.html.
 _RES_PRIMER = f'{_es_f(ESEN_INICIO)} de {ESEN_INICIO.year}'
 _RES_DATOS = json.dumps({'fn': ESEN_FN, 'pk': ESEN_PK, 'anual': ESEN_ANUAL,
@@ -191,14 +192,15 @@ var v=X.niv[n],imp=v[p],cada=p==='m'?'mes':'año';
 D.getElementById('r-boton').setAttribute('data-umami-event-nivel',n);D.getElementById('r-boton').setAttribute('data-umami-event-pago',p==='m'?'mensual':'anual');
 if(prueba){var pr=D.getElementById('r-prueba');if(pr)pr.hidden=false}
 if(!X.pk){aviso('error');return}
-function carga(u,ok,mal){if(window.Stripe)return ok();var s=D.createElement('script');s.src=u;s.onload=ok;s.onerror=mal;D.head.appendChild(s)}
+function carga(us,ok,mal){if(window.Stripe)return ok();var u=us.shift();if(!u)return mal({message:'no carga Stripe.js'});var s=D.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){carga(us,ok,mal)};D.head.appendChild(s)}
+function fallo(e){try{console.error('Reserva FBE Esencial:',e)}catch(x){}var d=D.getElementById('r-prueba-d');if(prueba&&d){d.textContent='Detalle técnico: '+((e&&e.message)||e||'desconocido');d.hidden=false}aviso('error')}
 function arranca(cs){try{var st=window.Stripe(X.pk,{locale:'es'}),osc=D.documentElement.getAttribute('data-theme')==='dark'||(!D.documentElement.getAttribute('data-theme')&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),
 ap={theme:osc?'night':'stripe',variables:{colorPrimary:osc?'#A49CFF':'#593EDE',borderRadius:'12px',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif'}},
-o={clientSecret:cs,elementsOptions:{appearance:ap}},c=st.initCheckoutElementsSdk?st.initCheckoutElementsSdk(o):st.initCheckout(o);
+o={clientSecret:cs,elementsOptions:{appearance:ap}};if(!st.initCheckoutElementsSdk&&!st.initCheckout)throw new Error('esta versión de Stripe.js no trae el formulario de Checkout');var c=st.initCheckoutElementsSdk?st.initCheckoutElementsSdk(o):st.initCheckout(o);
 Promise.resolve(c).then(function(c){CO=c;var pe=c.createPaymentElement?c.createPaymentElement():c.createElement('payment');pe.mount('#r-pago-el');
-var ya=function(){listo=true;D.getElementById('r-carga').hidden=true;ocupado(false)};if(pe.on)pe.on('ready',ya);else ya()})["catch"](function(){aviso('error')})}catch(e){aviso('error')}}
+var ya=function(){listo=true;D.getElementById('r-carga').hidden=true;ocupado(false)};if(pe.on){pe.on('ready',ya);pe.on('loaderror',function(ev){fallo((ev&&ev.error)||ev)})}else ya()})["catch"](fallo)}catch(e){fallo(e)}}
 fetch(X.fn+'?sesion=1&n='+n+'&p='+p+(prueba?'&prueba=1':''),{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){
-if(!j||!j.ok)return aviso((j&&j.estado)||'error');carga('https://js.stripe.com/v3/',function(){arranca(j.cs)},function(){aviso('error')})})["catch"](function(){aviso('error')});
+if(!j||!j.ok)return aviso((j&&j.estado)||'error');carga(['https://js.stripe.com/dahlia/stripe.js','https://js.stripe.com/v3/'],function(){arranca(j.cs)},fallo)})["catch"](fallo);
 function acciones(){if(CO.loadActions)return CO.loadActions().then(function(r){if(!r||r.type!=='success')throw (r&&r.error)||{};return r.actions});return Promise.resolve(CO)}
 f.addEventListener('submit',function(ev){ev.preventDefault();err('');if(!CO||!listo)return;
 var em=D.getElementById('r-correo'),c=em.value.trim();if(!c||!em.checkValidity()){err('Escribe un correo válido: ahí te llega la confirmación.');em.focus();return}
@@ -211,7 +213,7 @@ open(f'{SAL}/esencial-reserva.html', 'w', encoding='utf-8').write(f'''{cabeza('e
 <header class="hero mini t-esencial" id="inicio">{ANILLOS}{AGUA}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / <a href="esencial.html">FBE Esencial</a> / Reservar plaza</span><h1>Reserva tu plaza.</h1><p class="sub">Hoy no pagas nada: dejas tu tarjeta y el primer cobro es el {_es_f(ESEN_INICIO)}, el día que empezamos todos.</p></div></div></header>
 <main id="contenido">
 <section class="hoja" id="reserva"><div class="in">
-  <p class="res-prueba" id="r-prueba" hidden><b>Vista de prueba.</b> Sirve para ver el formulario: no termines la reserva.</p>
+  <p class="res-prueba" id="r-prueba" hidden><b>Vista de prueba.</b> Sirve para ver el formulario: no termines la reserva.<span class="res-prueba-d" id="r-prueba-d" hidden></span></p>
   {_RES_AVISOS}
   <div class="res-grid">
   <aside class="res-resumen" id="r-resumen" aria-labelledby="r-tit"><p class="res-et">Tu reserva</p><h2 id="r-tit">FBE Esencial&nbsp;· <span class="r-nom">Entrenamiento</span></h2><p class="res-pago">Pago <span class="r-pago">mensual</span>, con el precio de fundador</p>

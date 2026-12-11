@@ -18,7 +18,7 @@ if (borrador) {
   const enl = paginas().filter(p => p !== 'condiciones' && p !== 'esencial-reserva' && lee(p + '.html').includes('condiciones.html'));
   ok(enl.length === 0, 'borrador: ninguna página la enlaza' + (enl.length ? ' (' + enl.join(', ') + ')' : ''));
   const n = (h.split('<details class="cond-mas">')[0].match(/class="pend"/g) || []).length, cab = h.match(/(\d+) marcas? en (\d+) puntos?/);
-  ok(n > 0 && cab && +cab[1] === n, `el aviso cuenta los pendientes (${n})`);
+  ok(cab && +cab[1] === n, `el aviso cuenta los pendientes (${n}${n === 0 ? ': lista para publicar' : ''})`);
 } else {
   ok(!h.includes('class="pend"'), 'publicada: sin pendientes');
 }
