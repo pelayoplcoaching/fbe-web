@@ -46,7 +46,9 @@ export function correoConfirmacion(f) {
     WEB_FBE, '',
     'Si no has rellenado tú el formulario, ignora este correo.',
   ].join('\n');
+  // Imagen de cabecera (tanda 1 de imágenes, 11/12/2026, con el visto bueno de Pelayo): correo/cabeceras/plaza.jpg, alojada en la web.
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1d1b2e;max-width:560px">
+<p style="margin:0 0 1.2em"><img src="${WEB_FBE}correo/cabeceras/plaza.jpg" width="560" height="280" alt="" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:14px"></p>
 <p>Hola, ${esc(nombre)}:</p>
 <p>Gracias por contarme tu caso: tu solicitud ha llegado bien.</p>
 <p style="margin-bottom:.3em"><b>Cómo sigue</b></p>

@@ -90,11 +90,10 @@ PIE = {
 PLANTILLA = open(os.path.join(BASE, 'plantilla.html'), encoding='utf-8').read()
 
 # Imagen de cabecera (tanda 1 de imágenes, 11/12/2026): correo/cabeceras/<serie>-<n>.jpg (1200 x 600, JPG), alojada en la web,
-# debajo del título y dentro de la franja morada. APAGADA hasta que Pelayo dé el visto bueno para cambiar los correos en
-# MailerLite, porque html/ tiene que ser igual que lo que hay allí. Vista previa sin tocar html/:
-#   FBE_IMG=1 FBE_SALIDA=/otra/carpeta python3 hacer.py
-# Al encenderla: CON_IMAGEN = True, python3 hacer.py y subir cada correo (ver LEEME.md).
-CON_IMAGEN = os.environ.get('FBE_IMG') == '1'
+# debajo del título y dentro de la franja morada. ENCENDIDA desde el 11/12/2026, con el visto bueno de Pelayo: los 23 correos
+# de MailerLite la llevan (html/ tiene que seguir igual que lo que hay allí). Sin imagen, para comparar:
+#   FBE_IMG=0 FBE_SALIDA=/otra/carpeta python3 hacer.py
+CON_IMAGEN = os.environ.get('FBE_IMG', '1') == '1'
 SALIDA = os.environ.get('FBE_SALIDA') or os.path.join(BASE, 'html')
 RAIZ = os.path.dirname(os.path.dirname(BASE))
 def imagen(key, n):
