@@ -42,7 +42,8 @@ ok(/<h2[^>]*>La app de atletas y FBE Esencial/.test(pv) && /Supabase para guarda
 ok(!/Desistir del contrato aquí|44\/2026/.test(h), 'sin la frase condicional del enlace «Desistir del contrato aquí»');
 ok(/Resend envía los correos de confirmación/.test(h) && /Resend para enviarte los correos que confirman tus solicitudes y reservas/.test(lee('privacidad.html')), 'Resend en datos personales y en la política de privacidad');
 if (borrador) ok(/<details class="cond-mas">/.test(h) && /<h3 id="programas">/.test(h), 'borrador: programas, Puesta a punto, guías y Revisión plegados al final, fuera del índice');
-ok(['960 €', '1.920 €', '3.200 €', '540 €', '1.080 €', '1.800 €'].every(x => h.includes(x)), 'tarifas semestral y anual de los programas, de TARIFA');
+if (borrador || /<h2 id="programas">/.test(h)) ok(['960 €', '1.920 €', '3.200 €', '540 €', '1.080 €', '1.800 €'].every(x => h.includes(x)), 'tarifas semestral y anual de los programas, de TARIFA');
+else ok(!/id="programas"/.test(h) && !/<details class="cond-mas">/.test(h), 'publicada solo con FBE Esencial: sin el apartado de programas ni lo de «para más adelante»');
 ok(['14,99 €', '149 €', '19,99 €', '199 €', '29,99 €', '299 €'].every(x => h.includes(x)) && h.includes('Fundador, Entrenamiento y nutrición'), 'precios y modalidades de FBE Esencial');
 ok(/Garantía de 14 días.<\/strong> Cuenta desde el primer cobro/.test(h) && /la reserva ya es el contrato/.test(h) && /30 días de antelación/.test(h) && /15 días antes de cada renovación, mensual o anual/.test(h), 'las cinco decisiones de Pelayo (C8, C9, C10, C11, C13)');
 ok(/Lo pierdes si te das de baja o si un cobro falla/.test(h) && /Lo conservas si cambias entre mensual y anual/.test(h), 'precio de fundador: cuándo se pierde y cuándo se conserva');

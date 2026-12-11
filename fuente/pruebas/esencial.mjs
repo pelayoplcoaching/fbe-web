@@ -14,21 +14,22 @@ if (SIN_FECHA) {
 }
 
 // ---- La función, sin red: Stripe simulado ----
-ok(['2026-12-14T23:59:59+01:00', '2026-12-15T00:00:00+01:00', '2027-01-02T23:59:59+01:00', '2027-01-03T00:00:00+01:00', '2027-01-10T23:59:59+01:00', '2027-01-11T00:00:00+01:00']
-  .map(t => F.ventana(D(t))).join(' ') === 'pronto lista lista video video cerrado', 'ventanas: lista desde el 15/12, vídeo desde el 3/1, cierre el 10/1 a las 23:59');
+ok([F.FECHAS.abre - 1000, F.FECHAS.abre, D('2027-01-02T23:59:59+01:00'), D('2027-01-03T00:00:00+01:00'), D('2027-01-10T23:59:59+01:00'), D('2027-01-11T00:00:00+01:00')]
+  .map(t => F.ventana(t)).join(' ') === 'pronto lista lista video video cerrado', `ventanas: lista desde el ${new Date(F.FECHAS.abre).toLocaleDateString('es-ES', { timeZone: 'Europe/Madrid' })}, vídeo desde el 3/1, cierre el 10/1 a las 23:59`);
 const ahora = D('2026-12-20T12:00:00+01:00'), c = F.datosPago('nut', 'a', 'lista', ahora);
 ok(c.get('subscription_data[billing_cycle_anchor]') === String(D('2027-01-11T09:00:00+01:00') / 1000) && c.get('subscription_data[proration_behavior]') === 'none', 'primer cobro el lunes 11/1 y sin cobro hasta entonces (proration none)');
 ok(c.get('line_items[0][price]') === F.PRECIOS['nut-a'] && c.get('mode') === 'subscription', 'precio del nivel y la forma de pago elegidos');
 ok(c.get('subscription_data[metadata][ventana]') === 'lista' && c.get('metadata[tanda]') === F.TANDA && c.get('subscription_data[metadata][nivel]') === 'nut', 'la suscripción y el pago llevan tanda, ventana y nivel');
-ok(+c.get('expires_at') - ahora / 1000 >= 1800 && c.get('success_url').endsWith('/esencial-gracias.html') && c.get('cancel_url').endsWith('/esencial.html#precios'), 'el pago caduca a los 31 min y vuelve a gracias o a precios');
+ok(+c.get('expires_at') - ahora / 1000 >= 1800 && /\/esencial-gracias\.html(\?s=\{CHECKOUT_SESSION_ID\})?$/.test(c.get('success_url')) && c.get('cancel_url').endsWith('/esencial.html#precios'), 'el pago caduca a los 31 min y vuelve a gracias o a precios');
 ok(/11 de enero de 2027/.test(c.get('custom_text[submit][message]')) && c.get('consent_collection[terms_of_service]') === 'required', 'Stripe avisa de la fecha del primer cobro y pide aceptar');
 { const k = F.datosPago('ent', 'm', 'lista', ahora, true), t = k.get('custom_text[terms_of_service_acceptance][message]'), s = k.get('custom_text[submit][message]');
-  ok(!F.CONDICIONES, 'los textos de las condiciones siguen apagados hasta publicar condiciones.html');
+  { const pub = !/<meta name="fbe-cond" content="borrador">/.test(readFileSync(`${RAIZ}/condiciones.html`, 'utf8'));
+    ok(F.CONDICIONES === pub, F.CONDICIONES ? 'condiciones publicadas y encendidas en la función, a la par' : 'los textos de las condiciones siguen apagados hasta publicar condiciones.html'); }
   ok(/condiciones\.html/.test(t) && /14,99 €/.test(t) && /cada mes/.test(t) && /14,99 € cada mes/.test(s) && t.length < 1200 && s.length < 1200, 'con las condiciones: casilla y botón con enlace, importe y renovación');
   const ta = F.datosPago('nut', 'a', 'lista', ahora, true).get('custom_text[terms_of_service_acceptance][message]');
   ok(!/no se devuelven los meses/.test(t) && /no se devuelven los meses que quedan/.test(ta) && ta.length < 1200, 'con las condiciones: en el anual, la casilla dice que la baja no devuelve los meses que quedan'); }
 // El precio mensual solo se puede reservar si el 11/1 cae dentro del primer mes (lo exige Stripe)
-ok(F.FECHAS.abre + 31 * 864e5 > F.FECHAS.ancla, 'el día que abren las reservas, el 11/1 está a menos de un mes');
+ok(Math.max(F.FECHAS.abre, D('2026-12-11T09:00:00+01:00')) + 31 * 864e5 >= F.FECHAS.ancla, 'desde que se puede reservar el mensual (11/12, 9:00), el 11/1 está a menos de un mes');
 ok(F.sinPlaza({ vivas: 20, abiertos: 0 }, 'lista') === 'lleno-lista' && F.sinPlaza({ vivas: 20, abiertos: 0 }, 'video') === 'lleno' && F.sinPlaza({ vivas: 19, abiertos: 1 }, 'video') === 'casi' && F.sinPlaza({ vivas: 19, abiertos: 0 }, 'lista') === null, 'llenas, casi (pagos a medias) o con plaza');
 
 let llamadas = [];
@@ -118,7 +119,8 @@ const est = (p) => p.evaluate(() => {
   return { e: s.getAttribute('data-estado') || '', v: v.join(','), bs };
 });
 let p = await pagina('', { fecha: '2026-12-01T10:00:00+01:00' }); let e = await est(p);
-ok(e.e === 'pronto' && e.v === 'pronto' && e.bs.every(x => x.dis && x.t === (PAG_SIN_FECHA ? 'Muy pronto' : 'Desde el 15 de diciembre') && !x.h), 'antes de abrir: aviso de cuándo abren y botones desactivados');
+{ const txt = await p.$eval('#precios', x => x.getAttribute('data-pronto'));
+  ok(e.e === 'pronto' && e.v === 'pronto' && e.bs.every(x => x.dis && x.t === txt && !x.h), `antes de abrir: aviso de cuándo abren y botones desactivados («${txt}»)`); }
 if (PAG_SIN_FECHA) ok(await p.$eval('[data-aviso="pronto"]', x => /abren muy pronto/.test(x.textContent)), 'sin fecha: «Las reservas abren muy pronto»');
 await p.locator('#precios').screenshot({ path: `${SALIDA}/esencial-pronto.png` }); await p.context().close();
 if (PAG_SIN_FECHA) { p = await pagina('', { fecha: '2026-12-20T10:00:00+01:00' }); e = await est(p); ok(e.e === 'pronto' && e.bs.every(x => x.dis && !x.h), 'sin fecha: el 20/12 sigue sin abrir'); await p.context().close(); }

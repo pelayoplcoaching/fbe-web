@@ -24,7 +24,7 @@ def _ent(t): return ''.join('&#%d;' % ord(ch) if ch in '@.' else ch for ch in t)
 PRIV = 'privacidad.html' if os.environ.get('FBE_CORREO') else 'https://fbe-politica_de_privacidad.mailerpage.io'
 # Enlace legal del pie (11/12/2026, con el OK de Pelayo): antes iba a un PDF antiguo de MailerLite («Términos y condiciones de uso»:
 # su Gmail, pago por transferencia y sin desistimiento). Sin enlace hasta publicar las condiciones; entonces, TERM = 'condiciones.html'.
-TERM = None
+TERM = 'condiciones.html'   # condiciones de contratación publicadas el 11/12/2026
 TERM_PIE = f' · <a href="{TERM}" style="display:inline">Condiciones de contratación</a>' if TERM else ''
 # Politica de privacidad de la app de atletas (la misma para FBE Equipo y FBE Esencial, con apartados propios de Esencial; 10/12/2026)
 PRIV_APP = 'https://atletas.fuerzabasadaenevidencia.com/privacidad.html'

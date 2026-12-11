@@ -26,11 +26,11 @@ const IMPORTES = { 'ent-m': '14,99 €', 'ent-a': '149 €', 'nut-m': '19,99 €
 // CONDICIONES (8/12/2026): textos de la casilla y del botón con las condiciones de contratación (revisión de esa fecha, parte D).
 // Se queda en false hasta que se publique condiciones.html con el OK de su gestor; entonces, true (y en Stripe, con su OK,
 // la dirección de «condiciones» de la cuenta pasa de privacidad.html a condiciones.html).
-export const CONDICIONES = false;
+export const CONDICIONES = true;   // condiciones publicadas el 11/12/2026
 export const FECHAS = {
   // Reservas de la lista de espera: sin fecha desde el 10/12/2026 (estaba previsto el 15/12). Pelayo decidió abrirlas solo con las
   // condiciones de contratación publicadas; entonces, Date.parse('AAAA-MM-DDT00:00:00+01:00') aquí y ESEN_ABRE en esencial.py, juntas.
-  abre: Infinity,
+  abre: Date.parse('2026-12-11T00:00:00+01:00'),   // abiertas el 11/12/2026, a la vez que ESEN_ABRE de esencial.py
   video: Date.parse('2027-01-03T00:00:00+01:00'),   // desde el vídeo del domingo 3 de enero, las plazas del vídeo
   cierra: Date.parse('2027-01-11T00:00:00+01:00'),  // último momento: domingo 10 de enero a las 23:59
   ancla: Date.parse('2027-01-11T09:00:00+01:00'),   // primer cobro: lunes 11 de enero (a las 9, para que sea día 11 en toda la UE)
@@ -131,7 +131,7 @@ export function datosPago(n, p, v, ahora, cond = CONDICIONES) {
 // sesión de suscripción en ese modo con estos datos (versión de la API fijada a 2026-03-25.dahlia, la que trae 'elements').
 // PRUEBA_WEB: con ?prueba=1 abre una sesión aunque las reservas no estén abiertas, para ver el formulario; lleva tanda 'prueba-web'
 // (no cuenta como plaza ni manda correo). Apagarlo (false) en cuanto Pelayo haya visto el formulario.
-export const PRUEBA_WEB = true;
+export const PRUEBA_WEB = false;   // apagado el 11/12/2026, tras la reserva de prueba de Pelayo (hecha y cancelada)
 export const API_ELEMENTS = '2026-03-25.dahlia';
 export function datosPagoWeb(n, p, v, ahora, modo = 'elements') {
   const tanda = v === 'prueba' ? 'prueba-web' : TANDA;

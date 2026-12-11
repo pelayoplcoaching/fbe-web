@@ -8,15 +8,15 @@
 # fecha de la version en COND_VERSION, y despues: enlace en el pie, en Stripe (con su OK) y junto a cada boton de pago,
 # y la casilla de la reserva de FBE Esencial (CONDICIONES en fuente/formularios/funciones/esencial.mjs).
 # No inventar datos: lo que falta va como pendiente.
-COND_BORRADOR = True
-COND_VERSION = 'Borrador del 11 de diciembre de 2026, pendiente de revisión profesional'
+COND_BORRADOR = False   # publicadas el 11/12/2026 con el OK de Pelayo (seguro aceptado, plan anual confirmado por un profesional, sin pendientes)
+COND_VERSION = 'Versión del 11 de diciembre de 2026'
 # 10/12/2026: cambios de la tercera revisión (la que Pelayo pegó en la conversación ese día): qué incluye y qué no cada modalidad
 # dentro del texto (art. 98.7: el PDF del correo es la prueba de lo contratado), dispositivos y cuestionario de salud como
 # pendientes, plazo de desistimiento con la fórmula del modelo oficial, «cualquier otro medio», baja de la suscripción con la
 # garantía, aviso por correo si falla un cobro, primer párrafo según los servicios incluidos y la baja del anual «a confirmar».
 # Cuestionario de salud decidido por Pelayo ese mismo día: si no puede empezar porque el médico no da el visto bueno, se devuelve
 # lo pagado y se da de baja, aunque hayan pasado los 14 días de la garantía.
-COND_FECHA = None        # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
+COND_FECHA = '2026-12-11'   # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
 COND_TEL = '623 762 105'   # C1: linea de Pepephone en eSIM en su movil (la contrato Pelayo el 9/12/2026; solo para FBE)
 COND_HORARIO = 'de lunes a viernes, de 17:00 a 19:00, hora de Madrid'   # el que dio Pelayo el 9/12/2026
 _C_TEL = f'<a href="tel:+34{COND_TEL.replace(" ", "")}">{COND_TEL}</a> ({COND_HORARIO})' if COND_TEL else None

@@ -18,7 +18,7 @@ import datetime as _dt, shutil as _sh
 from PIL import Image as _Img
 ESEN_INICIO = _dt.date(2027, 1, 11)      # lunes de la semana 1: empiezan todos
 ESEN_CIERRE = _dt.date(2027, 1, 10)      # domingo: último día para reservar (o antes, si se llenan)
-ESEN_ABRE = None      # sin fecha desde el 10/12/2026 (estaba previsto el martes 15/12, con las invitaciones de ese día)
+ESEN_ABRE = _dt.date(2026, 12, 11)   # abiertas el 11/12/2026 (Pelayo: abrir antes del 1/1 en cuanto estuvieran las condiciones; seguro en vigor desde el 1/1)
 # Decisión de Pelayo (10/12/2026): las reservas solo se abren con las condiciones de contratación publicadas (falta el seguro de RC
 # y el visto bueno de su gestor). Con ESEN_ABRE = None la página dice «Las reservas abren muy pronto» y los botones no se activan,
 # y en FECHAS de fuente/formularios/funciones/esencial.mjs va abre: Infinity (si no, se podría reservar con el enlace directo de
