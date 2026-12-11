@@ -68,7 +68,11 @@ _C_DATOS = _c_dl([
     # Normas: el Código de Deontología Médica de 2022 en la web del Consejo General (cgcom.es) y los Estatutos del Colegio, en el BOCM
     # núm. 39 de 15/2/2024 (Resolución de 1/2/2024, texto íntegro; lo pasó Pelayo el 8/12/2026 y se comprobó que el enlace abre).
     ('Normas profesionales', '<a href="https://www.cgcom.es/sites/main/files/files/2022-03/codigo_deontologia_medica.pdf" rel="noopener">Código de Deontología Médica (2022)</a> del Consejo General de Colegios Oficiales de Médicos y <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2024/02/15/BOCM-20240215-36.PDF" rel="noopener">Estatutos del Ilustre Colegio Oficial de Médicos de Madrid</a> (BOCM núm. 39, de 15 de febrero de 2024).'),
-    ('Seguro de responsabilidad civil', _pend('Dato', 'Aseguradora y ámbito geográfico; confirmar que cubre la actividad online y clientes en la UE' + (', y la Puesta a punto' if _hay('puesta') else '') + '.')),
+    # Seguro (11/12/2026): solicitud de adhesión a la póliza colectiva de RC profesional sanitaria de Uniteco con W.R. Berkley Europe AG,
+    # Sucursal en España, que pasó Pelayo, con efecto el 1/1/2027. Solo aseguradora, tipo y fecha: nunca el número de póliza ni los
+    # datos personales del documento. Falta el ámbito geográfico (lo dice la póliza) y que cubra lo online y a clientes de la UE.
+    ('Seguro de responsabilidad civil', 'Seguro de responsabilidad civil profesional sanitaria con W.R. Berkley Europe AG, Sucursal en España, contratado a través de Uniteco Profesional Correduría de Seguros, en vigor desde el 1 de enero de 2027. '
+     + _pend('Dato', 'ámbito geográfico de la póliza y confirmación de que cubre la actividad online y a clientes en la UE' + (', y la Puesta a punto' if _hay('puesta') else '') + '.')),
 ])
 _C_PROG = _c_tabla(('Programa', 'Trimestral', 'Semestral (10 % menos)', 'Anual (20 % menos)'),
                    [(p[2], *[_eur(_tf_precio(p[0], per)[0]) for per in TF_PER]) for p in P], 'Precios de los programas')
