@@ -6,7 +6,7 @@ titulo: Tu analítica puede salir perfecta. Y tu cuerpo estar suspendiendo.
 corto: Tu analítica puede salir perfecta. Y tu cuerpo estar suspendiendo.
 desc: La silla, las escaleras, las flexiones y la barra: cuatro pruebas de fuerza, lo que predicen según los estudios y por dónde empezar si suspendes alguna.
 video: O8E-sm07riQ
-img: web-chequeo
+img: art-cuatro-pruebas-de-fuerza
 rel: test-silla.html, prension.html, chequeo.html, boletin-volver-al-gimnasio-a-los-40.html
 ---
 Antes de seguir leyendo, busca una silla. Una normal, contra la pared si baila. Brazos cruzados sobre el pecho, cronómetro del móvil, y cinco veces seguidas: levantarte del todo y volver a sentarte, lo más rápido que puedas. Apunta los segundos. Si has bajado de diez, tienes la primera nota en el bolsillo. Si te has ido por encima de doce, sigue leyendo, que esto va de ti.

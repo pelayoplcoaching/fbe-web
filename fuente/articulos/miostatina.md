@@ -6,7 +6,7 @@ titulo: Han aprobado el primer anti-miostatina. Para ti no es. Pero hay uno que 
 corto: Han aprobado el primer anti-miostatina. Para ti no es.
 desc: Qué se ha aprobado de verdad, qué significa el «55 % del músculo» con tirzepatida y por qué entrenar fuerza con dieta conserva músculo y además sube la fuerza.
 video: pGxgFQDW0zs
-img: web-test-silla
+img: art-anti-miostatina-y-fuerza
 rel: test-silla.html, prension.html, tema-medicacion.html
 ---
 El 11 de septiembre la FDA aprobó apitegromab (Isembyld), el primer fármaco que bloquea la miostatina, el freno de mano del músculo. Y medio YouTube lo está contando así: adiós a los esteroides, músculo de culturista sin entrenar.

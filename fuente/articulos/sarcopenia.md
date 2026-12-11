@@ -6,7 +6,7 @@ titulo: Estos fármacos los receto yo. Y la nueva guía europea pide vigilarles 
 corto: Estos fármacos los receto yo. Y la guía europea pide vigilarles el músculo.
 desc: La guía europea de sarcopenia de medicina interna: cómo se sospecha con la fuerza, qué cinco prescripciones restan músculo y qué tratamiento funciona de verdad.
 video: OGkpWToqQhA
-img: web-tema-medicacion
+img: art-sarcopenia-farmacos-y-musculo
 rel: test-silla.html, prension.html, tema-medicacion.html, boletin-anti-miostatina-y-fuerza.html
 ---
 Los inyectables para perder peso están ayudando a muchísima gente. Yo mismo los prescribo en el hospital cuando están indicados. Lo que casi nadie cuenta es de dónde salen esos kilos: no todo lo que baja en la báscula es grasa. Parte de la factura la paga el músculo, y a los ochenta años esa factura se cobra con intereses.

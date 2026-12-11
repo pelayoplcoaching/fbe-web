@@ -6,7 +6,7 @@ titulo: Yo hago 14.000 pasos al día. Y no hacen falta.
 corto: Yo hago 14.000 pasos al día. Y no hacen falta.
 desc: De dónde sale el número de los 10.000 pasos, dónde sitúa la ciencia el mayor beneficio y por qué la cadencia importa tanto como el volumen.
 video: ld7J5pJd8Aw
-img: web-pasos
+img: art-10000-pasos-no-hacen-falta
 rel: pasos.html, semana-activa.html, actividad-oms.html, tema-poco-tiempo.html
 ---
 Te escribo esto un domingo por la mañana, justo cuando publico el vídeo nuevo, para contarte algo incómodo.

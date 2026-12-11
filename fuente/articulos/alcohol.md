@@ -6,7 +6,7 @@ titulo: La copita de vino nunca fue medicina. Y el que te lo dice no es un abste
 corto: La copita de vino nunca fue medicina.
 desc: Por qué se creyó que el vino protegía el corazón, qué dice la síntesis de 2026 sobre alcohol y mortalidad y cómo afecta beber al sueño y al músculo si entrenas.
 video: wqcMLc2v2WM
-img: web-tema-nutricion
+img: art-alcohol-la-copita-no-es-medicina
 rel: medios.html, tema-nutricion.html, glosario.html
 ---
 Hay gente que me conoce desde hace veinte años que, al ver el título del vídeo de esta semana, se va a reír. Con motivos: he llegado a beberme 25 cervezas en un día, y celebré el Mundial de 2010 con una botella entera de Johnnie Walker. Durante años conté esas dos frases como batallitas. En el vídeo las cuento como lo que eran.

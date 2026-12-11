@@ -6,7 +6,7 @@ titulo: ¿Cuánta proteína necesitas realmente? El 1,6 era la mitad de una fras
 corto: ¿Cuánta proteína necesitas realmente?
 desc: De dónde sale el famoso 1,6 g/kg, qué dicen los metaanálisis posteriores, por qué la edad cambia tu número y cuál es el coste real de comer más proteína.
 video: mM7urfzBtO4
-img: web-recetas
+img: art-cuanta-proteina-necesitas
 rel: https://calculadoradeproteina.fuerzabasadaenevidencia.com/, recetas.html, mitos.html#proteina-rinon, tema-nutricion.html
 ---
 Si has pisado un gimnasio en los últimos ocho años, has oído la cifra: 1,6 gramos de proteína por kilo y día. Por encima, dicen, no sirve de nada. Lo repite el monitor, lo repite la app, lo repite el que se sienta a tu lado en el vestuario.

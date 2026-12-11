@@ -6,7 +6,7 @@ titulo: Mi lipoproteína (a) es <7. Me la pedí yo. A ti no te la piden, y una d
 corto: Mi lipoproteína (a) es <7. Me la pedí yo.
 desc: Los análisis que cambian decisiones, cómo sacar tu ApoB con una resta y por qué tu historial vale más que una analítica suelta.
 video: _epaDiCRfGo
-img: web-revision-medica
+img: art-lipoproteina-a-analitica
 rel: revision-medica.html, tema-envejecer.html, glosario.html
 ---
 Esta semana he puesto mi analítica real sobre la mesa. Cabecera tapada, pero los números son los míos: colesterol total 186, HDL 65, triglicéridos 92, glicosilada 5,3, insulina 3, PCR ultrasensible 0,2. Y dos líneas que en el chequeo que te hacen a ti no vienen: lipoproteína (a) e insulina. Me las pedí yo, porque cambian decisiones.

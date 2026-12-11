@@ -27,6 +27,12 @@ def PP_IMG(n, t): return ilus(n, 'paso-img').replace('alt=""', f'alt="{t}"', 1) 
 PROG_OK = _todas('prog-plan', 'prog-app', 'prog-guias')
 PUB_OK = _todas('web-guias', 'web-newsletter', 'web-calculadora', 'pub-youtube')
 def PUB_IMG(n, i): return ilus(n, 'pub-img') if PUB_OK else f'<i class="ic">{ico(i)}</i>'
+# Tanda 4 de imagenes (11/12/2026): cada grupo solo si estan todas las suyas
+def T4(*ns): return _todas(*ns)
+def ENT_IMG(n, ok=True): return ilus(n, 'sec-ilus') if ok and _todas(n) else ''  # ilustracion junto al titulo de una seccion (.entrada)
+DU_IMG = {'Cómo funciona': 'dudas-como-funciona', 'Entrenamiento': 'dudas-entrenamiento', 'Nutrición': 'dudas-nutricion', 'Motivación': 'dudas-motivacion', 'Soporte y cambios': 'dudas-soporte'}
+DU_OK = _todas(*DU_IMG.values())
+def DU_BAN(t): return ilus(DU_IMG[t], 'du-img') if DU_OK and t in DU_IMG else ''
 def PROG_IMG(n, i): return ilus(n, 'tres-img') if PROG_OK else f'<i>{ico(i)}</i>'
 _PA_P = ['pa-pacientes', 'pa-profesionales', 'pa-entrenadores']
 def PA_PARA_IMG(i, l): return f'<div class="pa-para-img">{ilus(_PA_P[i], "pa-para-ilus")}</div>' if _todas(*_PA_P) else f'<span class="n" aria-hidden="true">{l}</span>'
@@ -62,7 +68,7 @@ LDP = '<script type="application/ld+json">' + json.dumps({'@context': 'https://s
 def caja_i(n, i): return ilus(n, 'foto-c') or f'<i class="ic">{ico(i)}</i>'
 pagina('quien-soy.html', 'Quién soy', 'Pelayo Fernández Cidón, médico internista y entrenador: cómo trabajo y con quién.', 'Médico internista. Prescriptor de ejercicio físico.', 'Soy Pelayo Fernández Cidón, especialista en medicina interna. Prescribo ejercicio de fuerza y nutrición a gente con poco tiempo que quiere un plan claro y con base científica.', f'''
 <section><div class="in dos">
-  <div class="sube"><div class="entrada"><h2>Cómo empezó</h2></div>
+  <div class="sube"><div class="entrada"><h2>Cómo empezó</h2></div>{ilus("qs-empezo", "qs-img")}
     <ol class="linea">
       <li><h3>Primero de Medicina</h3><p>Había dejado el fútbol, había cogido peso y los estudios se me hacían cuesta arriba. Empecé a entrenar fuerza y recuperé la energía y la cabeza despejada. Ese año lo aprobé todo.</p></li>
       <li><h3>La preparación del MIR</h3><p>Seguí entrenando mientras estudiaba. También durante mi periodo de médico interno residente en el Hospital Universitario La Paz, en Madrid.</p></li>
@@ -108,7 +114,7 @@ def plan(p):
     return f'<article class="plan n{niv}{" oro" if k == "eliteplus" else ""} sube" id="{k}"><span class="eti" hidden>Te encaja</span><h3>{n}{barras}</h3><p class="ritmo"><span>{g}</span><span>Revisión semanal</span></p><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul><a class="btn peq" href="{FORM}">Empezar con {n}</a><a class="comp" href="#lado">Comparar con los demás</a></article>'
 fila = lambda t, f: f'<tr><th scope="row">{t}</th>' + ''.join(f'<td>{f(p)}</td>' for p in P) + '</tr>'
 TABLA = '<div class="tabla-marco ancha sube" tabindex="0" role="region" aria-label="Comparativa de programas"><table class="compara ancha"><thead><tr><td></td>' + ''.join(f'<th scope="col"><a href="#{p[0]}">{p[2]}</a></th>' for p in P) + '</tr></thead><tbody>' + fila('Entrenamiento a medida', lambda p: SI) + fila('Plan de nutrición', lambda p: SI if 'nutrición' in p[1] else NO) + fila('Videollamada semanal', lambda p: SI if p[0] == 'eliteplus' else NO) + fila('Cada cuánto reviso tu plan', lambda p: 'Cada semana') + fila('Por dónde hablamos', lambda p: 'Por la app') + fila('App FBE Equipo y guías', lambda p: SI) + '</tbody></table></div>'
-ELIGE = '''<div class="elige sube" id="elige"><div><h2>¿Cuál te encaja?</h2><p>Dos respuestas y te señalo por dónde empezaría.</p></div>
+ELIGE = '''<div class="elige sube" id="elige"><div>''' + ilus('prog-encaja', 'elige-img') + '''<h2>¿Cuál te encaja?</h2><p>Dos respuestas y te señalo por dónde empezaría.</p></div>
   <div class="elige-p"><p id="e1">¿Quieres también la nutrición?</p><div class="fases claras" role="group" aria-labelledby="e1" data-g="n"><button type="button" data-v="0" aria-pressed="false">Solo entrenamiento</button><button type="button" data-v="1" aria-pressed="true">Entrenamiento y nutrición</button></div>
   <p id="e2">¿Quieres que nos veamos cada semana por videollamada?</p><div class="fases claras" role="group" aria-labelledby="e2" data-g="r"><button type="button" data-v="0" aria-pressed="true">No hace falta</button><button type="button" data-v="1" aria-pressed="false">Sí, cada semana</button></div></div>
   <p class="elige-r" aria-live="polite"><span id="elige-t"></span> <a href="#elite" id="elige-a">Ver el programa</a></p></div>'''
@@ -143,7 +149,7 @@ BANNER = ilus('foto-banner', 'banner sube').replace('alt=""', 'alt="Pelayo Fern�
 if BANNER: BANNER = f'<section class="sin-arriba"><div class="in">{BANNER}</div></section>'
 pagina('puesta-a-punto.html', 'Puesta a punto', 'Una consulta, un plan de 12 semanas y la lectura de tu analítica por un médico internista. Sin seguimiento. 250 €.', 'Una consulta, un plan, sin seguimiento.', 'Soy médico internista: leo tu analítica y tu historial, hablamos 30 minutos por videollamada y en menos de 7 días tienes tu plan de entrenamiento y nutrición para 12 semanas.', f'''
 <section><div class="in dos">
-  <div class="sube"><div class="entrada"><h2>Qué incluye</h2></div>
+  <div class="sube"><div class="entrada">{ENT_IMG("pp-incluye")}<h2>Qué incluye</h2></div>
     <ul class="marcas" style="font-size:1.1rem;gap:1rem">
       <li><strong>Lectura de tu analítica</strong>, con lo que significa para entrenar y comer.</li>
       <li><strong>Prescripción de entrenamiento</strong>: estructura semanal, ejercicios, cargas y progresión.</li>
@@ -212,11 +218,22 @@ PLAYA = ilus('foto-playa', 'foto-p').replace('alt=""', 'alt="Pelayo en la playa"
 if PLAYA: PLAYA = f'<figure class="autor-foto">{PLAYA}<figcaption><b>Quién te escribe</b>Pelayo, fuera del hospital y del gimnasio.</figcaption></figure>'
 # «Lo ultimo que he enviado» (Boletin): los tres envios mas recientes de boletin.json (23/11/2026; antes, tres fijos).
 # Imagen: web-img/boletin-<fecha>.webp si existe; si no, la ilustracion de su tema (BOL_IMG); si no hay, sin imagen.
+# Si falta boletin-<fecha>.webp y ese envio tiene articulo (fuente/articulos/*.md), la ilustracion del articulo (11/12/2026)
+def _art_img_fechas():
+    import os as _os
+    r = {}
+    for _f in sorted(_os.listdir('articulos')) if _os.path.isdir('articulos') else []:
+        if not _f.endswith('.md'): continue
+        _c = open(_os.path.join('articulos', _f), encoding='utf-8').read().split('\n---', 1)[0]
+        _d = dict(l.split(':', 1) for l in _c.splitlines() if ':' in l)
+        if _d.get('fecha') and _d.get('img'): r[_d['fecha'].strip()] = _d['img'].strip()
+    return r
+_ART_IMG = _art_img_fechas()
 BOL_IMG = {'2026-11-22': 'herr-tension', '2026-11-15': 'herr-dolor', '2026-11-08': 'revision-2'}
 _ULT = sorted(json.load(open('boletin.json', encoding='utf-8')), key=lambda b: b['f'], reverse=True)[:3]
 _MESC = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 def _ult_card(b):
-    img = ilus(f"boletin-{b['f']}", 'foto-b') or (ilus(BOL_IMG[b['f']], 'foto-b') if b['f'] in BOL_IMG else '')
+    img = ilus(f"boletin-{b['f']}", 'foto-b') or (ilus(_ART_IMG[b['f']], 'foto-b') if b['f'] in _ART_IMG else '') or (ilus(BOL_IMG[b['f']], 'foto-b') if b['f'] in BOL_IMG else '')
     y, m, dd = b['f'].split('-')
     return (f'<article class="correo sube">{img}<p class="de"><span class="cara peq">PF</span><span><b>Pelayo, de FBE</b>'
             f'<small>{int(dd)} {_MESC[int(m) - 1]} {y} · Asunto</small></span></p><h3>{b["asunto"]}</h3><p>{b["tema"]}</p>'
@@ -255,7 +272,7 @@ b.addEventListener('input',function(){var q=nc(b.value.trim()),c=0;$$('.grupo-d'
 bt.addEventListener('click',function(){var a=bt.getAttribute('aria-pressed')!=='true';bt.setAttribute('aria-pressed',a);bt.textContent=a?'Cerrar todas':'Abrir todas';$$('.lista-d details').forEach(function(d){d.open=a})});
 function ir(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var d=D.getElementById(id);if(d&&d.tagName==='DETAILS'){d.open=true;d.closest('.grupo-d').classList.add('ya');d.scrollIntoView({block:'center'})}}addEventListener('hashchange',ir);ir();
 if('IntersectionObserver' in window){var L=$$('.indice a'),o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)L.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},{rootMargin:'-30% 0px -60% 0px'});$$('.grupo-d').forEach(function(g){o.observe(g)})}})();</script>'''
-pagina('dudas.html', 'Dudas', 'Preguntas frecuentes sobre la asesoría de Fuerza Basada en Evidencia: funcionamiento, entrenamiento, nutrición y soporte.', 'Las dudas de siempre, respondidas.', 'Si la tuya no está, escríbeme y te contesto yo.', '<section><div class="in dudas"><nav class="indice sube" aria-label="Temas"><b>Temas</b>' + ''.join(f'<a href="#t{i}">{t}<span>{len(qs)}</span></a>' for i, (t, qs) in enumerate(D)) + '</nav><div class="lista-d"><div class="busca sube"><label for="busca">Busca en las ' + str(NQ) + ' respuestas</label><span class="lupa"><input id="busca" type="search" placeholder="Por ejemplo: guardia, creatina, fallo" autocomplete="off"></span><div class="busca-pie"><span id="halla" role="status"></span><button class="btn peq hueco" id="todas" type="button" aria-pressed="false">Abrir todas</button></div></div>' + ''.join(f'<div class="grupo-d sube" id="t{i}"><h2>{t}</h2><div class="faq">' + ''.join(f'<details id="{slug(q)}"><summary>{q}</summary><p>{a}</p><a class="ancla" href="#{slug(q)}">Enlace a esta respuesta</a></details>' for q, a in qs) + '</div>' + mas(t) + '</div>' for i, (t, qs) in enumerate(D)) + f'<p id="vacio" hidden>No hay ninguna respuesta con esas palabras. Prueba con otra o escríbeme.</p><div class="llama sube" style="margin-top:0"><b>¿No está tu pregunta?</b><a class="btn" href="{ESCRIBE}">Escribirme</a></div></div></div></section>' + JS_D, datos((str(NQ), 'respuestas'), (str(len(D)), 'temas')), extra=LDF)
+pagina('dudas.html', 'Dudas', 'Preguntas frecuentes sobre la asesoría de Fuerza Basada en Evidencia: funcionamiento, entrenamiento, nutrición y soporte.', 'Las dudas de siempre, respondidas.', 'Si la tuya no está, escríbeme y te contesto yo.', '<section><div class="in dudas"><nav class="indice sube" aria-label="Temas"><b>Temas</b>' + ''.join(f'<a href="#t{i}">{t}<span>{len(qs)}</span></a>' for i, (t, qs) in enumerate(D)) + '</nav><div class="lista-d"><div class="busca sube"><label for="busca">Busca en las ' + str(NQ) + ' respuestas</label><span class="lupa"><input id="busca" type="search" placeholder="Por ejemplo: guardia, creatina, fallo" autocomplete="off"></span><div class="busca-pie"><span id="halla" role="status"></span><button class="btn peq hueco" id="todas" type="button" aria-pressed="false">Abrir todas</button></div></div>' + ''.join(f'<div class="grupo-d sube" id="t{i}">{DU_BAN(t)}<h2>{t}</h2><div class="faq">' + ''.join(f'<details id="{slug(q)}"><summary>{q}</summary><p>{a}</p><a class="ancla" href="#{slug(q)}">Enlace a esta respuesta</a></details>' for q, a in qs) + '</div>' + mas(t) + '</div>' for i, (t, qs) in enumerate(D)) + f'<p id="vacio" hidden>No hay ninguna respuesta con esas palabras. Prueba con otra o escríbeme.</p><div class="llama sube" style="margin-top:0"><b>¿No está tu pregunta?</b><a class="btn" href="{ESCRIBE}">Escribirme</a></div></div></div></section>' + JS_D, datos((str(NQ), 'respuestas'), (str(len(D)), 'temas')), extra=LDF)
 
 # ===== publicar: icono, 404, mapa =====
 N404_JS = r"""(function(){var D=document,L=D.getElementById('n4-lista'),S=D.getElementById('n4-sug'),q=D.getElementById('n4-q'),f=D.getElementById('n4-f');
@@ -705,7 +722,7 @@ _TAM = {'tool-tira-img': (100, 280), 'ilus': (360, 600), 'herr-mini-img': (320, 
         'ev-ilus': (320, 320), 'pa-para-ilus': (320, 320), 'tres-img': (360, 360), 'foto-i': (320, 320), 'espera-img': (340, 360), 'foto-b': (320, 330),
         'herr-cap': (360, 600), 'pa-logo': (28, 28), 'foto-p': (360, 450), 'foto-c': (300, 230), 'pa-autor-foto': (110, 150), 'pro-logo': (66, 66),
         'pro-guia': (90, 115), 'pro-img': (360, 460), 'banner': (360, 1120), 'lema-fondo': (440, 1440), 'vid-fondo': (360, 1120), 'pase': (300, 330),
-        'mr-vacio-img': (360, 420), 'instala-img': (150, 180), 'herr-img': (360, 620), 'ap-tema-img': (240, 240), 'ap-ruta-img': (96, 96), 'pn-cielo-img': (480, 960), 'ap-t-img': (240, 480), 'rec-img': (360, 400),
+        'mr-vacio-img': (360, 420), 'instala-img': (150, 180), 'herr-img': (360, 620), 'ap-tema-img': (240, 240), 'ap-ruta-img': (96, 96), 'pn-cielo-img': (480, 960), 'ap-t-img': (240, 480), 'ap-t-foto': (190, 300), 'sec-ilus': (96, 144), 'du-img': (360, 760), 'qs-img': (360, 520), 'elige-img': (90, 104), 'medio-img': (360, 400), 'tray-img': (48, 48), 'encaje-img': (80, 80), 'glos-img': (72, 72), 'qz-ilus': (340, 480), 'rec-img': (360, 400),
         'es-img': (340, 280), 'es-mini': (96, 96)}
 _TAM_P = {'retrato xl': (200, 370), 'retrato': (120, 180), 'tel atras': (310, 310), 'tel plano': (310, 310), 'tel': (310, 310), 'm dos': (80, 80), 'm': (240, 240), 'pos': (360, 900)}
 _PORTADA_HTML = [False]

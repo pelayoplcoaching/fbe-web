@@ -1319,3 +1319,65 @@ html.contraste .pend, html.contraste .cond-aviso { background: none; border-colo
 @media (max-width: 560px) { .tf-pasos.con-img .es-img, .es-frenos.con-img .es-img { aspect-ratio: 16 / 9; } .es-frenos.con-img li::after { right: 1.45rem; } .es-fechas.con-img li { grid-template-columns: minmax(0, 1fr) 4.75rem; } .es-fechas.con-img .es-mini { width: 4.75rem; height: 4.75rem; } }
 html.contraste .es-img, html.contraste .es-mini { box-shadow: 0 0 0 1px currentColor; }
 @media print { .es-img, .es-mini { box-shadow: none; } }
+
+/* ============================================================================================
+   IMAGENES DE LA TANDA 3 (11/12/2026): teclas de Aprende, terminos del glosario y resultado del test de Mitos.
+   Cada grupo solo sale si estan todas sus imagenes (app_pags.py, extras.py, extras2.py).
+   ============================================================================================ */
+/* Aprende: ilustracion arriba de cada tecla, a sangre; el icono monta sobre su borde */
+.ap-t.con-foto .ap-t-foto { display: block; width: calc(100% + 1.9rem); max-width: none; height: auto; margin: -.95rem -.95rem .1rem; aspect-ratio: 16 / 9; object-fit: cover; background: var(--noche); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.ap-t.con-foto .ic { position: relative; z-index: 1; margin-top: -1.65rem; box-shadow: 0 0 0 3px var(--sup), 0 .55rem 1rem -.5rem var(--c); }
+.ap-t.con-foto .ap-n { z-index: 1; font-size: 1.9rem; color: color-mix(in srgb, #fff 82%, transparent); text-shadow: 0 2px 14px rgba(8, 4, 30, .7); }
+.ap-t.con-foto:hover .ap-t-foto { transform: scale(1.04); }
+@media (max-width: 560px) { .ap-t.con-foto .ap-n { font-size: 1.5rem; } .ap-t.con-foto .ic { width: 2.2rem; height: 2.2rem; margin-top: -1.45rem; } }
+/* Glosario: ilustracion como icono de app, a la izquierda del grupo y del titulo */
+.term.con-img { grid-template-columns: 4.25rem minmax(0, 1fr); column-gap: .95rem; }
+.term.con-img > * { grid-column: 1 / -1; }
+.term.con-img > .glos-img { grid-column: 1; grid-row: 1 / span 2; align-self: center; display: block; width: 4.25rem; height: 4.25rem; border-radius: 1rem; object-fit: cover; background: var(--noche); box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 32%, transparent), 0 .6rem 1.2rem -.75rem var(--k); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.term.con-img > .term-g, .term.con-img > h3 { grid-column: 2; }
+.term.con-img > .term-g { align-self: end; }
+.term.con-img > h3 { align-self: start; }
+.term.con-img:hover > .glos-img { transform: rotate(-3deg) scale(1.05); }
+@media (max-width: 400px) { .term.con-img { grid-template-columns: 3.6rem minmax(0, 1fr); column-gap: .8rem; } .term.con-img > .glos-img { width: 3.6rem; height: 3.6rem; border-radius: .85rem; } }
+/* Test de Mitos: una imagen segun los aciertos (data-nivel 1, 2 o 3), solo en el resultado */
+.qz-img, .qz-img img { display: none; }
+.qz.fin-qz .qz-img { display: block; margin: .3rem 0 1.1rem; }
+.qz[data-nivel="1"] .qz-img img:nth-child(1), .qz[data-nivel="2"] .qz-img img:nth-child(2), .qz[data-nivel="3"] .qz-img img:nth-child(3) { display: block; width: 100%; max-width: 30rem; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1rem; background: var(--noche); box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-clara) 28%, transparent), 0 1.2rem 2.4rem -1.4rem var(--marca); }
+@media (prefers-reduced-motion: no-preference) { .qz.fin-qz .qz-img img { animation: qz-img-in .7s cubic-bezier(.2, .7, .2, 1) both; } }
+@keyframes qz-img-in { from { opacity: 0; transform: translateY(.6rem) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ap-t.con-foto .ap-t-foto, .term.con-img > .glos-img { transition: none; } .ap-t.con-foto:hover .ap-t-foto, .term.con-img:hover > .glos-img { transform: none; } }
+.quieto .ap-t.con-foto .ap-t-foto, .quieto .term.con-img > .glos-img, .quieto .qz.fin-qz .qz-img img { transition: none; animation: none; }
+.quieto .ap-t.con-foto:hover .ap-t-foto, .quieto .term.con-img:hover > .glos-img { transform: none; }
+@media print { .ap-t-foto, .glos-img, .qz-img { display: none !important; } }
+
+/* ============================================================================================
+   IMAGENES DE LA TANDA 4 (11/12/2026): secciones que seguian sin imagen. Cada grupo solo sale si estan todas las suyas.
+   ============================================================================================ */
+/* Ilustracion junto al titulo de una seccion (ENT_IMG): a la derecha; en movil, encima */
+.entrada:has(> .sec-ilus) { position: relative; max-width: 54rem; min-height: clamp(6.5rem, 12vw, 8.75rem); padding-right: calc(clamp(6.5rem, 12vw, 8.75rem) + clamp(1.2rem, 3vw, 2.2rem)); align-content: center; }
+.entrada > .sec-ilus { position: absolute; top: 50%; right: 0; translate: 0 -50%; width: clamp(6.5rem, 12vw, 8.75rem); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 1.4rem; background: var(--noche); box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-clara) 26%, transparent), 0 1.1rem 2rem -1.2rem var(--marca); }
+@media (max-width: 640px) { .entrada:has(> .sec-ilus) { min-height: 0; padding-right: 0; } .entrada > .sec-ilus { position: static; translate: none; order: -1; width: 5.5rem; border-radius: 1.1rem; } }
+/* Dudas: franja encima de cada bloque */
+.grupo-d > .du-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; margin-bottom: 1.1rem; border-radius: 1.2rem; background: var(--noche); box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-clara) 24%, transparent); }
+@media (max-width: 560px) { .grupo-d > .du-img { aspect-ratio: 5 / 2; border-radius: 1rem; } }
+/* Quien soy: «Como empezo» */
+.qs-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -.6rem 0 1.8rem; border-radius: 1.3rem; background: var(--noche); box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-clara) 24%, transparent), 0 1.4rem 2.6rem -1.6rem var(--marca); }
+/* Programas: «¿Cual te encaja?» */
+.elige-img { display: block; width: clamp(5rem, 10vw, 6.5rem); height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 1rem; border-radius: 1.1rem; background: var(--noche); box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-clara) 30%, transparent), 0 .9rem 1.6rem -1rem var(--marca); }
+/* En los medios: franja por tipo arriba de cada tarjeta */
+.medio.con-img { padding-top: 0; }
+.medio.con-img > .medio-img { display: block; width: calc(100% + 2.6rem); max-width: none; height: auto; margin: 0 -1.3rem .35rem; aspect-ratio: 16 / 5; object-fit: cover; background: var(--noche); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.medio.con-img:hover > .medio-img { transform: scale(1.04); }
+@media (min-width: 900px) { .medios > .medio.con-img:first-child > .medio-img { aspect-ratio: 4 / 1; } }
+.medio.con-img::before { z-index: 1; }
+/* Trayectoria: ilustracion en lugar del icono de cada area */
+.tray-g h3 .tray-img { flex: none; width: 3rem; height: 3rem; object-fit: cover; border-radius: .85rem; background: var(--noche); box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 40%, transparent), 0 .45rem 1rem -.55rem var(--k); }
+/* FBE Esencial: «Es para ti si…» y «No es para ti si…» */
+.encaje > div:has(> .encaje-img) { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: 1rem; align-items: center; }
+.encaje > div > .encaje-img { width: 4.5rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; background: var(--noche); }
+.encaje > div:has(> .encaje-img) > h3 { margin: 0; }
+.encaje > div:has(> .encaje-img) > ul { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) { .medio.con-img > .medio-img { transition: none; } .medio.con-img:hover > .medio-img { transform: none; } }
+.quieto .medio.con-img > .medio-img { transition: none; } .quieto .medio.con-img:hover > .medio-img { transform: none; }
+.contraste .sec-ilus, .contraste .du-img, .contraste .qs-img, .contraste .elige-img, .contraste .tray-img, .contraste .encaje-img { box-shadow: 0 0 0 1px var(--tinta); }
+@media print { .sec-ilus, .du-img, .qs-img, .elige-img, .medio-img, .encaje-img { display: none !important; } .entrada:has(> .sec-ilus) { padding-right: 0; min-height: 0; } }

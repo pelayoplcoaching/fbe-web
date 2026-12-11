@@ -157,7 +157,7 @@ pagina('profesionales.html', 'Para profesionales sanitarios', 'Para médicos, en
   <p class="pro-priv sube">{ico("candado")}<span>Gratis y en el navegador: no se envía ningún dato del paciente.</span></p>
   <div class="herr-mas-rej sube">{"".join(pro_tarj(*x) for x in PRO_HERR)}</div>
 </div></section>
-<section id="pacientes"><div class="in"><div class="entrada sube"><h2>Para tus pacientes</h2><p>Lo que puedes recomendar en la consulta. Copia el enlace y pásaselo.</p></div>
+<section id="pacientes"><div class="in"><div class="entrada sube">{ENT_IMG("pro-pacientes")}<h2>Para tus pacientes</h2><p>Lo que puedes recomendar en la consulta. Copia el enlace y pásaselo.</p></div>
   <div class="pro-pac">
     <div class="ea-col sube">{sec_ic("libro")}<h3>Para aprender por su cuenta</h3><ul class="pro-lista">{pro_li("herramientas.html", "Herramientas")}{pro_li("mitos.html", "Mitos y evidencia")}{pro_li("videos.html", "Vídeos")}{pro_li("newsletter.html", "Boletín")}</ul></div>
     <div class="ea-col sube">{sec_ic("check")}<h3>Si necesitan un plan individual</h3><ul class="pro-planes"><li><a href="puesta-a-punto.html">Puesta a punto</a>: consulta y plan de 12 semanas, con lectura de su analítica.</li><li><a href="programas.html">Asesoría</a>: plan de fuerza y nutrición en la app, revisado cada semana.</li></ul></div>
@@ -274,10 +274,13 @@ MEDIO_VER = {'Podcast': 'Pódcast'}  # lo que se ve en la tarjeta (el tipo inter
 MEDIOS_JS = r'''(function(){var f=document.getElementById('medios-f');if(!f)return;var ms=[].slice.call(document.querySelectorAll('.medio')),n=document.getElementById('medios-n');
 f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var t=b.dataset.t,k=0;ms.forEach(function(m){var v=!t||m.dataset.t===t;if(v&&m.hidden){m.classList.remove('medio-entra');void m.offsetWidth;m.classList.add('medio-entra')}m.hidden=!v;if(v)k++});if(n)n.textContent=k+(k===1?' aparici\u00f3n':' apariciones')});})();'''
 MEDIO_K = {'Prensa': 'pr', 'Podcast': 'po', 'Formación': 'fo'}
+MEDIO_IMG = {'Prensa': 'medios-prensa', 'Podcast': 'medios-podcast', 'Formación': 'medios-formacion'}  # tanda 4 de imagenes
+MEDIO_IMG_OK = T4(*MEDIO_IMG.values())
 def _dominio(u): return _up.urlparse(u).netloc.replace('www.', '')
 def medio_html(m, tp, t, u, fch):
     i, acc = MEDIO_ACC[tp]
-    return (f'<a class="medio sube k-{MEDIO_K[tp]}" data-t="{tp}" href="{u}" target="_blank" rel="noopener"><span class="medio-cab">{sec_ic(i)}<span class="mito-tipo">{MEDIO_VER.get(tp, tp)}</span>{f"<span class=\"medio-fecha\">{fch}</span>" if fch else ""}</span>'
+    im = ilus(MEDIO_IMG[tp], 'medio-img') if MEDIO_IMG_OK and tp in MEDIO_IMG else ''
+    return (f'<a class="medio sube k-{MEDIO_K[tp]}{" con-img" if im else ""}" data-t="{tp}" href="{u}" target="_blank" rel="noopener">{im}<span class="medio-cab">{sec_ic(i)}<span class="mito-tipo">{MEDIO_VER.get(tp, tp)}</span>{f"<span class=\"medio-fecha\">{fch}</span>" if fch else ""}</span>'
             f'<b>{t}</b><span class="medio-de">{m}<small>{_dominio(u)}</small></span><span class="medio-acc">{acc}<span class="oculto"> (se abre en una pestaña nueva)</span></span></a>')
 if len(MEDIOS) >= 2:
     _nt = {k: sum(1 for x in MEDIOS if x[1] == k) for k in MEDIO_ACC}

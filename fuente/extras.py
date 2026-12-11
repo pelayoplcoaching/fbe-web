@@ -60,11 +60,14 @@ GLOS = [
 ]
 GLOS.sort(key=lambda g: _norm(g[1]))
 _GN = dict(GLOS_G)
+# Ilustracion de cada termino (tanda 3 de imagenes, 11/12/2026): solo si estan todas
+_GLOS_IMG_OK = _todas(*[f'glos-{g[0]}' for g in GLOS])
 def _glos_html(g):
     id_, t, gr, d, enl, q = g
     a = f'<a class="term-enl" href="{enl[0]}"{_ext(enl[0])}>{enl[1]}</a>' if enl else ''
     b = f'<a class="term-bol" href="boletin.html?q={_up.quote(q)}">Lo que he escrito</a>' if q else ''
-    return (f'<article class="term sube" id="{id_}" data-g="{gr}" data-q="{_norm(t + " " + d)}"><p class="term-g">{_GN[gr]}</p><h3>{t}</h3><p>{d}</p>'
+    im, c = (ilus(f'glos-{id_}', 'glos-img'), ' con-img') if _GLOS_IMG_OK else ('', '')
+    return (f'<article class="term sube{c}" id="{id_}" data-g="{gr}" data-q="{_norm(t + " " + d)}">{im}<p class="term-g">{_GN[gr]}</p><h3>{t}</h3><p>{d}</p>'
             f'<div class="term-pie">{a}{b}<button type="button" class="term-copia" data-u="glosario.html#{id_}" aria-label="Copiar el enlace a {t}">#</button></div></article>')
 _letras = []
 for g in GLOS:

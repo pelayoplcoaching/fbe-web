@@ -47,9 +47,14 @@ def _tray_li(a, t, d):
 
 
 
+_TRAY_IMG = {'fonendo': 'tray-medicina', 'pesa': 'tray-fuerza', 'plato': 'tray-nutricion', 'birrete': 'tray-docencia'}  # tanda 4 de imagenes
+_TRAY_OK = T4(*_TRAY_IMG.values())
+
+
 def _tray_g(n):  # dos columnas (Medicina y Nutricion | Fuerza y Docencia); en movil, en el orden de TRAY
     i, t, items = TRAY[n]
-    return f'<article class="tray-g sube" data-a="{n}" style="order:{n}"><h3>{sec_ic(i)}{t}</h3><ol>{"".join(_tray_li(*x) for x in items)}</ol></article>'
+    ic = ilus(_TRAY_IMG[i], 'tray-img') if _TRAY_OK and i in _TRAY_IMG else sec_ic(i)
+    return f'<article class="tray-g sube" data-a="{n}" style="order:{n}"><h3>{ic}{t}</h3><ol>{"".join(_tray_li(*x) for x in items)}</ol></article>'
 
 
 TRAY_HTML = (f'''<section class="hoja" id="formacion"><div class="in"><div class="entrada sube"><h2>Trayectoria y formación</h2><p>La medicina, la fuerza y la nutrición que hay detrás de cada plan. Solo lo que tiene que ver con tu salud o con tu entrenamiento.</p></div>

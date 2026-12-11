@@ -6,7 +6,7 @@ titulo: Tu hora de gimnasio no compensa ocho horas de silla. Diez sentadillas ca
 corto: Tu hora de gimnasio no compensa ocho horas de silla.
 desc: Caminar diez minutos después de comer, levantarte cada media hora, el famoso 52 % del sóleo y el orden de los platos: qué baja de verdad el azúcar.
 video: DY3y0rTOQqc
-img: web-semana-activa
+img: art-diez-minutos-despues-de-comer
 rel: semana-activa.html, pasos.html, tema-nutricion.html
 ---
 ¿Te entra sueño después de comer? Eso es tu sangre con más azúcar de la que tus músculos están retirando. Piensa en una bañera: la comida abre el grifo y el azúcar entra en la sangre. El desagüe son tus músculos, que cuando trabajan chupan azúcar sin pedir permiso a la insulina. Si estás sentado, el desagüe está casi cerrado: la bañera sube, el páncreas tira de insulina para forzar la salida, y lo que sobra se guarda en el hígado y en la grasa de dentro de la tripa que medimos la semana pasada con una cinta métrica.

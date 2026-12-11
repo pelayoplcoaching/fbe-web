@@ -150,7 +150,7 @@ pagina('fuentes.html', 'Fuentes', f'Las {len(FUENTES)} referencias científicas 
   <div class="fu-lista" id="fu-lista">{"".join(_fu_ficha(f) for f in FU_L)}</div>
   <p class="vol-vacio hb-nada" id="fu-nada" hidden>Ninguna fuente con esa palabra. Prueba con el <button type="button" class="enl-b" onclick="window.fbeBusca&&window.fbeBusca(document.getElementById('fu-q').value)">buscador de toda la web</button>.</p>
 </div></section>
-<section class="hoja" id="metodo"><div class="in"><div class="entrada sube"><h2>Cómo se han comprobado</h2><p>Una por una, el {int(_FU["comprobado"][8:])} de noviembre de {_FU["comprobado"][:4]}.</p></div>
+<section class="hoja" id="metodo"><div class="in"><div class="entrada sube">{ENT_IMG("fuentes-comprobado")}<h2>Cómo se han comprobado</h2><p>Una por una, el {int(_FU["comprobado"][8:])} de noviembre de {_FU["comprobado"][:4]}.</p></div>
   <ol class="pasos-g en-linea sube">
     <li><b>Se busca en PubMed</b><span>Con el autor, la revista, el año, el volumen y la primera página. Si aparece, se enlaza con su número de PubMed.</span></li>
     <li><b>Se coteja con la web</b><span>Título, año, volumen y páginas tienen que coincidir con lo citado. Un estudio citado como preprint pasa a su versión publicada.</span></li>

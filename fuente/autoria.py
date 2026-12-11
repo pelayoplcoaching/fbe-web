@@ -29,6 +29,7 @@ if os.path.exists(_FOTO):
 _EV_T = [(k, FU_T[k][0], FU_N[k]) for k in FU_ORDEN if FU_N[k]]
 _EV_ORG = 'la OMS, el ACSM, la EFSA, el NICE, el COI y el consenso europeo de sarcopenia'
 SEC_SIG['evidencia.html'] = (('quien-soy.html', 'Quién soy'), ('fuentes.html', 'Fuentes'))
+_EVI_OK = T4('evi-cifras', 'evi-compruebo', 'evi-textos', 'evi-no')
 pagina('evidencia.html', 'Cómo trabajo la evidencia', 'Qué fuentes usa la web de Fuerza Basada en Evidencia, cómo se comprueba cada cifra y qué no es esta web.',
        'Cómo trabajo la evidencia.', 'Qué fuentes uso, cómo compruebo cada cifra y qué no es esta web. Para que sepas de dónde sale lo que lees y lo que calculas aquí.', f'''
 <section><div class="in dos">
@@ -37,7 +38,7 @@ pagina('evidencia.html', 'Cómo trabajo la evidencia', 'Qué fuentes usa la web 
     <p class="sec-enl"><b>Más sobre mí</b><a href="quien-soy.html">Quién soy</a><a href="quien-soy.html#formacion">Trayectoria y formación</a><a href="medios.html">En los medios</a></p></div>
   <aside class="ev-foto sube">{ilus("foto-pelayo", "ev-retrato") if os.path.exists(_FOTO) else ""}</aside>
 </div></section>
-<section class="hoja" id="cifras"><div class="in"><div class="entrada sube"><h2>De dónde salen las cifras</h2><p>Cada número de las herramientas, de los mitos y de la portada lleva su fuente al pie. Están todas juntas, {len(FUENTES)}, en <a href="fuentes.html">Fuentes</a>.</p></div>
+<section class="hoja" id="cifras"><div class="in"><div class="entrada sube">{ENT_IMG("evi-cifras", _EVI_OK)}<h2>De dónde salen las cifras</h2><p>Cada número de las herramientas, de los mitos y de la portada lleva su fuente al pie. Están todas juntas, {len(FUENTES)}, en <a href="fuentes.html">Fuentes</a>.</p></div>
   <ul class="ev-tipos sube">{"".join(f'<li class="t-{k}"><b>{n}</b><span>{t}</span></li>' for k, t, n in _EV_T)}</ul>
   <div class="ev-dos sube">
     <div><h3>Primero, lo que junta muchos estudios</h3><p>Un metaanálisis o una revisión sistemática pesa más que un estudio suelto. Cuando hay donde elegir, la cifra sale de ahí.</p></div>
@@ -45,7 +46,7 @@ pagina('evidencia.html', 'Cómo trabajo la evidencia', 'Qué fuentes usa la web 
     <div><h3>Y la fuente, siempre a la vista</h3><p>Una cifra y su fuente van juntas. Si cambia una, cambia la otra.</p></div>
   </div>
 </div></section>
-<section id="comprobar"><div class="in"><div class="entrada sube"><h2>Cómo compruebo cada fuente</h2><p>Las {len(FUENTES)}, una por una, el {fecha_es(_FU["comprobado"])}.</p></div>
+<section id="comprobar"><div class="in"><div class="entrada sube">{ENT_IMG("evi-compruebo", _EVI_OK)}<h2>Cómo compruebo cada fuente</h2><p>Las {len(FUENTES)}, una por una, el {fecha_es(_FU["comprobado"])}.</p></div>
   <ol class="pasos-g en-linea sube">
     <li><b>Se busca en PubMed</b><span>Con el autor, la revista, el año, el volumen y la primera página. {FU_PM} de las {len(FUENTES)} están en PubMed y se enlazan con su número.</span></li>
     <li><b>Se coteja con la web</b><span>Título, año, volumen y páginas tienen que coincidir con lo citado. Un estudio citado como preprint pasa a su versión publicada.</span></li>
@@ -54,14 +55,14 @@ pagina('evidencia.html', 'Cómo trabajo la evidencia', 'Qué fuentes usa la web 
   <p class="ev-ej sube"><b>Un ejemplo de este mes:</b> el análisis de Pelland y cols. sobre cuántas series hacer se citaba como preprint (2024). Ya está publicado en Sports Medicine y la web cita esa versión, que mantiene el recuento que usa el <a href="volumen-semanal.html">contador de volumen</a>.</p>
   <p class="sec-enl sube"><b>Compruébalo tú</b><a href="fuentes.html">Las {len(FUENTES)} fuentes</a><a href="mitos.html">Mitos y evidencia</a></p>
 </div></section>
-<section class="hoja" id="textos"><div class="in"><div class="entrada sube"><h2>Cómo preparo los textos y de qué vive esto</h2></div>
+<section class="hoja" id="textos"><div class="in"><div class="entrada sube">{ENT_IMG("evi-textos", _EVI_OK)}<h2>Cómo preparo los textos y de qué vive esto</h2></div>
   <div class="ev-dos sube">
     <div><h3>Los textos</h3><p>Los preparo con ayuda de herramientas digitales y los reviso yo. Cada cifra pasa por la comprobación de fuentes de arriba antes de publicarse.</p></div>
     <div><h3>Sin marcas ni afiliados</h3><p>No cobro de marcas ni uso enlaces de afiliado. Lo que vendo aquí es mi trabajo: la asesoría (<a href="programas.html">Programas</a> y <a href="puesta-a-punto.html">Puesta a punto</a>) y las <a href="guias.html">guías</a>.</p></div>
     <div><h3>Las herramientas, gratis</h3><p>Las calculadoras, los mitos y el glosario son gratis y no piden cuenta. Lo que escribes en las calculadoras se queda en tu navegador.</p></div>
   </div>
 </div></section>
-<section id="limites"><div class="in"><div class="entrada sube"><h2>Qué no es esta web</h2></div>
+<section id="limites"><div class="in"><div class="entrada sube">{ENT_IMG("evi-no", _EVI_OK)}<h2>Qué no es esta web</h2></div>
   <ul class="ev-no sube">
     <li><b>No sustituye a tu médico</b><span>Ni la web ni la asesoría sustituyen a tu médico ni a un tratamiento.</span></li>
     <li><b>Las herramientas no diagnostican</b><span>Estiman y orientan. Úsalas para saber por dónde empezar y para ver si progresas.</span></li>

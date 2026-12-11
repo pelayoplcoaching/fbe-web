@@ -6,7 +6,7 @@ titulo: Mi IMC dice que tengo sobrepeso. Mi grasa corporal es del 8,2%.
 corto: Mi IMC dice que tengo sobrepeso. Mi grasa corporal es del 8,2%.
 desc: Quién inventó el IMC y para qué, los tres datos que predicen tu salud mejor que la báscula y el perfil «delgado por fuera, gordo por dentro».
 video: mu9V_Dqa-QA
-img: web-cintura-altura
+img: art-imc-y-grasa-corporal
 rel: cintura-altura.html, calorias.html, tema-nutricion.html, boletin-grasa-visceral-sin-escaner.html
 ---
 Te escribo esto un domingo, justo cuando publico el vídeo nuevo, porque hay un número en mi análisis corporal que no encaja con otro.

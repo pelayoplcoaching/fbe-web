@@ -6,7 +6,7 @@ titulo: La creatina te sube la creatinina. Y eso no significa lo que te han dich
 corto: La creatina te sube la creatinina. Y eso no significa lo que te han dicho.
 desc: Por qué la creatinina sube con la creatina sin que el riñón filtre peor, qué aporta la cistatina C, si el sello Creapure cambia algo y si hay que beber más agua.
 video: QXWCjuXYvIg
-img: web-suplementos
+img: art-creatina-y-rinones
 rel: suplementos.html, mitos.html#creatina, glosario.html
 ---
 Hace diez semanas subí un TikTok de un minuto sobre cuánta creatina tomar. Se fue a 422 comentarios. Y el hilo más largo de todos no era una pregunta: era una queja. «Te falta información». Tenían razón. En un minuto caben tres frases, y vosotros teníais más de cien preguntas.

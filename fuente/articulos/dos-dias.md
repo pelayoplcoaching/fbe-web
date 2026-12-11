@@ -6,7 +6,7 @@ titulo: Solo dos días de gimnasio: lo que se ha medido
 corto: Solo dos días de gimnasio
 desc: Una sola serie por ejercicio y ganaron doce kilos. Lo mínimo para ganar fuerza se ha medido: esto es lo que dice, con su letra pequeña.
 video: HsOL8cev4d4
-img: web-volumen-semanal
+img: art-solo-dos-dias-de-gimnasio
 rel: volumen-semanal.html, calculadora-1rm.html, tema-poco-tiempo.html
 ---
 Si solo puedes ir al gimnasio dos días a la semana, lo normal es que te hayan dicho que así no se progresa. Que con dos días, como mucho, te mantienes. Y cada semana que no llegas al tercero sientes que estás perdiendo el tiempo.

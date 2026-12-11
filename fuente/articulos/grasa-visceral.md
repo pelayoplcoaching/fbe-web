@@ -6,7 +6,7 @@ titulo: Estás en tu peso. Y puede que por dentro no.
 corto: Estás en tu peso. Y puede que por dentro no.
 desc: Cómo medir la grasa visceral sin escáner con una cinta y tu analítica, qué ejercicio la mueve más y por qué dormir poco la aumenta, con sus estudios.
 video: lupvpmTEgWE
-img: web-cintura-altura
+img: art-grasa-visceral-sin-escaner
 rel: cintura-altura.html, semana-activa.html, tema-nutricion.html, boletin-diez-minutos-despues-de-comer.html
 ---
 Antes de seguir leyendo, haz una cosa. Coge una cinta métrica, la de costura, y mídete alrededor de la tripa por donde más ancha, sin meterla. Divide ese número entre tu altura en centímetros. Si sale más de 0,5, esto va de ti. Aunque la báscula diga que estás en tu peso. Aunque uses la talla de pantalón de hace diez años.

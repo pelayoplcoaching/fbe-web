@@ -39,6 +39,13 @@ AP_SEC = [('empieza-aqui.html', 'brujula', 'Empieza aquí', 'Seis rutas según t
           ('fuentes.html', 'lupa', 'Fuentes', 'De dónde sale cada número de la web.'),
           ('evidencia.html', 'fonendo', 'Cómo trabajo la evidencia', 'Cómo elijo y compruebo los estudios.'),
           ('novedades.html', 'rayo', 'Novedades', 'Lo último: vídeos, envíos y herramientas.')] + ([('medios.html', 'micro', 'En los medios', 'Entrevistas y pódcast.')] if len(MEDIOS) >= 2 else [])
+# Ilustracion de cada tecla (tanda 3 de imagenes, 11/12/2026): solo si estan todas; si falta una, siguen los iconos solos
+_AP_IMG = {'videos.html': 'ap-videos', 'mitos.html': 'ap-mitos', 'glosario.html': 'ap-glosario', 'recetas.html': 'ap-recetas', 'guias.html': 'ap-guias',
+           'newsletter.html': 'ap-boletin', 'boletin.html': 'ap-archivo', 'fuentes.html': 'ap-fuentes', 'evidencia.html': 'ap-evidencia',
+           'novedades.html': 'ap-novedades', 'medios.html': 'ap-medios'}
+_AP_IMG_OK = _todas(*[_AP_IMG[u] for u, *_ in AP_SEC if u in _AP_IMG])
+def _ap_foto(u): return ilus(_AP_IMG[u], 'ap-t-foto') if _AP_IMG_OK and u in _AP_IMG else ''
+def _ap_c(u): return ' con-foto' if _AP_IMG_OK and u in _AP_IMG else ''
 _AP_N = {'empieza-aqui.html': len(EA_PERF), 'videos.html': len(VIDS), 'mitos.html': len(MITOS), 'recetas.html': _RECN, 'boletin.html': len(_BOLJ), 'fuentes.html': len(_ja.load(open('fuentes.json', encoding='utf-8'))['fuentes'])}
 AP_JS = r'''(function(){var ru;try{ru=JSON.parse(localStorage.getItem('fbe-rutas'))||{}}catch(e){ru={}}[].forEach.call(document.querySelectorAll('.ap-ruta[data-p]'),function(a){var r=ru[a.dataset.p],n=+a.dataset.n;if(!r||!r.h||!r.h.length)return;var he=r.h.filter(function(i){return i<n}).length;if(!he)return;a.style.setProperty('--p',he/n);a.classList.add(he>=n?'hecha':'en-marcha');a.querySelector('span').textContent=he+' de '+n+' pasos'})})();'''
 def _ap_tema(u, t):
@@ -56,7 +63,7 @@ pagina('aprende.html', 'Aprende', 'Todo para aprender en Fuerza Basada en Eviden
   <p class="sec-enl sube"><b>¿Quieres ver todo lo nuevo?</b><a href="novedades.html">Novedades</a><a href="videos.html">Todos los vídeos</a></p>
 </div></section>
 <section><div class="in"><div class="entrada sube"><h2>Todo lo que hay</h2><p>Cada sección, a un toque.</p></div>
-  <div class="ap-rej sube">{"".join(f'<a class="ap-t" href="{u}"><i class="ic">{_aic(i)}</i>{f"<em class=\"ap-n\" aria-hidden=\"true\">{_AP_N[u]}</em>" if u in _AP_N else ""}{ilus("ap-empieza", "ap-t-img") if u == "empieza-aqui.html" else ""}<b>{t}</b><span>{d}</span></a>' for u, i, t, d in AP_SEC)}</div>
+  <div class="ap-rej sube">{"".join(f'<a class="ap-t{_ap_c(u)}" href="{u}">{_ap_foto(u)}<i class="ic">{_aic(i)}</i>{f"<em class=\"ap-n\" aria-hidden=\"true\">{_AP_N[u]}</em>" if u in _AP_N else ""}{ilus("ap-empieza", "ap-t-img") if u == "empieza-aqui.html" else ""}<b>{t}</b><span>{d}</span></a>' for u, i, t, d in AP_SEC)}</div>
 </div></section>
 <section class="hoja"><div class="in"><div class="entrada sube"><h2>Por tema</h2><p>Lo que hay sobre cada asunto, junto: herramientas, mitos, vídeos y lecturas.</p></div>
   <div class="ap-temas sube">{"".join(_ap_tema(u, t) for u, t in TEMAS_MENU)}</div>

@@ -5,7 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/204143269790090462
 titulo: Tu rodilla se queja. Parar «por si acaso» es lo que peor le sienta.
 desc: Dolor y daño no son lo mismo. La regla de las dos preguntas para entrenar con una rodilla que duele, las tres señales que obligan a parar y lo que dicen 54 ensayos.
 video: 5_EvJpdr0LQ
-img: web-semaforo-dolor
+img: art-rodilla-que-duele
 rel: semaforo-dolor.html, mitos.html#artrosis, tema-dolor.html
 ---
 La escena la conoces: vuelves al gimnasio, haces sentadillas, y dos días después, bajando la escalera del portal, un pinchazo por debajo de la rótula. Y haces lo que haría cualquiera: parar, por si acaso.

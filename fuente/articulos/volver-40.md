@@ -6,7 +6,7 @@ titulo: Vas a volver al gimnasio con 45 años y una rodilla que opina. Lo que te
 corto: Volver al gimnasio a los 40: lo que te falta no es tiempo, es orden.
 desc: De 30 a 60 minutos de fuerza a la semana concentran el beneficio. Cuatro patrones, un tirón por cada empuje y dos días de 2 × 8-12 para volver a los 40.
 video: V_F0dKynTys
-img: web-paron
+img: art-volver-al-gimnasio-a-los-40
 rel: empieza-aqui.html#paron, paron.html, test-silla.html, tema-poco-tiempo.html
 ---
 Piensa cuántos días a la semana crees que hace falta entrenar fuerza para que cuente. ¿Lo tienes? Un metaanálisis de dieciséis cohortes midió cuántos minutos de fuerza a la semana hacía la gente y quién seguía vivo años después. El mayor beneficio, entre un 10 y un 20 % menos de mortalidad, aparecía con treinta a sesenta minutos a la semana. Sesenta. Y la curva tenía forma de jota: por encima de la hora no bajaba más. Es asociación, no un ensayo, pero la forma de esa curva te cambia el plan.

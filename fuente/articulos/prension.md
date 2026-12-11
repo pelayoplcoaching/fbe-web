@@ -6,7 +6,7 @@ titulo: 70,7 kg. Y predice mi mortalidad mejor que mi tensión arterial.
 corto: 70,7 kg. Y predice mi mortalidad mejor que mi tensión arterial.
 desc: Qué dice el estudio PURE sobre la fuerza de prensión y la mortalidad, qué umbrales importan, qué mide de verdad y cómo se sube (no entrenando la mano).
 video: JCMV2c1fI_Y
-img: web-prension
+img: art-fuerza-de-prension
 rel: prension.html, test-silla.html, tema-envejecer.html, boletin-cuatro-pruebas-de-fuerza.html
 ---
 Esta semana hice algo raro en cámara: apretar un dinamómetro de 35 € delante del objetivo. Me marcó 70,7 kg con la mano dominante. Para mi edad y sexo, es percentil 95+. No por casualidad: llevo más de quince años entrenando fuerza con consistencia.
