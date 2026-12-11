@@ -74,7 +74,7 @@ r = await (await F.confirmar('sk', 'cs_test_abc', Date.now(), true)).json();
 const env = llam.find(x => x.u.includes('resend'));
 const cuerpo = env && JSON.parse(env.o.body);
 ok(r.ok && cuerpo && cuerpo.to[0] === 'ana@ejemplo.com' && env.o.headers['Idempotency-Key'] === 'reserva-cs_test_abc', 'con las condiciones: correo a quien reserva, sin repetir (clave de idempotencia)');
-{ const k = F.datosPago('nut', 'a', 'lista', Date.now(), true); ok(/Responsable: Pelayo Fernández Cidón/.test(k.get('custom_text[after_submit][message]') || '') && /privacidad\.html/.test(k.get('custom_text[after_submit][message]')), 'con las condiciones: línea de privacidad bajo el botón de pago'); ok(k.get('submit_type') === 'pay' && !F.datosPago('nut', 'a', 'lista', Date.now(), false).has('submit_type'), 'con las condiciones: botón de pago de Stripe (sin ellas, como hoy)'); }
+{ const k = F.datosPago('nut', 'a', 'lista', Date.now(), true); ok(/Responsable: Pelayo Fernández Cidón/.test(k.get('custom_text[after_submit][message]') || '') && /privacidad\.html/.test(k.get('custom_text[after_submit][message]')), 'con las condiciones: línea de privacidad bajo el botón de pago'); ok(k.get('submit_type') === 'subscribe' && !F.datosPago('nut', 'a', 'lista', Date.now(), false).has('submit_type'), 'con las condiciones: botón de pago de Stripe (sin ellas, como hoy)'); }
 ok(cuerpo && cuerpo.attachments[0].path.endsWith('/condiciones.pdf') && /199 € cada año/.test(cuerpo.text) && cuerpo.reply_to === 'pelayofbe@fuerzabasadaenevidencia.com', 'adjunta el PDF, importe anual y responde al correo público');
 llam.length = 0; ses.status = 'open';
 r = await (await F.confirmar('sk', 'cs_test_abc', Date.now(), true)).json();

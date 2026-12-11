@@ -9,7 +9,7 @@
 # y la casilla de la reserva de FBE Esencial (CONDICIONES en fuente/formularios/funciones/esencial.mjs).
 # No inventar datos: lo que falta va como pendiente.
 COND_BORRADOR = True
-COND_VERSION = 'Borrador del 10 de diciembre de 2026, pendiente de revisión profesional'
+COND_VERSION = 'Borrador del 11 de diciembre de 2026, pendiente de revisión profesional'
 # 10/12/2026: cambios de la tercera revisión (la que Pelayo pegó en la conversación ese día): qué incluye y qué no cada modalidad
 # dentro del texto (art. 98.7: el PDF del correo es la prueba de lo contratado), dispositivos y cuestionario de salud como
 # pendientes, plazo de desistimiento con la fórmula del modelo oficial, «cualquier otro medio», baja de la suscripción con la
@@ -23,6 +23,11 @@ _C_TEL = f'<a href="tel:+34{COND_TEL.replace(" ", "")}">{COND_TEL}</a> ({COND_HO
 # Servicios que entran en la version publicada. Revision del 8/12 (respuesta a la nota del borrador): la primera version
 # puede salir solo con la parte comun y FBE Esencial; programas, Puesta a punto, guias y Revision entran cuando Pelayo
 # decida sus puntos (C2-C7, C12, C15, C17). En el borrador salen plegados al final, con sus pendientes aparte.
+# 11/12/2026: Pelayo marco esas decisiones en el doc «Condiciones: las decisiones que faltan»: C2, C3, C4, C7, C12 y C15, las
+# recomendadas; C6 de programas, por semanas completas (escrito como semanas ya hechas: la semana en curso no se cobra, para que
+# sea proporcional); C17, desde la videollamada (como ya dice la web); C5, valorar la devolucion caso a caso segun el motivo
+# (marcado para el gestor: falta el minimo obligatorio); C6 de la Puesta a punto, se paga todo al reservar y el gestiona la
+# devolucion si desiste (escrito como la regla legal: todo si no hemos empezado, lo que falta por prestar si ya empezamos).
 COND_SERV = ['esencial']
 _C_NOM = {'programas': 'programas Performance, Elite y Elite Plus', 'puesta': 'Puesta a punto', 'guias': 'guías en PDF', 'esencial': 'FBE Esencial', 'revision': 'Revisión de evidencia'}
 def _hay(*ss): return any(x in COND_SERV for x in ss)
@@ -71,7 +76,7 @@ _C_PAGO_ST = [x for x in ('puesta', 'esencial') if _hay(x)]
 _C_PAGO_ML = [x for x in ('guias', 'revision') if _hay(x)]
 _C_PASO3 = ('Confirmas el pedido en ' + ' o en '.join(([f'la página de pago de Stripe ({_lista(_C_NOM[x] for x in _C_PAGO_ST)})'] if _C_PAGO_ST else [])
             + ([f'la de MailerLite, que también usa Stripe ({_lista(_C_NOM[x] for x in _C_PAGO_ML)})'] if _C_PAGO_ML else [])) + '.'
-            + (f' Programas: {_pend("C3", "cómo y cuándo se paga.")}' if _hay('programas') else ''))
+            + (' En los programas pagas de una vez, por adelantado, el periodo que elijas.' if _hay('programas') else ''))
 _C_GAR = [t for k, t in (('guias', 'las guías'), ('esencial', 'la app de FBE Esencial'), ('revision', 'la Revisión de evidencia')) if _hay(k)]
 _C_SUS = [t for k, t in (('esencial', 'FBE Esencial'), ('revision', 'la Revisión de evidencia')) if _hay(k)]
 _C_PROV = (['Stripe gestiona los pagos', 'Resend envía los correos de confirmación'] + (['MailerLite envía los correos de las guías y de la Revisión de evidencia'] if _hay('guias', 'revision') else [])
@@ -85,7 +90,7 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 {_C_DATOS}
 <h2>A quién se aplican</h2>
 <ul class="marcas"><li>{"A los cinco servicios de pago: " + _lista(_C_NOM[x] for x in ('programas', 'puesta', 'guias', 'esencial', 'revision')) + "." if len(COND_SERV) == 5 else "Por ahora, a " + _lista(_C_NOM[x] for x in COND_SERV) + ". Cuando se apliquen también a otros servicios de pago, lo dirá este apartado."} Las guías gratuitas, el boletín y las herramientas no se rigen por estas condiciones.</li>
-<li>FBE Esencial es solo para mayores de 18 años que residan en España o en la Unión Europea.{" Resto de servicios: " + _pend("C2", "edad mínima y países (recomendado: el mismo criterio que FBE Esencial).") if len(COND_SERV) > 1 else ""}</li>
+<li>{"Los servicios de pago son" if len(COND_SERV) > 1 else "FBE Esencial es"} solo para mayores de 18 años que residan en España o en la Unión Europea.</li>
 <li>El contrato se celebra en español.</li></ul>
 <h2>Cómo se contrata</h2>
 <ol><li>Eliges el servicio y lees su página: qué incluye, precio total, duración y, si la hay, renovación.</li>
@@ -95,7 +100,7 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <li>En las 24 horas siguientes recibes un correo de confirmación con el resumen de tu compra y estas condiciones en PDF.</li></ol>
 <p>Se aplica la versión de estas condiciones vigente el día en que contratas. Guardamos una copia fechada de cada versión. Te enviamos estas condiciones en PDF con el correo de confirmación y, si nos la pides, te mandamos una copia de la versión que aceptaste.</p>
 <h2>Precios e impuestos</h2>
-<p>Los precios están en euros e incluyen el IVA.{" " + _conf("C15", "Régimen de IVA de la Puesta a punto.") if _hay("puesta") else ""} Ves el precio total antes de pagar y no hay gastos añadidos. Los precios de cada servicio están en su apartado. Un cambio de precio nunca afecta a lo que ya has pagado.</p>
+<p>Los precios están en euros e incluyen el IVA.{" " + _conf("C15", "IVA de la Puesta a punto: incluido, porque no es asistencia sanitaria (decisión de Pelayo del 11/12/2026; lo confirma su gestor).") if _hay("puesta") else ""} Ves el precio total antes de pagar y no hay gastos añadidos. Los precios de cada servicio están en su apartado. Un cambio de precio nunca afecta a lo que ya has pagado.</p>
 <h2>Pago</h2>
 <p>Los pagos los procesa Stripe{", también los que haces desde páginas de MailerLite" if _C_PAGO_ML else ""}. En las suscripciones, el cobro se hace en la tarjeta que dejas al contratar, al empezar cada periodo. Recibes el justificante de cada cobro por correo.</p>
 <h2>Derecho de desistimiento</h2>
@@ -110,10 +115,10 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 <h2>Duración, renovaciones y bajas</h2>
 <ul class="marcas"><li>{_lista(_C_SUS)} se {"renuevan solas" if len(_C_SUS) > 1 else "renueva sola"} por el mismo periodo hasta que te des de baja.</li>
 <li>Te avisamos por correo al menos 15 días antes de cada renovación, mensual o anual, con la fecha, el importe y cómo darte de baja.</li>
-<li>Puedes darte de baja cuando quieras, de la misma forma en que contrataste y sin coste. La baja de FBE Esencial se hace desde el {_C_PORTAL} de Stripe y vale hasta el final del periodo pagado.{" Revisión de evidencia: " + _pend("C12", "cómo se da de baja (recomendado: portal de Stripe y enlace en cada número, efectiva al final del mes pagado).") if _hay("revision") else ""}</li>
-{"<li>Programas: " + _pend("C4", "si se renuevan solos (recomendado: no; al acabar te ofrezco renovar y solo pagas si aceptas).") + "</li>" if _hay("programas") else ""}</ul>
+<li>Puedes darte de baja cuando quieras, de la misma forma en que contrataste y sin coste. La baja de FBE Esencial se hace desde el {_C_PORTAL} de Stripe y vale hasta el final del periodo pagado.{" La de la Revisión de evidencia, desde el portal de clientes de Stripe o desde el enlace que va en cada número, y vale hasta el final del mes pagado." if _hay("revision") else ""}</li>
+{"<li>Los programas no se renuevan solos: antes de que acabe el periodo te ofrezco renovar y solo pagas si aceptas.</li>" if _hay("programas") else ""}</ul>
 <h2>Alcance del servicio y responsabilidad</h2>
-<ul class="marcas"><li>Presto estos servicios como médico especialista en Medicina Interna colegiado en Madrid, sujeto al Código de Deontología Médica.{" " + _conf("C15", "Naturaleza sanitaria de la Puesta a punto.") if _hay("puesta") else ""}</li>
+<ul class="marcas"><li>Presto estos servicios como médico especialista en Medicina Interna colegiado en Madrid, sujeto al Código de Deontología Médica.{" La Puesta a punto es asesoramiento de entrenamiento y nutrición: no es un diagnóstico ni un tratamiento médico. " + _conf("C15", "que no es asistencia sanitaria (decisión de Pelayo del 11/12/2026; lo confirma su gestor).") if _hay("puesta") else ""}</li>
 <li>Los servicios no sustituyen la consulta con tu médico ni la atención urgente. Si notas síntomas durante el ejercicio, para y consulta a tu médico; en una urgencia, llama al 112.</li>
 <li>Te comprometes a informar con veracidad de tu estado de salud, lesiones y medicación, y de cualquier cambio. Los planes se basan en lo que nos cuentas.</li>
 <li>Los resultados dependen de muchos factores y no se pueden garantizar.</li>
@@ -143,20 +148,20 @@ _C_SERV_F = {
 <ul class="marcas"><li><strong>Qué incluyen.</strong> Plan a medida en la app y revisión semanal. Elite añade nutrición. Elite Plus añade una videollamada semanal de 20 minutos. El detalle está en la página de <a href="programas.html">Programas</a>.</li>
 <li><strong>Precio.</strong> Tarifas válidas {TF_VIG}, IVA incluido:</li></ul>
 {_C_PROG}
-<ul class="marcas"><li><strong>Cómo y cuándo se paga.</strong> {_pend('C3', 'recomendado: pago único por adelantado del periodo elegido.')}</li>
-<li><strong>Renovación.</strong> {_pend('C4', 'recomendado: no se renuevan solos.')}</li>
-<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que contratas. Si quieres empezar dentro de ese plazo, te pediremos que lo solicites expresamente; si luego desistes, pagas solo la parte ya prestada. {_pend('C6', 'cómo se calcula esa parte (recomendado: por días transcurridos sobre el total del periodo).')}</li>
-<li><strong>Si dejas el programa antes de que acabe el periodo.</strong> {_pend('C5', 'recomendado: te devolvemos la parte no prestada; las semanas hechas se cobran a la tarifa trimestral prorrateada.')} {_conf('C5', 'Qué devolución es obligatoria (art. 62.3 TRLGDCU).')}</li></ul>""",
+<ul class="marcas"><li><strong>Cómo y cuándo se paga.</strong> De una vez y por adelantado, el periodo que elijas: trimestre, semestre o año.</li>
+<li><strong>Renovación.</strong> No se renuevan solos. Antes de que acabe el periodo te ofrezco renovar y solo pagas si aceptas.</li>
+<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que contratas. Si quieres empezar dentro de ese plazo, te pediremos que lo solicites expresamente; si luego desistes, pagas solo la parte ya prestada: las semanas completas ya hechas, en proporción al precio del periodo. La semana en curso no se cobra.</li>
+<li><strong>Si dejas el programa antes de que acabe el periodo.</strong> Escríbenos y cuéntanos el motivo: valoramos cada caso y te decimos cuánto te devolvemos. {_conf('C5', 'Pelayo quiere valorar la devolución caso a caso, según el motivo. Una devolución que depende solo de nuestra valoración puede considerarse abusiva: el gestor tiene que decir qué parte hay que devolver como mínimo (art. 62.3 TRLGDCU) para escribirla aquí.')}</li></ul>""",
     'puesta': lambda: f"""<h2 id="puesta-a-punto">Puesta a punto</h2>
-<ul class="marcas"><li><strong>Qué incluye.</strong> Lectura de tu analítica e historial, una videollamada de 30 minutos, tu plan en menos de 7 días {_pend('C17', 'desde cuándo cuentan (recomendado: desde que recibimos tu analítica e historial completos).')} y una ronda de dudas por correo en los 7 días siguientes.</li>
+<ul class="marcas"><li><strong>Qué incluye.</strong> Lectura de tu analítica e historial, una videollamada de 30 minutos, tu plan en menos de 7 días desde la videollamada y una ronda de dudas por correo en los 7 días siguientes.</li>
 <li><strong>Precio.</strong> {TF_PP} €, pago único mediante enlace de pago de Stripe.</li>
 <li><strong>Tus datos de salud.</strong> Antes de enviarnos tu analítica e historial te pediremos tu consentimiento explícito en una casilla aparte.</li>
-<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que pagas. Como el servicio se presta en pocos días, para empezar dentro de ese plazo necesitamos que lo pidas expresamente. Si desistes antes de terminar, pagas solo la parte ya prestada. {_pend('C6', 'cómo se calcula (recomendado: por fases, con el porcentaje de cada una).')} Cuando el servicio está completo, tras la ronda de dudas, ya no puedes desistir.</li>
-<li>{_conf('C15', 'Si este servicio es asistencia sanitaria, este apartado cambia.')}</li></ul>""",
+<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que pagas. Pagas el precio entero al reservar. Como el servicio se presta en pocos días, para empezar dentro de ese plazo necesitamos que lo pidas expresamente. Si desistes y aún no hemos empezado, te devolvemos todo; si ya hemos empezado, te devolvemos la parte del precio que corresponde a lo que falta por prestar. Cuando el servicio está completo, tras la ronda de dudas, ya no puedes desistir.</li>
+<li><strong>Qué no es.</strong> Asesoramiento de entrenamiento y nutrición: no es un diagnóstico ni un tratamiento médico, y no sustituye a tu médico habitual. {_conf('C15', 'que no es asistencia sanitaria; si lo fuera, este apartado y el IVA cambian.')}</li></ul>""",
     'guias': lambda: f"""<h2 id="guias">Guías en PDF</h2>
 <ul class="marcas"><li><strong>Precio.</strong> El que indica cada guía en su página (5,99 € la mayoría), IVA incluido. Se paga en la página de pago de MailerLite.</li>
 <li><strong>Entrega.</strong> Descarga del PDF al completar el pago.</li>
-<li><strong>Desistimiento.</strong> {_pend('C7', 'casilla de renuncia antes de pagar y confirmación en el correo de compra, si la página de MailerLite lo permite; si no, 14 días para desistir con devolución.')}</li>
+<li><strong>Desistimiento.</strong> Antes de pagar marcas una casilla en la que pides recibir la guía al momento y aceptas que, al descargarla, pierdes el derecho a desistir. Te lo confirmamos en el correo de compra. {_pend('Dato', 'comprobar que la página de pago de MailerLite deja poner esta casilla y que el correo de compra la confirma. Si no se puede, este punto pasa a: «Tienes 14 días naturales para desistir y te devolvemos el dinero».')}</li>
 <li><strong>Si el archivo falla.</strong> Si no se abre o no coincide con la descripción, escríbenos y te lo arreglamos o te devolvemos el dinero.</li></ul>""",
     'esencial': lambda: f"""<h2 id="esencial">FBE Esencial</h2>
 <ul class="marcas"><li><strong>Qué es.</strong> Una app sin seguimiento personal, en dos modalidades: {ESEN_NIV[0][1]} y {ESEN_NIV[1][1]}. Lo mismo se explica en la <a href="{_C_ESEN}">página de FBE Esencial</a>.</li>
@@ -178,7 +183,8 @@ _C_SERV_F = {
 <ul class="marcas"><li><strong>Qué incluye.</strong> Un número al mes por correo.</li>
 <li><strong>Precio.</strong> 0,99 € al mes, IVA incluido, a partir del número 2, que sale el 29 de enero de 2027. Se paga con Stripe en la página de MailerLite.</li>
 <li><strong>Renovación y aviso.</strong> Se renueva sola cada mes. Te avisamos por correo al menos 15 días antes de cada renovación.</li>
-<li><strong>Baja y desistimiento.</strong> {_pend('C12', 'recomendado: baja desde el portal de Stripe y desde un enlace en cada número; si desistes en 14 días, te devolvemos los 0,99 €.')}</li></ul>""",
+<li><strong>Baja.</strong> Desde el portal de clientes de Stripe o desde el enlace que va en cada número, cuando quieras. Vale hasta el final del mes pagado.</li>
+<li><strong>Desistimiento.</strong> Si desistes en los 14 días naturales siguientes a suscribirte, te devolvemos los 0,99 €.</li></ul>""",
 }
 _C_INC = ''.join(_C_SERV_F[k]() for k in ('programas', 'puesta', 'guias', 'esencial', 'revision') if k in COND_SERV)
 _C_FUERA = [k for k in ('programas', 'puesta', 'guias', 'esencial', 'revision') if k not in COND_SERV]

@@ -110,7 +110,9 @@ export function datosPago(n, p, v, ahora, cond = CONDICIONES) {
     const imp = IMPORTES[`${n}-${p}`], cada = p === 'm' ? 'mes' : 'año';
     // Revisión del 8/12: el botón final tiene que decir que el pedido obliga a pagar; Stripe solo deja palabras fijas y
     // la de pago es la más clara (Pelayo eligió esta opción el 8/12/2026; su gestor confirma la palabra al verla).
-    c.set('submit_type', 'pay');
+    // Ojo (11/12/2026): en modo suscripción Stripe rechaza 'pay' («You can not pass submit_type: 'pay' in subscription
+    // mode»), y con él fallaría toda reserva; 'subscribe' sí lo admite (probado en real ese día con una sesión de prueba).
+    c.set('submit_type', 'subscribe');
     c.set('custom_text[terms_of_service_acceptance][message]', `He leído y acepto las [condiciones de contratación](${WEB}condiciones.html). Entiendo que hoy no pago nada, que el lunes 11 de enero de 2027 se me cobrarán ${imp} y que la suscripción se renovará sola cada ${cada} hasta que me dé de baja.${p === 'a' ? ' En el plan anual, si me doy de baja no se devuelven los meses que quedan.' : ''}`);
     c.set('custom_text[submit][message]', `Hoy no pagas nada. El lunes 11 de enero de 2027 te cobraremos ${imp} y después ${imp} cada ${cada} hasta que te des de baja. Puedes cancelar sin coste antes del primer cobro.`);
     // Revisión del 8/12: al quitar la casilla de privacidad, la información básica tiene que seguir a la vista (art. 13 RGPD, art. 11 LOPDGDD)
