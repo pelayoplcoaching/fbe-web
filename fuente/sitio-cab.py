@@ -22,7 +22,10 @@ PA = 'https://medicacionyejercicio.fuerzabasadaenevidencia.com/'  # Pauta Activa
 os.environ.setdefault('FBE_CORREO', 'pelayofbe@fuerzabasadaenevidencia.com')
 def _ent(t): return ''.join('&#%d;' % ord(ch) if ch in '@.' else ch for ch in t)
 PRIV = 'privacidad.html' if os.environ.get('FBE_CORREO') else 'https://fbe-politica_de_privacidad.mailerpage.io'
-TERM = 'https://storage.googleapis.com/mailerlite-uploads-prod/1626427/HiBsw8Jed1HGMWBAioHtfU42FmBM9BSXBGOiafMN.pdf'
+# Enlace legal del pie (11/12/2026, con el OK de Pelayo): antes iba a un PDF antiguo de MailerLite («Términos y condiciones de uso»:
+# su Gmail, pago por transferencia y sin desistimiento). Sin enlace hasta publicar las condiciones; entonces, TERM = 'condiciones.html'.
+TERM = None
+TERM_PIE = f' · <a href="{TERM}" style="display:inline">Condiciones de contratación</a>' if TERM else ''
 # Politica de privacidad de la app de atletas (la misma para FBE Equipo y FBE Esencial, con apartados propios de Esencial; 10/12/2026)
 PRIV_APP = 'https://atletas.fuerzabasadaenevidencia.com/privacidad.html'
 REDES = [('Instagram', 'https://www.instagram.com/fuerzabasadaenevidencia/'), ('YouTube', 'https://www.youtube.com/@FuerzaBasadaEnEvidencia'), ('X', 'https://x.com/PelayoPLcoach'), ('Threads', 'https://www.threads.com/@fuerzabasadaenevidencia')]
@@ -69,7 +72,7 @@ PIE = f'''<footer><div class="in">
   <div><b>El sitio</b><a href="index.html">Inicio</a><a href="empieza-aqui.html">Empieza aquí</a><a href="aprende.html">Aprende</a>{''.join(f'<a href="{u}">{t}</a>' for u, t in PAGS[:3])}<a href="profesionales.html">Profesionales sanitarios</a><a href="medios.html">En los medios</a><a href="evidencia.html">Cómo trabajo la evidencia</a></div>
   <div><b>Recursos</b><a href="guias.html">Guías</a><a href="newsletter.html">Boletín</a><a href="herramientas.html">Herramientas</a><a href="videos.html">Vídeos</a><a href="mitos.html">Mitos y evidencia</a><a href="fuentes.html">Fuentes</a><a href="glosario.html">Glosario</a><a href="recetas.html">Recetas</a><a href="mis-resultados.html">Mis resultados</a><a href="mi-panel.html">Mi panel</a><a href="novedades.html">Novedades</a><a href="ayuda.html">Cómo usar la app</a><a href="dudas.html">Dudas</a></div>
   <div><b>¿Ya eres atleta?</b><a href="{APP}">Entrar en la app</a><a href="{FORM}">Pedir plaza</a><a href="{ESCRIBE}">Escribirme</a></div>
-  <div class="legal"><span>© 2026 Fuerza Basada en Evidencia, por Pelayo Fernández Cidón</span><span><a href="{PRIV}" style="display:inline">Privacidad</a> · <a href="{TERM}" style="display:inline">Términos y condiciones</a></span></div>
+  <div class="legal"><span>© 2026 Fuerza Basada en Evidencia, por Pelayo Fernández Cidón</span><span><a href="{PRIV}" style="display:inline">Privacidad</a>{TERM_PIE}</span></div>
 </div></footer>'''
 def cierre(t='¿Hablamos?', s='Cuéntame tu caso en el formulario. Te respondo yo.'): return f'<section class="cierre">{ANILLOS}<div class="marca-agua">{LOBO}</div><div class="in sube"><h2>{t}</h2><p>{s}</p><a class="btn claro" href="{FORM}">Pedir plaza</a></div></section>'
 FIJO = f'<a class="arriba" id="arriba" href="#contenido" aria-label="Volver arriba">{ico("sube")}</a>\n<div class="fijo" id="fijo"><a class="sec" href="programas.html">Programas</a><a class="btn claro" href="{FORM}">Pedir plaza</a></div>'
