@@ -34,7 +34,7 @@ ESEN_PAGO = {(k, p): f'esencial-reserva.html?n={k}&amp;p={p}' for k in ('ent', '
 # Clave PUBLICABLE de Stripe (empieza por pk_live_): es pública por diseño, va en la página para cargar el formulario de la tarjeta.
 # Nunca la secreta (sk_) ni la restringida (rk_), que solo están en Netlify. Sin ella, esencial-reserva.html enseña «No se ha podido
 # abrir el pago».
-ESEN_PK = ''
+ESEN_PK = 'pk_live_51S66PYAf1PxT1FDlBeacP3WpJhwINKqltPvds6L00jRem2Vi30TcqgzoRrnt5gqzL9M73cmAayMjBgzNl0FKBNy500VkDTU4TP'   # la pasó Pelayo el 11/12/2026
 ESEN_PORTAL = 'https://billing.stripe.com/p/login/9B6bJ0ccQ4exeMxcsKbV601'   # portal de Stripe de FBE Esencial: baja y tarjeta
 _ES_DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 _ES_MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
