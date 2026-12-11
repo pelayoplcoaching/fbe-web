@@ -28,7 +28,13 @@ ESEN_PLAZAS = 20                         # por ventana: 20 para la lista de espe
 ESEN_LLENO = False                       # True si se llenan antes del cierre
 # Si cambian estas fechas, cambiarlas también en FECHAS de fuente/formularios/funciones/esencial.mjs
 ESEN_FN = 'https://fbe-formularios.netlify.app/.netlify/functions/esencial'
-ESEN_PAGO = {(k, p): f'{ESEN_FN}?n={k}&amp;p={p}' for k in ('ent', 'nut') for p in ('m', 'a')}
+# Pago en la propia web (11/12/2026): «Reservar plaza» lleva a esencial-reserva.html, que pone la casilla de las condiciones y el
+# botón «Reservar con obligación de pago» y usa los Elements de Stripe para la tarjeta (ver datosPagoWeb en la función).
+ESEN_PAGO = {(k, p): f'esencial-reserva.html?n={k}&amp;p={p}' for k in ('ent', 'nut') for p in ('m', 'a')}
+# Clave PUBLICABLE de Stripe (empieza por pk_live_): es pública por diseño, va en la página para cargar el formulario de la tarjeta.
+# Nunca la secreta (sk_) ni la restringida (rk_), que solo están en Netlify. Sin ella, esencial-reserva.html enseña «No se ha podido
+# abrir el pago».
+ESEN_PK = ''
 ESEN_PORTAL = 'https://billing.stripe.com/p/login/9B6bJ0ccQ4exeMxcsKbV601'   # portal de Stripe de FBE Esencial: baja y tarjeta
 _ES_DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 _ES_MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -160,6 +166,74 @@ open(f'{SAL}/esencial.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial.
 {PIE}
 {FIJO_ES}
 <script src="fbe.js"></script></body></html>''')
+
+# ===== esencial-reserva.html (11/12/2026): el último paso de la reserva, en la propia web =====
+# noindex, fuera del sitemap, del buscador y de la caché sin conexión, en TAB_VENTA y sin «Guardar». Lee ?n=ent|nut&p=m|a, pide a
+# la función una sesión de pago (?sesion=1; con ?prueba=1, una de prueba que no cuenta como plaza) y monta el formulario de la
+# tarjeta de Stripe. La casilla y el botón son de la página: Stripe no deja poner «Reservar con obligación de pago» en el suyo.
+# Si la función dice que no hay plaza o que no está abierto, enseña el mismo aviso que esencial.html.
+_RES_PRIMER = f'{_es_f(ESEN_INICIO)} de {ESEN_INICIO.year}'
+_RES_DATOS = json.dumps({'fn': ESEN_FN, 'pk': ESEN_PK, 'anual': ESEN_ANUAL,
+                         'niv': {n[0]: {'nom': n[1], 'm': _es_eur(n[3]), 'a': _es_eur(n[4])} for n in ESEN_NIV}}, ensure_ascii=False)
+_RES_AVISOS = _ES_AVISOS + _es_aviso('elige', 'Elige primero tu plaza.', 'Escoge el nivel y la forma de pago en la página de FBE Esencial.', '<a class="btn peq" href="esencial.html#precios">Ver precios</a>')
+RES_JS = """<script>(function(){var D=document,f=D.getElementById('r-form'),R=D.getElementById('reserva');if(!f||!R)return;
+var X=JSON.parse(D.getElementById('r-datos').textContent),q=new URLSearchParams(location.search),n=q.get('n'),p=q.get('p'),prueba=q.get('prueba')==='1',CO=null,listo=false;
+function aviso(k){R.setAttribute('data-estado',k);var a=R.querySelector('[data-aviso="'+k+'"]')||R.querySelector('[data-aviso="error"]');if(a){a.hidden=false;a.classList.add('ya')}f.hidden=true;var r=D.getElementById('r-resumen');if(r)r.hidden=true}
+function err(t){var e=D.getElementById('r-error');e.textContent=t;e.hidden=!t}
+function ocupado(o){var b=D.getElementById('r-boton');f.setAttribute('aria-busy',o?'true':'false');b.disabled=o||!listo;b.textContent=o?'Reservando…':'Reservar con obligación de pago'}
+if(!X.niv[n]||!/^(m|a)$/.test(p)){aviso('elige');return}
+var v=X.niv[n],imp=v[p],cada=p==='m'?'mes':'año';
+[].forEach.call(D.querySelectorAll('.r-nom'),function(x){x.textContent=v.nom});
+[].forEach.call(D.querySelectorAll('.r-imp'),function(x){x.textContent=imp});
+[].forEach.call(D.querySelectorAll('.r-cada'),function(x){x.textContent=cada});
+[].forEach.call(D.querySelectorAll('.r-pago'),function(x){x.textContent=p==='m'?'mensual':'anual'});
+[].forEach.call(D.querySelectorAll('.r-anual'),function(x){x.hidden=p!=='a'});
+D.getElementById('r-boton').setAttribute('data-umami-event-nivel',n);D.getElementById('r-boton').setAttribute('data-umami-event-pago',p==='m'?'mensual':'anual');
+if(prueba){var pr=D.getElementById('r-prueba');if(pr)pr.hidden=false}
+if(!X.pk){aviso('error');return}
+function carga(u,ok,mal){if(window.Stripe)return ok();var s=D.createElement('script');s.src=u;s.onload=ok;s.onerror=mal;D.head.appendChild(s)}
+function arranca(cs){try{var st=window.Stripe(X.pk,{locale:'es'}),osc=D.documentElement.getAttribute('data-theme')==='dark'||(!D.documentElement.getAttribute('data-theme')&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),
+ap={theme:osc?'night':'stripe',variables:{colorPrimary:osc?'#A49CFF':'#593EDE',borderRadius:'12px',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif'}},
+o={clientSecret:cs,elementsOptions:{appearance:ap}},c=st.initCheckoutElementsSdk?st.initCheckoutElementsSdk(o):st.initCheckout(o);
+Promise.resolve(c).then(function(c){CO=c;var pe=c.createPaymentElement?c.createPaymentElement():c.createElement('payment');pe.mount('#r-pago-el');
+var ya=function(){listo=true;D.getElementById('r-carga').hidden=true;ocupado(false)};if(pe.on)pe.on('ready',ya);else ya()})["catch"](function(){aviso('error')})}catch(e){aviso('error')}}
+fetch(X.fn+'?sesion=1&n='+n+'&p='+p+(prueba?'&prueba=1':''),{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){
+if(!j||!j.ok)return aviso((j&&j.estado)||'error');carga('https://js.stripe.com/v3/',function(){arranca(j.cs)},function(){aviso('error')})})["catch"](function(){aviso('error')});
+function acciones(){if(CO.loadActions)return CO.loadActions().then(function(r){if(!r||r.type!=='success')throw (r&&r.error)||{};return r.actions});return Promise.resolve(CO)}
+f.addEventListener('submit',function(ev){ev.preventDefault();err('');if(!CO||!listo)return;
+var em=D.getElementById('r-correo'),c=em.value.trim();if(!c||!em.checkValidity()){err('Escribe un correo válido: ahí te llega la confirmación.');em.focus();return}
+var ac=D.getElementById('r-acepto');if(!ac.checked){err('Para reservar tienes que aceptar las condiciones de contratación.');ac.focus();return}
+ocupado(true);acciones().then(function(a){return Promise.resolve(a.updateEmail?a.updateEmail(c):null).then(function(r){if(r&&r.type==='error')throw r.error;return a.confirm()})})
+.then(function(r){if(r&&r.type==='error')throw r.error})["catch"](function(e){ocupado(false);err((e&&e.message)||'No se ha podido completar la reserva. Revisa los datos de la tarjeta y vuelve a probar.')})});
+})();</script>"""
+open(f'{SAL}/esencial-reserva.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial-reserva.html', 'Reservar plaza', 'Reserva tu plaza de FBE Esencial: hoy no pagas nada.', '<meta name="robots" content="noindex">')}
+{cabecera()}
+<header class="hero mini t-esencial" id="inicio">{ANILLOS}{AGUA}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / <a href="esencial.html">FBE Esencial</a> / Reservar plaza</span><h1>Reserva tu plaza.</h1><p class="sub">Hoy no pagas nada: dejas tu tarjeta y el primer cobro es el {_es_f(ESEN_INICIO)}, el día que empezamos todos.</p></div></div></header>
+<main id="contenido">
+<section class="hoja" id="reserva"><div class="in">
+  <p class="res-prueba" id="r-prueba" hidden><b>Vista de prueba.</b> Sirve para ver el formulario: no termines la reserva.</p>
+  {_RES_AVISOS}
+  <div class="res-grid">
+  <aside class="res-resumen" id="r-resumen" aria-labelledby="r-tit"><p class="res-et">Tu reserva</p><h2 id="r-tit">FBE Esencial&nbsp;· <span class="r-nom">Entrenamiento</span></h2><p class="res-pago">Pago <span class="r-pago">mensual</span>, con el precio de fundador</p>
+    <dl class="res-dl"><div><dt>Hoy</dt><dd>0 €</dd></div><div><dt>Primer cobro</dt><dd>{_RES_PRIMER}: <b class="r-imp">14,99 €</b></dd></div><div><dt>Después</dt><dd><span class="r-imp">14,99 €</span> cada <span class="r-cada">mes</span>, hasta que te des de baja</dd></div></dl>
+    <ul class="res-li"><li>Mantienes el precio de fundador mientras sigas suscrito.</li><li>Puedes cancelar sin coste antes del primer cobro.</li><li>{ESEN_GAR}</li><li class="r-anual" hidden>{ESEN_ANUAL}</li></ul>
+    <a class="res-cambia" href="esencial.html#precios">Cambiar el nivel o la forma de pago</a></aside>
+  <form class="res-form" id="r-form" novalidate aria-busy="false">
+    <div class="res-campo"><label for="r-correo">Tu correo</label><input id="r-correo" name="correo" type="email" autocomplete="email" inputmode="email" required aria-describedby="r-correo-a"><p class="res-ayuda" id="r-correo-a">Ahí te llega la confirmación de la reserva y, antes del {_es_f(ESEN_INICIO)}, el acceso a la app.</p></div>
+    <div class="res-campo"><p class="res-lab" id="r-pago-t">Tu tarjeta</p><div class="res-pago-el" id="r-pago-el" aria-labelledby="r-pago-t"></div><p class="res-carga" id="r-carga">Cargando el formulario de pago…</p></div>
+    <label class="res-casilla"><input type="checkbox" id="r-acepto" name="acepto" required><span>He leído y acepto las <a href="condiciones.html" target="_blank" rel="noopener">condiciones de contratación</a>. Entiendo que hoy no pago nada, que el {_RES_PRIMER} se me cobrarán <b class="r-imp">14,99 €</b> y que la suscripción se renovará sola cada <span class="r-cada">mes</span> hasta que me dé de baja.<span class="r-anual" hidden> En el plan anual, si me doy de baja no se devuelven los meses que quedan.</span></span></label>
+    <p class="res-error" id="r-error" role="alert" hidden></p>
+    <button class="btn res-boton" type="submit" id="r-boton" disabled data-umami-event="Reservar FBE Esencial (pago)">Reservar con obligación de pago</button>
+    <p class="res-bajo">Hoy no pagas nada. El {_RES_PRIMER} te cobraremos <b class="r-imp">14,99 €</b> y después <span class="r-imp">14,99 €</span> cada <span class="r-cada">mes</span> hasta que te des de baja. Puedes cancelar sin coste antes del primer cobro.</p>
+    <p class="res-seg"><i>{ico("candado")}</i><span>El pago lo procesa Stripe: los datos de tu tarjeta van directos a Stripe y no pasan por esta web.</span></p>
+    <p class="res-priv">Responsable: Pelayo Fernández Cidón. Uso tus datos para gestionar tu reserva y tu suscripción y para enviarte los correos del servicio. Más información y tus derechos en la <a href="privacidad.html">política de privacidad</a>.</p>
+  </form>
+  </div>
+</div></section>
+</main>
+{PIE}
+<script type="application/json" id="r-datos">{_RES_DATOS}</script>
+<script src="fbe.js"></script>{RES_JS}</body></html>''')
 
 # ===== esencial-gracias.html: aquí vuelve Stripe tras reservar. noindex, fuera del sitemap, del buscador y de la caché. =====
 # Correo de confirmación (8/12/2026): con las condiciones activas (CONDICIONES en esencial.mjs), Stripe vuelve con ?s=<id de la

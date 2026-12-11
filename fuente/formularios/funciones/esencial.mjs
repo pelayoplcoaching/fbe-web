@@ -1,5 +1,6 @@
-// Reserva de plaza de FBE Esencial (24/11/2026). La llaman los botones «Reservar plaza» de esencial.html:
-//   https://fbe-formularios.netlify.app/.netlify/functions/esencial?n=ent|nut&p=m|a
+// Reserva de plaza de FBE Esencial (24/11/2026). Desde el 11/12/2026 la llama esencial-reserva.html (pago en la propia web):
+//   https://fbe-formularios.netlify.app/.netlify/functions/esencial?sesion=1&n=ent|nut&p=m|a   (JSON con el client_secret)
+// La forma antigua (?n=..&p=.., que lleva a la página de pago de Stripe) sigue funcionando, pero ya no la enlaza la web.
 // Cuenta las plazas de la ventana (lista de espera o vídeo) y, si queda sitio, abre el pago de Stripe.
 //
 // Opción B (decidida por Pelayo el 24/11/2026): al reservar se deja la tarjeta y no se cobra nada; el primer cobro es el
@@ -44,10 +45,10 @@ export function ventana(ahora) {
   return ahora < FECHAS.video ? 'lista' : 'video';
 }
 
-async function stripe(clave, metodo, ruta, cuerpo) {
+async function stripe(clave, metodo, ruta, cuerpo, version) {
   const r = await fetch('https://api.stripe.com' + ruta, {
     method: metodo,
-    headers: { Authorization: `Bearer ${clave}`, ...(cuerpo ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) },
+    headers: { Authorization: `Bearer ${clave}`, ...(cuerpo ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}), ...(version ? { 'Stripe-Version': version } : {}) },
     body: cuerpo ? cuerpo.toString() : undefined,
   });
   const datos = await r.json().catch(() => ({}));
@@ -120,6 +121,55 @@ export function datosPago(n, p, v, ahora, cond = CONDICIONES) {
   }
   for (const [k, val] of Object.entries(meta)) { c.set(`subscription_data[metadata][${k}]`, val); c.set(`metadata[${k}]`, val); }
   return c;
+}
+
+// Pago en la propia web (11/12/2026). La revisión de las condiciones pidió que el botón final diga que el pedido obliga a pagar
+// (art. 98.2 TRLGDCU; para el TJUE solo cuenta lo que pone el propio botón) y la página de Stripe en suscripciones solo deja
+// «Suscribirse». Con los Elements de Stripe (Checkout Sessions con ui_mode 'elements') el formulario de la tarjeta es de Stripe,
+// pero el botón, la casilla de las condiciones y el texto de debajo los pone esencial-reserva.html, que llama aquí con ?sesion=1
+// y recibe el client_secret. La tarjeta va directa a Stripe; esta función no la ve. Probado en real el 11/12/2026: Stripe crea la
+// sesión de suscripción en ese modo con estos datos (versión de la API fijada a 2026-03-25.dahlia, la que trae 'elements').
+// PRUEBA_WEB: con ?prueba=1 abre una sesión aunque las reservas no estén abiertas, para ver el formulario; lleva tanda 'prueba-web'
+// (no cuenta como plaza ni manda correo). Apagarlo (false) en cuanto Pelayo haya visto el formulario.
+export const PRUEBA_WEB = true;
+export const API_ELEMENTS = '2026-03-25.dahlia';
+export function datosPagoWeb(n, p, v, ahora, modo = 'elements') {
+  const tanda = v === 'prueba' ? 'prueba-web' : TANDA;
+  const meta = { programa: 'esencial', tanda, ventana: v, nivel: n, pago: p, alta: 'web' };
+  const c = new URLSearchParams({
+    mode: 'subscription', ui_mode: modo,
+    'line_items[0][price]': PRECIOS[`${n}-${p}`],
+    'line_items[0][quantity]': '1',
+    'subscription_data[billing_cycle_anchor]': String(Math.floor(FECHAS.ancla / 1000)),
+    'subscription_data[proration_behavior]': 'none',
+    'subscription_data[description]': `FBE Esencial · ${NOMBRES[n]} · precio de fundador`,
+    payment_method_collection: 'always',
+    locale: 'es',
+    return_url: WEB + 'esencial-gracias.html?s={CHECKOUT_SESSION_ID}',
+    expires_at: String(Math.floor(ahora / 1000) + 31 * 60),
+  });
+  for (const [k, val] of Object.entries(meta)) { c.set(`subscription_data[metadata][${k}]`, val); c.set(`metadata[${k}]`, val); }
+  return c;
+}
+const jsonWeb = (o) => new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': WEB.replace(/\/$/, '') } });
+export async function sesionWeb(clave, n, p, v, ahora, prueba) {
+  if (!PRECIOS[`${n}-${p}`]) return jsonWeb({ ok: false, estado: 'error' });
+  if (!prueba && (v === 'pronto' || v === 'cerrado')) return jsonWeb({ ok: false, estado: v });
+  if (!clave) { console.error('Falta la variable STRIPE_KEY'); return jsonWeb({ ok: false, estado: 'error' }); }
+  try {
+    if (!prueba) { const falta = sinPlaza(await ocupadas(clave, v, ahora), v); if (falta) return jsonWeb({ ok: false, estado: falta }); }
+    const vv = prueba ? 'prueba' : v;
+    let s;
+    try { s = await stripe(clave, 'POST', '/v1/checkout/sessions', datosPagoWeb(n, p, vv, ahora), API_ELEMENTS); }
+    catch (e) {   // por si la cuenta no acepta esa versión: el nombre antiguo del mismo modo
+      if (!/ui_mode|version/i.test(e.message)) throw e;
+      s = await stripe(clave, 'POST', '/v1/checkout/sessions', datosPagoWeb(n, p, vv, ahora, 'custom'));
+    }
+    return jsonWeb({ ok: true, cs: s.client_secret, modo: s.ui_mode, prueba: !!prueba });
+  } catch (e) {
+    console.error('No se pudo abrir el pago en la web:', e.message);
+    return jsonWeb({ ok: false, estado: 'error' });
+  }
 }
 
 // Correo de confirmación de la reserva (8/12/2026; condiciones, parte D y E: confirmación en soporte duradero, art. 98.7
@@ -197,6 +247,7 @@ export default async (req) => {
   const clave = Netlify.env.get('STRIPE_KEY');
   if (u.searchParams.has('comprobar')) return comprobar(clave, v, ahora);
   if (u.searchParams.has('confirmar')) return confirmar(clave, u.searchParams.get('confirmar'), ahora);
+  if (u.searchParams.has('sesion')) return sesionWeb(clave, u.searchParams.get('n'), u.searchParams.get('p'), v, ahora, PRUEBA_WEB && u.searchParams.get('prueba') === '1');
   const ir = (estado) => new Response(null, { status: 303, headers: { Location: `${WEB}esencial.html?esencial=${estado}#precios` } });
   const n = u.searchParams.get('n'), p = u.searchParams.get('p');
   if (!PRECIOS[`${n}-${p}`]) return ir('error');

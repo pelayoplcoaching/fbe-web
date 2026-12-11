@@ -25,9 +25,12 @@ _C_TEL = f'<a href="tel:+34{COND_TEL.replace(" ", "")}">{COND_TEL}</a> ({COND_HO
 # decida sus puntos (C2-C7, C12, C15, C17). En el borrador salen plegados al final, con sus pendientes aparte.
 # 11/12/2026: Pelayo marco esas decisiones en el doc «Condiciones: las decisiones que faltan»: C2, C3, C4, C7, C12 y C15, las
 # recomendadas; C6 de programas, por semanas completas (escrito como semanas ya hechas: la semana en curso no se cobra, para que
-# sea proporcional); C17, desde la videollamada (como ya dice la web); C5, valorar la devolucion caso a caso segun el motivo
-# (marcado para el gestor: falta el minimo obligatorio); C6 de la Puesta a punto, se paga todo al reservar y el gestiona la
-# devolucion si desiste (escrito como la regla legal: todo si no hemos empezado, lo que falta por prestar si ya empezamos).
+# sea proporcional); C17, desde la videollamada (como ya dice la web); C5, valorar la devolucion caso a caso segun el motivo;
+# C6 de la Puesta a punto, se paga todo al reservar y el gestiona la devolucion si desiste.
+# Revision del 11/12 (la que Pelayo paso como «el gestor»): C5 con un minimo objetivo (semanas hechas a la tarifa trimestral,
+# el resto se devuelve; segun el motivo, mas); C6 de la Puesta a punto por fases con porcentajes (pendiente de Pelayo); plazo de
+# desistimiento de programas y Puesta a punto con la formula del modelo oficial; C15 choca con los 5 anos de la ley de
+# autonomia del paciente de la privacidad y de Tally (lo decide el profesional).
 COND_SERV = ['esencial']
 _C_NOM = {'programas': 'programas Performance, Elite y Elite Plus', 'puesta': 'Puesta a punto', 'guias': 'guías en PDF', 'esencial': 'FBE Esencial', 'revision': 'Revisión de evidencia'}
 def _hay(*ss): return any(x in COND_SERV for x in ss)
@@ -150,14 +153,14 @@ _C_SERV_F = {
 {_C_PROG}
 <ul class="marcas"><li><strong>Cómo y cuándo se paga.</strong> De una vez y por adelantado, el periodo que elijas: trimestre, semestre o año.</li>
 <li><strong>Renovación.</strong> No se renuevan solos. Antes de que acabe el periodo te ofrezco renovar y solo pagas si aceptas.</li>
-<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que contratas. Si quieres empezar dentro de ese plazo, te pediremos que lo solicites expresamente; si luego desistes, pagas solo la parte ya prestada: las semanas completas ya hechas, en proporción al precio del periodo. La semana en curso no se cobra.</li>
-<li><strong>Si dejas el programa antes de que acabe el periodo.</strong> Escríbenos y cuéntanos el motivo: valoramos cada caso y te decimos cuánto te devolvemos. {_conf('C5', 'Pelayo quiere valorar la devolución caso a caso, según el motivo. Una devolución que depende solo de nuestra valoración puede considerarse abusiva: el gestor tiene que decir qué parte hay que devolver como mínimo (art. 62.3 TRLGDCU) para escribirla aquí.')}</li></ul>""",
+<li><strong>Desistimiento.</strong> Puedes desistir sin dar explicaciones. El plazo vence a los 14 días naturales del día en que contratas. Si quieres empezar dentro de ese plazo, te pediremos que lo solicites expresamente; si luego desistes, pagas solo la parte ya prestada: las semanas completas ya hechas, en proporción al precio del periodo. La semana en curso no se cobra.</li>
+<li><strong>Si dejas el programa antes de que acabe el periodo.</strong> Te devolvemos la parte no usada: las semanas hechas se cobran a la tarifa trimestral, sin el descuento del semestre o del año, y te devolvemos el resto. Según el motivo, podemos devolverte más.</li></ul>""",
     'puesta': lambda: f"""<h2 id="puesta-a-punto">Puesta a punto</h2>
 <ul class="marcas"><li><strong>Qué incluye.</strong> Lectura de tu analítica e historial, una videollamada de 30 minutos, tu plan en menos de 7 días desde la videollamada y una ronda de dudas por correo en los 7 días siguientes.</li>
 <li><strong>Precio.</strong> {TF_PP} €, pago único mediante enlace de pago de Stripe.</li>
 <li><strong>Tus datos de salud.</strong> Antes de enviarnos tu analítica e historial te pediremos tu consentimiento explícito en una casilla aparte.</li>
-<li><strong>Desistimiento.</strong> Tienes 14 días naturales desde que pagas. Pagas el precio entero al reservar. Como el servicio se presta en pocos días, para empezar dentro de ese plazo necesitamos que lo pidas expresamente. Si desistes y aún no hemos empezado, te devolvemos todo; si ya hemos empezado, te devolvemos la parte del precio que corresponde a lo que falta por prestar. Cuando el servicio está completo, tras la ronda de dudas, ya no puedes desistir.</li>
-<li><strong>Qué no es.</strong> Asesoramiento de entrenamiento y nutrición: no es un diagnóstico ni un tratamiento médico, y no sustituye a tu médico habitual. {_conf('C15', 'que no es asistencia sanitaria; si lo fuera, este apartado y el IVA cambian.')}</li></ul>""",
+<li><strong>Desistimiento.</strong> Puedes desistir sin dar explicaciones. El plazo vence a los 14 días naturales del día en que pagas. Pagas el precio entero al reservar. Como el servicio se presta en pocos días, para empezar dentro de ese plazo necesitamos que lo pidas expresamente. Si desistes y aún no hemos empezado, te devolvemos todo; si ya hemos empezado, te devolvemos la parte del precio que corresponde a lo que falta por prestar. {_pend('C6', 'fijar esa parte por fases, con el porcentaje de cada una (lectura de analítica e historial, videollamada, plan y ronda de dudas).')} Cuando el servicio está completo, tras la ronda de dudas, ya no puedes desistir.</li>
+<li><strong>Qué no es.</strong> Asesoramiento de entrenamiento y nutrición: no es un diagnóstico ni un tratamiento médico, y no sustituye a tu médico habitual. {_conf('C15', 'que no es asistencia sanitaria; si lo fuera, este apartado y el IVA cambian. Ojo: la privacidad y el cuestionario de Tally guardan los datos 5 años «por la ley de autonomía del paciente», que es la de la historia clínica; las dos cosas tienen que encajar.')}</li></ul>""",
     'guias': lambda: f"""<h2 id="guias">Guías en PDF</h2>
 <ul class="marcas"><li><strong>Precio.</strong> El que indica cada guía en su página (5,99 € la mayoría), IVA incluido. Se paga en la página de pago de MailerLite.</li>
 <li><strong>Entrega.</strong> Descarga del PDF al completar el pago.</li>

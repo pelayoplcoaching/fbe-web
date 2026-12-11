@@ -32,14 +32,18 @@ ok(F.FECHAS.abre + 31 * 864e5 > F.FECHAS.ancla, 'el día que abren las reservas,
 ok(F.sinPlaza({ vivas: 20, abiertos: 0 }, 'lista') === 'lleno-lista' && F.sinPlaza({ vivas: 20, abiertos: 0 }, 'video') === 'lleno' && F.sinPlaza({ vivas: 19, abiertos: 1 }, 'video') === 'casi' && F.sinPlaza({ vivas: 19, abiertos: 0 }, 'lista') === null, 'llenas, casi (pagos a medias) o con plaza');
 
 let llamadas = [];
-function stripeFalso({ subs = [], completas = [], abiertas = [], falla = false } = {}) {
+function stripeFalso({ subs = [], completas = [], abiertas = [], falla = false, sinElements = false } = {}) {
   llamadas = [];
   globalThis.fetch = async (url, op = {}) => {
     llamadas.push({ url, op }); const u = new URL(url); const r = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json' } });
     if (falla) return r({ error: { message: 'Invalid API Key provided' } }, 401);
     if (u.pathname === '/v1/subscriptions/search') return r({ data: subs, has_more: false });
     if (u.pathname === '/v1/checkout/sessions' && op.method === 'GET') return r({ data: u.searchParams.get('status') === 'open' ? abiertas : completas, has_more: false });
-    if (u.pathname === '/v1/checkout/sessions' && op.method === 'POST') return r({ id: 'cs_prueba', url: 'https://checkout.stripe.com/c/pay/cs_prueba', amount_total: 0, payment_status: 'unpaid' });
+    if (u.pathname === '/v1/checkout/sessions' && op.method === 'POST') {
+      const m = new URLSearchParams(op.body).get('ui_mode');
+      if (sinElements && m === 'elements') return r({ error: { message: 'Invalid ui_mode: must be one of hosted, embedded or custom' } }, 400);
+      return r({ id: 'cs_prueba', url: m ? null : 'https://checkout.stripe.com/c/pay/cs_prueba', client_secret: m ? 'cs_prueba_secret_x' : null, ui_mode: m || 'hosted_page', amount_total: 0, payment_status: 'unpaid' });
+    }
     if (/\/expire$/.test(u.pathname)) return r({ id: 'cs_prueba', status: 'expired' });
     return r({ error: { message: 'no simulado ' + u.pathname } }, 404);
   };
@@ -81,6 +85,25 @@ ok(j.ok && !j.pago_de_prueba && !llamadas.some(x => x.op.method === 'POST'), 'co
 j = await (await llama('?comprobar=1', '2026-12-01T10:00:00+01:00', '')).json();
 ok(!j.ok && /STRIPE_KEY/.test(j.fallo), 'comprobar sin clave: lo dice');
 
+// ---- Pago en la propia web (11/12/2026) ----
+{ const w = F.datosPagoWeb('nut', 'a', 'lista', ahora);
+  ok(w.get('ui_mode') === 'elements' && w.get('return_url') === 'https://fuerzabasadaenevidencia.com/esencial-gracias.html?s={CHECKOUT_SESSION_ID}' && !w.has('success_url') && !w.has('cancel_url') && !w.has('custom_text[submit][message]'), 'pago en la web: modo elements, vuelve a gracias con la sesión y sin textos de la página de Stripe');
+  ok(w.get('subscription_data[billing_cycle_anchor]') === c.get('subscription_data[billing_cycle_anchor]') && w.get('line_items[0][price]') === F.PRECIOS['nut-a'] && w.get('metadata[tanda]') === F.TANDA && w.get('subscription_data[metadata][alta]') === 'web', 'pago en la web: el mismo primer cobro, el mismo precio y la misma tanda');
+  ok(F.datosPagoWeb('ent', 'm', 'prueba', ahora).get('metadata[tanda]') === 'prueba-web', 'la sesión de prueba lleva otra tanda: no cuenta como plaza'); }
+const jl = async (q, t, clave) => { const r = await llama(q, t, clave); return { j: await r.json(), cors: r.headers.get('Access-Control-Allow-Origin') }; };
+stripeFalso(); let w = await jl('?sesion=1&n=ent&p=m', '2026-12-01T10:00:00+01:00');
+ok(!w.j.ok && w.j.estado === 'pronto' && llamadas.length === 0 && w.cors === 'https://fuerzabasadaenevidencia.com', 'sesión web antes de abrir: «pronto», sin tocar Stripe, y solo la web puede leerla');
+stripeFalso({ subs: [sub('sub_1', 'lista')] }); w = await jl('?sesion=1&n=nut&p=a', '2026-12-20T10:00:00+01:00');
+{ const pw = llamadas.find(x => x.op.method === 'POST');
+  ok(w.j.ok && w.j.cs === 'cs_prueba_secret_x' && pw.op.headers['Stripe-Version'] === F.API_ELEMENTS && new URLSearchParams(pw.op.body).get('ui_mode') === 'elements', 'sesión web con plaza: devuelve el client_secret, con la versión de la API que trae elements'); }
+stripeFalso({ subs: Array.from({ length: 20 }, (_, i) => sub('sub_' + i, 'lista')) }); w = await jl('?sesion=1&n=ent&p=m', '2026-12-28T10:00:00+01:00');
+ok(!w.j.ok && w.j.estado === 'lleno-lista' && !llamadas.some(x => x.op.method === 'POST'), 'sesión web con la lista llena: «lleno-lista» y no abre pago');
+stripeFalso({ sinElements: true }); w = await jl('?sesion=1&n=ent&p=m', '2026-12-20T10:00:00+01:00');
+ok(w.j.ok && w.j.modo === 'custom' && llamadas.filter(x => x.op.method === 'POST').length === 2, 'si Stripe no acepta elements, prueba con el nombre antiguo (custom)');
+stripeFalso(); w = await jl('?sesion=1&n=ent&p=m&prueba=1', '2026-12-01T10:00:00+01:00');
+ok(F.PRUEBA_WEB ? (w.j.ok && w.j.prueba && new URLSearchParams(llamadas.find(x => x.op.method === 'POST').op.body).get('metadata[tanda]') === 'prueba-web') : (!w.j.ok && w.j.estado === 'pronto'), F.PRUEBA_WEB ? 'con ?prueba=1 abre una sesión de prueba aunque no esté abierto' : 'la prueba está apagada: ?prueba=1 no abre nada');
+w = await jl('?sesion=1&n=xx&p=m', '2026-12-20T10:00:00+01:00'); ok(!w.j.ok && w.j.estado === 'error', 'sesión web con nivel desconocido: «error»');
+
 // ---- La página ----
 const s = await servir(RAIZ, 4431); const b = await chromium.launch(); const errs = [];
 async function pagina(q, { w = 1280, fecha = null } = {}) {
@@ -100,7 +123,7 @@ if (PAG_SIN_FECHA) ok(await p.$eval('[data-aviso="pronto"]', x => /abren muy pro
 await p.locator('#precios').screenshot({ path: `${SALIDA}/esencial-pronto.png` }); await p.context().close();
 if (PAG_SIN_FECHA) { p = await pagina('', { fecha: '2026-12-20T10:00:00+01:00' }); e = await est(p); ok(e.e === 'pronto' && e.bs.every(x => x.dis && !x.h), 'sin fecha: el 20/12 sigue sin abrir'); await p.context().close(); }
 p = await pagina(PAG_SIN_FECHA ? '?esencial=abierto' : '', { fecha: '2026-12-20T10:00:00+01:00' }); e = await est(p);
-ok(e.e === '' && e.v === '' && e.bs.every(x => !x.dis && x.t === 'Reservar plaza' && /functions\/esencial\?n=(ent|nut)&p=m$/.test(x.h)), 'con las reservas abiertas: botones a la función, pago mensual');
+ok(e.e === '' && e.v === '' && e.bs.every(x => !x.dis && x.t === 'Reservar plaza' && /^esencial-reserva\.html\?n=(ent|nut)&p=m$/.test(x.h)), 'con las reservas abiertas: botones a la página de reserva, pago mensual');
 await p.click('#es-per [data-p="a"]'); e = await est(p);
 const precios = await p.$$eval('.es-v', x => x.map(y => y.textContent).join(' '));
 ok(e.bs.every(x => /&p=a$/.test(x.h)) && precios === '149 € 199 €', 'al pasar a anual: enlaces con p=a y precios de 149 y 199 €');
@@ -118,6 +141,44 @@ p = await pagina('?esencial=abierto', { fecha: '2026-12-01T10:00:00+01:00' }); e
 ok(e.e === '' && e.bs.every(x => !x.dis), '?esencial=abierto enseña los botones activos antes de abrir'); await p.context().close();
 p = await pagina('', { w: 390, fecha: '2026-12-20T10:00:00+01:00' });
 await p.locator('#precios').screenshot({ path: `${SALIDA}/esencial-movil.png` }); await p.context().close();
+// Página de reserva (pago en la web), con la función y Stripe.js simulados
+const STRIPE_FALSO = `window.Stripe=function(pk,o){window.__pk=pk;return{initCheckoutElementsSdk:function(op){window.__op=op;return{createPaymentElement:function(){return{mount:function(s){document.querySelector(s).innerHTML='<div class="falso">tarjeta</div>'},on:function(e,f){if(e==='ready')setTimeout(f,20)}}},
+loadActions:function(){return Promise.resolve({type:'success',actions:{updateEmail:function(e){window.__email=e;return Promise.resolve({type:'success'})},confirm:function(){window.__conf=(window.__conf||0)+1;return Promise.resolve(window.__rechaza?{type:'error',error:{message:'Tu tarjeta ha sido rechazada.'}}:{type:'success'})}}})}}}}};`;
+async function reserva(q, { fn = { ok: true, cs: 'cs_prueba_secret_x' }, pk = 'pk_live_falsa', w = 1280 } = {}) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' }); const pedidas = [];
+  await ctx.route(/umami|mlcdn|mailerlite|ytimg|youtube/, rr => rr.abort());
+  await ctx.route('https://js.stripe.com/**', rr => rr.fulfill({ contentType: 'application/javascript', body: STRIPE_FALSO }));
+  await ctx.route(/fbe-formularios\.netlify\.app/, rr => { pedidas.push(rr.request().url()); rr.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(fn) }); });
+  await ctx.route(/esencial-reserva\.html/, async rr => { const r = await rr.fetch(); rr.fulfill({ response: r, body: (await r.text()).replace(/"pk": "[^"]*"/, `"pk": "${pk}"`) }); });
+  const p = await ctx.newPage(); p.on('pageerror', x => errs.push(x.message)); await p.goto('http://localhost:4431/esencial-reserva.html' + q); await p.waitForTimeout(500); p.pedidas = pedidas; return p;
+}
+const rs = (p) => p.evaluate(() => ({ e: document.getElementById('reserva').getAttribute('data-estado') || '', v: [...document.querySelectorAll('[data-aviso]')].filter(x => !x.hidden).map(x => x.dataset.aviso).join(','),
+  form: !document.getElementById('r-form').hidden, imp: [...document.querySelectorAll('.r-imp')].map(x => x.textContent).join('|'), cada: document.querySelector('.r-cada').textContent,
+  anual: [...document.querySelectorAll('.r-anual')].every(x => !x.hidden), boton: document.getElementById('r-boton').textContent, dis: document.getElementById('r-boton').disabled,
+  err: document.getElementById('r-error').hidden ? '' : document.getElementById('r-error').textContent, tarjeta: !!document.querySelector('#r-pago-el .falso'), prueba: !document.getElementById('r-prueba').hidden,
+  robots: document.querySelector('meta[name=robots]')?.content, tabs: document.body.classList.contains('con-tabs') }));
+p = await reserva('?n=ent&p=m'); let rr = await rs(p);
+ok(rr.form && rr.tarjeta && !rr.dis && rr.boton === 'Reservar con obligación de pago' && rr.imp.split('|').every(x => x === '14,99 €') && rr.cada === 'mes' && !rr.anual && rr.robots === 'noindex', 'reserva: formulario de Stripe montado, botón «Reservar con obligación de pago», 14,99 € al mes, noindex');
+ok(p.pedidas.length === 1 && /\?sesion=1&n=ent&p=m$/.test(p.pedidas[0]) && await p.evaluate(() => window.__pk === 'pk_live_falsa' && window.__op.clientSecret === 'cs_prueba_secret_x'), 'reserva: pide la sesión a la función y arranca Stripe con su client_secret');
+await p.click('#r-boton'); rr = await rs(p); ok(/correo válido/.test(rr.err) && !(await p.evaluate(() => window.__conf)), 'sin correo: lo pide y no paga');
+await p.fill('#r-correo', 'ana@ejemplo.es'); await p.click('#r-boton'); rr = await rs(p);
+ok(/aceptar las condiciones/.test(rr.err) && !(await p.evaluate(() => window.__conf)), 'sin la casilla: pide aceptar las condiciones y no paga');
+await p.check('#r-acepto'); await p.click('#r-boton'); await p.waitForTimeout(200);
+ok(await p.evaluate(() => window.__conf === 1 && window.__email === 'ana@ejemplo.es') && (await rs(p)).err === '', 'con correo y casilla: pasa el correo a Stripe y confirma una vez');
+await p.locator('#reserva').screenshot({ path: `${SALIDA}/esencial-reserva.png` }); await p.context().close();
+p = await reserva('?n=nut&p=a', { w: 390 }); await p.evaluate(() => { window.__rechaza = true }); rr = await rs(p);
+ok(rr.imp.split('|').every(x => x === '199 €') && rr.cada === 'año' && rr.anual && !rr.tabs, 'anual: 199 € al año, la frase del plan anual a la vista y sin pestañas de abajo');
+await p.fill('#r-correo', 'ana@ejemplo.es'); await p.check('#r-acepto'); await p.click('#r-boton'); await p.waitForTimeout(200); rr = await rs(p);
+ok(rr.err === 'Tu tarjeta ha sido rechazada.' && !rr.dis && rr.boton === 'Reservar con obligación de pago', 'si Stripe rechaza la tarjeta: lo dice y se puede volver a probar');
+await p.screenshot({ path: `${SALIDA}/esencial-reserva-movil.png`, fullPage: true }); await p.context().close();
+for (const est of ['lleno', 'lleno-lista', 'pronto', 'casi', 'cerrado']) {
+  p = await reserva('?n=ent&p=m', { fn: { ok: false, estado: est } }); rr = await rs(p);
+  ok(rr.e === est && rr.v === est && !rr.form, `reserva, la función dice «${est}»: su aviso y sin formulario`); await p.context().close();
+}
+p = await reserva(''); rr = await rs(p); ok(rr.e === 'elige' && rr.v === 'elige' && !rr.form && p.pedidas.length === 0, 'reserva sin nivel ni forma de pago: «Elige primero tu plaza» y no pide nada'); await p.context().close();
+p = await reserva('?n=ent&p=m', { pk: '' }); rr = await rs(p);
+ok(rr.e === 'error' && !rr.form && p.pedidas.length === 0, 'reserva sin la clave publicable de Stripe: «No se ha podido abrir el pago» y no pide sesión'); await p.context().close();
+p = await reserva('?n=ent&p=a&prueba=1'); rr = await rs(p); ok(rr.prueba && /&prueba=1$/.test(p.pedidas[0] || ''), 'vista de prueba: aviso arriba y pide una sesión de prueba'); await p.context().close();
 // Página de gracias
 const ctx = await b.newContext({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' }); await ctx.route(/umami/, rr => rr.abort());
 p = await ctx.newPage(); p.on('pageerror', x => errs.push(x.message)); await p.goto('http://localhost:4431/esencial-gracias.html'); await p.waitForTimeout(400);

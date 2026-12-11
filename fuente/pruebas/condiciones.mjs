@@ -13,7 +13,9 @@ if (borrador) {
   ok(!lee('sitemap.xml').includes('condiciones'), 'borrador: fuera del sitemap');
   ok(!lee('buscar.json').includes('condiciones.html'), 'borrador: fuera del buscador');
   ok(!lee('sw.js').includes('condiciones'), 'borrador: fuera de la caché sin conexión');
-  const enl = paginas().filter(p => p !== 'condiciones' && lee(p + '.html').includes('condiciones.html'));
+  // esencial-reserva (pago en la web) lleva el enlace en la casilla, pero no se puede usar hasta abrir las reservas, y las reservas
+  // solo abren con las condiciones publicadas (decisión de Pelayo del 10/12/2026): por eso no cuenta aquí.
+  const enl = paginas().filter(p => p !== 'condiciones' && p !== 'esencial-reserva' && lee(p + '.html').includes('condiciones.html'));
   ok(enl.length === 0, 'borrador: ninguna página la enlaza' + (enl.length ? ' (' + enl.join(', ') + ')' : ''));
   const n = (h.split('<details class="cond-mas">')[0].match(/class="pend"/g) || []).length, cab = h.match(/(\d+) marcas? en (\d+) puntos?/);
   ok(n > 0 && cab && +cab[1] === n, `el aviso cuenta los pendientes (${n})`);

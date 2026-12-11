@@ -1381,3 +1381,40 @@ html.contraste .es-img, html.contraste .es-mini { box-shadow: 0 0 0 1px currentC
 .quieto .medio.con-img > .medio-img { transition: none; } .quieto .medio.con-img:hover > .medio-img { transform: none; }
 .contraste .sec-ilus, .contraste .du-img, .contraste .qs-img, .contraste .elige-img, .contraste .tray-img, .contraste .encaje-img { box-shadow: 0 0 0 1px var(--tinta); }
 @media print { .sec-ilus, .du-img, .qs-img, .elige-img, .medio-img, .encaje-img { display: none !important; } .entrada:has(> .sec-ilus) { padding-right: 0; min-height: 0; } }
+
+/* ===== RESERVA EN LA WEB (11/12/2026): esencial-reserva.html, el ultimo paso del pago con los Elements de Stripe ===== */
+.res-grid { display: grid; gap: 1.6rem; align-items: start; }
+@media (min-width: 900px) { .res-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.2rem; } .res-resumen { position: sticky; top: 6rem; } }
+.res-resumen, .res-form { padding: 1.4rem 1.4rem 1.5rem; border-radius: 1.4rem; background: var(--sup); border: 1px solid var(--linea); box-shadow: var(--sombra-s); }
+.res-et { margin: 0 0 .35rem; font: 700 .72rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--marca); }
+.res-resumen h2 { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.2; }
+.res-pago { margin: .35rem 0 1rem; color: var(--tinta-2); }
+.res-dl { margin: 0 0 1rem; display: grid; gap: .55rem; }
+.res-dl div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .6rem; padding: .6rem .8rem; border-radius: .85rem; background: var(--fondo); border: 1px solid var(--linea); }
+.res-dl dt { font-weight: 700; color: var(--tinta-2); font-size: .92rem; }
+.res-dl dd { margin: 0; }
+.res-li { margin: 0 0 1rem; padding-left: 1.1rem; color: var(--tinta-2); font-size: .95rem; line-height: 1.5; }
+.res-li li { margin: 0 0 .35rem; }
+.res-cambia { font-size: .95rem; font-weight: 600; }
+.res-campo { margin: 0 0 1.2rem; }
+.res-campo label, .res-lab { display: block; margin: 0 0 .45rem; font-weight: 700; }
+.res-campo input[type="email"] { box-sizing: border-box; width: 100%; min-height: 3.1rem; padding: .85rem 1rem; font: inherit; font-size: 1rem; color: var(--tinta); background-color: var(--fondo); border: 1.5px solid var(--linea); border-radius: .9rem; }
+.res-campo input[type="email"]:focus { outline: none; border-color: var(--marca); box-shadow: 0 0 0 4px color-mix(in srgb, var(--marca) 16%, transparent); }
+.res-ayuda { margin: .4rem 0 0; font-size: .88rem; color: var(--tinta-2); }
+.res-pago-el { min-height: 1rem; }
+.res-carga { margin: .2rem 0 0; padding: 1rem; border-radius: .9rem; border: 1.5px dashed var(--linea); color: var(--tinta-2); font-size: .92rem; text-align: center; }
+.res-casilla { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; align-items: start; margin: .2rem 0 1rem; padding: .9rem 1rem; border-radius: .9rem; background: var(--fondo); border: 1.5px solid var(--linea); font-size: .95rem; line-height: 1.5; cursor: pointer; }
+.res-casilla input { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--marca); }
+.res-casilla:has(input:checked) { border-color: var(--marca); }
+.res-error { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: .9rem; border: 1.5px solid var(--rojo); background: color-mix(in srgb, var(--rojo) 8%, transparent); color: var(--tinta); }
+.res-boton { width: 100%; justify-content: center; }
+.res-boton[disabled] { opacity: .55; cursor: not-allowed; }
+.res-form[aria-busy="true"] .res-boton { cursor: progress; }
+.res-bajo { margin: .8rem 0 1rem; font-size: .92rem; color: var(--tinta-2); line-height: 1.5; }
+.res-seg { display: flex; gap: .6rem; align-items: flex-start; margin: 0 0 .8rem; font-size: .88rem; color: var(--tinta-2); }
+.res-seg i { flex: none; width: 1.2rem; height: 1.2rem; color: var(--marca); }
+.res-seg i svg { width: 100%; height: 100%; }
+.res-priv { margin: 0; font-size: .82rem; color: var(--tinta-2); line-height: 1.5; }
+.res-prueba { margin: 0 0 1.2rem; padding: .8rem 1rem; border-radius: .9rem; border: 1.5px dashed var(--oro); background: color-mix(in srgb, var(--oro) 12%, transparent); }
+#reserva[data-estado] .res-grid { display: none; }
+@media (max-width: 560px) { .res-resumen, .res-form { padding: 1.1rem 1rem 1.2rem; border-radius: 1.1rem; } .res-dl div { grid-template-columns: 1fr; gap: .15rem; } }
