@@ -88,6 +88,22 @@ PIE = {
 }
 
 PLANTILLA = open(os.path.join(BASE, 'plantilla.html'), encoding='utf-8').read()
+
+# Imagen de cabecera (tanda 1 de imágenes, 11/12/2026): correo/cabeceras/<serie>-<n>.jpg (1200 x 600, JPG), alojada en la web,
+# debajo del título y dentro de la franja morada. APAGADA hasta que Pelayo dé el visto bueno para cambiar los correos en
+# MailerLite, porque html/ tiene que ser igual que lo que hay allí. Vista previa sin tocar html/:
+#   FBE_IMG=1 FBE_SALIDA=/otra/carpeta python3 hacer.py
+# Al encenderla: CON_IMAGEN = True, python3 hacer.py y subir cada correo (ver LEEME.md).
+CON_IMAGEN = os.environ.get('FBE_IMG') == '1'
+SALIDA = os.environ.get('FBE_SALIDA') or os.path.join(BASE, 'html')
+RAIZ = os.path.dirname(os.path.dirname(BASE))
+def imagen(key, n):
+    nombre = '%s-%d.jpg' % (key, n)
+    if not CON_IMAGEN or not os.path.exists(os.path.join(RAIZ, 'correo', 'cabeceras', nombre)):
+        return ''
+    return ('<tr><td bgcolor="#140B3A" style="background:#140B3A; padding:0; font-size:0; line-height:0;">'
+            '<img src="https://fuerzabasadaenevidencia.com/correo/cabeceras/%s" width="600" height="300" alt="" '
+            'style="display:block; width:100%%; max-width:600px; height:auto; border:0;"></td></tr>' % nombre)
 RELLENO = '&#847;&zwnj;&nbsp;' * 40
 
 def nota(t):
@@ -107,7 +123,7 @@ def mini(h):
     h = '\n'.join(l.strip() for l in h.split('\n') if l.strip())
     return h
 
-os.makedirs(os.path.join(BASE, 'html'), exist_ok=True)
+os.makedirs(SALIDA, exist_ok=True)
 manifiesto = []
 for c in correos:
     b = c['boton']
@@ -123,6 +139,7 @@ for c in correos:
          .replace('{{PRE}}', html.escape(c['pre'], quote=False) + RELLENO)
          .replace('{{KICKER}}', html.escape(c['kicker'], quote=False))
          .replace('{{H1}}', h1(c['asunto']))
+         .replace('{{IMAGEN}}', imagen(c['key'], c['n']))
          .replace('{{CUERPO}}', cuerpo_html(c['cuerpo']))
          .replace('{{BOTON_URL}}', html.escape(b['url']))
          .replace('{{BOTON_TXT}}', html.escape(b['txt'], quote=False))
@@ -132,10 +149,10 @@ for c in correos:
     if '{{' in h:
         sys.exit('hueco sin rellenar en %s %s' % (c['key'], c['n']))
     nombre = '%s-%d.html' % (c['key'], c['n'])
-    open(os.path.join(BASE, 'html', nombre), 'w', encoding='utf-8').write(h)
+    open(os.path.join(SALIDA, nombre), 'w', encoding='utf-8').write(h)
     manifiesto.append({'archivo': nombre, 'key': c['key'], 'n': c['n'], 'cuando': c['cuando'], 'asunto': c['asunto'], 'pre': c['pre'], 'bytes': len(h.encode('utf-8'))})
 
-json.dump(manifiesto, open(os.path.join(BASE, 'html', 'manifiesto.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(manifiesto, open(os.path.join(SALIDA, 'manifiesto.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for m in manifiesto:
     print(m['archivo'], m['bytes'], '|', m['cuando'], '|', m['asunto'])
 print(len(manifiesto), 'correos')

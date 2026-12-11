@@ -1307,3 +1307,15 @@ html.contraste .pend, html.contraste .cond-aviso { background: none; border-colo
 .cond-mas > summary:focus-visible { outline: 3px solid var(--marca-clara); outline-offset: 2px; border-radius: .4rem; }
 .cond-mas h3 { margin-top: 1.6rem; scroll-margin-top: 6rem; }
 @media print { .cond-mas { display: none !important; } }
+
+/* ===== IMAGENES DE LA TANDA 1 (11/12/2026): FBE Esencial (pasos, frenos y fechas) ===== */
+/* Cada grupo lleva la clase con-img solo si estan todas sus imagenes (esencial.py, _ES_GR) */
+.tf-pasos.con-img .es-img, .es-frenos.con-img .es-img { order: -1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .9rem; margin: 0 0 .55rem; background: var(--noche); box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-clara) 24%, transparent); }
+.es-frenos.con-img li::after { top: 1.6rem; right: 1.65rem; z-index: 1; padding: .18rem .5rem; border-radius: .5rem; background: color-mix(in srgb, var(--noche) 80%, transparent); color: var(--marca-clara); }
+.es-frenos.con-img b { padding-right: 0; }
+.es-fechas.con-img li { grid-template-columns: minmax(0, 1fr) 6rem; column-gap: 1rem; }
+.es-fechas.con-img li > :not(.es-mini) { grid-column: 1; }
+.es-fechas.con-img .es-mini { grid-column: 2; grid-row: 1 / span 3; align-self: start; display: block; width: 6rem; height: 6rem; object-fit: cover; border-radius: .9rem; background: var(--noche); box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-clara) 24%, transparent); }
+@media (max-width: 560px) { .tf-pasos.con-img .es-img, .es-frenos.con-img .es-img { aspect-ratio: 16 / 9; } .es-frenos.con-img li::after { right: 1.45rem; } .es-fechas.con-img li { grid-template-columns: minmax(0, 1fr) 4.75rem; } .es-fechas.con-img .es-mini { width: 4.75rem; height: 4.75rem; } }
+html.contraste .es-img, html.contraste .es-mini { box-shadow: 0 0 0 1px currentColor; }
+@media print { .es-img, .es-mini { box-shadow: none; } }
