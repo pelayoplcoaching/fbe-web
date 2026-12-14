@@ -33,7 +33,7 @@ def sec_ic(n): return f'<i class="sec-ic">{ico(n)}</i>'
 def _ext(u): return ' target="_blank" rel="noopener"' if u.startswith('http') else ''
 
 # En los medios (lista arriba porque Profesionales y Quién soy enlazan a la página si existe; la página se monta en el punto 5)
-MEDIOS = [  # (medio, tipo: 'Prensa' | 'Podcast' | 'Formación', título, url, fecha o '')
+MEDIOS = [  # (medio, tipo: 'Prensa' | 'Podcast' | 'Formación', título, url, fecha o '', texto del botón opcional)
     ('Telva', 'Prensa', 'Pelayo Fernández Cidón, médico internista: «El VO2 máx es uno de los mejores indicadores de longevidad y podemos mejorarlo después de los 60 comenzando con caminatas de 20 o 30 minutos»',
      'https://amp.telva.com/bienestar/ejercicio/2026/11/25/6b058b0301a2f14b418b4599.html', '25/11/2026'),
     ('Gerente.com (Venezuela)', 'Prensa', 'Empezar con caminatas de 20 o 30 minutos para mejorar el VO2 máx después de los 60: la entrevista de Telva, también en Venezuela',
@@ -42,6 +42,8 @@ MEDIOS = [  # (medio, tipo: 'Prensa' | 'Podcast' | 'Formación', título, url, f
      'https://as.com/tikitakas/salud/pelayo-fernandez-medico-si-no-bebes-alcohol-no-empieces-no-hay-ninguna-razon-de-salud-para-hacerlo-f202611-n/', 'noviembre de 2026'),
     ('Vozpópuli', 'Prensa', 'Pelayo Fernández Cidón, médico: «Hay cuatro pruebas que predicen cómo vas a envejecer y la mayoría de las personas mayores de 40 no las pasa, y esto no sale en las analíticas»',
      'https://www.vozpopuli.com/bienestar/pelayo-fernandez-cidon-medico-hay-cuatro-pruebas-que-predicen-como-vas-a-envejecer-y-la-mayoria-de-las-personas-mayores-de-40-no-las-pasa-y-esto-no-sale-en-las-analiticas.html', 'noviembre de 2026'),
+    ('19.º Congreso SOMIMACA (Sociedad de Medicina Interna Madrid-Castilla La Mancha)', 'Formación', 'Responsable del taller de Cronicidad y Pluripatología: «Fragilidad y sarcopenia, ¿combo inseparable o evitable?», con simulador, en dos sesiones',
+     'https://www.congresosomimaca.es/docs/programa.pdf', '22/05/2026', 'Ver el programa'),
     ('Libertad Digital', 'Prensa', 'Esteroides, un cóctel letal: así destrozan el corazón, el hígado y los riñones de los culturistas',
      'https://www.libertaddigital.com/deportes/mas-deporte/2025-09-27/esteroides-un-coctel-letal-asi-destrozan-el-corazon-el-higado-y-los-rinones-de-los-culturistas-7299778/', '27/09/2025'),
     ('Podcast de Borja Bandera', 'Podcast', 'El PRIMER signo de envejecer mal NO está en la analítica (3 pruebas que casi nadie pasa a los 40)', 'https://www.youtube.com/watch?v=vkqBWbCNVOs', ''),
@@ -268,6 +270,8 @@ pagina('mitos.html', 'Mitos y evidencia', 'Nueve mitos de gimnasio y de consulta
 # ---------------------------------------------------------------------------------------------
 # 5. En los medios: solo con enlaces reales que Pelayo ha aprobado (21/11/2026). Los títulos de los dos podcasts los dio Pelayo
 #    (YouTube no se puede leer desde aquí); los de prensa y SEMI son los publicados (el de AS, comprobado con la captura que mandó Pelayo el 21/11/2026).
+#    SOMIMACA (14/12/2026, lo pidió Pelayo): datos del programa oficial (docs/programa.pdf): viernes 22/5/2026, Aula Jiménez Díaz,
+#    sesiones 1 (9:30-11:00) y 2 (13:00-14:30); Pelayo, responsable; ponente, Dr. Sergio Carrasco Molina.
 MEDIO_ACC = {'Prensa': ('libro', 'Leer la noticia'), 'Podcast': ('micro', 'Ver la entrevista'), 'Formación': ('fonendo', 'Ver la minipíldora')}
 MEDIO_T = [('', 'Todo'), ('Prensa', 'Prensa'), ('Podcast', 'Pódcast'), ('Formación', 'Formación')]
 MEDIO_VER = {'Podcast': 'Pódcast'}  # lo que se ve en la tarjeta (el tipo interno sigue siendo 'Podcast')
@@ -277,14 +281,15 @@ MEDIO_K = {'Prensa': 'pr', 'Podcast': 'po', 'Formación': 'fo'}
 MEDIO_IMG = {'Prensa': 'medios-prensa', 'Podcast': 'medios-podcast', 'Formación': 'medios-formacion'}  # tanda 4 de imagenes
 MEDIO_IMG_OK = T4(*MEDIO_IMG.values())
 def _dominio(u): return _up.urlparse(u).netloc.replace('www.', '')
-def medio_html(m, tp, t, u, fch):
+def medio_html(m, tp, t, u, fch, acc_t=None):
     i, acc = MEDIO_ACC[tp]
+    acc = acc_t or acc
     im = ilus(MEDIO_IMG[tp], 'medio-img') if MEDIO_IMG_OK and tp in MEDIO_IMG else ''
     return (f'<a class="medio sube k-{MEDIO_K[tp]}{" con-img" if im else ""}" data-t="{tp}" href="{u}" target="_blank" rel="noopener">{im}<span class="medio-cab">{sec_ic(i)}<span class="mito-tipo">{MEDIO_VER.get(tp, tp)}</span>{f"<span class=\"medio-fecha\">{fch}</span>" if fch else ""}</span>'
             f'<b>{t}</b><span class="medio-de">{m}<small>{_dominio(u)}</small></span><span class="medio-acc">{acc}<span class="oculto"> (se abre en una pestaña nueva)</span></span></a>')
 if len(MEDIOS) >= 2:
     _nt = {k: sum(1 for x in MEDIOS if x[1] == k) for k in MEDIO_ACC}
-    pagina('medios.html', 'En los medios', 'Prensa, pódcast y formación con Pelayo Fernández Cidón, médico internista y entrenador: Telva, Gerente.com, AS, Vozpópuli, Libertad Digital, pódcast y minipíldoras de la SEMI.',
+    pagina('medios.html', 'En los medios', 'Prensa, pódcast y formación con Pelayo Fernández Cidón, médico internista y entrenador: Telva, Gerente.com, AS, Vozpópuli, Libertad Digital, pódcast, minipíldoras de la SEMI y el congreso de la SOMIMACA.',
            'En los medios.', 'Noticias, entrevistas y formación en las que he participado, con el enlace a cada una.', f'''
 <section><div class="in">
   <div class="empieza sube"><div><h2 id="medios-n" aria-live="polite">{len(MEDIOS)} apariciones</h2><ul class="medios-cif"><li><b>{_nt["Prensa"]}</b>en prensa</li><li><b>{_nt["Podcast"]}</b>pódcast</li><li><b>{_nt["Formación"]}</b>de formación</li></ul></div>
