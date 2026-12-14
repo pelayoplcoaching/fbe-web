@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/204574261265827611
 titulo: Qué le pasa a tu músculo si dejas de entrenar en Navidad
 corto: El músculo en Navidad
 desc: Les dejaron la novena parte del entrenamiento y el músculo siguió ahí. Cuánto hace falta para no perderlo en Navidad, con su letra pequeña.
+video: xd_PT3hMMFM
 img: art-navidad
 rel: paron.html, calculadora-1rm.html, tema-poco-tiempo.html
 ---
