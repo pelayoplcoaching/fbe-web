@@ -40,6 +40,8 @@ ok(/Funciona en iPhone y iPad con iOS 15 o posterior/.test(h) && !/Pendiente · 
 ok(/<h2[^>]*>La app de atletas y FBE Esencial/.test(pv) && /Supabase para guardar los datos de la app de atletas/.test(pv) && pv.includes('atletas.fuerzabasadaenevidencia.com/privacidad.html')
    && /casilla aparte antes de darnos esos datos/.test(pv) && !/al reservar el servicio marcando la casilla/.test(pv), 'privacidad: apartado de la app y FBE Esencial, Supabase y consentimiento en casilla aparte');
 ok(!/Desistir del contrato aquí|44\/2026/.test(h), 'sin la frase condicional del enlace «Desistir del contrato aquí»');
+// Versión del 18/12/2026: la app también está en el App Store (y su compra dentro de la app, desde el 3/1, la cobra Apple)
+ok(!/ninguna tienda/.test(h) && /con la app FBE Equipo del App Store, entrando con tu misma cuenta/.test(h) && /Si te suscribes desde la app de iPhone.<\/strong> Desde el 3 de enero de 2027/.test(h) && /No lleva la garantía de 14 días/.test(h), 'App Store: dónde funciona y compra desde la app de iPhone');
 ok(/Resend envía los correos de confirmación/.test(h) && /Resend para enviarte los correos que confirman tus solicitudes y reservas/.test(lee('privacidad.html')), 'Resend en datos personales y en la política de privacidad');
 if (borrador) ok(/<details class="cond-mas">/.test(h) && /<h3 id="programas">/.test(h), 'borrador: programas, Puesta a punto, guías y Revisión plegados al final, fuera del índice');
 if (borrador || /<h2 id="programas">/.test(h)) ok(['960 €', '1.920 €', '3.200 €', '540 €', '1.080 €', '1.800 €'].every(x => h.includes(x)), 'tarifas semestral y anual de los programas, de TARIFA');

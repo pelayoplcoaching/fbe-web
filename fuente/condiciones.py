@@ -9,14 +9,18 @@
 # y la casilla de la reserva de FBE Esencial (CONDICIONES en fuente/formularios/funciones/esencial.mjs).
 # No inventar datos: lo que falta va como pendiente.
 COND_BORRADOR = False   # publicadas el 11/12/2026 con el OK de Pelayo (seguro aceptado, plan anual confirmado por un profesional, sin pendientes)
-COND_VERSION = 'Versión del 11 de diciembre de 2026'
+COND_VERSION = 'Versión del 18 de diciembre de 2026'
+# 18/12/2026 (OK de Pelayo a sacar una version nueva): «Donde funciona» ya no dice «sin instalar nada de ninguna tienda» (la app
+# FBE Equipo esta en el App Store y quien reserva en la web entra en ella con su cuenta) y punto nuevo «Si te suscribes desde la app
+# de iPhone» con lo que decidio el 15/12/2026: desde el 3/1, precio normal, cobra Apple, sin la garantia de 14 dias. Nadie habia
+# reservado todavia (Stripe, 18/12), asi que no hubo que avisar a nadie con 30 dias.
 # 10/12/2026: cambios de la tercera revisión (la que Pelayo pegó en la conversación ese día): qué incluye y qué no cada modalidad
 # dentro del texto (art. 98.7: el PDF del correo es la prueba de lo contratado), dispositivos y cuestionario de salud como
 # pendientes, plazo de desistimiento con la fórmula del modelo oficial, «cualquier otro medio», baja de la suscripción con la
 # garantía, aviso por correo si falla un cobro, primer párrafo según los servicios incluidos y la baja del anual «a confirmar».
 # Cuestionario de salud decidido por Pelayo ese mismo día: si no puede empezar porque el médico no da el visto bueno, se devuelve
 # lo pagado y se da de baja, aunque hayan pasado los 14 días de la garantía.
-COND_FECHA = '2026-12-11'   # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
+COND_FECHA = '2026-12-18'   # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
 COND_TEL = '623 762 105'   # C1: linea de Pepephone en eSIM en su movil (la contrato Pelayo el 9/12/2026; solo para FBE)
 COND_HORARIO = 'de lunes a viernes, de 17:00 a 19:00, hora de Madrid'   # el que dio Pelayo el 9/12/2026
 _C_TEL = f'<a href="tel:+34{COND_TEL.replace(" ", "")}">{COND_TEL}</a> ({COND_HORARIO})' if COND_TEL else None
@@ -146,9 +150,10 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 """
 
 # Dónde funciona la app (dato de la conversación de la app, sacado de su código y de Supabase; lo pasó Pelayo el 10/12/2026)
-_C_DISP = ('FBE Esencial es una app web: se abre en el navegador y se puede añadir a la pantalla de inicio, sin instalar nada de ninguna tienda. '
+_C_DISP = ('FBE Esencial funciona como app web: se abre en el navegador y se puede añadir a la pantalla de inicio. '
            'Funciona en iPhone y iPad con iOS 15 o posterior, en Safari; en Android, con Chrome u otro navegador actualizado; y en el ordenador, '
-           'con Chrome, Edge, Firefox o Safari actualizados. En iPhone y iPad, los avisos al móvil necesitan iOS 16.4 o posterior y la app añadida a la pantalla de inicio.')
+           'con Chrome, Edge, Firefox o Safari actualizados. En iPhone y iPad, los avisos al móvil necesitan iOS 16.4 o posterior y la app añadida a la pantalla de inicio. '
+           'En iPhone también puedes usarla con la app FBE Equipo del App Store, entrando con tu misma cuenta.')
 # Lo que no incluye FBE Esencial: lo mismo que «Lo que no lleva» de su página (ESEN_NO, esencial.py)
 _C_ESEN_NO = _c_items(f'{t} ({_c_min(d).rstrip(".")})' for t, d in ESEN_NO)
 # Apartado de cada servicio. Los que no entran en COND_SERV no se publican; en el borrador salen plegados al final.
@@ -187,7 +192,8 @@ _C_SERV_F = {
 <li><strong>Garantía de 14 días.</strong> Cuenta desde el primer cobro (el {_C_PRIMER_A} si reservas en esta tanda). Si en esos 14 días decides que no es para ti, te devolvemos el primer cobro entero, sea mensual o anual, y damos de baja tu suscripción. Pídelo por correo a {CM}; te lo devolvemos en un máximo de 14 días naturales, por el mismo medio de pago.</li>
 <li><strong>Baja.</strong> Desde el {_C_PORTAL} de Stripe, cuando quieras. Vale hasta el final del periodo pagado y hasta entonces mantienes el acceso. {ESEN_ANUAL}</li>
 <li><strong>Aviso de renovación.</strong> Te avisamos por correo al menos 15 días antes de cada renovación, mensual o anual.</li>
-<li><strong>Desistimiento.</strong> Puedes desistir sin dar explicaciones. El plazo vence a los 14 días naturales del día en que reservas o, si te suscribes después del lanzamiento, del día en que te suscribes. Si desistes, te devolvemos todo lo pagado.</li></ul>""",
+<li><strong>Desistimiento.</strong> Puedes desistir sin dar explicaciones. El plazo vence a los 14 días naturales del día en que reservas o, si te suscribes después del lanzamiento, del día en que te suscribes. Si desistes, te devolvemos todo lo pagado.</li>
+<li><strong>Si te suscribes desde la app de iPhone.</strong> Desde el 3 de enero de 2027 también puedes suscribirte dentro de la app FBE Equipo del App Store, al precio normal que marca la tienda. Empiezas el lunes siguiente a la compra. Ese pago lo cobra Apple: la renovación, la baja y las devoluciones, también si desistes, van por tu cuenta de Apple y se rigen por sus condiciones. Puedes cancelarla en los ajustes de tu cuenta de Apple, al menos 24 horas antes de que se renueve, y sigues dentro hasta el final del periodo pagado. No lleva la garantía de 14 días ni el aviso de renovación por correo de esta web. Lo demás de este apartado se aplica igual.</li></ul>""",
     'revision': lambda: f"""<h2 id="revision">Revisión de evidencia</h2>
 <ul class="marcas"><li><strong>Qué incluye.</strong> Un número al mes por correo.</li>
 <li><strong>Precio.</strong> 0,99 € al mes, IVA incluido, a partir del número 2, que sale el 29 de enero de 2027. Se paga con Stripe en la página de MailerLite.</li>
