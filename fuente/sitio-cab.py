@@ -18,6 +18,18 @@ PLAZA_ENVIO = 'https://fbe-formularios.netlify.app/.netlify/functions/plaza'
 STRIPE = 'https://buy.stripe.com/9B6bJ0ccQ4exeMxcsKbV601'
 CALC = 'https://calculadoradeproteina.fuerzabasadaenevidencia.com/'
 PA = 'https://medicacionyejercicio.fuerzabasadaenevidencia.com/'  # Pauta Activa (otro repo: medicacion-y-ejercicio)
+# App en el App Store (18/12/2026). Boton oficial de Apple para Espana («Consiguelo en el App Store»), bajado tal cual de
+# toolbox.marketingtools.apple.com (ext/app-store-es.svg -> img/app-store-es.svg). Normas de Apple: no se retoca (ni color ni
+# proporciones), no baja de 40 px de alto y lleva aire alrededor. Sale en FBE Esencial y en Programas.
+# TIENDAS = False hasta el video del 3/1/2027: con False no sale en ninguna pagina. Se enciende con el visto bueno de Pelayo.
+# Vista previa sin publicar: FBE_TIENDAS=1 bash fuente/generar.sh (y volver a generar sin ella antes de subir nada).
+TIENDAS = os.environ.get('FBE_TIENDAS') == '1'
+APP_IOS = 'https://apps.apple.com/es/app/fbe-equipo/id6845258120'  # ficha de FBE Equipo en el App Store de Espana
+APP_IOS_ESEN = APP_IOS + '?ppid=bcab1c23-a15a-46e5-9be1-c09d493820bc'  # su pagina de producto «FBE Esencial» (aprobada el 17/12/2026)
+def tienda_ap(url, desde):
+    if not TIENDAS: return ''
+    return (f'<a class="tienda-ap" href="{url}" target="_blank" rel="noopener" data-umami-event="App Store" data-umami-event-desde="{desde}">'
+            '<img src="img/app-store-es.svg" width="120" height="40" alt="Consíguelo en el App Store" loading="lazy" decoding="async"></a>')
 # Correo publico aprobado por Pelayo el 20/11/2026 (buzon de IONOS). Se puede cambiar con la variable FBE_CORREO.
 os.environ.setdefault('FBE_CORREO', 'pelayofbe@fuerzabasadaenevidencia.com')
 def _ent(t): return ''.join('&#%d;' % ord(ch) if ch in '@.' else ch for ch in t)

@@ -118,13 +118,17 @@ _ES_GR = {'paso': _todas(*[f'es-paso-{i}' for i in range(1, 5)]), 'freno': _toda
           'fecha': _todas(*[f'es-fecha-{i}' for i in range(1, 4)])}
 _ES_PASO_C, _ES_FRENO_C, _ES_FECHA_C = (' con-img' if _ES_GR[g] else '' for g in ('paso', 'freno', 'fecha'))
 def _ES_IMG(n, clase='es-img'): return ilus(n, clase) if _ES_GR[n.split('-')[1]] else ''
+# Boton del App Store bajo las capturas (18/12/2026; apagado hasta el 3/1 con TIENDAS de sitio-cab.py). Lleva a la pagina de
+# producto «FBE Esencial». En la app de iPhone se compra al precio normal (decision de Pelayo del 15/12/2026), de ahi la ultima frase.
+_ES_TIENDA = (f'\n  <div class="tienda-fila sube">{tienda_ap(APP_IOS_ESEN, "esencial")}<p>En iPhone, también está en el App Store: la app se llama '
+              'FBE Equipo. Si reservas aquí, entras en ella con tu misma cuenta. El precio de fundador solo está en esta página.</p></div>') if TIENDAS else ''
 _es_cuerpo = f'''
 <section id="como"><div class="in"><div class="entrada sube"><h2>Cómo funciona</h2><p>Cuatro pasos. Desde ahí, cada semana la prepara la app.</p></div>
   <ol class="tf-pasos sube{_ES_PASO_C}"><li>{_ES_IMG("es-paso-1")}<b>Reservas tu plaza</b><span>Eliges nivel y si pagas al mes o al año, y dejas tu tarjeta. No se cobra nada hasta el {_es_f(ESEN_INICIO)}, cuando empezamos todos.</span></li><li>{_ES_IMG("es-paso-2")}<b>Rellenas el cuestionario</b><span>Tu objetivo, tus días, tu material y unas preguntas de salud. Si en ellas sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo.</span></li><li>{_ES_IMG("es-paso-3")}<b>Empiezas el {_es_f(ESEN_INICIO)}</b><span>Si no entrenas, con las cuatro semanas de la guía <a href="guia-primeras-semanas/">«Cómo empezar»</a>. Si ya entrenas, con la plantilla de tu nivel.</span></li><li>{_ES_IMG("es-paso-4")}<b>Cada semana, la siguiente</b><span>Apuntas kilos y repeticiones y, con eso, la app te prepara la semana siguiente con mis reglas de progresión.</span></li></ol>
 </div></section>
 <section class="hoja pa-movil-s es-app"><div class="in">
   <div class="sube"><div class="entrada" style="text-align:left;margin-inline:0"><h2>Lo que ves en la app</h2><p>Qué toca hoy, con cada ejercicio, y al acabar, tu progreso: sale solo de lo que apuntas en cada sesión, sin rellenar nada aparte.</p></div>
-    <p class="es-nota">Capturas de FBE Esencial, de una cuenta de demostración.</p></div>
+    <p class="es-nota">Capturas de FBE Esencial, de una cuenta de demostración.</p>{_ES_TIENDA}</div>
   <div class="pa-moviles sube">{_ES_HOY}{_ES_PROG}</div>
 </div></section>
 <section id="frenos"><div class="in"><div class="entrada sube"><h2>Como no reviso yo tu semana, la app lleva cuatro frenos</h2><p>Son reglas solo para FBE Esencial, para que la progresión sea prudente cuando nadie la mira.</p></div>

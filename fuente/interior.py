@@ -131,7 +131,7 @@ pagina('programas.html', 'Programas', 'Programas de seguimiento de entrenamiento
 </div></section>
 <section class="hoja" id="lado"><div class="in"><div class="entrada sube"><h2>Los tres, lado a lado</h2></div><p class="desliza">Desliza la tabla para ver los tres.</p>{TABLA}</div></section>
 <section><div class="in"><div class="entrada sube"><h2>Lo que llevan todos</h2></div>
-  <ul class="tres sube" style="margin-top:0"><li>{PROG_IMG('prog-plan', 'pesa')}<b>Plan a medida</b><span>Hecho para tu horario, tu material y tu punto de partida.</span></li><li>{PROG_IMG('prog-app', 'video')}<b>La app FBE Equipo</b><span>Sesiones, registro serie a serie, vídeos, recetario y progreso. <a href="index.html#semana">Mírala por dentro</a>.</span></li><li>{PROG_IMG('prog-guias', 'libro')}<b>Las guías</b><span>Para entender lo que haces y por qué.</span></li></ul>
+  <ul class="tres sube" style="margin-top:0"><li>{PROG_IMG('prog-plan', 'pesa')}<b>Plan a medida</b><span>Hecho para tu horario, tu material y tu punto de partida.</span></li><li>{PROG_IMG('prog-app', 'video')}<b>La app FBE Equipo</b><span>Sesiones, registro serie a serie, vídeos, recetario y progreso. <a href="index.html#semana">Mírala por dentro</a>.</span>{tienda_ap(APP_IOS, "programas")}</li><li>{PROG_IMG('prog-guias', 'libro')}<b>Las guías</b><span>Para entender lo que haces y por qué.</span></li></ul>
 </div></section>
 {voz_banda(3)}
 <section class="hoja"><div class="in"><div class="entrada sube centro"><h2>Antes de pedir plaza</h2></div>
@@ -608,6 +608,7 @@ print({f: os.path.getsize(f'{SAL}/{f}') // 1024 for f in sorted(os.listdir(SAL))
 
 # Letra Archivo servida desde la propia web (sin Google Fonts)
 shutil.copy('ext/archivo.woff2', f'{SAL}/img/archivo.woff2')
+shutil.copy('ext/app-store-es.svg', f'{SAL}/img/app-store-es.svg')  # boton oficial del App Store (ver TIENDAS en sitio-cab.py)
 import glob, re as _re
 # Letra de reserva ajustada (24/11/2026): mientras llega Archivo se usa Arial (o Liberation Sans, igual de ancha) o, en Android, Roboto,
 # agrandada o achicada para que ocupe lo mismo que Archivo y el texto no salte al cambiar. Medidas con fontTools sobre el texto de la web:
