@@ -1,7 +1,7 @@
 # Felicitaciones de Navidad y Año Nuevo (11/12/2026), con la misma plantilla que los correos automáticos (plantilla.html)
 # y las cabeceras de la tanda 1 de imágenes (correo/cabeceras/navidad-saludo.jpg y ano-nuevo.jpg).
 # Escribe html/felicitacion-navidad.html y html/felicitacion-ano-nuevo.html. En MailerLite van como campañas en borrador
-# (remitente newsletter@pelayoplcoaching.com, respuesta a pelayofbe@fuerzabasadaenevidencia.com, a todos los activos).
+# (remitente pelayofbe@fuerzabasadaenevidencia.com desde el 18/12/2026, respuesta a pelayofbe@fuerzabasadaenevidencia.com, a todos los activos).
 # Sin cifras ni estudios nuevos: lo que dicen de la fuerza ya está en la web (desentrenamiento y dosis mínima, OMS).
 import html, os, re
 

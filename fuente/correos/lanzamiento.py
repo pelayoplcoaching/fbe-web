@@ -3,7 +3,7 @@
 # lanzamiento» (https://claude.ai/artifact/QXYnQueUNr9bTg4XpminoR), aprobados por Pelayo el 11/12/2026, a todos los activos
 # del boletín con el P. D. para quien ya haya reservado. Cifras y fechas de esencial.py: si cambian (plan B, plazas llenas),
 # se cambian aquí y en MailerLite. Escribe html/esencial-1.html, -2 y -3. En MailerLite van como campañas en borrador
-# (remitente newsletter@pelayoplcoaching.com, respuesta a pelayofbe@fuerzabasadaenevidencia.com) y solo se programan
+# (remitente pelayofbe@fuerzabasadaenevidencia.com desde el 18/12/2026, respuesta a pelayofbe@fuerzabasadaenevidencia.com) y solo se programan
 # cuando estén abiertas las reservas (depende del seguro y del visto bueno del gestor).
 # La invitación personal a la lista de espera no está aquí: la manda Pelayo desde su Gmail.
 import html, os, re
