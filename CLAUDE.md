@@ -40,7 +40,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 - La app de atletas es otro repositorio (pelayoplcoaching/fbe-equipo) y se lleva en otra conversación: aquí se puede leer, nunca editar ni subir.
 - Nunca manejar contraseñas, tokens, claves de Stripe ni secretos de webhooks: los pone Pelayo donde toque.
 - Boletines: el botón de la guía va siempre directo al PDF. Campañas nuevas: remitente newsletter@pelayoplcoaching.com y «responder a» pelayofbe@fuerzabasadaenevidencia.com.
-- Altas que entren por la web antigua de MailerLite (sitio 177580634923861136): se dan de baja sin preguntar (detalle en `fuente/notas/correos.md`).
+- La web antigua de MailerLite (sitio 177580634923861136) se borró el 18/12/2026. Si aun así entrara alguna alta por ella, se da de baja sin preguntar (detalle en `fuente/notas/correos.md`).
 - FBE Esencial (esencial.html) sigue oculta hasta el vídeo del 3/1/2027 y el botón del App Store, apagado: los dos se encienden solo con su OK (detalle en `fuente/notas/esencial.md`).
 
 ## Archivos que no se borran ni se renombran
