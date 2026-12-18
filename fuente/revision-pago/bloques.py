@@ -6,7 +6,7 @@ import re
 WEB = "https://fuerzabasadaenevidencia.com"
 IMG = WEB + "/revision/img"
 PORTAL = "https://billing.stripe.com/p/login/eVq28q7WA8uNeMxakCbV600"
-CORREO = "newsletter@pelayoplcoaching.com"
+CORREO = "pelayofbe@fuerzabasadaenevidencia.com"
 os.makedirs("salida", exist_ok=True)
 
 
