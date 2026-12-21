@@ -150,5 +150,5 @@ open(f'{SAL}/manifest.webmanifest', 'w', encoding='utf-8').write(_jp.dumps({
 _PRE_APP = list(dict.fromkeys(_PRE_SW + ['mi-panel.html', 'aprende.html', 'ayuda.html', 'sin-conexion.html', 'chequeo.html', 'empieza-aqui.html']))
 SW_APP = SW_JS.replace("m || caches.match('herramientas.html')", "m || caches.match('sin-conexion.html')")
 assert "caches.match('sin-conexion.html')" in SW_APP
-_ver2 = _hp.sha1((_lee('fbe.css') + _lee('fbe.js') + _lee('buscar.json') + ''.join(_lee(u) for u in _PRE_APP if u.endswith('.html'))).encode('utf-8')).hexdigest()[:10]
+_ver2 = _hp.sha1((_lee('fbe.css') + _lee('fbe.js') + _lee('buscar.json') + _lee('dicho.json') + ''.join(_lee(u) for u in _PRE_APP if u.endswith('.html'))).encode('utf-8')).hexdigest()[:10]
 open(f'{SAL}/sw.js', 'w', encoding='utf-8').write(SW_APP.replace('__V__', _ver2).replace('__PRE__', _jp.dumps(_PRE_APP)))

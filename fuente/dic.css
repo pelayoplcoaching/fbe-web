@@ -1,0 +1,16 @@
+/* ==== Tanda del 21/12/2026 (los 38 puntos). Solo ASCII y colores por tokens ==== */
+/* 1. Buscador: lo que digo en los videos, por minuto */
+.bd-l .bo-corte { margin: .7rem .7rem .35rem; padding-top: .8rem; border-top: 1px solid var(--linea); font: 600 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+.bd-l .bo-dicho .bo-y { min-width: 2.7rem; text-align: center; font-size: .72rem; letter-spacing: 0; text-transform: none; background: var(--marca); color: var(--sobre); }
+.bd-l .bo-dicho b { font-weight: 550; line-height: 1.4; }
+.vid-dicho { margin: 1.1rem 0 1.6rem; padding: 1.1rem 1.2rem 1.2rem; border-radius: 1rem; border: 1px solid color-mix(in srgb, var(--marca-clara) 35%, var(--linea)); background: var(--sup); }
+.vid-dicho h3 { margin: 0; font-size: 1.15rem; }
+.vid-dicho p { margin: .25rem 0 .8rem; font-size: .92rem; color: var(--tinta-2); }
+.vid-dicho ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.vid-dicho li a { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: .8rem; align-items: start; padding: .65rem .6rem; border-radius: .75rem; color: var(--tinta); text-decoration: none; transition: background-color .15s; }
+.vid-dicho li a:hover { background: color-mix(in srgb, var(--marca) 9%, transparent); }
+.vid-dicho time { padding: .32rem .3rem; border-radius: .45rem; background: var(--marca); color: var(--sobre); font: 600 .8rem/1 var(--mono); text-align: center; }
+.vid-dicho b { display: block; font-weight: 550; line-height: 1.45; }
+.vid-dicho small { display: block; margin-top: .2rem; font-size: .84rem; color: var(--tinta-2); }
+.vid-dicho mark { background: color-mix(in srgb, var(--oro) 40%, transparent); color: inherit; border-radius: .2rem; padding: 0 .05em; }
+@media print { .vid-dicho { display: none; } }

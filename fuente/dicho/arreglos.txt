@@ -1,0 +1,464 @@
+# Correcciones de los subtitulos automaticos (se aplican en orden). Formato: video o * | expresion regular | cambio
+# Solo se corrige lo que el subtitulo oye mal; no se cambia lo que dice Pelayo. Las que tocan una cifra llevan su motivo en LEEME.md
+*|\[(?:música|risas|resoplido|carraspeo)\]\s*|
+*|(?<=\d),(?=\d{3}\b)|.
+*|(\d+\.000) 1000\b|\1
+*|\b1io kilo?\b|medio kilo
+*|\bkil\b|kilo
+*|\b(\d) y5\b|\1,5
+*|\bpreca\b|press de banca
+*|\b(?:pres|pre|pr) de banca\b|press de banca
+*|\bpres (inclinado )?como en cuernas\b|press \1con mancuernas
+*|,? como en cuernas\b| con mancuernas
+*|\bpres inclinado\b|press inclinado
+*|\bFresco mancuernas\b|Press con mancuernas
+*|\b(?:cool|curt) de bíceps\b|curl de bíceps
+*|\bvúlgara\b|búlgara
+*|\bpísagra\b|bisagra
+*|\bcadé\b|cadera
+*|\bpressalof\b|press Pallof
+*|\btr\b|tres
+*|\btre y tantos\b|treinta y tantos
+*|\bcer\b|cero
+*|\bdel er al\b|del cero al
+*|\bbisceral\b|visceral
+*|\bbáter\b|váter
+*|\b(?:cocrin|cocin)\b|Cochrane
+*|\bmúsculoesquel|musculoesquel
+*|\b(?:Theelet|Delancet|Delance|Delanted)\b|The Lancet
+*|\ben The Lancet siguió|en The Lancet, siguió
+*|\bel Lancet Neurology\b|en The Lancet Neurology
+*|\bM?V ?O?2 Max\b|VO2 max
+*|\bVo max\b|VO2 max
+*|\bfuerza de (?:presión|presensión)\b|fuerza de prensión
+*|\bcreeactiva\b|C reactiva
+*|\bcereactiva\b|C reactiva
+*|\b(?:Valalva|Bals Salva|balsalva|balsalba|Balsalva)\b|Valsalva
+*|\b(?:apob|apoo B|apo B)\b|ApoB
+*|\b(?:lipopproteína|liproproteína)\b|lipoproteína
+*|\btriglicos\b|triglicéridos
+*|\btrigliceridos\b|triglicéridos
+*|\bcolágeneno\b|colágeno
+*|\bMonjaro\b|Mounjaro
+*|\bWigobi\b|Wegovy
+*|\btomando o Thempic o\b|tomando Ozempic o
+*|\b(?:OMPC|Othenic|Océnpic|Othénpic|Othenpic|Océnpic)\b|Ozempic
+*|\bacompañar a lospic\b|acompañar a los Ozempic
+*|\btircepati[dt]a\b|tirzepatida
+*|\bSemaglotida\b|semaglutida
+*|\benabólica\b|anabólica
+*|\bsarpopenia\b|sarcopenia
+*|\btablé en\b|hablé en
+*|\ben Herg Gimnasio\b|en el gimnasio
+*|\bbiimpedancia\b|bioimpedancia
+*|\binbody body\b|InBody
+*|\bin ?body\b|InBody
+EmNY6KhbAUg|\b145\.000 europeos\b|45.000 europeos
+EmNY6KhbAUg|\bBib Frail\b|Vivifrail
+EmNY6KhbAUg|\bmir solo\b|mires solo
+EmNY6KhbAUg|\bNo les manes\b|No les mandes
+EmNY6KhbAUg|\banclalo\b|ánclalo
+EmNY6KhbAUg|\bPrimero ponerse puntillas\b|Primero ponerse de puntillas
+EmNY6KhbAUg|\bLo que te voy a enseñar no garantices el resultado\b|Lo que te voy a enseñar no garantiza el resultado
+xd_PT3hMMFM|\bde 10 a 21 gras de calefacción\b|de 10 a 21 grados cuesta calefacción
+xd_PT3hMMFM|\b21 gr\b|21 grados
+xd_PT3hMMFM|\bpues ha medido\b|pues se ha medido
+xd_PT3hMMFM|\blo que te ha estampado\b|lo que te has zampado
+HsOL8cev4d4|\bUna revisión junto los\b|Una revisión juntó los
+HsOL8cev4d4|\bentre dos y dos series\b|entre dos y tres series
+HsOL8cev4d4|\ba pisar del registro\b|a pesar del registro
+HsOL8cev4d4| M\.$|
+z-YvhaX1JMs|\bno caben los rótulos\b|no cabe en los rótulos
+z-YvhaX1JMs|\bporque esas tablas fallan\b|por qué esas tablas fallan
+9Dy_ncFGwK8|\bte toca el nuiral Gym\b|te toca no ir al gym
+9Dy_ncFGwK8|\bprograma puesta la videoconsulta que ha abierto\b|programa Puesta a punto, la videoconsulta que he abierto
+9Dy_ncFGwK8|\bestudial médico\b|historial médico
+9Dy_ncFGwK8|\bmetabloqueante\b|betabloqueante
+9Dy_ncFGwK8|\bun vaso dilatador como el amblodipino\b|un vasodilatador como el amlodipino
+9Dy_ncFGwK8|\bfuera del gimnasio por éxito, no\b|fuera del gimnasio, no
+9Dy_ncFGwK8|\b320 de 250 de tensión\b|320/250 de tensión
+9Dy_ncFGwK8|\bSemáforo en ar\. ¿Te\b|Semáforo en ámbar. ¿Te
+9Dy_ncFGwK8|\bdel semáforo en y con 180\b|del semáforo en ámbar y con 180
+9Dy_ncFGwK8|\bpuedes entrenar pesos\b|puedes entrenar con pesas
+9Dy_ncFGwK8|\ben presa de piernas\b|en prensa de piernas
+9Dy_ncFGwK8|\bpauta activa\b|Pauta Activa
+9Dy_ncFGwK8|\bhasta ahora había dado la vuelta\b|hasta ahora le había dado la vuelta
+9Dy_ncFGwK8|\bEsto bajo la tensión, ocho\b|Esto bajó la tensión, ocho
+5_EvJpdr0LQ|\btécnica prendida\b|técnica aprendida
+5_EvJpdr0LQ|\bsemáforo en á\. baja\b|semáforo en ámbar: baja
+5_EvJpdr0LQ|\bsemáforo, la siguiente\b|semáforo en ámbar: la siguiente
+5_EvJpdr0LQ|\bconsulta como un profesional\b|consulta con un profesional
+5_EvJpdr0LQ|\bel músculo y el gemelo empiezan\b|el muslo y el gemelo empiezan
+5_EvJpdr0LQ|\blo que mide los ensayos\b|lo que miden los ensayos
+V_F0dKynTys|\bcoortes\b|cohortes
+V_F0dKynTys|\bminutos de puerta\b|minutos de fuerza
+V_F0dKynTys|\bdosis minimiva\b|dosis mínima efectiva
+V_F0dKynTys|\bmovimiento de a tu hijo\b|movimiento de coger a tu hijo
+V_F0dKynTys|\bHaciendo esto no empeoro\.|¿Haciendo esto no empeoro?
+V_F0dKynTys|\bEl ejercicio entrenamiento de fuerza incluido,|El ejercicio, entrenamiento de fuerza incluido,
+V_F0dKynTys|\bRemo concuerd en\b|Remo con cuerda en
+V_F0dKynTys|\bempezó a entrenar a fuerza\b|empezó a entrenar fuerza
+O8E-sm07riQ|\ba 100\.000 bomberos\b|a 1.100 bomberos
+O8E-sm07riQ|\bno sale las analíticas\b|no sale en las analíticas
+O8E-sm07riQ|\bY el agente de 30\b|Y en gente de 30
+O8E-sm07riQ|\bestás a tipo\b|estás a tiempo
+O8E-sm07riQ|\bkiste\b|quiste
+O8E-sm07riQ|\bvaremos\b|baremos
+O8E-sm07riQ|\bCada aquí lo que sobra\b|Aquí lo que sobra
+O8E-sm07riQ|\bentrenar como los 25\b|entrenar como a los 25
+pGxgFQDW0zs|\bAdiós en los esteroides\b|Adiós a los esteroides
+pGxgFQDW0zs|\bestás como Zemparo\b|estás con Ozempic
+pGxgFQDW0zs|\bun causo humano\b|un caso humano
+pGxgFQDW0zs|\bApitegromap\b|apitegromab
+pGxgFQDW0zs|\bIsenbil\b|Isembyld
+pGxgFQDW0zs|\blo ha probado para\b|lo ha aprobado para
+pGxgFQDW0zs|\bun jaro solo\b|Mounjaro solo
+pGxgFQDW0zs|\bcomo Mounjaro solo\b|con Mounjaro solo
+pGxgFQDW0zs|\bera más magra\b|era masa magra
+pGxgFQDW0zs|\bdel 13 al 15%|del 30 al 15%
+pGxgFQDW0zs|\ba 1, 900 de masa magra conservado\b|a 1,9 kilos de masa magra conservados
+pGxgFQDW0zs|\bentregar la fuerza con\b|entrenar la fuerza con
+pGxgFQDW0zs|\bensayan presiones\b|ensayan versiones
+pGxgFQDW0zs|\bEstoy como cénpic o como un jaro\b|Estoy con Ozempic o con Mounjaro
+_epaDiCRfGo|\ben plata de hospitalización\b|en planta de hospitalización
+_epaDiCRfGo|\bjoma\b|HOMA
+_epaDiCRfGo|\bhoma\b|HOMA
+_epaDiCRfGo|\ba las cuatro o se semanas\b|a las cuatro o seis semanas
+_epaDiCRfGo|\bmejor de cinco\b|menor de cinco
+_epaDiCRfGo|\bque basta acomedirla\b|que basta con medirla
+_epaDiCRfGo|\bApo, lipoproteína\b|ApoB, lipoproteína
+_epaDiCRfGo|\bpuesto a punto\b|Puesta a punto
+_epaDiCRfGo|\bpauta activa\b|Pauta Activa
+_epaDiCRfGo|\bmás cero se lleve\b|más ceros se lleve
+_epaDiCRfGo|\btiene sentido mi caso\b|tiene sentido en mi caso
+_epaDiCRfGo|\bNecesitaba actuar lo que podía\b|Necesitaba actuar en lo que podía
+DY3y0rTOQqc|\bque te enseñe a medir\b|que te enseñé a medir
+DY3y0rTOQqc|\bmetoliza\b|metaboliza
+DY3y0rTOQqc|\bel páncreas estira de la\b|el páncreas tira de la
+DY3y0rTOQqc|\bel sooo\b|el sóleo
+DY3y0rTOQqc|\bdesago\b|desagüe
+DY3y0rTOQqc|\bHaz la ahora\b|Hazla ahora
+DY3y0rTOQqc|\bhaciendo bien\. 90 elevaciones\b|haciendo bien. No 90 elevaciones
+DY3y0rTOQqc|\bAunque los restaurantes la cesta\b|Aunque en los restaurantes la cesta
+DY3y0rTOQqc|\bAndar despacio, bajo el\b|Andar despacio bajó el
+lupvpmTEgWE|\bVea por una cinta\b|Ve a por una cinta
+lupvpmTEgWE|\bva por una avena\. La avena porta directa\b|va por una vena, la vena porta, directa
+lupvpmTEgWE|\bla jegt\b|la GGT
+lupvpmTEgWE|\bla GG te baja\b|la GGT baja
+lupvpmTEgWE|\bLa de siempre, bajo la grasa\b|La de siempre bajó la grasa
+x-Jve7a5kH8|\bcon su gesta proteica\b|con su ingesta proteica
+x-Jve7a5kH8|\bincluida, sinedad, solo\b|incluida, sin enfermedad, solo
+x-Jve7a5kH8|\bcomo de PIT\b|como The Pitt
+x-Jve7a5kH8|\bHospital Clinique\b|Hospital Clínic
+x-Jve7a5kH8|\b1700 mayores\b|1.600 mayores
+x-Jve7a5kH8|\by entender no cuidarse como\b|y entendiendo cuidarse como
+QXWCjuXYvIg|\bPelayo, ¿te falta información\?|Pelayo, te falta información.
+QXWCjuXYvIg|\bComprarad\b|Comprad
+QXWCjuXYvIg|\bTiroides y utirox, sintrón, elixis\b|Tiroides y Eutirox, Sintrom, Eliquis
+QXWCjuXYvIg|\beutirox\b|Eutirox
+QXWCjuXYvIg|\bSintrón Welix Xis\b|Sintrom o Eliquis
+QXWCjuXYvIg|\bcintrón\b|Sintrom
+QXWCjuXYvIg|\bel café la nula\b|el café la anula
+QXWCjuXYvIg|\bla cistina C\b|la cistatina C
+QXWCjuXYvIg|\bmatiz que se importa\b|matiz que sí importa
+QXWCjuXYvIg|\bUn décima duda\b|Undécima duda
+QXWCjuXYvIg|\bmete ago en\b|mete agua en
+QXWCjuXYvIg|¿dánto tiempo|¿durante cuánto tiempo
+QXWCjuXYvIg|\bcuéntaselos tu\b|cuéntaselo a tu
+QXWCjuXYvIg|\bmedio kilo o 1 kilo\b|medio kilo o un kilo
+QXWCjuXYvIg|\b1 kilo o 1 kilo las\b|1 kilo las
+QXWCjuXYvIg|\bmás de 2,5 o tres\b|más de 2,5 o 3 litros
+VuhvlDsYH1w|\bbeta hidroxieta metilbutirato\b|beta-hidroxi-beta-metilbutirato
+VuhvlDsYH1w|\bLa lucina\b|La leucina
+VuhvlDsYH1w|\bla elcarnitina\b|la L-carnitina
+VuhvlDsYH1w|\bla arginera oral\b|la arginina oral
+VuhvlDsYH1w|\bmuqueo\b|moqueo
+VuhvlDsYH1w|\bglucosamina conroitina\b|glucosamina con condroitina
+VuhvlDsYH1w|\b100 pacientes, dinero público\b|1.500 pacientes, dinero público
+VuhvlDsYH1w|\bcuatro grupos para leer\b|cuatro trucos para leer
+VuhvlDsYH1w|\bel sipelayo\b|el sí, Pelayo
+VuhvlDsYH1w|\bcuánto usara\b|cuánto usar
+VuhvlDsYH1w|\bLo que dice a la evidencia\b|Lo que dice la evidencia
+VuhvlDsYH1w|\btomarla diario\b|tomarla a diario
+VuhvlDsYH1w|\bbatiendo la farmacología\b|batiendo a la farmacología
+mM7urfzBtO4|\b1\.6 1\.6 g\b|1,6. 1,6 g
+mM7urfzBtO4|\b1\.6\b|1,6
+mM7urfzBtO4|\b2\.2\b|2,2
+mM7urfzBtO4|\bun trvalo de\b|un intervalo de
+mM7urfzBtO4|\ba partir de 100 punto\b|a partir de cierto punto
+mM7urfzBtO4|\bmás de 13 personas\b|más de 1.300 personas
+mM7urfzBtO4|\bfamoso checho\b|famoso techo
+mM7urfzBtO4|\btiene nombre llora, el desayuno\b|tiene nombre y hora: el desayuno
+mM7urfzBtO4|\besa moda de los cargos\b|esa moda de los carbos
+mM7urfzBtO4|\bsu etapa de definición\b|la etapa de definición
+OGkpWToqQhA|\bdiscrimio\b|disclaimer
+OGkpWToqQhA|\bbioempedanciometría\b|bioimpedancia
+OGkpWToqQhA|\bdetrooro\b|deterioro
+OGkpWToqQhA|\bmáximo posible la puerta\b|máximo posible la fuerza
+OGkpWToqQhA|\bde los Icas\b|de los IECA
+OGkpWToqQhA|\btemidos infundados\b|temores infundados
+OGkpWToqQhA|\bEs un infarto, un\b|Tras un infarto, un
+OGkpWToqQhA|\bHormana\b|Hormona
+OGkpWToqQhA|\bleelo\b|léelo
+OGkpWToqQhA|\bIgf1\b|IGF-1
+OGkpWToqQhA|\bcon restitución de flujo\b|con restricción de flujo
+OGkpWToqQhA|\bBfr\b|BFR
+OGkpWToqQhA|\b0,8 m por segundo menos\b|0,8 m por segundo o menos
+OGkpWToqQhA|\b3 gr\b|3 g
+OGkpWToqQhA|\bporque consulta casi\b|porque en consulta casi
+wqcMLc2v2WM|\bya supera el 1o entre 100\.000\.|ya supera 1 entre 1.000.
+wqcMLc2v2WM|\bunas 8:30 a la semana\b|unas 8,5 a la semana
+wqcMLc2v2WM|\bsupera el 1 / 100\b|supera 1 entre 100
+wqcMLc2v2WM|\bes de 1 /re 25\b|es de 1 entre 25
+wqcMLc2v2WM|\bte está vendiendo un los dos\b|te está vendiendo un cuento. Los dos
+wqcMLc2v2WM|\bsostengana\b|sostenga
+wqcMLc2v2WM|\bEs socio, no\b|Es ocio, no
+wqcMLc2v2WM|\by que la atracón\b|y que el atracón
+wqcMLc2v2WM|\bamericano en de las\b|americano, el de las
+wqcMLc2v2WM|\bLa copita de vino las comidas\b|La copita de vino en las comidas
+R2AHdLNdaOI|\bsí les venecto\b|sí les ven efecto
+R2AHdLNdaOI|\bcomparancias contra\b|comparaban contra
+R2AHdLNdaOI|\btríbulos terrestris\b|tribulus terrestris
+R2AHdLNdaOI|\bvirileaz\b|virilidad
+R2AHdLNdaOI|\bqueagras\b|quemagras
+R2AHdLNdaOI|\bel que magras\b|el quemagras
+R2AHdLNdaOI|\bel DMA, la famosa dimetilamina\b|el DMAA, la famosa dimetilamilamina
+R2AHdLNdaOI|\bsuburgupo\b|subgrupo
+R2AHdLNdaOI|\bla comida la porta\b|la comida la aporta
+R2AHdLNdaOI|\btrenar fuerza\b|entrenar fuerza
+R2AHdLNdaOI|\banalítica adelante\b|analítica delante
+R2AHdLNdaOI|\by necesaria si sí llegas\b|e innecesaria si sí llegas
+R2AHdLNdaOI|\bEnough is enough\b|«Enough is enough»
+_MJvHGn3ZXM|\b(el|El) nit\b|\1 NEAT
+_MJvHGn3ZXM|\ba 9000 10\.000 pasos\b|a 9.000 o 10.000 pasos
+_MJvHGn3ZXM|\baplenar\b|aplanar
+_MJvHGn3ZXM|\bcon jete con\b|con gente con
+_MJvHGn3ZXM|\bEso hablando tus arterias\b|Eso ablanda tus arterias
+_MJvHGn3ZXM|\bsuena atópico\b|suena a tópico
+_MJvHGn3ZXM|\bno instituye a\b|no sustituye a
+_MJvHGn3ZXM|\bEl hígado graso afecta a una de cuatro\b|El hígado graso afecta a una de cada cuatro
+_MJvHGn3ZXM|\bTu gasto diario no solo el\b|Tu gasto diario no es solo el
+jjDj1QubAMM|\ba dosis irrazonables\b|a dosis razonables
+jjDj1QubAMM|\bmitos conciencia\b|mitos con ciencia
+jjDj1QubAMM|\by moser,|y Monster,
+jjDj1QubAMM|\bMODO tres\.|Mito tres.
+jjDj1QubAMM|\bEs la cafeína adictiva\.|¿Es la cafeína adictiva?
+jjDj1QubAMM|\bdescafinados\b|descafeinados
+jjDj1QubAMM|\bpalcipitaciones\b|palpitaciones
+jjDj1QubAMM|\barmaia\b|arritmia
+jjDj1QubAMM|\bprenteneno\b|preentreno
+jjDj1QubAMM|\bte la adelanta crédito\b|te la adelanta a crédito
+jjDj1QubAMM|\bno te descalcificas\b|no te descalcifica
+jjDj1QubAMM|\bdosis dependiente\b|dosis-dependientes
+jjDj1QubAMM|\bcon más de 30\.000 personas\b|con más de 380.000 personas
+mPEMAS5oBFA|\bun/4to de taza\b|un cuarto de taza
+mPEMAS5oBFA|\bsin alargoismo\b|sin alarmismo
+mPEMAS5oBFA|\bun vídeo en honesto\b|un vídeo honesto
+mPEMAS5oBFA|\bse medió por\b|se midió por
+mPEMAS5oBFA|\btamb bien\b|tan bien
+mPEMAS5oBFA|\bcomer mal de igual\b|comer mal dé igual
+mPEMAS5oBFA|\bcardíaca reposo\b|cardíaca en reposo
+mPEMAS5oBFA|\bno es ss saludable\b|no es saludable
+mPEMAS5oBFA|\ba es la que mueve\b|es la que mueve
+mPEMAS5oBFA|\bLo siguieron 8\b|Los siguieron 8
+huO7o8Dusd8|\berror del cuerpo rock\b|error del cuerpo roto
+huO7o8Dusd8|\bel físico, algún médico\b|el fisio, algún médico
+huO7o8Dusd8|\balterofilia\b|halterofilia
+huO7o8Dusd8|\by no estará si te adelantas\b|y no lo estará si te adelantas
+huO7o8Dusd8|\bmasa muscular para que aquí hay\b|masa muscular? Para, que aquí hay
+t2rx-YiSJHE|\bunos 4,G y medio más\b|unos 4 kilos y medio más
+t2rx-YiSJHE|\bLa cretina\b|La creatina
+t2rx-YiSJHE|\ba?\s?adesis normales\b|a dosis normales
+t2rx-YiSJHE|\bqué sumo con evidencia\b|qué es humo, con evidencia
+t2rx-YiSJHE|\besos centros de trabajos\b|esos cientos de trabajos
+t2rx-YiSJHE| M\.$|
+1ah9vpIhEic|\bun met por segundo\b|un metro por segundo
+1ah9vpIhEic|\bcas enfermo, tu herbaj cuando\b|caes enfermo, tu airbag cuando
+1ah9vpIhEic|\bse arregla moviéndose\b|se arreglan moviéndose
+MMxYuCIf630|\bde lo que se pura\b|de lo que se cura
+MMxYuCIf630|\bte gradas\b|degradas
+MMxYuCIf630|\bse include la balanza\b|se inclina la balanza
+MMxYuCIf630|\bCom la misma\b|Comes la misma
+MMxYuCIf630|\bel dando clave\b|el dato clave
+MMxYuCIf630|\bPierde fuerza más rápido de lo que pidó de estaamaña\b|Pierdes fuerza más rápido de lo que pierdes tamaño
+MMxYuCIf630|\bVale, ir algo de músculo y qué si\b|Vale, pierdo algo de músculo, ¿y qué? Si
+MMxYuCIf630|\byelantro, que son\b|y te adelanto que son
+MMxYuCIf630|\bpero napices que\b|pero con matices que
+MMxYuCIf630|\blos sarcopen ninguno\b|la sarcopenia, ninguno
+MMxYuCIf630|\benvejetido\b|envejecido
+MMxYuCIf630|\bgomas elásticas suavages ni conover los\b|gomas elásticas suaves ni con mover los
+MMxYuCIf630|\buna caca que\b|una carga que
+MMxYuCIf630|\bla comida y la escena\b|la comida y la cena
+MMxYuCIf630|\by si venderte\b|y sin venderte
+MMxYuCIf630|\bcon hacerte daño\b|«cuidado con hacerte daño»
+MMxYuCIf630|\bal sofá y al cuidado «cuidado con\b|al sofá y al «cuidado con
+gWIlERBMxZU|\bcapacidad a ceróica\b|capacidad aeróbica
+gWIlERBMxZU|\buna amater\b|un amateur
+gWIlERBMxZU|\bla bailanciad punta\b|la velocidad punta
+gWIlERBMxZU|\ba la Minjamal\b|a Lamine Yamal
+gWIlERBMxZU|\bisquural\b|isquiotibial
+gWIlERBMxZU|\btambién como el primer sprint\b|tan bien como el primer sprint
+gWIlERBMxZU|\bfut dualista\b|futbolista
+gWIlERBMxZU|\bpara anotarlo en\b|para notarlo en
+gWIlERBMxZU|\bel domingo juegan un\b|el domingo jugar un
+gWIlERBMxZU|\bla base del todo\b|la base de todo
+NPzp7uBxGlY|\bunos 367º|unos 36 o 37 grados
+NPzp7uBxGlY|\bo wet, que\b|o WBGT, que
+NPzp7uBxGlY|\b[bv]ul[vb]o húmedo\b|bulbo húmedo
+NPzp7uBxGlY|\b(\d\d) gr\b|\1 grados
+NPzp7uBxGlY|\bcausuar\b|causar
+NPzp7uBxGlY|\bPenylvania\b|Pensilvania
+NPzp7uBxGlY|\ba la Minam Malsuando\b|a Lamine Yamal sudando
+NPzp7uBxGlY|\bporque a 32 y hay\b|porque a 32 ya hay
+5NhGfzHzAVM|\bCuándo Batman específicamente\b|Cuándo Bad Bunny específicamente
+5NhGfzHzAVM|\bSi vas es tu música\b|Si Bad Bunny es tu música
+5NhGfzHzAVM|\bdebidar más fotos\b|«Debí tirar más fotos»
+5NhGfzHzAVM|\btentan ganas\b|te entran ganas
+5NhGfzHzAVM|(?i)\barausal\b|arousal
+5NhGfzHzAVM|\bdembbow\b|dembow
+5NhGfzHzAVM|\bY cabo tres\b|Y capa tres
+5NhGfzHzAVM|\bpapers sin revistas de\b|papers en revistas de
+5NhGfzHzAVM|\bbits por minuto\b|pulsaciones por minuto
+5NhGfzHzAVM|\bel tiempo tiene efecto\b|el tempo tiene efecto
+5NhGfzHzAVM|\bel tiempo del reggaetón\b|el tempo del reggaetón
+5NhGfzHzAVM|\bajusta el tiempo a\b|ajusta el tempo a
+5NhGfzHzAVM|\bes bueno Bunny para\b|es bueno Bad Bunny para
+5NhGfzHzAVM|\bcambiando a Bunny\b|cambiando a Bad Bunny
+5NhGfzHzAVM|\bdescaso\b|descanso
+5NhGfzHzAVM|\btiene base realmismo\b|tiene base real, sin alarmismo
+5NhGfzHzAVM|\bhace tres preguntas\b|haz tres preguntas
+iJGUkEME7B8|\bElisium\b|Elysium
+iJGUkEME7B8|\bpublicado en Biwiew en octubre\b|publicado en octubre
+iJGUkEME7B8|\bno de tractores\b|no detractores
+iJGUkEME7B8|\ben bicicio estática\b|en bicicleta estática
+iJGUkEME7B8|\bfunción real\b|función renal
+iJGUkEME7B8|\bepigenos\b|epigenéticos
+iJGUkEME7B8|\bmás sutil de\b|más útil de
+iJGUkEME7B8|\bsubmximo\b|submáximo
+iJGUkEME7B8|\btienen de mejora\b|tienen margen de mejora
+JCMV2c1fI_Y|\bapridas\b|aprietas
+JCMV2c1fI_Y|\binamómetro\b|dinamómetro
+JCMV2c1fI_Y|\bcondensadoo todo\b|condensado todo
+JCMV2c1fI_Y|\bEl hallazo\b|El hallazgo
+JCMV2c1fI_Y|\bun mercadero funcional\b|un marcador funcional
+JCMV2c1fI_Y|\bcuadro de manos\b|cuadro de mandos
+KyIo6GbctGM|\bmioquinasis\b|mioquinas
+KyIo6GbctGM|\btorriente\b|torrente
+KyIo6GbctGM|\biris\b|irisina
+KyIo6GbctGM|\bLaisina\b|La irisina
+KyIo6GbctGM|\berisina\b|irisina
+KyIo6GbctGM|\bhalastos\b|hallazgos
+KyIo6GbctGM|\bhallazos\b|hallazgos
+KyIo6GbctGM|\bEl sistema linfático\b|El sistema glinfático
+KyIo6GbctGM|\bla betamiloides\b|la beta-amiloide
+KyIo6GbctGM|\besa luz cognitiva\b|esa salud cognitiva
+KyIo6GbctGM|\bmínimo irrazonable\b|mínimo razonable
+KyIo6GbctGM|\bcéfalorraquídeio\b|cefalorraquídeo
+ZyGOIeDkmpE|\bNunca se valido\b|Nunca se validó
+ZyGOIeDkmpE|\bdebjan\b|dibujan
+ZyGOIeDkmpE|\bHaskel\b|Haskell
+ZyGOIeDkmpE|\bGirofumi\b|Hirofumi
+ZyGOIeDkmpE|\b208 -07 por la edad\b|208 menos 0,7 por la edad
+ZyGOIeDkmpE|\bmetaálisis\b|metaanálisis
+ZyGOIeDkmpE|\bla tiendo menos\b|latiendo menos
+ZyGOIeDkmpE|\bvarios años viene en el\b|varios años viendo en el
+ZyGOIeDkmpE|\blidos por minuto\b|latidos por minuto
+ZyGOIeDkmpE|\bcómo deficiente es\b|cómo de eficiente es
+ZyGOIeDkmpE|\bincobando\b|incubando
+ZyGOIeDkmpE|\bpuede verse equivocada\b|puede estar equivocada
+mu9V_Dqa-QA|\bjuntto\b|junto
+mu9V_Dqa-QA|\bíndice de masa muscular es\b|índice de masa corporal es
+mu9V_Dqa-QA|\b77,G5 kg\b|77,5 kg
+mu9V_Dqa-QA|\bfar inside\b|fat inside
+mu9V_Dqa-QA|\btofy\b|TOFI
+mu9V_Dqa-QA|\bváscula\b|báscula
+mu9V_Dqa-QA|\bes que también está funcionando\b|es qué tan bien está funcionando
+mu9V_Dqa-QA|\bcomparábele al\b|comparable al
+mu9V_Dqa-QA|\bcambia de espacio\b|cambia despacio
+mu9V_Dqa-QA|\bestán alcance\b|están al alcance
+ld7J5pJd8Aw|\bMampoke\b|Manpo-kei
+ld7J5pJd8Aw|\bLa respuesta on esta\b|La respuesta honesta
+ld7J5pJd8Aw|\bcontrainttuitivo\b|contraintuitivo
+ld7J5pJd8Aw|\bsinvergüenza\b|sin vergüenza
+ld7J5pJd8Aw|\baprieta al paso\b|aprieta el paso
+2-2uJmOwLdg|\bmg de cilitro\b|mg/dl
+2-2uJmOwLdg|\bmodelo FITT VP\b|modelo FITT-VP
+2-2uJmOwLdg|\bel ejercicio reduce la sensibilidad a la insulina, reduce\b|el ejercicio mejora la sensibilidad a la insulina, reduce
+2-2uJmOwLdg|\bentre tres y 7 días\b|entre 3 y 7 días
+dK5Ys4KgQVM|\bAS de 31\b|AST de 31
+dK5Ys4KgQVM|\bGGT25\b|GGT de 25
+dK5Ys4KgQVM|\bVirrubina\b|Bilirrubina
+dK5Ys4KgQVM|\bbilirubina\b|bilirrubina
+dK5Ys4KgQVM|\bbilirubinas\b|bilirrubinas
+dK5Ys4KgQVM|\buna combinación de altada y\b|una combinación de ALT alta y
+dK5Ys4KgQVM|\baño hepático\b|daño hepático
+dK5Ys4KgQVM|\baparece esto 69 y\b|aparece esto, urea de 69, y
+dK5Ys4KgQVM|\bno es, ¿la está alta\?|no es: ¿la urea está alta?
+dK5Ys4KgQVM|\baurea\b|urea
+dK5Ys4KgQVM|\baella si te preocupas\b|ahí sí te preocupas
+dK5Ys4KgQVM|\buna a urea alta\b|una urea alta
+dK5Ys4KgQVM|\b5,98 Nog ml\b|5,98 ng/ml
+dK5Ys4KgQVM|\b30 Nog mlro\b|30 ng/ml
+dK5Ys4KgQVM|\bmetas, mejora\b|metas, mejor
+dK5Ys4KgQVM|\bMás no siempre es mejora\b|Más no siempre es mejor
+dK5Ys4KgQVM|\bHDL65\b|HDL de 65
+dK5Ys4KgQVM|\btriglicéidos\b|triglicéridos
+0HSmVMPlk8A|\bno va solo de besar más\b|no va solo de pesar más
+0HSmVMPlk8A|\btejido diposo\b|tejido adiposo
+0HSmVMPlk8A|\bentre los 125 y 400 minutos\b|entre los 225 y 420 minutos
+0HSmVMPlk8A|\bmesa muscular\b|masa muscular
+0HSmVMPlk8A|\bdos quizas clave\b|dos piezas clave
+0HSmVMPlk8A|\banalizen\b|analizan los
+CRb5YGOJxkI|\brago de movimiento\b|rango de movimiento
+CRb5YGOJxkI|\bramos de movimiento\b|rangos de movimiento
+CRb5YGOJxkI|\bes tan rápido puedes\b|es cómo de rápido puedes
+xt68XU-lxTQ|\bbronco(?:il|hil)atador\b|broncodilatador
+xt68XU-lxTQ|\bbronco(?:il|hil)atadores\b|broncodilatadores
+xt68XU-lxTQ|\bbroncodilatadores vetados\b|broncodilatadores beta-2
+xt68XU-lxTQ|\bcarbedilol\b|carvedilol
+xt68XU-lxTQ|\batenol\b|atenolol
+xt68XU-lxTQ|\biecas en alapril\b|IECA, enalapril
+xt68XU-lxTQ|\bde los arraados\b|de los ARA-II
+xt68XU-lxTQ|\blos Ara 2\b|los ARA-II
+xt68XU-lxTQ|\bpalsartán\b|valsartán
+xt68XU-lxTQ|\bmifedipino\b|nifedipino
+xt68XU-lxTQ|\bmonutilización\b|monitorización
+xt68XU-lxTQ|\bde actar rítmicos\b|de antiarrítmicos
+xt68XU-lxTQ|\bendrógenos\b|andrógenos
+xt68XU-lxTQ|\bsonnolencia\b|somnolencia
+xt68XU-lxTQ|\bantihpertensivo\b|antihipertensivo
+xt68XU-lxTQ|\bpostes esfuerzo\b|posesfuerzo
+xt68XU-lxTQ|\bpost esfuerzo\b|posesfuerzo
+xt68XU-lxTQ|\bSe esta implicación\b|Sexta implicación
+xt68XU-lxTQ|\bpara percibir intensidad\b|para prescribir intensidad
+xt68XU-lxTQ|\bY si tu pulsómetro\b|¿Y si tu pulsómetro
+TsgOF1Vm0fY|\bmodelo fitv\b|modelo FITT-VP
+TsgOF1Vm0fY|\bhipertrofia uficiencia\b|hipertrofia o eficiencia
+TsgOF1Vm0fY|\bpara condicionamiento\b|para acondicionamiento
+HBuBV33QeN0|\bmodelo F Tvp\b|modelo FITT-VP
+HBuBV33QeN0|\bmodelo Fit VP\b|modelo FITT-VP
+HBuBV33QeN0|\bmet minutos por\b|MET-minuto por
+HBuBV33QeN0|\bMET minuto\b|MET-minuto
+HBuBV33QeN0|\bME minuto\b|MET-minuto
+HBuBV33QeN0|\b5 Mets de 30 minutos, la cuenta sería 5x 30 150 medos\b|5 MET durante 30 minutos, la cuenta sería 5 por 30, 150 MET-minuto
+HBuBV33QeN0|\bequimale\b|equivale
+HBuBV33QeN0|\bque resue\b|que lo resume
+HBuBV33QeN0|\bhaciao\b|hacia
+HBuBV33QeN0|\bprescripción empieza con ajustas\b|prescripción empieza cuando ajustas
+HBuBV33QeN0|\bSi en esta fase bien\b|Sin esta fase bien
+u9TQ0LDN97k|\butilización médica\b|autorización médica
+u9TQ0LDN97k|\btoráfico\b|torácico
+u9TQ0LDN97k|\bopresión, depresión o\b|opresión, de presión o
+u9TQ0LDN97k|\bmejora el parara\b|mejora al parar
+u9TQ0LDN97k|\bDisneo o con un esfuerzo\b|disnea en reposo o con un esfuerzo
+u9TQ0LDN97k|\bDisnea\b|disnea
+u9TQ0LDN97k|\bsubiendo se pisos\b|subiendo seis pisos
+u9TQ0LDN97k|\bsincope\b|síncope
+u9TQ0LDN97k|\bortognea\b|ortopnea
+u9TQ0LDN97k|\binchación\b|hinchazón
+u9TQ0LDN97k|\bpalpitación, es un ataque cardiular\b|palpitaciones o taquicardia
+u9TQ0LDN97k|\benfermadicada\b|enfermedad diagnosticada
+u9TQ0LDN97k|\bextenido un síncope\b|has tenido un síncope
+srEyEaiMisE|\bfuncionals\b|funcionales
+srEyEaiMisE|\bprobando todas las\b|aprobando todas las
+srEyEaiMisE|\bganar a fuerza\b|ganar fuerza

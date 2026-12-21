@@ -2,7 +2,7 @@
 # leídos del canal el 22/11/2026 con sus títulos tal cual (id, fecha, duración, título y temas).
 # Arriba, el último en grande; debajo, todos en cuadrícula con filtro por tema, búsqueda y orden.
 # Al pulsar una tarjeta se reproduce arriba (youtube-nocookie, solo al pulsar). Las miniaturas vienen de i.ytimg.com.
-# Enlazable: videos.html#v-<id> (lo pone arriba) y videos.html?t=<tema>#todos (filtra).
+# Enlazable: videos.html#v-<id> (lo pone arriba), videos.html#v-<id>&t=<segundo> (empieza ahí) y videos.html?t=<tema>#todos (filtra).
 # Para añadir un vídeo nuevo: una línea más en videos.json (se ordena solo por fecha).
 import json as _jsv
 import html as _html
@@ -103,15 +103,17 @@ function ficha(id){if(!fx)return;var v=datos(id),x=X[id]||{},h='';if(!v){fx.hidd
  if(x.c&&x.c.length)h+='<details class="vf-caps"'+(x.c.length<=9?' open':'')+'><summary>Capítulos <span>'+x.c.length+'</span></summary><ol>'+x.c.map(function(c){return '<li><button type="button" data-s="'+c[0]+'"><time>'+esc(c[1])+'</time><span>'+esc(c[2])+'</span></button></li>'}).join('')+'</ol></details>';
  fx.dataset.v=id;fx.innerHTML=h;fx.hidden=!h}
 if(fx)fx.addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(!b)return;var v=datos(fx.dataset.v);if(!v)return;marca(v.id);juega(v,+b.dataset.s);[].forEach.call(fx.querySelectorAll('button[data-s]'),function(x){x.classList.toggle('act',x===b)});var r=dest.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)dest.scrollIntoView({block:'center'})});
-function pon(id,auto,chip){var v=datos(id);if(!v)return;marca(id);ficha(id);
- dest.innerHTML='<a class="vid-marco vid-real" id="vid" href="https://www.youtube.com/watch?v='+v.id+'" data-v="'+v.id+'" target="_blank" rel="noopener"><img class="vid-fondo" src="https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg" alt="" width="1280" height="720" referrerpolicy="no-referrer"><span class="vid-chip">'+esc(chip)+'</span><span class="vid-boton">'+PLAY+'</span><span class="vid-txt"><b>'+esc(v.t)+'</b><small>'+esc(v.f)+' · '+esc(v.d)+'</small></span></a>';
- if(auto)juega(v);}
+function reloj(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function pon(id,auto,chip,s){var v=datos(id);if(!v)return;marca(id);ficha(id);s=+s||0;
+ dest.innerHTML='<a class="vid-marco vid-real" id="vid" href="https://www.youtube.com/watch?v='+v.id+(s?'&t='+s+'s':'')+'" data-v="'+v.id+'" data-s="'+s+'" target="_blank" rel="noopener"><img class="vid-fondo" src="https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg" alt="" width="1280" height="720" referrerpolicy="no-referrer"><span class="vid-chip">'+esc(chip)+'</span><span class="vid-boton">'+PLAY+'</span><span class="vid-txt"><b>'+esc(v.t)+'</b><small>'+esc(v.f)+' · '+esc(v.d)+'</small></span></a>';
+ if(auto)juega(v,s);}
 dest.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'&&/maxres/.test(i.src))i.src=i.src.replace('maxresdefault','hqdefault');},true);
-dest.addEventListener('click',function(e){var a=e.target.closest('#vid[data-v]');if(!a)return;e.preventDefault();var v=datos(a.dataset.v);if(v){marca(v.id);juega(v);}});
+dest.addEventListener('click',function(e){var a=e.target.closest('#vid[data-v]');if(!a)return;e.preventDefault();var v=datos(a.dataset.v);if(v){marca(v.id);juega(v,+a.dataset.s||0);}});
 rej.addEventListener('click',function(e){var a=e.target.closest('a[data-v]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();pon(a.dataset.v,true,'Reproduciendo');try{history.replaceState(null,'','#v-'+a.dataset.v);}catch(_){}
  var r=dest.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)dest.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('quieto')?'auto':'smooth',block:'center'});});
 ficha(dest.querySelector('#vid[data-v]').dataset.v);
-var m=location.hash.match(/^#v-([\w-]{11})$/);if(m&&datos(m[1])){pon(m[1],false,'Elegido');setTimeout(function(){dest.scrollIntoView({block:'center'});},60);}
+function deHash(auto){var m=location.hash.match(/^#v-([\w-]{11})(?:&t=(\d+))?$/);if(m&&datos(m[1])){pon(m[1],auto,m[2]?'Empieza en '+reloj(+m[2]):'Elegido',m[2]);setTimeout(function(){dest.scrollIntoView({block:'center'});},60);return true}}
+deHash(false);addEventListener('hashchange',function(){deHash(!!(navigator.userActivation&&navigator.userActivation.hasBeenActive))});
 var lis=[].slice.call(rej.children),g='',q='',o='n',chips=document.getElementById('vid-chips'),inp=document.getElementById('vid-f'),sel=document.getElementById('vid-o'),cnt=document.getElementById('vid-n'),nada=document.getElementById('vid-nada');
 function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 function aplica(){var ps=norm(q).split(/\s+/).filter(Boolean),n=0;
@@ -119,7 +121,12 @@ function aplica(){var ps=norm(q).split(/\s+/).filter(Boolean),n=0;
  orden.forEach(function(li){var ok=(!g||(' '+li.dataset.g+' ').indexOf(' '+g+' ')>-1)&&ps.every(function(p){return li.dataset.t.indexOf(p)>-1;});li.hidden=!ok;if(ok)n++;rej.appendChild(li);});
  cnt.textContent=n===1?'1 vídeo':n+' vídeos';nada.hidden=n>0;var l=nada.querySelector('a');l.href=l.dataset.base+encodeURIComponent(q);}
 chips.addEventListener('click',function(e){var b=e.target.closest('button[data-g]');if(!b)return;g=b.dataset.g;[].forEach.call(chips.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',String(x===b));});aplica();});
-inp.addEventListener('input',function(){q=inp.value;aplica();});
+var dic=document.getElementById('vid-dicho'),turno=0;
+function dicho(){if(!dic)return;var n=++turno,x=q.trim();if(x.length<3||!window.fbeDicho){dic.hidden=true;dic.innerHTML='';return}
+ setTimeout(function(){if(n!==turno)return;fbeDicho(x,12).then(function(l){if(n!==turno)return;dic.hidden=!l.length;dic.innerHTML=l.length?'<h3>Lo digo en '+(l.length===1?'este vídeo':'estos '+l.length+' vídeos')+'</h3><p>Pulsa una frase y el vídeo empieza en ese momento.</p><ol>'+l.map(function(r){return '<li><a href="#v-'+r.v+'&t='+r.s+'" data-v="'+r.v+'" data-s="'+r.s+'"><time>'+r.r+'</time><span><b>«'+r.h+'»</b><small>'+esc(r.t)+'</small></span></a></li>'}).join('')+'</ol>':'';
+ if(l.length)nada.hidden=true})},180)}
+if(dic)dic.addEventListener('click',function(e){var a=e.target.closest('a[data-s]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();pon(a.dataset.v,true,'Reproduciendo',a.dataset.s);try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){}dest.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('quieto')?'auto':'smooth',block:'center'})});
+inp.addEventListener('input',function(){q=inp.value;aplica();dicho();});
 sel.addEventListener('change',function(){o=sel.value;aplica();});
 var t=new URLSearchParams(location.search).get('t');if(t){var b=chips.querySelector('button[data-g="'+t+'"]');if(b)b.click();}
 })();"""
@@ -140,12 +147,13 @@ pagina('videos.html', 'Vídeos', 'Los vídeos de Fuerza Basada en Evidencia en Y
   <div class="vid-ficha sube" id="vid-ficha" hidden></div>
   <div class="vid-cta sube"><a class="btn vid-ir" href="#todos">Ver todos los vídeos</a><a class="btn hueco" href="{YT}"{_ext(YT)}>Ir al canal</a><a class="btn hueco vid-sus" href="{YT}?sub_confirmation=1"{_ext(YT)}>{_CAMPANA}Suscribirme</a></div>
 </div></section>
-<section class="hoja" id="todos"><div class="in"><div class="entrada sube"><h2>Todos los vídeos</h2><p>{len(VIDS)} vídeos, unas {round(_VH / 3600)} horas en total. Elige un tema o busca por palabras; al pulsar uno, se ve arriba, con sus capítulos.</p></div>
+<section class="hoja" id="todos"><div class="in"><div class="entrada sube"><h2>Todos los vídeos</h2><p>{len(VIDS)} vídeos, unas {round(_VH / 3600)} horas en total. Elige un tema o escribe lo que buscas: también busco dentro de lo que digo en cada vídeo y te llevo a ese minuto.</p></div>
   <div class="vid-filtros sube">
     <div class="vid-chips" id="vid-chips" role="group" aria-label="Tema">{_CHIPS_V}</div>
-    <div class="vid-fila"><div class="vid-q">{_LUPA}<label class="oculto" for="vid-f">Buscar entre los vídeos</label><input id="vid-f" type="search" placeholder="Rodilla, creatina, azúcar…" autocomplete="off"></div><label class="oculto" for="vid-o">Ordenar</label><select id="vid-o"><option value="n">Más recientes</option><option value="a">Más antiguos</option><option value="c">Más cortos</option></select></div>
+    <div class="vid-fila"><div class="vid-q">{_LUPA}<label class="oculto" for="vid-f">Buscar entre los vídeos</label><input id="vid-f" type="search" placeholder="Me duele la rodilla, cuánta creatina…" autocomplete="off"></div><label class="oculto" for="vid-o">Ordenar</label><select id="vid-o"><option value="n">Más recientes</option><option value="a">Más antiguos</option><option value="c">Más cortos</option></select></div>
     <p class="vid-cuenta" id="vid-n" aria-live="polite">{len(VIDS)} vídeos</p>
   </div>
+  <div class="vid-dicho" id="vid-dicho" hidden></div>
   <ul class="vid-rej" id="vid-rej">{"".join(vid_card(v) for v in VIDS)}</ul>
   <p class="vid-nada" id="vid-nada" hidden>Ningún vídeo con esas palabras. <a data-base="{YT}/search?query=" href="{YT}/search"{_ext(YT)}>Búscalo en el canal</a></p>
   <p class="vid-priv">Las miniaturas se cargan desde YouTube. El reproductor, solo cuando pulsas un vídeo, en modo de privacidad mejorada.</p>

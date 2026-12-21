@@ -249,6 +249,11 @@ for _v in VIDS:
     _IDX.append({'t': _v['t'], 'u': f'videos.html#v-{_v["id"]}', 'd': f'{vid_fecha(_v["f"])} · {_v["d"]} · ' + ' · '.join(VID_GD[g] for g in _v['g']), 'k': 'video youtube ' + ' '.join(c[2] for c in VID_X.get(_v['id'], {}).get('c', [])), 'y': 'Vídeo'})
 open(f'{SAL}/buscar.json', 'w', encoding='utf-8').write(_json.dumps(_IDX, ensure_ascii=False, separators=(',', ':')))
 print('buscador:', len(_IDX), 'entradas')
+# Lo que dice en cada video, por frases con su segundo (dicho.py): lo piden el buscador y la pagina de videos solo al buscar
+exec(open('dicho.py', encoding='utf-8').read().split("if __name__ ==")[0])
+open(f'{SAL}/dicho.json', 'w', encoding='utf-8').write(_json.dumps({_v['id']: {'t': _v['t'], 'f': DICHO[_v['id']]} for _v in VIDS if _v['id'] in DICHO}, ensure_ascii=False, separators=(',', ':')))
+_sin = [_v['id'] for _v in VIDS if _v['id'] not in DICHO]
+if _sin: print('AVISO: vídeos sin texto en dicho/subtitulos.txt:', ', '.join(_sin))
 
 # ---------------------------------------------------------------------------------------------
 # Web instalable: manifiesto, service worker y enlace en todas las paginas
