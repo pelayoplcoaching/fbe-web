@@ -96,3 +96,10 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
 - De los vídeos sale la mejor frase de cada uno, con su minuto. Enlace: `videos.html#v-<id>&t=<segundo>` (deja el vídeo preparado; al pulsar empieza ahí). En la página Vídeos, al escribir, sale debajo «Lo digo en estos vídeos» y se reproduce ahí mismo.
 - `window.fbeDicho(texto, tope)` devuelve las frases (lo usa videos.py). Estilos en `dic.css` (todo lo de esta tanda va ahí).
 - Prueba: `fuente/pruebas/buscador.mjs`.
+
+## Artículos de vídeo, «En un minuto» y Mapa de la evidencia (21/12/2026)
+- Los 44 vídeos del canal tienen página propia: 19 son boletines que ya eran artículo (`video:` en su cabecera) y 25 son `articulos/v-*.md`, con `tipo: video`, que salen como `video-<nombre>.html`, cuelgan de Vídeos y no llevan `u`. Están escritos solo con lo que Pelayo dice en el vídeo; las citas, comprobadas en PubMed. En el cuerpo, `{m:ss}` es un enlace a ese minuto. `fecha` es la del vídeo; la de publicación es `_ART_PUB` (articulos.py) o `pub:`.
+- `en-un-minuto.txt`: tres o cuatro ideas por vídeo con su minuto. Sale arriba del artículo y en la ficha de la página Vídeos (lo lee videos.py). Si falta un vídeo, el generador avisa.
+- Al final de cada artículo, plegado, lo que dice el vídeo por capítulos (de `dicho/`, ya corregido).
+- `mapa.txt` y `mapa.py`: mapa-evidencia.html, una burbuja por estudio (color y letra: tipo; tamaño: personas). «Lo cuento en» se calcula buscando el DOI en `articulos/*.md`. Si un artículo cita un estudio que no está en `mapa.txt`, el generador avisa. La Cochrane de rodilla de 2015 no está a propósito: hay versión de 2024 y lo decide Pelayo (auditoría del 21/12/2026).
+- Pruebas: `articulos-video.mjs` y `mapa.mjs`. Estilos en `dic.css`.

@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/179732006577375097
 titulo: El medicamento afecta mucho a tu entrenamiento (aunque no lo tengas en cuenta)
 corto: El medicamento afecta mucho a tu entrenamiento
 desc: Cómo cambian los fármacos más frecuentes el pulso, la tensión y la tolerancia al esfuerzo: betabloqueantes, antiarrítmicos, estimulantes, tiroideos y AINE.
+video: xt68XU-lxTQ
 img: art-medicacion-y-entrenamiento
 rel: pauta-activa.html, zonas-pulso.html, revision-medica.html, tema-medicacion.html, profesionales.html
 ---

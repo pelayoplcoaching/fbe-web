@@ -30,7 +30,7 @@ await p.goto(U + 'videos.html'); await p.click('#vid'); await p.waitForTimeout(2
 // enlaces locales de las paginas nuevas y del pie
 const rotos = [];
 for (const pag of ['empieza-aqui', 'videos', 'profesionales', 'mitos', 'medios', 'index', 'herramientas', 'guias', 'quien-soy', 'pauta-activa']) {
-  const html = fs.readFileSync(`${RAIZ}/${pag}.html`, 'utf8');
+  const html = fs.readFileSync(`${RAIZ}/${pag}.html`, 'utf8').replace(/<script(?![^>]*json)[^>]*>[\s\S]*?<\/script>/g, '').replace(/&amp;t=\d+"/g, '"');
   for (const m of html.matchAll(/href="([^"#:?]+\.html)(#[^"]*)?"/g)) { if (!fs.existsSync(RAIZ + '/' + m[1])) rotos.push(pag + ' -> ' + m[1]); if (m[2] && m[2].length > 1) { const d = fs.readFileSync(RAIZ + '/' + m[1], 'utf8'); if (!d.includes(`id="${m[2].slice(1)}"`) && !d.includes(`data-p="${m[2].slice(1)}"`)) rotos.push(pag + ' -> ' + m[1] + m[2]); } }
 }
 console.log('rotos:', rotos.length ? [...new Set(rotos)].join(' | ') : 0);

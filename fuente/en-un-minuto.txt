@@ -1,0 +1,219 @@
+# «En un minuto»: lo esencial de cada vídeo en tres o cuatro frases, con el minuto en que lo dice.
+# Sale en el artículo del vídeo y en su ficha de la página Vídeos (lo lee videos.py).
+# Formato: @@id del vídeo y, debajo, una línea por idea: m:ss texto. Solo lo que Pelayo dice en ese vídeo.
+@@EmNY6KhbAUg
+1:08 Cinco levantadas de una silla, sin manos: más de 15 segundos es la señal de fuerza baja del consenso europeo.
+2:35 Los programas de ejercicio redujeron las caídas en torno a una cuarta parte. De caminar solo, no se pudo concluir que las reduzca.
+3:50 Cuatro ejercicios en la cocina: silla, empuje en la encimera, remo y puntillas con equilibrio.
+4:53 Dos series de 8 a 12 repeticiones, tres días por semana.
+@@mu9V_Dqa-QA
+3:10 Mi IMC sale 25,6, «sobrepeso», con mucho músculo y muy poca grasa visceral.
+1:41 Hay tres datos que dicen más que el peso: músculo, porcentaje de grasa y grasa visceral.
+5:12 Se puede estar delgado por fuera y gordo por dentro.
+6:32 Con una cinta métrica: más de 94 cm de cintura en hombres o de 80 en mujeres es señal de grasa acumulada.
+@@z-YvhaX1JMs
+0:46 Las tablas de internet salen de gente que apunta sus levantamientos en una aplicación, no de gente normal de tu edad.
+1:53 Tres medidas que sí tienen números por edad: fuerza de agarre, silla y flexiones.
+5:16 ¿Cuánto deberías levantar con barra a tu edad? La respuesta honesta es que nadie lo sabe.
+5:35 La comparación que más importa: tus marcas de hace un año.
+@@DY3y0rTOQqc
+0:45 Tu sangre es una bañera y tus músculos, el desagüe: sentado, está casi cerrado.
+2:06 Los mismos minutos andando, pero justo después de comer, bajaron un 12 % el azúcar de después de las comidas.
+4:52 El truco del sóleo y su 52 %: el estudio existe, con 25 personas y horas de contracción en un laboratorio.
+6:08 Verdura y proteína primero, pan al final.
+@@mM7urfzBtO4
+1:29 El famoso 1,6 g/kg venía con un margen que llegaba hasta 2,2.
+2:58 Con la edad, el músculo se vuelve duro de oído: necesita más proteína para responder igual.
+4:12 La masa magra sigue subiendo con más proteína, cada vez menos y sin un techo claro.
+7:34 Con riñones sanos, la proteína alta no cambió la función del riñón. Con enfermedad renal, manda tu consulta.
+@@JCMV2c1fI_Y
+2:21 Cada 5 kg menos de fuerza de agarre se asociaron a más riesgo de morir por cualquier causa.
+2:52 Un aparato de 30 euros lo predijo mejor que la tensión arterial.
+5:12 El suelo: menos de 27 kg en hombres y de 16 kg en mujeres.
+9:30 No se mejora entrenando la mano, sino el cuerpo entero.
+@@_epaDiCRfGo
+0:40 «Normal» quiere decir «como el 95 % de la gente», no «sano».
+2:47 La lipoproteína (a) se mide al menos una vez en la vida: apenas cambia con dieta o ejercicio.
+7:44 El colesterol no HDL ya está en tu hoja: es una resta.
+11:03 Una analítica es una foto. Las de varios años son la película.
+@@ld7J5pJd8Aw
+0:44 Los 10.000 pasos los inventó una empresa japonesa en 1965 para vender podómetros.
+3:22 Los beneficios aparecen de forma consistente entre los 7.000 y los 9.000 al día.
+5:05 También importa el ritmo, no solo cuántos.
+5:48 Para subir: entre 500 y 1.000 pasos más por semana, no más.
+@@xt68XU-lxTQ
+3:08 Con un betabloqueante, el pulso deja de ser una referencia fiable.
+4:11 Conviene combinarlo con la percepción del esfuerzo y con los síntomas.
+9:48 Los broncodilatadores pueden mejorar la tolerancia y, a la vez, subir el pulso.
+5:54 Sin saber qué medicación toma una persona, no se puede interpretar su frecuencia cardíaca.
+@@O8E-sm07riQ
+1:40 Cinco levantadas de la silla: lo típico son once segundos; quien lo hacía en siete tenía menos mortalidad.
+3:22 Flexiones seguidas, con la letra pequeña del estudio que las hizo famosas.
+5:23 Cuatro pisos en menos de 45 segundos: ahí se mide el motor.
+3:00 Estas pruebas predicen, no condenan.
+@@5_EvJpdr0LQ
+0:57 El cartílago es una esponja: se alimenta cuando lo aprietas y lo sueltas.
+2:28 La presión detrás de la rótula es máxima a 90 grados; bajar más no la aumenta.
+4:18 Hasta 5 sobre 10 de dolor, sigue. Por encima, baja el peso o el recorrido.
+5:52 Si la rodilla se hincha, se bloquea o duele en reposo, la ve un profesional antes de volver a cargarla.
+@@HsOL8cev4d4
+0:45 Una sola serie dura por ejercicio, dos o tres veces por semana, bastó para ganar unos 12 kg en el máximo.
+1:55 Es como exprimir una naranja: el primer apretón saca casi todo el zumo.
+4:12 Cinco bloques, los mismos los dos días: sentadilla, bisagra, empuje, tirón y un extra.
+5:39 Cada serie acaba con una o dos repeticiones en la recámara.
+@@xd_PT3hMMFM
+0:48 Mantener cuesta mucho menos que ganar, como una casa ya caliente en invierno.
+4:15 Con menos de 40 años, una sesión a la semana. Con más de 60, dos.
+4:50 Puedes quitar días y series; el peso, el mismo de tu última semana.
+2:55 Tres semanas de parón no bajaron de forma significativa ni el músculo ni la fuerza en un estudio con jóvenes.
+@@OGkpWToqQhA
+2:39 Los inyectables para adelgazar, sin fuerza ni proteína, también se llevan músculo.
+5:27 El reposo también es una receta, y también tiene efectos adversos.
+6:12 La silla: 12 segundos o más, sospecha, según la nueva guía europea de medicina interna.
+7:32 El tratamiento: fuerza dos o tres días por semana.
+@@wqcMLc2v2WM
+1:32 Los estudios del vino comparaban a bebedores sanos con abstemios entre los que había enfermos y exbebedores.
+2:49 La síntesis de 2026 no encontró un efecto protector neto a ningún nivel.
+6:21 No solo cuenta cuánto bebes, también cuánto de una vez.
+7:43 Si no bebes, no empieces: no hay ninguna razón de salud para hacerlo.
+@@lupvpmTEgWE
+2:28 Tu cintura, menos de la mitad de tu altura: el corte que sale una y otra vez es 0,5.
+1:22 La sangre de esa grasa va directa al hígado por la vena porta.
+5:02 Cuatro semanas de bici: el peso no cambió y la grasa visceral bajó un 12 %.
+6:53 Dormir cuatro horas durante dos semanas la aumentó.
+@@QXWCjuXYvIg
+1:04 No hay ningún ensayo donde la Creapure haga más que otra creatina monohidrato bien fabricada.
+5:10 La creatinina sube porque hay más que filtrar, no porque el riñón filtre peor.
+7:24 El agua se queda dentro del músculo, no debajo de la piel.
+2:26 La zona de cuidado es el riñón: si ya tienes un problema, primero tu médico.
+@@V_F0dKynTys
+1:06 El mayor beneficio apareció con entre 30 y 60 minutos de fuerza a la semana.
+3:32 Cuatro patrones, no cuarenta máquinas: sentadilla, bisagra, empuje y tirón.
+6:11 Dos series de 8 a 12 repeticiones, con dos en la recámara.
+2:55 Tu músculo se acuerda: es la memoria muscular.
+@@pGxgFQDW0zs
+1:27 Lo aprobado es para una sola cosa: la atrofia muscular espinal, una enfermedad genética rara.
+2:57 El famoso «55 % más de músculo» son 1,9 kilos.
+3:11 El ensayo midió la fuerza y no encontró diferencias.
+5:08 Con entrenamiento de fuerza se perdió menos músculo y se ganó un 19 % de fuerza.
+@@9Dy_ncFGwK8
+0:58 El 320/250 es real, pero es el pico de un segundo en culturistas al máximo. No es tu número.
+2:29 En la revisión más grande, todas las formas de ejercicio bajaron la tensión en reposo.
+3:00 La que más, el isométrico: apretar y aguantar, respirando.
+4:19 Un semáforo con tu tensiómetro para saber si hoy se entrena, y cómo.
+@@x-Jve7a5kH8
+0:54 Diez días de cama quitan músculo, fuerza y fondo a personas mayores sanas.
+1:44 Una de cada tres personas mayores ingresadas salió peor de lo que estaba antes de enfermar.
+2:50 El músculo crece con golpes pequeños. El hospital es un golpe grande: se sale entero si antes hubo muchos pequeños.
+9:42 Mide tu fuerza, entrena antes de una operación y resérvate una hora al día.
+@@R2AHdLNdaOI
+0:39 El 80 % sale de entrenar, comer y descansar. Los suplementos pelean por el resto.
+1:26 A la basura: BCAA, glutamina, potenciadores de testosterona, quemagras, multivitamínico y colágeno.
+8:11 Los dos que pasan: la creatina, y la vitamina D con analítica y déficit confirmado.
+@@VuhvlDsYH1w
+0:59 Suspenden los polvos verdes, el HMB, la L-carnitina, la arginina, la vitamina C para no resfriarse y la glucosamina.
+6:33 El que duele: la glucosamina con condroitina no superó al placebo en su ensayo grande.
+8:11 Aprueban la cafeína y, con condición, el omega-3.
+8:39 Primero el pescado; la cápsula, solo si no lo comes nunca.
+@@_MJvHGn3ZXM
+0:49 Caminar y entrenar fuerza no compiten: se suman.
+3:44 El paseo más potente es el de después de cenar.
+5:55 Lo que no hace: construir músculo.
+7:03 Escaleras, una parada antes y las llamadas, andando.
+@@jjDj1QubAMM
+1:59 La cafeína no quita el sueño: tapa el aviso. Cuando se va, llega todo de golpe.
+3:38 Hasta 200 o 300 mg, lo bueno. A partir de 400 o 500, la balanza se da la vuelta.
+5:15 Para entrenar, con 2 o 3 mg por kilo ya tienes casi todo el beneficio.
+@@mPEMAS5oBFA
+1:48 Once minutos más de sueño, cuatro y medio de ejercicio y un puñado de verdura, juntos: un 10 % menos de riesgo.
+3:02 La regla del 40 %: un poco de todo, en vez de todo de una cosa.
+5:32 Los matices: es un estudio observacional y las tres cosas no pesan igual.
+@@huO7o8Dusd8
+0:39 El ardor del músculo es normal. El pinchazo en una articulación es una alarma.
+1:55 El cardio no te destruye el músculo. Lo que lo pierde es no hacer fuerza.
+3:59 El músculo crece mientras descansas.
+7:43 El peor mito: creer que el cuerpo o está perfecto o está roto.
+@@t2rx-YiSJHE
+2:55 No es magia: es un amplificador del trabajo que pones tú.
+5:55 Monohidrato, de 3 a 5 gramos, todos los días y sin necesidad de fase de carga.
+7:33 Los tres miedos: el riñón, la hinchazón y que sea «como un esteroide».
+@@1ah9vpIhEic
+1:23 VO2 max: la medida de tu motor, y la que más predice.
+2:43 Fuerza de agarre: predijo mejor que la tensión arterial.
+3:52 Velocidad al caminar: por debajo de 1 metro por segundo, en mayores, empieza a preocupar.
+7:22 No tienes que elegir: casi todos mejoran con fuerza y trabajo aeróbico.
+@@MMxYuCIf630
+2:05 La fuerza se va antes que el tamaño: por eso importa más medirla que mirarse al espejo.
+4:02 El tratamiento de primera línea es levantar peso que cueste.
+5:39 Proteína suficiente y repartida entre las comidas.
+7:11 Dos días de fuerza por semana y proteína en las tres comidas.
+@@gWIlERBMxZU
+1:14 De los 11-13 kilómetros de un partido, solo dos o tres son corriendo de verdad.
+2:51 El fondo apenas distingue a un jugador de primera de uno de segunda.
+4:02 Levantan pesas por tres razones: más potencia, menos lesiones y poder repetir el esfuerzo.
+6:52 El fondo es una pata de la mesa. La fuerza y la potencia son las otras.
+@@NPzp7uBxGlY
+1:15 No es la temperatura: es la temperatura con la humedad.
+2:19 El límite del cuerpo está más abajo de lo que se creía: unos 30 o 31 grados de bulbo húmedo.
+5:20 Si hay confusión o pérdida de conocimiento es un golpe de calor: 112 y enfriar ya.
+6:06 Para la mayoría de la gente, el agua basta.
+@@5NhGfzHzAVM
+0:36 No existe ningún estudio que diga que el reggaetón te da más fuerza.
+2:32 La música mejora el rendimiento, pero poco.
+3:07 Lo más útil: notas menos esfuerzo con el mismo trabajo.
+3:27 Pesa más que sea tu música que el género.
+@@iJGUkEME7B8
+1:36 La ciencia de la edad biológica es buena. El salto al producto, no tanto.
+2:46 El mismo test, repetido, puede dar otra edad, sobre todo con saliva.
+5:04 Seis marcadores baratos o gratis que ya dicen cómo estás.
+4:05 El consejo final de los kits es el de siempre: fuerza, aeróbico, sueño y comida.
+@@KyIo6GbctGM
+0:55 Las mioquinas existen: el músculo las libera al contraerse.
+1:46 Lo que hacen en ratones no está demostrado en personas.
+5:56 El ejercicio sí se asocia con menos riesgo de demencia, y la fuerza también cuenta.
+7:42 No es una molécula: son muchas cosas a la vez.
+@@ZyGOIeDkmpE
+1:13 «220 menos tu edad» salió de una línea dibujada sobre unos diez estudios.
+3:20 Para saber en qué zona vas, basta con probar a hablar.
+4:50 El pulso en reposo sí dice algo de tu salud.
+8:46 La variabilidad es muy personal: mira la tendencia de los meses, no el día.
+@@2-2uJmOwLdg
+2:27 Cuando te mueves, tu músculo capta glucosa sin depender tanto de la insulina.
+3:49 El azúcar puede bajar demasiado o subir un rato: depende del ejercicio y de la medicación.
+5:23 Minutos a la semana y, sobre todo, no más de dos días seguidos sin moverte.
+8:51 Las complicaciones no prohíben el ejercicio: obligan a adaptarlo.
+@@dK5Ys4KgQVM
+1:46 El rango del laboratorio es de la mayoría de la gente, y la mayoría no entrena.
+6:06 Una ALT un poco alta con la GGT normal, en quien entrena, puede ser de las pesas.
+8:24 La urea nunca se lee sola.
+10:50 Una insulina baja puede ser eficiencia, o que comes poco.
+@@0HSmVMPlk8A
+3:41 Tu cuerpo no es una calculadora: si comes menos, tu gasto baja.
+4:26 Con perder un 3-5 % del peso ya mejoran la glucosa, los triglicéridos y la tensión.
+5:06 Por sí solo, el ejercicio hace perder poco peso. Donde brilla es en no recuperarlo.
+9:52 Si partes de muy atrás: que puedas repetirlo mañana.
+@@CRb5YGOJxkI
+3:51 Fuerza: cargas altas, dos o tres series y al menos dos días.
+4:49 Músculo: diez o más series por grupo a la semana.
+5:44 Potencia: cargas moderadas, movidas con intención de ir rápido.
+6:33 Fallo, máquinas o peso libre, tempo y periodización importan mucho menos.
+@@TsgOF1Vm0fY
+0:56 «Hago pesas» puede ser cuatro cosas: fuerza, músculo, potencia o resistencia.
+5:43 El volumen semanal manda. La frecuencia lo organiza.
+7:24 El descanso también se receta: para la fuerza máxima, dos minutos o más.
+10:07 Y la flexibilidad, dos o tres días por semana, la que tu actividad te pida.
+@@HBuBV33QeN0
+2:39 Seis piezas: frecuencia, intensidad, tiempo, tipo, volumen y progresión.
+7:27 El punto de partida: 150 minutos de actividad moderada o 75 de vigorosa a la semana.
+9:44 Para medir la intensidad, prueba a hablar.
+14:08 Si vienes de cero, primero alarga y después aprieta.
+@@u9TQ0LDN97k
+2:13 Las reglas cambiaron porque se frenaba a gente a la que moverse le habría venido bien.
+3:15 Tres preguntas: si ya entrenas, si tienes una enfermedad diagnosticada y si tienes síntomas.
+4:01 Los síntomas que mandan, uno a uno.
+6:28 Sin enfermedad y sin síntomas, puedes empezar suave y progresar.
+@@srEyEaiMisE
+0:07 No necesitas el gimnasio para cuidar tu salud: moverte más ya cuenta.
+2:34 Cómo empecé yo: suspendí, engordé y me apunté al gimnasio.
+4:08 El ejercicio funciona, pero se receta mal.
+4:57 150-300 minutos a la semana, algo de fuerza y menos horas sentado.

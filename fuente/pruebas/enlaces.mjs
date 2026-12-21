@@ -10,7 +10,7 @@ for (const pag of paginas()) {
     const [_, f, ancla] = m; if (/^(mailto|tel|data|javascript)/.test(f)) continue;
     const dest = f === '' ? pag + '.html' : f.replace(/^\.\//, '');
     if (dest && !fs.existsSync(path.join(RAIZ, dest))) { rotos.push(`${pag}: ${dest}`); continue; }
-    if (ancla && ancla.length > 1 && dest.endsWith('.html')) { const d = lee(dest); if (d && !tieneId(d, decodeURIComponent(ancla.slice(1)))) rotos.push(`${pag}: ${dest}${ancla}`); }
+    if (ancla && ancla.length > 1 && dest.endsWith('.html')) { const d = lee(dest); if (d && !tieneId(d, decodeURIComponent(ancla.slice(1).replace(/&amp;t=\d+$/, '')))) rotos.push(`${pag}: ${dest}${ancla}`); }
   }
   for (const m of html.matchAll(/srcset="([^"]+)"/g)) for (const parte of m[1].split(',')) { const u = parte.trim().split(/\s+/)[0]; if (u && !/^https?:/.test(u) && !fs.existsSync(path.join(RAIZ, u))) rotos.push(`${pag}: srcset ${u}`); }
 }

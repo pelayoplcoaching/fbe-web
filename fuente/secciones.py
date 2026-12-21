@@ -24,6 +24,9 @@ def sigue(arch, padre=None):
     if arch in SEC_SIG and not padre:
         a, b = SEC_SIG[arch]
         return f'<nav class="sigue" aria-label="Seguir leyendo"><div class="in"><a href="{a[0]}"><small>Anterior</small><b>{a[1]}</b></a><a class="der" href="{b[0]}"><small>Siguiente</small><b>{b[1]}</b></a></div></nav>'
+    if padre and padre[0] not in [u for u, _ in PAGS]:  # subpáginas de una página que no está en el menú (artículos de vídeo): anterior, su madre
+        b = SEC_SIG.get(padre[0], (None, ('index.html', 'Inicio')))[1]
+        return f'<nav class="sigue" aria-label="Seguir leyendo"><div class="in"><a href="{padre[0]}"><small>Anterior</small><b>{padre[1]}</b></a><a class="der" href="{b[0]}"><small>Siguiente</small><b>{b[1]}</b></a></div></nav>'
     return _sigue_h(arch, padre)
 
 HM = {u: (sl, i, t, d) for u, sl, i, t, d in HERR_MAS}

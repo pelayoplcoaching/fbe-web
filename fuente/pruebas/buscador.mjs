@@ -15,7 +15,7 @@ const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push
 await p.goto(U + 'dudas.html'); await p.click('.busca-b');
 const q = async t => { await p.fill('#bo-q', t); await p.waitForTimeout(650); return p.$$eval('.bd-l li[role=option]', l => l.map(x => ({ d: x.classList.contains('bo-dicho'), t: x.querySelector('b').textContent, u: x.querySelector('a').getAttribute('href') }))); };
 let r = await q('me duele la rodilla'); ok(r.some(x => !x.d && /rodilla/i.test(x.t)) && r.some(x => x.d && x.u.includes('5_EvJpdr0LQ')), 'frase entera: «me duele la rodilla» lleva al artículo y al vídeo');
-r = await q('puedo entrenar si tengo la tensión alta'); ok(r[0].u.includes('9Dy_ncFGwK8'), 'pregunta: «puedo entrenar si tengo la tensión alta» → primero, el vídeo de la tensión');
+r = await q('puedo entrenar si tengo la tensión alta'); ok(/tension-alta|9Dy_ncFGwK8/.test(r[0].u), 'pregunta: «puedo entrenar si tengo la tensión alta» → primero, el artículo o el vídeo de la tensión');
 r = await q('creatna'); ok(/creatina/i.test(r[0].t) && (await p.textContent('#bo-n')).startsWith('Buscando «creatina»'), 'errata: «creatna» busca creatina y lo dice');
 r = await q('azúcar'); ok(r.some(x => /glucosa|azúcar|diab/i.test(x.t)), 'sinónimos: azúcar, glucosa, diabetes');
 r = await q('vinagre de manzana'); ok(r.length === 1 && r[0].d && /&t=\d+$/.test(r[0].u), 'algo que solo digo en un vídeo: sale con su minuto');

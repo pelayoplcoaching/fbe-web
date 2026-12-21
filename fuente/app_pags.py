@@ -37,11 +37,12 @@ AP_SEC = [('empieza-aqui.html', 'brujula', 'Empieza aquí', 'Seis rutas según t
           ('newsletter.html', 'sobre', 'Boletín', 'Una idea cada semana, en tu correo.'),
           ('boletin.html', 'calendario', 'Archivo del boletín', f'Los {len(_BOLJ)} envíos, para leer cuando quieras.'),
           ('fuentes.html', 'lupa', 'Fuentes', 'De dónde sale cada número de la web.'),
+          ('mapa-evidencia.html', 'grafica', 'Mapa de la evidencia', 'Los estudios de los vídeos, de un vistazo.'),
           ('evidencia.html', 'fonendo', 'Cómo trabajo la evidencia', 'Cómo elijo y compruebo los estudios.'),
           ('novedades.html', 'rayo', 'Novedades', 'Lo último: vídeos, envíos y herramientas.')] + ([('medios.html', 'micro', 'En los medios', 'Entrevistas y pódcast.')] if len(MEDIOS) >= 2 else [])
 # Ilustracion de cada tecla (tanda 3 de imagenes, 11/12/2026): solo si estan todas; si falta una, siguen los iconos solos
 _AP_IMG = {'videos.html': 'ap-videos', 'mitos.html': 'ap-mitos', 'glosario.html': 'ap-glosario', 'recetas.html': 'ap-recetas', 'guias.html': 'ap-guias',
-           'newsletter.html': 'ap-boletin', 'boletin.html': 'ap-archivo', 'fuentes.html': 'ap-fuentes', 'evidencia.html': 'ap-evidencia',
+           'newsletter.html': 'ap-boletin', 'boletin.html': 'ap-archivo', 'fuentes.html': 'ap-fuentes', 'evidencia.html': 'ap-evidencia', 'mapa-evidencia.html': 'web-evidencia',
            'novedades.html': 'ap-novedades', 'medios.html': 'ap-medios'}
 _AP_IMG_OK = _todas(*[_AP_IMG[u] for u, *_ in AP_SEC if u in _AP_IMG])
 def _ap_foto(u): return ilus(_AP_IMG[u], 'ap-t-foto') if _AP_IMG_OK and u in _AP_IMG else ''
@@ -147,7 +148,10 @@ pagina('mi-panel.html', 'Mi panel', 'Tu inicio personal en Fuerza Basada en Evid
 
 # ---------------------------------------------------------------------------------------------
 # novedades.html y feed.xml
-NOV_WEB = [('2026-12-08', 'Archivo del boletín: filtro para leer los artículos en la web, y «Siguiente artículo»', 'boletin.html'),
+NOV_WEB = [('2026-12-21', 'Mapa de la evidencia: los estudios de los vídeos, por temas', 'mapa-evidencia.html'),
+           ('2026-12-21', 'Los 44 vídeos, también para leer: cada uno con «En un minuto» y su texto completo', 'videos.html'),
+           ('2026-12-21', 'El buscador busca dentro de lo que digo en los vídeos y te lleva al minuto', 'videos.html#todos'),
+           ('2026-12-08', 'Archivo del boletín: filtro para leer los artículos en la web, y «Siguiente artículo»', 'boletin.html'),
            ('2026-12-08', 'Recetas en el móvil: primero las recetas, con la proteína del día siempre a mano', 'recetas.html'),
            ('2026-11-26', 'En los medios: la entrevista de Telva, también en Gerente.com', 'medios.html'),
            ('2026-11-25', 'En los medios: entrevista en Telva sobre el VO2 máx y la longevidad', 'medios.html'),

@@ -85,7 +85,26 @@ def vid_guia(i):
     # g = subdominio antiguo de la guía (https://<g>.fuerzabasadaenevidencia.com/) o, en las guías nuevas, su dirección completa o relativa
     g = e['g']; u = g if g.startswith('http') or '/' in g else f'https://{g}.fuerzabasadaenevidencia.com/'
     return [u, e.get('gt', 'La guía del vídeo')]
-VID_X = {v['id']: {k: x for k, x in (('c', vid_caps(v)), ('g', vid_guia(v['id'])), ('r', [list(r) for r in vid_rel(v['id'])])) if x} for v in VIDS}
+# «En un minuto» (en-un-minuto.txt, 21/12/2026): las ideas de cada vídeo con su minuto. Sale en su ficha y en su artículo.
+EN_MIN = {}
+for _l in open('en-un-minuto.txt', encoding='utf-8'):
+    _l = _l.strip()
+    if not _l or _l.startswith('#'): continue
+    if _l.startswith('@@'): _k = _l[2:]; EN_MIN[_k] = []; continue
+    _m, _, _x = _l.partition(' '); EN_MIN[_k].append([vid_seg(_m), _m, _x])
+for _v in VIDS:
+    if not EN_MIN.get(_v['id']): print(f'AVISO en-un-minuto.txt: falta {_v["id"]}', file=__import__('sys').stderr)
+    elif any(s >= vid_seg(_v['d']) for s, _, _ in EN_MIN[_v['id']]): print(f'AVISO en-un-minuto.txt: un minuto de {_v["id"]} pasa de su duración', file=__import__('sys').stderr)
+# Artículo de cada vídeo: el del boletín que lo lleva en su cabecera (`video:`) o el suyo propio (articulos/v-*.md)
+def _vid_arts():
+    r = {}
+    for f in sorted(os.listdir('articulos')):
+        if not f.endswith('.md'): continue
+        d = dict(l.split(':', 1) for l in open('articulos/' + f, encoding='utf-8').read().split('---', 2)[1].splitlines() if ':' in l)
+        if d.get('video', '').strip(): r[d['video'].strip()] = ('video' if d.get('tipo', '').strip() == 'video' else 'boletin') + '-' + d['slug'].strip() + '.html'
+    return r
+VID_ART = _vid_arts()
+VID_X = {v['id']: {k: x for k, x in (('m', EN_MIN.get(v['id'])), ('a', VID_ART.get(v['id'])), ('c', vid_caps(v)), ('g', vid_guia(v['id'])), ('r', [list(r) for r in vid_rel(v['id'])])) if x} for v in VIDS}
 _V0 = VIDS[0]
 _VH = sum(vid_seg(v['d']) for v in VIDS)
 _VCNT = {k: sum(k in v['g'] for v in VIDS) for k, _ in VID_G}
@@ -98,6 +117,7 @@ function marca(id){[].forEach.call(rej.querySelectorAll('a[data-v]'),function(a)
 function juega(v,s){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&autoplay=1'+(s?'&start='+s:'');f.title=v.t;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';var d=document.createElement('div');d.className='vid-marco vid-on';d.id='vid';d.appendChild(f);document.getElementById('vid').replaceWith(d);}
 var X={},fx=document.getElementById('vid-ficha');try{X=JSON.parse(document.getElementById('vid-x').textContent)}catch(e){}
 function ficha(id){if(!fx)return;var v=datos(id),x=X[id]||{},h='';if(!v){fx.hidden=true;return}
+ if(x.m&&x.m.length)h+='<div class="vf-min"><p class="vf-et">En un minuto</p><ul>'+x.m.map(function(c){return '<li><button type="button" data-s="'+c[0]+'"><time>'+esc(c[1])+'</time><span>'+esc(c[2])+'</span></button></li>'}).join('')+'</ul>'+(x.a?'<a class="vf-leer" href="'+esc(x.a)+'">Prefiero leerlo</a>':'')+'</div>';
  if(x.r&&x.r.length)h+='<div class="vf-rel"><p class="vf-et">Pruébalo tú</p><div class="vf-chips">'+x.r.map(function(r){return '<a class="vf-chip" href="'+esc(r[0])+'"'+(/^http/.test(r[0])?' rel="noopener"':'')+'><i class="pn-ki" data-k="'+esc(r[2])+'" aria-hidden="true"></i><small>'+esc(r[2])+'</small><b>'+esc(r[1])+'</b></a>'}).join('')+'</div></div>';
  if(x.g)h+='<a class="vf-guia" href="'+esc(x.g[0])+'" target="_blank" rel="noopener"><small>La guía de este vídeo</small><b>'+esc(x.g[1])+'</b></a>';
  if(x.c&&x.c.length)h+='<details class="vf-caps"'+(x.c.length<=9?' open':'')+'><summary>Capítulos <span>'+x.c.length+'</span></summary><ol>'+x.c.map(function(c){return '<li><button type="button" data-s="'+c[0]+'"><time>'+esc(c[1])+'</time><span>'+esc(c[2])+'</span></button></li>'}).join('')+'</ol></details>';
