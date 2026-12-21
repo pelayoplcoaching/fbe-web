@@ -14,6 +14,9 @@
 # «En un minuto» (en-un-minuto.txt, lo lee videos.py) y abajo, plegado, lo que dice el vídeo por capítulos (dicho/).
 import glob as _ag, html as _ah
 _ART_PUB = '2026-12-21'  # fecha en que se publicaron los artículos de vídeo; `pub:` en la cabecera la cambia
+def _firma_act(a):  # «act: fecha | qué ha cambiado»: la firma dice también cuándo se actualizó
+    d = a.get('act', '').partition('|')[0].strip()
+    return f', actualizado el <time datetime="{d}" title="{fecha_es(d)}">{_dmy(d)}</time>' if d else ''
 def _art_lee(p):
     t = open(p, encoding='utf-8').read()
     _, cab, cuerpo = t.split('---', 2)
@@ -154,6 +157,9 @@ def _art_rel(u):
 _ART_OG = []
 for _k, a in enumerate(ART):
     arch = a['arch']; f = a['fecha']; ev = a['es_vid']; _ART_V[0] = a.get('video', '')
+    # `act: fecha | qué ha cambiado` en la cabecera: nota de actualización al pie y dateModified
+    act_f, _, act_t = [x.strip() for x in a.get('act', '').partition('|')]
+    act_h = f'<p class="art-orig art-act"><b>Actualizado el {fecha_es(act_f)}:</b> {_ah.escape(act_t)}</p>' if act_f else ''
     if a.get('video'): _ART_DE[a['video']] = (arch, a.get('corto') or a['titulo'])
     sig = ART[_k + 1] if _k + 1 < len(ART) else ART[0]  # (análisis 8/12/2026) el siguiente (más antiguo; tras el último, el más reciente)
     corto = a.get('corto') or a['titulo']
@@ -177,6 +183,7 @@ for _k, a in enumerate(ART):
 {art_h}
 {_art_texto(vid) if vid else ''}
 <p class="art-orig">{f'Este texto sale del vídeo del {fecha_es(f)}, ordenado para leerlo. <a href="videos.html#v-{a["video"]}">Ver el vídeo</a>.' if ev else f'Este texto salió en el boletín del {fecha_es(f)}. <a href="{a["u"]}" rel="noopener">Ver el correo original</a>.'}</p>
+{act_h}
 {f'<a class="art-sig sube" href="{sig["arch"]}"><small>Siguiente artículo</small><b>{_ah.escape(sig["titulo"])}</b><span>Del {"vídeo" if sig["es_vid"] else "boletín"} del {fecha_es(sig["fecha"])}</span></a>' if sig is not a else ''}
 </article>
 <div class="art-lado">{v_html}{ind_h}{f'<div class="art-rel sube"><p class="art-rel-t">Pruébalo tú</p><ul>{rel}</ul></div>' if rel else ''}
@@ -194,10 +201,10 @@ for _k, a in enumerate(ART):
         h = re.sub(r'<div class="marca-agua">.*?</svg></div>', ilus(a['img']), h, count=1, flags=re.S)
     fp = a.get('pub') or (_ART_PUB if ev else f)
     fi = (f'<p class="firma">{FIRMA_FOTO}<span class="firma-t"><span class="firma-q">Por <a href="quien-soy.html">Pelayo Fernández Cidón</a>, médico internista</span>'
-          f'<span class="firma-m"><span class="firma-f">Publicado el <time datetime="{fp}" title="{fecha_es(fp)}">{_dmy(fp)}</time></span><a class="firma-e" href="evidencia.html">Cómo trabajo la evidencia</a></span></span></p>')
+          f'<span class="firma-m"><span class="firma-f">Publicado el <time datetime="{fp}" title="{fecha_es(fp)}">{_dmy(fp)}</time>{_firma_act(a)}</span><a class="firma-e" href="evidencia.html">Cómo trabajo la evidencia</a></span></span></p>')
     h = re.sub(r'(<header class="hero mini[^>]*>.*?<p class="sub">.*?</p>)', lambda m: m.group(1) + fi, h, count=1, flags=re.S)
     ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': corto[:110], 'description': a['desc'], 'url': WEB + arch, 'mainEntityOfPage': WEB + arch,
-          'datePublished': fp, 'dateModified': fp, 'inLanguage': 'es', 'author': PERSONA, 'image': f"{WEB}og/{arch[:-5]}.jpg",
+          'datePublished': fp, 'dateModified': act_f or fp, 'inLanguage': 'es', 'author': PERSONA, 'image': f"{WEB}og/{arch[:-5]}.jpg",
           'publisher': {'@type': 'Organization', 'name': 'Fuerza Basada en Evidencia', 'url': WEB, 'logo': {'@type': 'ImageObject', 'url': WEB + 'icono-512.png'}},
           'isPartOf': {'@type': 'WebSite', 'name': 'Fuerza Basada en Evidencia', 'url': WEB} if ev else {'@type': 'Blog', 'name': 'Boletín de Fuerza Basada en Evidencia', 'url': WEB + 'boletin.html'}}
     if vid:

@@ -5,13 +5,14 @@ u: https://preview.mailerlite.io/preview/1626427/emails/199942156526290024
 titulo: Tu analítica puede salir perfecta. Y tu cuerpo estar suspendiendo.
 corto: Tu analítica puede salir perfecta. Y tu cuerpo estar suspendiendo.
 desc: La silla, las escaleras, las flexiones y la barra: cuatro pruebas de fuerza, lo que predicen según los estudios y por dónde empezar si suspendes alguna.
+act: 2026-12-21 | los dos cortes de la prueba de la silla.
 video: O8E-sm07riQ
 img: art-cuatro-pruebas-de-fuerza
 rel: test-silla.html, prension.html, chequeo.html, boletin-volver-al-gimnasio-a-los-40.html
 ---
 Antes de seguir leyendo, busca una silla. Una normal, contra la pared si baila. Brazos cruzados sobre el pecho, cronómetro del móvil, y cinco veces seguidas: levantarte del todo y volver a sentarte, lo más rápido que puedas. Apunta los segundos. Si has bajado de diez, tienes la primera nota en el bolsillo. Si te has ido por encima de doce, sigue leyendo, que esto va de ti.
 
-Lo veo en consulta cada semana: gente de cuarenta y muchos con una analítica limpia que no pasa esa silla. Colesterol bien, glucosa bien, riñón bien; y doce segundos para levantarse cinco veces. Esa prueba, que parece de guardería, es la que usa la guía europea de medicina interna de este año para sospechar pérdida de músculo.
+Lo veo en consulta cada semana: gente de cuarenta y muchos con una analítica limpia que no pasa esa silla. Colesterol bien, glucosa bien, riñón bien; y doce segundos para levantarse cinco veces. Esa prueba, que parece de guardería, es la que usa la guía europea de medicina interna de este año para sospechar pérdida de músculo. El consenso europeo de sarcopenia es menos estricto: pone la alarma en más de quince.
 
 Yo me examiné antes de grabar, con mis números reales: cinco segundos en la silla y 52 flexiones seguidas. Las escaleras y la barra no las he hecho todavía, y las apunto como lo que son: pendientes, no aprobadas. El examen no caduca, y eso vale también para mí.
 

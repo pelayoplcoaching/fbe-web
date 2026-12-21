@@ -43,3 +43,13 @@ Notas de trabajo de fbe-web. El índice, las reglas que valen siempre y el mapa 
 - 8, botón «Compartir» en la cabecera de las páginas interiores (menú de compartir del móvil o, si no hay, copia el enlace).
 - 9, datos estructurados para buscadores: migas de pan (BreadcrumbList) en las subpáginas, cada herramienta como WebApplication y el glosario como DefinedTermSet.
 - 10, imagen para compartir propia de cada página (`og/<pagina>.jpg`, 1200 × 630, con su título y la ilustración de cabecera si existe; la lista la escribe extras2.py en `og/lista.json` y las hace og.mjs). Nunca usa fotos de personas: la de Quién soy usa el fondo de la web.
+
+## La silla con la cámara, la hoja de la nevera y otras cuatro (21/12/2026)
+- `fuente/herramientas5.py`: `silla-camara.html`. La cámara cuenta las cinco levantadas. El detector (MediaPipe Pose, versión ligera) está en `postura/`, en la propia web: el vídeo no sale del móvil y no se pide nada a otros servidores. **`postura/` no se borra.** Se descarga solo al pulsar «Encender la cámara» (unos 9 MB) y el service worker lo guarda en `postura-1`. El recuento vive en `window.fbeSilla` (`mide`, `nueva`, `paso`): se prueba con ángulos inventados y con una cámara falsa. Cronómetro manual para quien no quiera cámara.
+- Curvas «tú frente a tu edad» (`CURVA_JS` en herramientas.py, `window.fbeCurva`): percentiles de Grgic 2025 por edad y sexo, en silla-camara y test-silla. Cortes: 12 s (primer cribado) y más de 15 s (EWGSOP2).
+- `fuente/herramientas6.py`: `hoja-nevera.html`, los cuatro ejercicios del vídeo del 20/12 con variantes, días y casillas, para imprimir en una hoja.
+- Recordatorio a los tres meses (`.ics`) junto a «Guardar» en todas las herramientas que guardan (`GUARDA_JS`).
+- Equilibrio: opción de medir el balanceo con los sensores del móvil (`window.fbeBalanceo`). Compara contigo mismo: no da normal ni anormal.
+- Chequeo: «Mi chequeo, en una hoja» (impresión con `#inf-print` y la clase `imprime-inf`).
+- La tarjeta `.tool-res` es siempre oscura: dentro, `--lavanda` y `#fff`.
+- Pruebas: `silla-camara.mjs` y `hojas-y-sensores.mjs`.

@@ -14,7 +14,7 @@ Cuando vacié mi cajón de suplementos delante de vosotros, los comentarios se l
 ## Los seis suspensos {0:59}
 
 1. **Polvos verdes.** 65 ingredientes, tu nutrición resuelta en un vaso, más de cien euros al mes. ¿Dónde están los ensayos independientes con resultados que importen? No los hay. «Pues yo lo noto.» Claro: si llevabas años desayunando café solo, lo que has descubierto no es el polvo, es desayunar. {0:59}
-2. **HMB.** Un derivado de la leucina que suena a atajo contra la pérdida de músculo. En deportistas que entrenan y comen suficiente proteína no añade ni fuerza ni músculo. Hubo un ensayo que reportó 7,4 kilos de músculo en doce semanas: nadie lo ha podido repetir. {2:03}
+2. **HMB.** Un derivado de la leucina que suena a atajo contra la pérdida de músculo. En deportistas que entrenan y comen suficiente proteína no añade ni fuerza ni músculo. Hubo un ensayo que reportó 7,4 kilos de músculo en doce semanas: nadie lo ha podido repetir. En mayores tampoco añade músculo; quizá algo de función física, con estudios flojos. {2:03}
 3. **L-carnitina.** Transporta la grasa a la central donde se quema, así que más carnitina, más grasa quemada, ¿no? No: tomar más no acelera la cinta. En 37 ensayos la báscula baja 1,2 kilos de media, sobre todo en personas con sobrepeso, sin tocar el porcentaje de grasa. {3:36}
 4. **Arginina.** El intestino y el hígado se quedan con gran parte antes de que llegue a la sangre. Y el truco psicológico es magistral: la congestión se siente. Pero se deshincha en el vestuario. {4:40}
 5. **Vitamina C para no resfriarse.** Tomarla a diario no previene los resfriados en la población general, y tomarla al notar los primeros síntomas, que es lo que hacemos todos, es el gesto con menos respaldo. La excepción: frío y esfuerzos extremos, como maratonianos o soldados de maniobras. {5:36}
@@ -37,6 +37,10 @@ Cuando vacié mi cajón de suplementos delante de vosotros, los comentarios se l
 1.583 pacientes con artrosis de rodilla. Respondió al placebo el 60 %; glucosamina, condroitina y las dos juntas no fueron mejores de forma significativa. El antiinflamatorio de control, sí.
 
 [doi:10.1056/NEJMoa052771](https://doi.org/10.1056/NEJMoa052771)
+
+**García-Alonso y cols. (2025). The role of HMB supplementation in enhancing the effects of resistance training in older adults. Nutrients, 17(22):3624.** 10 ensayos, 596 personas: sin efecto en el músculo, algo mejor en función física; la mitad, con alto riesgo de sesgo.
+
+[doi:10.3390/nu17223624](https://doi.org/10.3390/nu17223624)
 
 **Hemilä H, Chalker E (2013). Vitamin C for preventing and treating the common cold. Cochrane Database of Systematic Reviews, (1):CD000980.** 29 comparaciones, 11.306 personas. Tomada a diario, los resfriados de los adultos duran un 8 % menos.
 

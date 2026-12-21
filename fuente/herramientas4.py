@@ -315,6 +315,7 @@ tool_pagina('tension.html', 'Tensión en casa: tu semana de tomas',
 EQ_FORM = (f'''<p class="tool-aviso">Hazlo cerca de una pared o de una silla firme, y mejor con alguien al lado. Si te mareas o tienes una lesión reciente, no lo hagas.</p>
 <div class="eq-fig" aria-hidden="true"><svg viewBox="0 0 120 150"><path class="eq-suelo" d="M30 143h60"/><circle cx="60" cy="19" r="11"/><path d="M60 30v52M60 42L50 74M60 42l10 32M60 82v56M60 138h13"/><path class="eq-libre" d="M60 82l11 22-8 17"/></svg></div>
 <ol class="eq-pasos"><li>De pie, apoya el empeine del pie libre en la parte de atrás de la otra pierna.</li><li>Brazos pegados al cuerpo y la mirada al frente.</li><li>Aguanta 10 segundos sin mover el pie de apoyo ni soltar el otro.</li><li>Tienes hasta tres intentos, con la pierna que quieras.</li></ol>
+<label class="cam-voz eq-sen" id="e-sen-l" hidden><input type="checkbox" id="e-sen"> <span>Medir también cuánto me muevo<small>Sujeta el móvil contra el pecho, con las dos manos. El movimiento se mide en tu móvil y no se envía.</small></span></label>
 <div class="eq-ctl"><button type="button" class="sem-add" id="e-ir">Empezar (cuenta atrás de 3)</button><button type="button" class="eq-fallo" id="e-fallo" hidden>He apoyado el pie</button></div>
 <p class="eq-dots" id="e-dots" aria-hidden="true"><i class="act"></i><i></i><i></i></p>
 <p class="eq-int" id="e-int" aria-live="polite">Intento 1 de 3</p>
@@ -324,6 +325,7 @@ EQ_RES = f'''<p class="tool-et">Equilibrio a una pierna</p>
 <div class="res-grande eq-grande" hidden><b id="e-r">–</b><span>segundos</span></div>
 <p class="res-chip" id="e-cat" hidden></p>
 <p class="res-veredicto" id="e-tit">Lee los pasos y pulsa «Empezar».</p>
+<div class="eq-bal" id="e-bal" hidden><p class="tool-et">Cuánto te has movido</p><svg viewBox="0 0 320 70" aria-hidden="true"><path class="eq-eje" d="M0 35H320"/><path class="eq-onda" id="e-onda" d=""/></svg><p id="e-bal-t"></p></div>
 <p class="res-texto" id="e-txt"></p>
 <p class="oculto" id="e-voz" aria-live="assertive"></p>
 {copiar_b("e-copiar", "Copiar resultado")}'''
@@ -335,14 +337,27 @@ function fin(ok,seg){clearInterval(tic);tic=0;mejor=Math.max(mejor,seg);$('e-fal
   if(ok){est='hecho';res.classList.add('z-alto');$('e-r').textContent='10';$('e-cat').hidden=false;$('e-cat').textContent='Conseguido'+(n>1?' al intento '+n:'');$('e-tit').textContent='Diez segundos a una pierna';$('e-txt').textContent='En el estudio, 8 de cada 10 personas de 51 a 75 años lo consiguieron. Repítelo cada pocos meses: el equilibrio empeora deprisa a partir de mediados de los 50, y se entrena.';$('e-ir').hidden=true;$('e-int').textContent='';pita(1320,.6);if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}
   else if(n>=3){est='hecho';res.classList.add('z-bajo');$('e-r').textContent=fmt(mejor,1);$('e-cat').hidden=false;$('e-cat').textContent='No completado en tres intentos';$('e-tit').textContent='Una señal para trabajar el equilibrio';$('e-txt').textContent='En el estudio, no completar los 10 segundos se asoció a más riesgo de muerte en los 7 años siguientes, también tras tener en cuenta la edad, el sexo, el peso y las enfermedades. Es una asociación, no una condena: la fuerza y el equilibrio se entrenan a cualquier edad. Coméntalo con tu médico si además te has caído en el último año.';$('e-ir').hidden=true;$('e-int').textContent=''}
   else{est='listo';n++;$('e-int').textContent='Intento '+n+' de 3 · has aguantado '+fmt(seg,1)+' s';$('e-ir').textContent='Otro intento (cuenta atrás de 3)';$('e-ir').hidden=false;$('e-num').textContent='10';$('e-arco').style.strokeDashoffset=0;$('e-tit').textContent='Descansa un momento y prueba otra vez.';return}
+  var bal=ok?balanceo():'';
   $('e-cero').hidden=false;document.querySelector('.eq-grande').hidden=false;$('e-copiar').hidden=false;$('e-voz').textContent=$('e-tit').textContent;
-  copia='Equilibrio a una pierna (FBE): '+(ok?'10 segundos conseguidos'+(n>1?' al intento '+n:''):'no completado en tres intentos (mejor: '+fmt(mejor,1)+' s)')+' · prueba de Araujo 2022';
+  copia='Equilibrio a una pierna (FBE): '+(ok?'10 segundos conseguidos'+(n>1?' al intento '+n:''):'no completado en tres intentos (mejor: '+fmt(mejor,1)+' s)')+bal+' · prueba de Araujo 2022';
 }
-function corre(){est='corre';res.dataset.est='corre';ini=performance.now();$('e-fallo').hidden=false;$('e-tit').textContent='Aguanta…';pita(1100,.2);tic=setInterval(function(){var s=(performance.now()-ini)/1000;$('e-num').textContent=Math.max(0,Math.ceil(10-s));$('e-arco').style.strokeDashoffset=Math.min(100,s*10);if(s>=10)fin(true,10)},100)}
+/* El balanceo: aceleracion menos la gravedad, suavizada; el numero es su desviacion media en 10 s (cm/s2). Sin tabla: solo para compararte contigo. */
+var mov=[],oye=false,KB='fbe-balanceo';
+function nota(e){var a=e.accelerationIncludingGravity;if(est!=='corre'||!a||a.x==null)return;mov.push([performance.now()-ini,a.x,a.y,a.z])}
+function escucha(){if(oye)return Promise.resolve();var D=window.DeviceMotionEvent,p=D&&D.requestPermission?D.requestPermission():Promise.resolve('granted');return p.then(function(r){if(r!=='granted')throw 0;addEventListener('devicemotion',nota);oye=true})}
+window.fbeBalanceo=function(m){var u=m.filter(function(x){return x[0]>700});if(u.length<60)return null;var k=.18,s=[u[0][1],u[0][2],u[0][3]],f=u.map(function(x){for(var i=0;i<3;i++)s[i]+=(x[i+1]-s[i])*k;return s.slice()}),md=[0,1,2].map(function(i){return f.reduce(function(a,b){return a+b[i]},0)/f.length}),d=f.map(function(v){return [v[0]-md[0],v[1]-md[1],v[2]-md[2]]});return{v:Math.sqrt(d.reduce(function(a,v){return a+v[0]*v[0]+v[1]*v[1]+v[2]*v[2]},0)/d.length)*100,o:d.map(function(v){return Math.abs(v[0])>Math.abs(v[2])?v[0]:v[2]})}};
+function balanceo(){var B=$('e-bal');B.hidden=true;if(!$('e-sen').checked)return '';var r=window.fbeBalanceo(mov);B.hidden=false;if(!r){$('e-bal-t').textContent='Este móvil no ha dado datos de movimiento. El resto de la prueba vale igual.';$('e-onda').setAttribute('d','');return ''}
+  var n=r.o.length,mx=Math.max.apply(null,r.o.map(Math.abs))||1,v=Math.round(r.v),h=[];$('e-onda').setAttribute('d',r.o.map(function(y,i){return (i?'L':'M')+(i/(n-1)*320).toFixed(1)+' '+(35-y/mx*30).toFixed(1)}).join(''));
+  try{h=JSON.parse(localStorage.getItem(KB)||'[]')||[]}catch(e){}var a=h[0];h.unshift({t:Date.now(),v:v});try{localStorage.setItem(KB,JSON.stringify(h.slice(0,12)))}catch(e){}
+  var c=!a?'Es tu primera medida: la próxima vez te digo si te has movido más o menos.':Math.abs(v-a.v)<Math.max(2,a.v*.15)?'Más o menos igual que la última vez ('+a.v+').':v<a.v?'Menos que la última vez ('+a.v+'): vas más firme.':'Más que la última vez ('+a.v+').';
+  $('e-bal-t').textContent='Balanceo: '+v+'. '+c+' No hay una tabla para comparar con otros; usa siempre el mismo móvil y la misma pierna.';return ' · balanceo '+v}
+if('DeviceMotionEvent' in window&&('ontouchstart' in window||navigator.maxTouchPoints>0))$('e-sen-l').hidden=false;
+$('e-sen').addEventListener('change',function(){var s=this;if(s.checked)escucha().catch(function(){s.checked=false;$('e-int').textContent='Sin permiso para el sensor. Puedes hacer la prueba igual.'})});
+function corre(){mov=[];est='corre';res.dataset.est='corre';ini=performance.now();$('e-fallo').hidden=false;$('e-tit').textContent='Aguanta…';pita(1100,.2);tic=setInterval(function(){var s=(performance.now()-ini)/1000;$('e-num').textContent=Math.max(0,Math.ceil(10-s));$('e-arco').style.strokeDashoffset=Math.min(100,s*10);if(s>=10)fin(true,10)},100)}
 $('e-ir').addEventListener('click',function(){if(est!=='listo')return;est='prep';this.hidden=true;var c=3;$('e-num').textContent=c;$('e-fase').textContent='prepárate';$('e-tit').textContent='Colócate…';pita(660,.12);
   tic=setInterval(function(){c--;if(c>0){$('e-num').textContent=c;pita(660,.12)}else{clearInterval(tic);$('e-fase').textContent='segundos';$('e-num').textContent='10';corre()}},1000)});
 $('e-fallo').addEventListener('click',function(){if(est==='corre')fin(false,Math.round((performance.now()-ini)/100)/10)});
-$('e-cero').addEventListener('click',function(){clearInterval(tic);est='listo';n=1;mejor=0;copia='';hist=[];puntos();res.classList.remove('z-alto','z-bajo');this.hidden=true;$('e-ir').hidden=false;$('e-ir').textContent='Empezar (cuenta atrás de 3)';$('e-int').textContent='Intento 1 de 3';$('e-cat').hidden=true;$('e-copiar').hidden=true;document.querySelector('.eq-grande').hidden=true;$('e-num').textContent='10';$('e-arco').style.strokeDashoffset=0;$('e-tit').textContent='Lee los pasos y pulsa «Empezar».';$('e-txt').textContent=''});
+$('e-cero').addEventListener('click',function(){clearInterval(tic);$('e-bal').hidden=true;est='listo';n=1;mejor=0;copia='';hist=[];puntos();res.classList.remove('z-alto','z-bajo');this.hidden=true;$('e-ir').hidden=false;$('e-ir').textContent='Empezar (cuenta atrás de 3)';$('e-int').textContent='Intento 1 de 3';$('e-cat').hidden=true;$('e-copiar').hidden=true;document.querySelector('.eq-grande').hidden=true;$('e-num').textContent='10';$('e-arco').style.strokeDashoffset=0;$('e-tit').textContent='Lee los pasos y pulsa «Empezar».';$('e-txt').textContent=''});
 $('e-copiar').addEventListener('click',function(){copiar(this,copia)});window.fbeCopia=function(){return copia};
 })();'''
 tool_pagina('equilibrio.html', 'Equilibrio a una pierna: la prueba de los 10 segundos',

@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/204574372595238039
 titulo: Fíjate en cómo se levantan tus padres del sofá
 corto: La fuerza de tus padres
 desc: Cinco levantadas de una silla en quince segundos: una prueba para la sobremesa y cuatro ejercicios para la cocina, sin gimnasio y sin comprar nada.
+act: 2026-12-21 | los dos cortes de la prueba de la silla.
 video: EmNY6KhbAUg
 img: art-padres
 rel: test-silla.html, equilibrio.html, tema-envejecer.html
@@ -13,7 +14,7 @@ Estas Navidades vas a pasar con tus padres más horas seguidas que en muchos mes
 
 Eso que estás viendo se puede medir. Una silla sin brazos, pegada a la pared. Brazos cruzados sobre el pecho. Y levantarse y sentarse cinco veces, lo más rápido que pueda con seguridad. Tú, al lado, con el cronómetro del móvil. Un consejo: hazla tú primero. Yo tardo 5 segundos, y si te ven hacerla a ti, se apuntan.
 
-**El número que importa:** más de quince segundos es la señal de fuerza baja que usa el consenso europeo de sarcopenia. Como referencia, en un estudio con más de 45.000 europeos, España incluida, la persona media de setenta y tantos años tarda once o doce segundos.
+**El número que importa:** más de quince segundos es la señal de fuerza baja que usa el consenso europeo de sarcopenia. La guía europea de medicina interna de 2026 es más prudente y sospecha a partir de doce. Como referencia, en un estudio con más de 45.000 europeos, España incluida, la persona media de setenta y tantos años tarda once o doce segundos.
 
 **Seguridad:** la prueba no se hace con mareo, con dolor o después de una caída reciente. Y si sale por encima de quince, es cribado, no diagnóstico: un motivo para comentarlo en la próxima consulta.
 

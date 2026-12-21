@@ -43,10 +43,22 @@ def tool_pagina(arch, titulo, desc, h1, sub, form, res, explica, fuentes, js, ex
 # «Guardar en Mis resultados»: aparece junto a «Copiar» y guarda el mismo texto en este navegador (localStorage fbe-resultados)
 GUARDA_JS = r'''(function(){var r=document.querySelector('.tool-res'),c=r&&r.querySelector('.copiar-t:not(.guardar)');if(!r||!window.fbeCopia)return;
 var b=document.createElement('button');b.type='button';b.className='copiar-t guarda-r';b.innerHTML='<span>Guardar en Mis resultados</span>';if(c)c.insertAdjacentElement('afterend',b);else{var at=r.querySelector('.res-texto');(at||r.lastElementChild).insertAdjacentElement('afterend',b)}
+var CAL=['silla-camara.html','test-silla.html','test-sppb.html','prension.html','equilibrio.html','cintura-altura.html'].indexOf(r.dataset.herr)>=0,cb=document.createElement('button');cb.type='button';cb.className='copiar-t guarda-r cal-r';cb.hidden=true;cb.innerHTML='<span>Recordármelo en 3 meses</span>';b.insertAdjacentElement('afterend',cb);
+cb.addEventListener('click',function(){var d=new Date();d.setMonth(d.getMonth()+3);d.setHours(10,0,0,0);function p(x){return (x<10?'0':'')+x}function f(z){return z.getFullYear()+p(z.getMonth()+1)+p(z.getDate())+'T'+p(z.getHours())+p(z.getMinutes())+'00'}var u=location.href.split(/[?#]/)[0],t='Repetir: '+r.dataset.titulo+' (FBE)',x=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fuerza Basada en Evidencia//Recordatorio//ES','BEGIN:VEVENT','UID:'+Date.now()+'@fuerzabasadaenevidencia.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART:'+f(d),'DTEND:'+f(new Date(d.getTime()+9e5)),'SUMMARY:'+t,'DESCRIPTION:Repite la prueba y compárala con la de hoy. '+u,'URL:'+u,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'text/calendar;charset=utf-8'}));a.download='recordatorio-fbe.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);cb.querySelector('span').textContent='Descargado: ábrelo para añadirlo'});
 var v=document.createElement('a');v.className='guarda-ver';v.href='mis-resultados.html';v.textContent='Ver mis resultados';v.hidden=true;b.insertAdjacentElement('afterend',v);
 function mira(){b.hidden=c?c.hidden:!window.fbeCopia()}mira();if(c)new MutationObserver(mira).observe(c,{attributes:true,attributeFilter:['hidden']});else new MutationObserver(mira).observe(r.querySelector('.res-grande b')||r,{childList:true,characterData:true,subtree:true});
 function dato(){var g=r.querySelector('.res-grande b'),gu=r.querySelector('.res-grande span'),d={};if(g){var ns=(g.textContent.match(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g)||[]).map(function(x){return parseFloat(x.replace(/\./g,'').replace(',','.'))}).filter(function(x){return !isNaN(x)});if(ns.length){d.v=ns.length>1?(ns[0]+ns[1])/2:ns[0];d.vt=g.textContent.trim();d.u=gu?gu.textContent.trim():''}}var z=['z-alto','z-medio','z-bajo'].filter(function(c){return r.classList.contains(c)})[0];if(z){d.z=z.slice(2);var vd=r.querySelector('.res-veredicto');if(vd&&vd.textContent.trim())d.zt=vd.textContent.trim().slice(0,90)}if(r.dataset.serie)d.s=r.dataset.serie;return d}
-b.addEventListener('click',function(){var t=window.fbeCopia();if(!t)return;var K='fbe-resultados',o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}var k=r.dataset.herr,e=o[k]||{},d=dato();if(!e.h)e={titulo:r.dataset.titulo,h:e.texto?[{t:e.t,texto:e.texto}]:[]};e.titulo=r.dataset.titulo;if(e.h[0]&&e.h[0].texto===t){e.h[0].t=Date.now();Object.keys(d).forEach(function(x){e.h[0][x]=d[x]})}else e.h.unshift(Object.assign({t:Date.now(),texto:t},d));e.h=e.h.slice(0,12);o[k]=e;var ok=true;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){ok=false}var s=b.querySelector('span');b.classList.add('hecho');s.textContent=ok?'Guardado':'No se pudo guardar';v.hidden=!ok;setTimeout(function(){b.classList.remove('hecho');s.textContent='Guardar en Mis resultados'},1800)})})();'''
+b.addEventListener('click',function(){var t=window.fbeCopia();if(!t)return;var K='fbe-resultados',o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}var k=r.dataset.herr,e=o[k]||{},d=dato();if(!e.h)e={titulo:r.dataset.titulo,h:e.texto?[{t:e.t,texto:e.texto}]:[]};e.titulo=r.dataset.titulo;if(e.h[0]&&e.h[0].texto===t){e.h[0].t=Date.now();Object.keys(d).forEach(function(x){e.h[0][x]=d[x]})}else e.h.unshift(Object.assign({t:Date.now(),texto:t},d));e.h=e.h.slice(0,12);o[k]=e;var ok=true;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){ok=false}var s=b.querySelector('span');b.classList.add('hecho');s.textContent=ok?'Guardado':'No se pudo guardar';v.hidden=!ok;cb.hidden=!ok||!CAL;setTimeout(function(){b.classList.remove('hecho');s.textContent='Guardar en Mis resultados'},1800)})})();'''
+# «Tú frente a tu edad»: banda del 60 % central, mediana y tu punto. window.fbeCurva(elemento, {x, lo, me, al, px, py, max, ud, cortes, et, pie})
+CURVA_JS = r'''window.fbeCurva=function(el,o){var W=340,H=190,L=26,R=10,T=12,B=24,x0=o.x[0]-2,x1=o.x[o.x.length-1]+3,mn=o.min||0;
+function X(a){return L+(Math.max(x0,Math.min(x1,a))-x0)/(x1-x0)*(W-L-R)}function Y(v){return T+(1-(Math.max(mn,Math.min(o.max,v))-mn)/(o.max-mn))*(H-T-B)}
+function linea(a){return a.map(function(v,i){return (i?'L':'M')+X(o.x[i]).toFixed(1)+' '+Y(v).toFixed(1)}).join('')}
+var banda=linea(o.al)+o.lo.slice().reverse().map(function(v,i){return 'L'+X(o.x[o.x.length-1-i]).toFixed(1)+' '+Y(v).toFixed(1)}).join('')+'Z',px=X(o.px),py=Y(o.py),h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+o.et.replace(/"/g,'')+'">';
+(o.cortes||[]).forEach(function(c){h+='<path class="cur-c" d="M'+L+' '+Y(c[0]).toFixed(1)+'H'+(W-R)+'"/><text class="cur-t" x="'+(L-4)+'" y="'+(Y(c[0])+3).toFixed(1)+'" text-anchor="end">'+c[1].replace(/ .*/,'')+'</text>'});
+h+='<path class="cur-b" d="'+banda+'"/><path class="cur-m" pathLength="1" d="'+linea(o.me)+'"/>';
+for(var a=Math.ceil(x0/10)*10;a<=x1;a+=10)h+='<text class="cur-t" x="'+X(a).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+a+'</text>';
+h+='<path class="cur-g" d="M'+px.toFixed(1)+' '+(H-B)+'V'+py.toFixed(1)+'"/><g class="cur-p" style="transform-origin:'+px.toFixed(1)+'px '+py.toFixed(1)+'px"><circle class="cur-h" cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="10"/><circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="5"/></g><text class="cur-y" x="'+(px>W-70?px-12:px+12).toFixed(1)+'" y="'+Math.max(T+8,py-8).toFixed(1)+'" text-anchor="'+(px>W-70?'end':'start')+'">Tú</text></svg>';
+el.innerHTML=h+'<p class="cur-pie"><span><i class="cur-lb"></i>'+(o.nb||'60 % central')+'</span><span><i class="cur-lm"></i>'+(o.nm||'La mitad')+'</span><span>'+o.pie+'</span></p>'};'''
 # Botones +/- de los campos numericos (delegado: vale para filas que se anaden despues) y formato es-ES
 STEP_JS = r'''(function(){document.addEventListener('click',function(e){var b=e.target.closest('[data-paso]');if(!b)return;var i=document.getElementById(b.dataset.para)||b.parentNode.querySelector('input');if(!i)return;var p=parseFloat(b.dataset.paso),v=parseFloat(i.value);if(isNaN(v))v=parseFloat(i.min)||0;var mn=parseFloat(i.min),mx=parseFloat(i.max);v=Math.round((v+p)*100)/100;if(!isNaN(mn))v=Math.max(mn,v);if(!isNaN(mx))v=Math.min(mx,v);i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));});})();
 window.fmt=function(x,d){return Number(x).toLocaleString('es-ES',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});};
@@ -81,6 +93,7 @@ SILLA_RES = f'''<p class="tool-et">Tu resultado</p>
 <p class="res-veredicto" id="s-r-tit">Haz el test o escribe cuántas veces te has levantado.</p>
 <p class="res-chip" id="s-pct" hidden></p>
 <div class="medidor" id="s-medidor" hidden><div class="medidor-pista"><span class="medidor-banda" id="s-banda"></span><i class="medidor-umbral" id="s-umbral"></i><i class="medidor-marca" id="s-marca" data-n=""></i></div><div class="medidor-esc" id="s-esc" aria-hidden="true"></div><div class="medidor-ley"><span><i class="ley-banda"></i>Rango normal para la edad</span><span><i class="ley-umbral"></i>Umbral de autonomía</span></div></div>
+<div class="cur" id="s-cur" hidden></div>
 <p class="res-texto" id="s-r-txt"></p>
 {copiar_b("s-copiar", "Copiar resultado")}'''
 
@@ -91,7 +104,7 @@ var reps=$('s-reps'),edad=$('s-edad'),cr=$('s-crono'),corre=false,t0=0,raf=0,pre
 function sexo(){var r=document.querySelector('input[name="s-sexo"]:checked');return r?r.value:'m'}
 function pinta(){
   var n=parseInt(reps.value,10),e=parseInt(edad.value,10),s=sexo();
-  var tit=$('s-r-tit'),txt=$('s-r-txt'),med=$('s-medidor'),pct=$('s-pct'),cp=$('s-copiar');
+  var tit=$('s-r-tit'),txt=$('s-r-txt'),med=$('s-medidor'),pct=$('s-pct'),cp=$('s-copiar'),curS=$('s-cur');curS.hidden=true;
   $('s-r-num').textContent=isNaN(n)?'–':n;$('s-mas-n').textContent=isNaN(n)?0:n;
   var res=document.querySelector('.tool-res');res.classList.remove('z-bajo','z-medio','z-alto');pct.hidden=true;cp.hidden=true;
   var g=N[s][0];N[s].forEach(function(f){if(e>=f[0])g=f});
@@ -109,6 +122,7 @@ function pinta(){
   else if(n<=b){res.classList.add('z-medio');tit.textContent='Dentro de lo normal para la edad';txt.textContent='El rango normal para '+quien+' es de '+a+' a '+b+' veces'+extra+' '+(n<u?'Aún está por debajo del umbral que Rikli y Jones proponen para mantener la autonomía hasta edades avanzadas ('+u+' veces): hay margen para ganar fuerza.':'Y llega al umbral que Rikli y Jones proponen para mantener la autonomía hasta edades avanzadas ('+u+' veces).');p='En el 50 % central de su grupo'}
   else{res.classList.add('z-alto');tit.textContent='Por encima de lo normal para la edad';txt.textContent='Mejor que 3 de cada 4 '+quien+' (rango normal: de '+a+' a '+b+' veces)'+extra+' Mantenerlo es cosa de seguir entrenando la fuerza.';p='Por encima del 75 % de su grupo'}
   pct.textContent=p;pct.hidden=false;
+  window.fbeCurva(curS,{x:N[s].map(function(f){return f[0]+2}),lo:N[s].map(function(f){return f[1]}),al:N[s].map(function(f){return f[2]}),me:N[s].map(function(f){return f[3]}),px:e,py:n,max:Math.max(22,n+2),et:n+' veces, con '+e+' años',nb:'Lo normal a cada edad',nm:'Umbral de autonomía',pie:'Más arriba, más fuerza.'});curS.hidden=false;
   copia='Test de la silla en 30 segundos: '+n+' veces ('+quien+'). '+tit.textContent+'. Rango normal: '+a+' a '+b+'; umbral de autonomía: '+u+' (Rikli y Jones).';cp.hidden=false;
 }
 function arco(f){$('s-arco').style.strokeDashoffset=String(100-f*100)}
@@ -135,7 +149,7 @@ tool_pagina('test-silla.html', 'Test de la silla en 30 segundos',
     ['Rikli RE, Jones CJ. Functional fitness normative scores for community-residing older adults, ages 60-94. J Aging Phys Act. 1999;7(2):162-81 (rangos normales).',
      'Rikli RE, Jones CJ. Development and validation of criterion-referenced clinically relevant fitness standards for maintaining physical independence in later years. Gerontologist. 2013;53(2):255-67 (umbral de autonomía).',
      'CDC. STEADI: The 30-Second Chair Stand (resultado por debajo de la media y riesgo de caídas).'],
-    SILLA_JS, slug='silla', tira=('Sentado, con los brazos cruzados', 'De pie del todo', 'Tantas veces como puedas en 30 segundos'))
+    CURVA_JS + SILLA_JS, slug='silla', tira=('Sentado, con los brazos cruzados', 'De pie del todo', 'Tantas veces como puedas en 30 segundos'))
 
 # ---------------------------------------------------------------------------------------------
 # 2. Calculadora de 1RM y cargas por esfuerzo (Epley y Brzycki)
@@ -897,13 +911,15 @@ HERR_MAS += [('zonas-pulso.html', 'pulso', 'pulso', 'Zonas de pulso y esfuerzo',
 
 exec(open('herramientas3.py', encoding='utf-8').read())  # actividad de la OMS, cintura y altura, fuerza de prensión (21/11/2026)
 exec(open('herramientas4.py', encoding='utf-8').read())  # temporizador, semana activa, pasos, tensión en casa y equilibrio (22/11/2026)
+exec(open('herramientas5.py', encoding='utf-8').read())  # la silla con la cámara (21/12/2026)
+exec(open('herramientas6.py', encoding='utf-8').read())  # hoja para la nevera (21/12/2026)
 _h = open(f'{SAL}/herramientas.html', encoding='utf-8').read()
 # Herramientas por objetivo (21/11/2026, noche): grupos con filtro y buscador. Mismo reparto que el menu (HERR_MENU de sitio-cab.py).
-_HB_G = [('evalua', 'Evalúa tu forma física', ['test-silla.html', 'test-sppb.html', 'prension.html', 'equilibrio.html', 'cintura-altura.html']),
-         ('planifica', 'Planifica tu entrenamiento', ['calculadora-1rm.html', 'volumen-semanal.html', 'temporizador.html', 'zonas-pulso.html', 'actividad-oms.html', 'semana-activa.html', 'pasos.html', 'paron.html']),
+_HB_G = [('evalua', 'Evalúa tu forma física', ['silla-camara.html', 'test-silla.html', 'test-sppb.html', 'prension.html', 'equilibrio.html', 'cintura-altura.html']),
+         ('planifica', 'Planifica tu entrenamiento', ['calculadora-1rm.html', 'volumen-semanal.html', 'temporizador.html', 'zonas-pulso.html', 'actividad-oms.html', 'semana-activa.html', 'hoja-nevera.html', 'pasos.html', 'paron.html']),
          ('come', 'Come y suplementa', ['calorias.html', 'cafeina.html', 'suplementos.html']),
          ('seguro', 'Entrena seguro', ['revision-medica.html', 'semaforo-dolor.html', 'tension.html'])]
-_HB_K = {'test-silla.html': 'piernas mayores caidas levantarse', 'calculadora-1rm.html': 'fuerza maxima peso repeticiones rir cargas', 'volumen-semanal.html': 'series semana musculo hipertrofia',
+_HB_K = {'hoja-nevera.html': 'imprimir pdf padres mayores casa ejercicios cocina plan semanas mochila', 'silla-camara.html': 'camara video movil piernas mayores padres levantarse sofa sarcopenia cinco', 'test-silla.html': 'piernas mayores caidas levantarse', 'calculadora-1rm.html': 'fuerza maxima peso repeticiones rir cargas', 'volumen-semanal.html': 'series semana musculo hipertrofia',
          'cafeina.html': 'cafe te energetica dormir sueno', 'revision-medica.html': 'medico corazon riesgo cribado empezar', 'zonas-pulso.html': 'frecuencia cardiaca cardio borg reloj betabloqueantes',
          'semaforo-dolor.html': 'lesion tendon rodilla molestia', 'test-sppb.html': 'mayores padres equilibrio marcha fragilidad', 'paron.html': 'vacaciones descanso perder musculo',
          'suplementos.html': 'creatina proteina beta alanina', 'actividad-oms.html': 'minutos semana caminar recomendaciones', 'cintura-altura.html': 'grasa abdominal barriga perimetro',

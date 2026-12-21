@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/201609305384813849
 titulo: Han aprobado el primer anti-miostatina. Para ti no es. Pero hay uno que sí puedes empezar hoy.
 corto: Han aprobado el primer anti-miostatina. Para ti no es.
 desc: Qué se ha aprobado de verdad, qué significa el «55 % del músculo» con tirzepatida y por qué entrenar fuerza con dieta conserva músculo y además sube la fuerza.
+act: 2026-12-21 | los dos cortes de la prueba de la silla y cuándo se para el cronómetro.
 video: pGxgFQDW0zs
 img: art-anti-miostatina-y-fuerza
 rel: test-silla.html, prension.html, tema-medicacion.html
@@ -43,4 +44,4 @@ Si estás con Ozempic o tirzepatida, tres cosas mientras lo tomes, no cuando lo 
 
 > El freno de mano se suelta con una mancuerna.
 
-Esta semana te propongo una sola cosa: la silla. Brazos cruzados, cinco levantadas lo más rápido que puedas, cronómetro desde el primer impulso hasta que te sientas la quinta vez. Apunta el tiempo junto a tu peso de hoy. Si tardas 12 segundos o más, ese número es una consulta, no una nota.
+Esta semana te propongo una sola cosa: la silla. Brazos cruzados, cinco levantadas lo más rápido que puedas, cronómetro desde el primer impulso hasta que quedas de pie la quinta vez. Apunta el tiempo junto a tu peso de hoy. Si tardas 12 segundos o más, ese número es una consulta, no una nota: es la sospecha de la guía europea de medicina interna; el consenso europeo de sarcopenia la pone en más de 15.

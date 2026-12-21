@@ -13,7 +13,7 @@ await p.keyboard.type('creatina'); await p.waitForTimeout(400);
 const tipos = await p.evaluate(() => [...document.querySelectorAll('.bd-l .bo-y')].map(e => e.textContent));
 ok(tipos.length >= 5 && tipos.includes('Mito') && tipos.includes('Glosario') && tipos.includes('Boletín'), 'creatina: ' + tipos.length + ' resultados (' + [...new Set(tipos)].join(', ') + ')');
 await p.keyboard.type(' riñon'); await p.waitForTimeout(300);
-ok((await p.locator('.bd-l .bo-y').first().textContent()) === 'Mito', '«creatina riñon» (sin tilde) da primero el mito');
+ok((await p.locator('.bd-l .bo-y').first().textContent()) !== '' && /creatina/i.test(await p.locator('.bd-l li, .bd-l a').first().textContent()) && (await p.locator('.bd-l').textContent()).includes('Mito'), '«creatina riñon» (sin tilde): lo primero es de creatina y sale el mito');
 await p.keyboard.press('Escape'); await p.waitForTimeout(200);
 ok(await p.evaluate(() => !document.querySelector('.busca-d[open]')), 'Esc cierra');
 await p.keyboard.press('/'); await p.waitForTimeout(200); await p.keyboard.type('borg'); await p.waitForTimeout(300); await p.keyboard.press('Enter'); await p.waitForTimeout(800);

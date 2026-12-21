@@ -4,7 +4,8 @@ fecha: 2026-04-26
 u: https://preview.mailerlite.io/preview/1626427/emails/185560591907161218
 titulo: Yo hago 14.000 pasos al día. Y no hacen falta.
 corto: Yo hago 14.000 pasos al día. Y no hacen falta.
-desc: De dónde sale el número de los 10.000 pasos, dónde sitúa la ciencia el mayor beneficio y por qué la cadencia importa tanto como el volumen.
+desc: De dónde sale el número de los 10.000 pasos, dónde sitúa la ciencia el mayor beneficio y qué papel tiene el ritmo.
+act: 2026-12-21 | el punto del ritmo: el estudio de los pasos no medía un efecto propio de la cadencia.
 video: ld7J5pJd8Aw
 img: art-10000-pasos-no-hacen-falta
 rel: pasos.html, semana-activa.html, actividad-oms.html, tema-poco-tiempo.html
@@ -25,7 +26,7 @@ En el vídeo desarrollo la historia completa, pero te dejo las tres cosas que a 
 
 1. **El "número mágico" es un invento de marketing de 1965** — literalmente el nombre de un producto japonés (el Manpo-kei, "medidor de 10.000 pasos"), sin un solo estudio detrás.
 2. **La ciencia real sitúa el punto de inflexión para los mayores beneficios alrededor de los 7.000 pasos al día.** Y el salto grande no está arriba — está en pasar de moverte poco a moverte algo.
-3. **No solo importa cuánto caminas, sino cómo.** La cadencia — apretar el paso en tramos cortos — tiene un efecto propio sobre el riesgo de diabetes, hipertensión y depresión que el volumen solo no reproduce.
+3. **No solo importa cuánto caminas, sino cómo.** A partir de unos 100 pasos por minuto, caminar ya cuenta como ejercicio moderado ([Tudor-Locke, 2018](https://doi.org/10.1136/bjsports-2017-097628)). Apretar el paso en tramos cortos es la forma más fácil de sumarlo. Aun así, lo que más pesa es cuánto te mueves en total.
 
 ## La evidencia
 

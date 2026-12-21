@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/205414698299950277
 titulo: ¿Cuánta fuerza deberías tener a los 40, 50 y 60 años?
 corto: Cuánta fuerza deberías tener a los 40, 50 y 60
 desc: Tres medidas con números reales para los 40, los 50 y los 60: la mano, la silla y las flexiones. Y por qué la tabla de fuerza de internet no habla de ti.
+act: 2026-12-21 | los tiempos de la silla, con la tabla completa del estudio, y los dos cortes.
 video: z-YvhaX1JMs
 img: art-fuerza-por-edad
 rel: test-silla.html, prension.html, chequeo.html, tema-envejecer.html
@@ -47,7 +48,7 @@ Tres medidas, con el número de la persona media (hombres / mujeres):
 - **Silla:** 10 / 10 segundos.
 - **Flexiones, «bien» desde:** 8 / 5.
 
-En la silla, de los 50 a los 65, los tiempos van de 6 a 16 segundos: 7-8 s es el 20 % más rápido; 9-10 s, la media; más de 15 s, fuerza baja.
+En la silla, de los 50 a los 65, ocho de cada diez personas tardan entre 6 y 16 segundos: 7-8 s es el 20 % más rápido; 9-10 s, lo que tarda la mitad; más de 15 s, fuerza baja según el consenso europeo. La guía de medicina interna de 2026, más prudente, sospecha desde 12.
 
 Mano: franjas 40-44, 50-54 y 60-64. Silla: 50-54 y 60-64. Flexiones: 40-49, 50-59 y 60-69, tabla orientativa; mujeres con las rodillas apoyadas.
 

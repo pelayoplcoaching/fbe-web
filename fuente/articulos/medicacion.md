@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/179732006577375097
 titulo: El medicamento afecta mucho a tu entrenamiento (aunque no lo tengas en cuenta)
 corto: El medicamento afecta mucho a tu entrenamiento
 desc: Cómo cambian los fármacos más frecuentes el pulso, la tensión y la tolerancia al esfuerzo: betabloqueantes, antiarrítmicos, estimulantes, tiroideos y AINE.
+act: 2026-12-21 | añadida la fuente.
 video: xt68XU-lxTQ
 img: art-medicacion-y-entrenamiento
 rel: pauta-activa.html, zonas-pulso.html, revision-medica.html, tema-medicacion.html, profesionales.html
@@ -139,3 +140,7 @@ Cuando prescribimos ejercicio, no trabajamos solo con músculos y sistemas energ
 - Incrementar riesgos renales (AINE + deshidratación).
 
 La prescripción de ejercicio realmente individualizada empieza preguntando: «¿Qué estás tomando?».
+
+## La evidencia
+
+**American College of Sports Medicine (2021). ACSM's Guidelines for Exercise Testing and Prescription, 11.ª edición.** El manual de referencia para prescribir ejercicio. Su apéndice de fármacos frecuentes recoge cómo cambia cada grupo el pulso, la tensión, el electro y la capacidad de esfuerzo. Es la misma base que usa [Pauta Activa](pauta-activa.html).

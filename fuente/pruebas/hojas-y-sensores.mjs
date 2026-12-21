@@ -1,0 +1,22 @@
+// 21/12/2026: hoja para la nevera, el chequeo en una hoja, la curva «tú frente a tu edad», el recordatorio a 3 meses y el balanceo con los sensores.
+import { chromium, servir, RAIZ } from './comun.mjs';
+let mal = 0; const ok = (c, m) => { console.log((c ? '  ✔ ' : '  ✘ ') + m); if (!c) mal++; };
+const s = await servir(RAIZ, 8144), b = await chromium.launch(), U = 'http://localhost:8144/', errs = [];
+const cx = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', isMobile: true, hasTouch: true, acceptDownloads: true }); await cx.addInitScript(() => { window.print = () => { window.__p = (window.__p || 0) + 1; }; });
+const p = await cx.newPage(); p.on('pageerror', e => errs.push(e.message));
+await p.goto(U + 'hoja-nevera.html'); await p.fill('#hn-nom', '<b>papá'); await p.selectOption('#hn-silla', '3'); await p.waitForTimeout(150);
+let t = await p.textContent('#hn-doc'); ok(/Los ejercicios de <b>papá/.test(t) && /garrafa abrazada/.test(t) && /Lunes, miércoles y viernes/.test(t), 'hoja: nombre (sin colar etiquetas), variante y días');
+ok(await p.locator('#hn-doc td').count() === 36, 'doce semanas por tres días: 36 casillas');
+await p.evaluate(() => { const x = [...document.querySelectorAll('.hn-dias input')]; x[1].checked = true; x[4].checked = false; x[1].dispatchEvent(new Event('change', { bubbles: true })); }); ok(/descanso/.test(await p.textContent('#hn-av')), 'avisa si los días van seguidos');
+await p.click('#hn-imp'); ok(await p.evaluate(() => window.__p === 1 && !!document.querySelector('#inf-print .hn-ej')), 'imprimir: sale la hoja');
+await p.goto(U + 'test-silla.html'); await p.fill('#s-edad', '72'); await p.fill('#s-reps', '13'); await p.waitForTimeout(150); ok(await p.locator('#s-cur svg .cur-p').isVisible(), 'test de la silla: curva con tu punto');
+ok(await p.locator('.cal-r').isHidden(), 'el recordatorio no sale antes de guardar'); await p.click('.guarda-r:not(.cal-r)'); await p.waitForTimeout(150);
+const [d] = await Promise.all([p.waitForEvent('download'), p.click('.cal-r')]); const ics = (await import('fs')).readFileSync(await d.path(), 'utf8'); const f = new Date(); f.setMonth(f.getMonth() + 3);
+ok(ics.includes('DTSTART:' + f.getFullYear() + String(f.getMonth() + 1).padStart(2, '0')) && /test-silla\.html/.test(ics), 'recordatorio en el calendario, a tres meses y con el enlace');
+await p.fill('#s-edad', '45'); await p.waitForTimeout(100); ok(await p.locator('#s-cur').isHidden(), 'con 45 años no hay curva: la referencia empieza a los 60');
+await p.evaluate(() => { const t = Date.now(), h = (v, u, z, zt) => [{ t, v, vt: String(v), u, z, zt, texto: 'x' }]; localStorage.setItem('fbe-chequeo', JSON.stringify({ inicio: t - 1e6 })); localStorage.setItem('fbe-resultados', JSON.stringify({ 'actividad-oms.html': { titulo: 'x', h: h(120, 'min', 'medio', 'Vas por buen camino') }, 'test-silla.html': { titulo: 'x', h: h(13, 'veces', 'medio', 'Dentro de lo normal') } })); });
+await p.goto(U + 'chequeo.html'); await p.waitForTimeout(200); await p.fill('#chq-nom', 'Ana'); await p.click('#chq-hoja'); t = await p.evaluate(() => document.getElementById('inf-print').textContent); ok(/El chequeo de Ana/.test(t) && /2 de 4 pruebas/.test(t) && /Vas por buen camino/.test(t), 'el chequeo en una hoja, con lo que lleves hecho');
+await p.goto(U + 'equilibrio.html'); ok(await p.locator('#e-sen-l').isVisible(), 'equilibrio: opción de medir el movimiento en el móvil');
+const r = await p.evaluate(() => { const m = a => [...Array(400)].map((_, i) => [i * 25, 9.8 + a * Math.sin(i / 9), a * Math.cos(i / 7), .1]); return [window.fbeBalanceo(m(.1)).v, window.fbeBalanceo(m(.4)).v, window.fbeBalanceo([])]; });
+ok(r[0] > 0 && r[1] / r[0] > 3.5 && r[1] / r[0] < 4.5 && r[2] === null, 'el balanceo crece con el movimiento (' + r.slice(0, 2).map(x => x.toFixed(1)).join(' y ') + ') y sin datos lo dice');
+ok(!errs.length, 'sin errores de guion ' + errs.join(' | ')); await b.close(); s.close(); console.log(mal ? `${mal} fallos` : 'todo correcto'); process.exit(mal ? 1 : 0);

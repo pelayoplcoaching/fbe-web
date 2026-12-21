@@ -6,8 +6,7 @@
 import math as _mm, urllib.parse as _mu
 MAPA_T = [('fuerza', 'Fuerza y músculo'), ('envejecer', 'Envejecer con fuerza'), ('corazon', 'Corazón y tensión'), ('cardio', 'Caminar y moverse'),
           ('azucar', 'Azúcar, peso y grasa'), ('nutricion', 'Proteína y suplementos'), ('habitos', 'Sueño, café y alcohol'), ('salud', 'Analíticas, calor y cabeza')]
-# Citas de los artículos que no van en el mapa: la Cochrane de rodilla de 2015 (hay versión de 2024; lo decide Pelayo, ver la auditoría) y Ding 2025 (enlace a The Lancet, sin DOI)
-_MA_FUERA = {'10.1002/14651858.cd004376.pub3'}
+_MA_FUERA = set()  # citas de los artículos que no van en el mapa a propósito
 MAPA_K = {'meta': ('M', 'Metaanálisis'), 'ensayo': ('E', 'Ensayo o experimento'), 'obs': ('O', 'Observación'), 'guia': ('G', 'Guía o consenso'), 'rev': ('R', 'Revisión')}
 def _ma_norm(u): return _mu.unquote(u).lower().rstrip('/')
 MAPA = []

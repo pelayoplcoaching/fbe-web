@@ -10,6 +10,10 @@ _SG_P = {
     'pa': ('Pauta Activa', 'Qué vigilar al entrenar con tu medicación', 'pauta-activa.html'),
 }
 SIGUE = {
+    'silla-camara.html': {
+        'z-bajo': [('Vídeo', 'Cuatro ejercicios de fuerza para hacer en casa', 'boletin-la-fuerza-de-tus-padres.html'), ('Empieza aquí', 'Ruta para mayores de 60 (o para tus padres)', _SG_EA + 'mayores'), _SG_P['pp']],
+        'z-medio': [('Vídeo', 'Cuatro ejercicios de fuerza para hacer en casa', 'boletin-la-fuerza-de-tus-padres.html'), ('Herramienta', 'Mide tu fuerza de prensión', 'prension.html'), _SG_P['mr']],
+        'z-alto': [('Herramienta', 'Mide tu fuerza de prensión', 'prension.html'), ('Herramienta', '¿Aguantas 10 segundos a una pierna?', 'equilibrio.html'), _SG_P['mr']]},
     'test-silla.html': {
         'z-bajo': [('Empieza aquí', 'Ruta para mayores de 60 (o para tus padres)', _SG_EA + 'mayores'), ('Herramienta', 'Mide también equilibrio y marcha: test SPPB', 'test-sppb.html'), _SG_P['pp']],
         'z-medio': [('Herramienta', 'Complétalo con el test SPPB', 'test-sppb.html'), ('Empieza aquí', 'Empieza con fuerza dos días por semana', _SG_EA + 'cero'), _SG_P['mr']],

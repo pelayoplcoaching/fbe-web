@@ -587,6 +587,7 @@ exec(open('datos.py', encoding='utf-8').read())  # datos para buscadores que fal
 exec(open('app.py', encoding='utf-8').read())  # la web como app (2): pestañas, vídeos enlazados, «Esta semana», rutas con progreso, acciones del buscador, manifiesto y service worker (22/11/2026)
 exec(open('articulos.py', encoding='utf-8').read())  # boletines como artículos de la web (24/11/2026)
 exec(open('mapa.py', encoding='utf-8').read())  # mapa de la evidencia: los estudios de artículos y vídeos, por temas (21/12/2026)
+exec(open('cuerpo.py', encoding='utf-8').read())  # tu cuerpo, por partes: figura interactiva (21/12/2026)
 open(f'{SAL}/sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{WEB}{u}</loc></url>\n' for u in [''] + [u for u, _ in PAGS] + ['pauta-activa.html', 'test-silla.html', 'calculadora-1rm.html', 'volumen-semanal.html', 'cafeina.html', 'revision-medica.html', 'zonas-pulso.html', 'semaforo-dolor.html', 'test-sppb.html', 'paron.html', 'suplementos.html'] + SEC_PAGS + (['privacidad.html'] if os.environ.get('FBE_CORREO') else [])) + '</urlset>\n')
 open(f'{SAL}/robots.txt', 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {WEB}sitemap.xml\n')
 p = open(f'{SAL}/index.html', encoding='utf-8').read()

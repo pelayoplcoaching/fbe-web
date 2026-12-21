@@ -8,7 +8,7 @@ const deben = ['test-silla.html', 'calculadora-1rm.html', 'calorias.html', 'mito
 ok(deben.every(f => con.includes(f)), `firma en ${con.length} páginas (${deben.filter(f => !con.includes(f)).join(', ') || 'todas las esperadas'})`);
 for (const f of con) {
   const h = fs.readFileSync(RAIZ + '/' + f, 'utf8'); const fi = h.match(/<p class="firma">[\s\S]*?<\/p>/)[0];
-  const t = fi.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/);
+  const t = [...fi.matchAll(/<time datetime="(\d{4}-\d{2}-\d{2})"/g)].pop();  // con «actualizado», manda la última
   const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   const wp = ld.find(x => x['@type'] === 'WebPage' || x['@type'] === 'BlogPosting');  // los artículos del boletín llevan BlogPosting
   const bien = t && wp && wp.dateModified === t[1] && wp.author && wp.author.name === 'Pelayo Fernández Cidón' && fi.includes('href="quien-soy.html"') && !/revisado por/i.test(fi);

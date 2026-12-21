@@ -1,0 +1,3 @@
+Detector de postura de la prueba de la silla con la camara (silla-camara.html).
+Es MediaPipe Pose 0.5.1675469404, de Google, con licencia Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0), tal cual del paquete de npm @mediapipe/pose, sin los modelos grandes.
+Se sirve desde la propia web para que ni el video ni la visita salgan a otro sitio. No borrar ni renombrar: la pagina lo carga de aqui.

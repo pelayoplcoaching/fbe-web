@@ -101,5 +101,10 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
 - Los 44 vídeos del canal tienen página propia: 19 son boletines que ya eran artículo (`video:` en su cabecera) y 25 son `articulos/v-*.md`, con `tipo: video`, que salen como `video-<nombre>.html`, cuelgan de Vídeos y no llevan `u`. Están escritos solo con lo que Pelayo dice en el vídeo; las citas, comprobadas en PubMed. En el cuerpo, `{m:ss}` es un enlace a ese minuto. `fecha` es la del vídeo; la de publicación es `_ART_PUB` (articulos.py) o `pub:`.
 - `en-un-minuto.txt`: tres o cuatro ideas por vídeo con su minuto. Sale arriba del artículo y en la ficha de la página Vídeos (lo lee videos.py). Si falta un vídeo, el generador avisa.
 - Al final de cada artículo, plegado, lo que dice el vídeo por capítulos (de `dicho/`, ya corregido).
-- `mapa.txt` y `mapa.py`: mapa-evidencia.html, una burbuja por estudio (color y letra: tipo; tamaño: personas). «Lo cuento en» se calcula buscando el DOI en `articulos/*.md`. Si un artículo cita un estudio que no está en `mapa.txt`, el generador avisa. La Cochrane de rodilla de 2015 no está a propósito: hay versión de 2024 y lo decide Pelayo (auditoría del 21/12/2026).
+- `mapa.txt` y `mapa.py`: mapa-evidencia.html, una burbuja por estudio (color y letra: tipo; tamaño: personas). «Lo cuento en» se calcula buscando el DOI en `articulos/*.md`. Si un artículo cita un estudio que no está en `mapa.txt`, el generador avisa. Los artículos corregidos llevan `act: fecha | qué ha cambiado` en la cabecera (sale al pie).
 - Pruebas: `articulos-video.mjs` y `mapa.mjs`. Estilos en `dic.css`.
+
+## Tu cuerpo, por partes (21/12/2026)
+- `cuerpo.py` -> `cuerpo.html`: figura con doce zonas. Cada zona (`CU_Z`) lleva una frase de Pelayo, dos ideas de `en-un-minuto.txt` con su minuto (`_CU_MIN`, por el principio del texto: si se cambia allí, el generador se para y lo dice), artículos por `slug` y herramientas.
+- El dibujo sale de `ext/cuerpo-dibuja.py` (escribe `cuerpo.json`). Enlace directo a una zona: `cuerpo.html#z-rodillas`.
+- Prueba: `cuerpo.mjs`. Estilos `.cu-*` en `dic.css`.

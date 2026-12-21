@@ -757,6 +757,34 @@
    "url_t": "",
    "pat": "Hoenig T",
    "nota": "Comprobada el 24/11/2026: más complicaciones en el cuello del fémur, la cara anterior de la tibia, el escafoides del pie y el quinto metatarsiano."
+  },
+  {
+   "id": "grgic2025",
+   "au": "Grgic J y cols.",
+   "a": 2025,
+   "ti": "Reference values for the five-times-sit-to-stand test: a pooled analysis including 45,470 participants from 14 countries",
+   "rev": "GeroScience. 2025",
+   "t": "obs",
+   "pmid": "40875134",
+   "doi": "10.1007/s11357-025-01863-8",
+   "url": "",
+   "url_t": "",
+   "pat": "Grgic J",
+   "nota": "Datos de la encuesta europea SHARE. Comprobada el 21/12/2026."
+  },
+  {
+   "id": "efim2026",
+   "au": "Bernabeu-Wittel M, Marín-León I, Angermann C y cols.",
+   "a": 2026,
+   "ti": "Identification and management of sarcopenia in patients with multimorbidity: an EFIM critically appraised and adapted guideline",
+   "rev": "Eur J Intern Med. 2026;152:107121",
+   "t": "guia",
+   "pmid": "42595648",
+   "doi": "10.1016/j.ejim.2026.107121",
+   "url": "",
+   "url_t": "",
+   "pat": "Bernabeu-Wittel M",
+   "nota": "Guía de la Federación Europea de Medicina Interna. Comprobada el 21/12/2026."
   }
  ]
 }

@@ -37,6 +37,8 @@ pmid:2342214 | Fiatarone, 1990 | envejecer | ensayo | 9 | ¿Se gana fuerza a los
 10.1136/bjsm.2007.039974 | Hamer, 2008 | cardio | meta | 459833 | ¿Y en general, quien más camina? | Un 31 % menos de enfermedad cardiovascular. | 18 estudios de seguimiento.
 10.1136/bjsports-2020-102955 | OMS, 2020 | cardio | guia | | ¿Cuánto hay que moverse? | 150-300 minutos moderados o 75-150 vigorosos a la semana, y fuerza dos días. | Cualquier cantidad es mejor que ninguna.
 10.1016/S0140-6736(16)30370-1 | Ekelund, 2016 | cardio | meta | 1005791 | ¿Estar sentado mata? | Pesa mucho más en quien apenas se mueve. Con mucha actividad, casi desaparece. | Mucha es más de lo que hace la mayoría: 60-75 minutos al día.
+10.1002/14651858.CD004376.pub4 | Cochrane, 2024 | cardio | meta | 12468 | ¿El ejercicio alivia la artrosis de rodilla? | Sí, algo: menos dolor y mejor función que sin hacer nada. | 139 ensayos. El efecto es modesto y la certeza, de baja a moderada.
+10.1136/bjsports-2017-097628 | Tudor-Locke, 2018 | cardio | rev | | ¿Qué es andar deprisa? | Unos 100 pasos por minuto ya es ejercicio moderado. | Es una regla práctica, no un corte exacto.
 10.1002/art.42241 | Lo, 2022 | cardio | obs | 1212 | ¿Caminar es malo con artrosis de rodilla? | Quienes caminaban por ejercicio desarrollaron menos dolor frecuente. | Asociación, en mayores de 50.
 10.2165/00007256-200535060-00004 | Stølen, 2005 | cardio | rev | | ¿Qué hace el cuerpo de un futbolista? | Mucho trote y pocos esprints, pero son los que deciden. | Revisión clásica, anterior al GPS actual.
 10.1007/s40279-014-0227-1 | Seitz, 2014 | cardio | meta | 510 | ¿La fuerza te hace más rápido? | Quien más mejora en sentadilla, más mejora en esprint. | Hace falta ganar bastante para notarlo.
@@ -63,6 +65,7 @@ pmid:38629807 | Gao, 2024 | azucar | ensayo | 18 | ¿Un paseo largo o muchas pau
 10.1056/NEJMoa1809944 | VITAL (vitamina D), 2019 | nutricion | ensayo | 25871 | ¿Tomar vitamina D por si acaso? | Ni menos cáncer ni menos infartos. | Personas sin seleccionar por déficit.
 10.1056/NEJMoa1811403 | VITAL (omega-3), 2019 | nutricion | ensayo | 25871 | ¿Y cápsulas de omega-3? | Sin una reducción clara de infartos, ictus y muertes juntos. | Población sana. Comer pescado es otra cosa.
 10.1056/NEJMoa052771 | GAIT, 2006 | nutricion | ensayo | 1583 | ¿La glucosamina alivia la rodilla? | No más que el placebo. | Con placebo mejoró el 60 %: el dolor de la artrosis va por rachas.
+10.3390/nu17223624 | García-Alonso, 2025 | nutricion | meta | 596 | ¿El HMB ayuda a los mayores? | No añade músculo. Mejora algo la función física. | La mitad de los ensayos tiene alto riesgo de sesgo.
 10.1002/14651858.CD000980.pub4 | Cochrane, 2013 | nutricion | meta | 11306 | ¿La vitamina C evita resfriados? | En la población general, no. A diario, duran un 8 % menos. | La excepción: frío y esfuerzos extremos.
 10.1016/j.clnesp.2020.03.008 | Talenezhad, 2020 | nutricion | meta | 2292 | ¿La L-carnitina quema grasa? | La báscula baja 1,2 kilos, sin tocar el porcentaje de grasa. | Sobre todo en personas con sobrepeso.
 10.1016/j.fct.2017.04.002 | Wikoff, 2017 | habitos | meta | | ¿Cuánta cafeína es demasiada? | Hasta 400 mg al día es seguro en adultos sanos. | En el embarazo, menos.

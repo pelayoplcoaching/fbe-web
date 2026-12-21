@@ -3,7 +3,8 @@ slug: rodilla-que-duele
 fecha: 2026-11-15
 u: https://preview.mailerlite.io/preview/1626427/emails/204143269790090462
 titulo: Tu rodilla se queja. Parar «por si acaso» es lo que peor le sienta.
-desc: Dolor y daño no son lo mismo. La regla de las dos preguntas para entrenar con una rodilla que duele, las tres señales que obligan a parar y lo que dicen 54 ensayos.
+desc: Dolor y daño no son lo mismo. La regla de las dos preguntas para entrenar con una rodilla que duele, las tres señales que obligan a parar y lo que dicen los ensayos.
+act: 2026-12-21 | la revisión Cochrane, por su versión de 2024. El correo citaba la de 2015, con 54 ensayos.
 video: 5_EvJpdr0LQ
 img: art-rodilla-que-duele
 rel: semaforo-dolor.html, mitos.html#artrosis, tema-dolor.html
@@ -24,13 +25,13 @@ En el vídeo desarrollo el caso completo, pero te dejo las tres cosas que cambia
 
 ## La evidencia
 
-**Fransen M, McConnell S, Harmer AR, et al. (2015). Exercise for osteoarthritis of the knee. Cochrane Database of Systematic Reviews, CD004376.**
+**Lawford BJ y cols. (2024). Exercise for osteoarthritis of the knee. Cochrane Database of Systematic Reviews, CD004376.**
 
-Revisión Cochrane de 54 ensayos clínicos en personas con artrosis de rodilla, es decir, con la rodilla ya desgastada. El ejercicio en tierra, fuerza incluida, redujo el dolor (SMD −0,49) y mejoró la función física (SMD −0,52) frente a no hacer ejercicio, con evidencia de alta calidad para el dolor, y el efecto se mantuvo de dos a seis meses después de terminar los programas. No se describió ningún efecto adverso grave.
+Revisión Cochrane de 139 ensayos y 12.468 personas con artrosis de rodilla, es decir, con la rodilla ya desgastada. En una escala de 0 a 100, el ejercicio redujo el dolor 13 puntos frente a no tratar y unos 9 frente a un placebo o a recibir solo atención. La función mejoró entre 11 y 13 puntos.
 
-La letra pequeña: el tamaño del efecto es moderado, no milagroso, y es en artrosis diagnosticada; no dice que el ejercicio regenere el cartílago (la revisión con resonancia de Bricca 2019 solo muestra que no lo daña, con evidencia baja).
+La letra pequeña: la certeza es de baja a moderada y el efecto, modesto. Los propios autores dudan de que se note siempre en la vida diaria, y puede haber alguna molestia más al principio. Tampoco dice que el ejercicio regenere el cartílago (la revisión con resonancia de Bricca 2019 solo muestra que no lo daña, con evidencia baja).
 
-[doi:10.1002/14651858.CD004376.pub3](https://doi.org/10.1002/14651858.CD004376.pub3)
+[doi:10.1002/14651858.CD004376.pub4](https://doi.org/10.1002/14651858.CD004376.pub4)
 
 ## ¿Qué haces con esto?
 

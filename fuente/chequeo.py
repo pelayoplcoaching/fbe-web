@@ -64,7 +64,7 @@ def _chq_opc(p):
 def _chq_por(a, t, ids):
     fs = ' · '.join(f'<a href="fuentes.html#f-{i}">{et}</a>' for i, et in ids)
     return f'<div class="chq-por-c sube"><p class="chq-a">{a}</p><p>{t}</p><p class="chq-por-f">Fuente: {fs}</p></div>'
-CHQ_JS = r"""(function(){var C=__D__,SG=__SG__,D=document,K='fbe-resultados',KC='fbe-chequeo',L=D.getElementById('chq-lista');if(!L)return;
+CHQ_JS = r"""(function(){var C=__D__,SG=__SG__,D=document,K='fbe-resultados',KC='fbe-chequeo',L=D.getElementById('chq-lista'),HOJA=null;if(!L)return;
 function lee(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 function pon(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -90,7 +90,13 @@ function pinta(){var o=lee(K),c=lee(KC),ini=c.inicio||Infinity,hechos=0,prim=nul
       +(typeof e.v==='number'?'<p class="chq-r-v"><b>'+esc(e.vt||'')+'</b>'+(e.u?'<span>'+esc(e.u)+'</span>':'')+'</p>'+zona(e):(e.z?zona(e):'<p class="chq-r-t">'+linea(e)+'</p>'))
       +'<p class="chq-r-f">'+dm(e.t)+(e.n?' · '+esc(e.n):'')+'</p>'
       +(ls.length?'<p class="chq-r-h">Qué hacer ahora</p><ul class="chq-r-l">'+ls.map(function(l){return '<li><a class="chq-r-a" href="'+esc(l[2])+'"'+(/^https?:/.test(l[2])?' rel="noopener"':'')+'><small>'+esc(l[0])+'</small>'+esc(l[1])+'</a></li>'}).join('')+'</ul>':'')+'</article>'}).join('');
+  HOJA=function(){var nom=(D.getElementById('chq-nom').value||'').replace(/\s+/g,' ').trim(),d3=new Date();d3.setMonth(d3.getMonth()+3);
+    return '<header><p class="hn-m">Fuerza Basada en Evidencia</p><h2>'+(nom?'El chequeo de '+esc(nom):'Mi chequeo')+'</h2><p class="hn-c"><b>'+dm(Date.now())+'</b><span>'+hechos+' de '+C.P.length+' pruebas'+(res.length>hechos?' y '+(res.length-hechos)+' más':'')+'</span></p></header><div class="cq-rej">'
+    +res.map(function(x){var e=x.e,z=e.z||'';return '<article class="cq-i'+(z?' z-'+esc(z):'')+'"><p class="cq-a">'+esc(x.p.a)+'</p>'+(typeof e.v==='number'?'<p class="cq-v"><b>'+esc(e.vt||'')+'</b> '+esc(e.u||'')+'</p>':'')+(z?'<div class="cq-b" aria-hidden="true"><i class="'+(z==='bajo'?'si':'')+'"></i><i class="'+(z==='medio'?'si':'')+'"></i><i class="'+(z==='alto'?'si':'')+'"></i></div>':'')+'<p class="cq-t">'+esc(e.zt||linea(e).replace(/<[^>]+>/g,''))+'</p><p class="cq-p">'+esc(x.p.t)+' · '+dm(e.t)+'</p></article>'}).join('')
+    +'</div><p class="hn-s"><span>Repítelo a partir del <b>'+dm(d3.getTime())+'</b></span></p><p class="hn-a">Son pruebas orientativas que has hecho tú en casa, no un diagnóstico. Si algo sale en la zona más baja, coméntalo con tu médico. Las fuentes de cada prueba están en su página.</p><p class="hn-pie">fuerzabasadaenevidencia.com/chequeo · Hecho en tu navegador: no se ha enviado a ningún sitio</p>'};
   D.getElementById('chq-res-n').textContent=hechos>=C.P.length?'Has hecho las cuatro pruebas.':'Llevas '+hechos+' de '+C.P.length+'. Puedes seguir cuando quieras: se queda guardado en este navegador.'}
+D.getElementById('chq-hoja').addEventListener('click',function(){if(!HOJA)return;var c=D.getElementById('inf-print');if(c)c.remove();c=D.createElement('div');c.id='inf-print';c.className='hn-doc hn-hoja';c.innerHTML=HOJA();D.body.appendChild(c);D.documentElement.classList.add('imprime-inf');
+  var fin=function(){D.documentElement.classList.remove('imprime-inf');var x=D.getElementById('inf-print');if(x)x.remove();removeEventListener('afterprint',fin)};addEventListener('afterprint',fin);print()});
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ir]');if(a)arranca()});
 D.getElementById('chq-reset').addEventListener('click',function(){var c=lee(KC);c.inicio=Date.now();pon(KC,c);pinta();var t=D.getElementById('chq-av');t.textContent='Chequeo nuevo: los resultados anteriores siguen en Mis resultados.';setTimeout(function(){t.textContent=''},4000)});
 pinta();window.addEventListener('pageshow',pinta);window.addEventListener('storage',pinta)})();"""
@@ -113,7 +119,8 @@ _chq_cuerpo = f'''
 <section class="hoja chq-res-s" id="resumen" hidden aria-labelledby="chq-res-h"><div class="in">
   <div class="entrada sube"><h2 id="chq-res-h">Tu resumen</h2><p id="chq-res-n"></p><p>Cada resultado sale de su herramienta, con sus fuentes. Es orientativo, no un diagnóstico: si algo sale en la zona más baja, coméntalo con tu médico.</p></div>
   <div class="chq-rej" id="chq-rej"></div>
-  <p class="chq-bots"><a class="btn" href="mis-resultados.html#mr-inf">Informe para tu médico</a><a class="btn hueco" href="mis-resultados.html">Ver Mis resultados</a></p>
+  <div class="chq-una"><div class="tool-campo"><label for="chq-nom">Tu nombre, si quieres que salga en la hoja</label><input type="text" id="chq-nom" maxlength="40" autocomplete="name"></div></div>
+  <p class="chq-bots"><button type="button" class="btn" id="chq-hoja">Mi chequeo, en una hoja</button><a class="btn hueco" href="mis-resultados.html#mr-inf">Informe para tu médico</a><a class="btn hueco" href="mis-resultados.html">Ver Mis resultados</a></p>
 </div></section>
 <section class="hoja" id="chq-por" aria-labelledby="chq-por-h"><div class="in">
   <div class="entrada sube"><h2 id="chq-por-h">Por qué estas cuatro</h2><p>Son rápidas, se hacen en casa y cada una mira una cosa distinta. Lo que dice cada herramienta, en una frase:</p></div>

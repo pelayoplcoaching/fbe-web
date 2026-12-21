@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/197227362891335097
 titulo: Estos fármacos los receto yo. Y la nueva guía europea pide vigilarles el músculo.
 corto: Estos fármacos los receto yo. Y la guía europea pide vigilarles el músculo.
 desc: La guía europea de sarcopenia de medicina interna: cómo se sospecha con la fuerza, qué cinco prescripciones restan músculo y qué tratamiento funciona de verdad.
+act: 2026-12-21 | los dos cortes de la prueba de la silla.
 video: OGkpWToqQhA
 img: art-sarcopenia-farmacos-y-musculo
 rel: test-silla.html, prension.html, tema-medicacion.html, boletin-anti-miostatina-y-fuerza.html
@@ -19,7 +20,7 @@ Y no es el único tratamiento en la lista. Hay cinco. El quinto ni siquiera vien
 
 En el vídeo desarrollo el caso completo, pero te dejo las tres cosas que cambian cómo deberías mirar tu músculo a partir de hoy:
 
-1. **La puerta de entrada es la fuerza, no la báscula.** Con dinamómetro: menos de 27 kg en hombres o de 16 kg en mujeres, sospecha. Sin aparatos: cinco levantadas seguidas de una silla, sin usar los brazos, cronometradas — doce segundos o más, sospecha.
+1. **La puerta de entrada es la fuerza, no la báscula.** Con dinamómetro: menos de 27 kg en hombres o de 16 kg en mujeres, sospecha. Sin aparatos: cinco levantadas seguidas de una silla, sin usar los brazos, cronometradas — doce segundos o más, sospecha. El consenso europeo de sarcopenia pone la alarma en más de quince; esta guía, más prudente, en doce.
 2. **Cinco prescripciones restan músculo.** Los adelgazantes tipo GLP-1 sin fuerza ni proteína al lado, los corticoides en dosis altas o pautas largas, el bloqueo hormonal del cáncer de próstata, el tiroides sobredosificado... y el reposo. Nada se ajusta por tu cuenta: son preguntas para llevarle a tu médico, no permiso para tocar dosis.
 3. **Lo que funciona se prescribe como un fármaco.** Fuerza 2-3 días por semana, 6-12 repeticiones, al 70-80% si se tolera (y en torno al 50% o gomas si no), un mínimo de 6-12 semanas. Proteína con objetivo: 1,2-1,5 g/kg/día con sarcopenia confirmada, al menos 1,0 en prevención, y con riñón avanzado lo decide tu nefrólogo. Ningún fármaco está aprobado para tratarla. Ninguno.
 

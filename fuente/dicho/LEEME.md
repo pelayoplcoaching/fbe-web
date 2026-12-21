@@ -20,4 +20,5 @@ En su Chrome: abrir el vídeo, «Mostrar transcripción», copiar las líneas co
 | Alcohol | 1 entre 100.000 | 1 entre 1.000 | Su artículo y el estudio |
 | Cafeína | más de 30.000 personas | más de 380.000 | Kim 2021: 386.258 |
 | Obesidad | 125 y 400 minutos | 225 y 420 | ACSM: 225-420 min/semana |
+| Hospital | personas de 77 años | 67 | Kortebein 2008: 67 de media |
 | Diabetes | reduce la sensibilidad a la insulina | mejora | En el resto del vídeo dice que mejora |
