@@ -1,0 +1,482 @@
+# Preguntas que me hacéis: una página por pregunta (pregunta-<slug>.html). Lo lee preguntas.py.
+# Salen de los comentarios del canal y las respuestas son las que Pelayo dio allí, ordenadas. Sin nombres ni datos de nadie.
+# @@slug | tema   p: pregunta   c: respuesta corta   r: párrafo (los que hagan falta)   l: letra pequeña
+# f: doi | cómo citarlo   v: vídeo m:ss texto (si el minuto está en en-un-minuto.txt, el texto se puede dejar vacío)   m: páginas para seguir
+# Temas, en preguntas.py (PR_T).
+
+@@creatina-con-cafe | creatina
+p: ¿Puedo tomar la creatina con el café?
+c: Sí. Ni el café la anula ni el calor la estropea en lo que tardas en beberlo.
+r: Lo de que la cafeína anula la creatina viene de un estudio de los años noventa que los posteriores no han confirmado.
+r: Y la creatina aguanta bien. Disuelta en líquido se va convirtiendo poco a poco en creatinina, y el calor lo acelera, pero hablamos de horas, no de minutos. Échala en el café y bébetelo. Lo único que no haría es dejarla preparada desde la noche anterior.
+r: Vale con café frío, con leche, con agua o con el batido. Se absorbe igual.
+f: 10.1186/s12970-021-00412-w | Antonio y cols., 2021, J Int Soc Sports Nutr
+v: QXWCjuXYvIg 4:08 Con el café, sí: que la anula viene de un estudio de los años 90.
+m: boletin-como-tomar-creatina.html, suplementos.html, cafeina.html
+
+@@creatina-segun-peso | creatina
+p: ¿Tomo de 3 a 5 gramos de creatina o la calculo según mi peso?
+c: Con 3 a 5 gramos al día se llenan los depósitos de casi todo el mundo, peses lo que peses.
+r: La regla de 1 gramo por cada 10 kilos es un ajuste fino para gente grande y con mucho músculo. Lo que marca el depósito es el músculo, no el peso: dos personas de 110 kilos pueden necesitar cosas distintas.
+r: Lo que pasa del llenado no se guarda. Se convierte en creatinina y sale por la orina.
+r: Más que el gramo exacto, cuenta que la tomes todos los días, entrenes o no.
+l: Las dosis más altas se están estudiando para el cerebro y el hueso. Ahí la evidencia es todavía preliminar.
+f: 10.1186/s12970-021-00412-w | Antonio y cols., 2021, J Int Soc Sports Nutr
+f: 10.1186/s12970-017-0173-z | Kreider y cols., 2017, J Int Soc Sports Nutr
+v: QXWCjuXYvIg 10:12 Con tres a cinco gramos, el músculo se llena en cualquiera.
+m: boletin-como-tomar-creatina.html, suplementos.html
+
+@@creatina-carga | creatina
+p: ¿Cuánto tarda en llenarse el músculo de creatina? ¿Hace falta la fase de carga?
+c: Con 3 a 5 gramos al día, unas tres o cuatro semanas. La carga llega al mismo sitio en una, y no hace falta.
+r: La carga son unos 20 gramos al día, en cuatro tomas, durante 5 a 7 días. No es un mito: llena antes. Pero el punto final es el mismo, y a bastante gente le sienta peor al estómago.
+r: No hay forma casera de saber si ya estás lleno, porque medirlo exige una biopsia. En la práctica es cuestión de tiempo y de no saltártela.
+f: 10.1186/s12970-017-0173-z | Kreider y cols., 2017, J Int Soc Sports Nutr
+f: 10.1186/s12970-021-00412-w | Antonio y cols., 2021, J Int Soc Sports Nutr
+v: t2rx-YiSJHE 5:55
+m: boletin-como-tomar-creatina.html, suplementos.html
+
+@@creatina-fines-de-semana | creatina
+p: ¿Puedo descansar de la creatina los fines de semana?
+c: Puedes, pero no ganas nada. Mejor los siete días.
+r: La creatina funciona porque llena un depósito, no porque te dé un empujón ese día. Si paras dos días, el depósito baja un poco y toca rellenarlo.
+r: Tampoco hace falta hacer ciclos ni descansar un mes. A la hora que te venga bien, todos los días.
+f: 10.1186/s12970-017-0173-z | Kreider y cols., 2017, J Int Soc Sports Nutr
+v: t2rx-YiSJHE 5:55
+m: boletin-como-tomar-creatina.html
+
+@@creatina-creapure | creatina
+p: ¿Hace falta que la creatina lleve el sello Creapure?
+c: No. Es la marca de un fabricante alemán, no un certificado de que funcione mejor.
+r: Creapure es monohidrato de creatina muy puro. Buen producto, pero no hay ningún ensayo en el que haga más que otra creatina monohidrato bien fabricada.
+r: Lo que sí miraría en el bote: que ponga monohidrato de creatina y nada más, y si puede ser, que lleve un análisis de un laboratorio externo. Si compites y te pueden hacer un control antidopaje, ahí el sello externo no es opcional.
+v: QXWCjuXYvIg 1:04
+m: boletin-creatina-y-rinones.html, suplementos.html
+
+@@creatina-hcl | creatina
+p: ¿Es mejor la creatina HCl que el monohidrato?
+c: No hay estudios que lo respalden. Se disuelve mejor en el vaso, y ahí se acaba la ventaja.
+r: El monohidrato es el que tiene cientos de estudios detrás. Las demás formas no han demostrado más fuerza, más músculo ni menos molestias, y cuestan bastante más por gramo.
+r: Si la HCl te sienta bien y te da igual el precio, adelante. Pero no la compres por miedo al monohidrato.
+f: 10.1186/s12970-021-00412-w | Antonio y cols., 2021, J Int Soc Sports Nutr
+v: t2rx-YiSJHE 5:55
+m: suplementos.html, boletin-como-tomar-creatina.html
+
+@@creatina-sienta-mal | creatina
+p: La creatina me sienta mal al estómago, ¿qué hago?
+c: Tómala con comida, bien disuelta y repartida. Si aun así molesta, déjala: suma, pero no es imprescindible.
+r: Tres cambios antes de descartarla. Uno: siempre con una comida, nunca con el estómago vacío. Dos: en un vaso grande de agua y removiendo hasta que no quede poso, porque los granos sin disolver son los que irritan. Tres: micronizada, que se disuelve mejor.
+r: Si sigue molestando, parte la dosis en dos tomas o baja a 2 gramos. Tarda más en llenar el músculo, pero llega.
+r: Y si no hay manera, no pasa nada por dejarla. Es el detalle, no la base: la base es entrenar, comer y dormir.
+l: Si después de tomarla has tenido palpitaciones, te has mareado o has acabado en urgencias, eso no se arregla con un comentario ni con esta página. Guarda el bote y que lo vea tu médico.
+v: QXWCjuXYvIg 7:11 El estómago: el problema suele ser tomarla de golpe, sobre todo con la carga.
+m: boletin-como-tomar-creatina.html
+
+@@creatina-sin-entrenar | creatina
+p: ¿Sirve de algo la creatina si no entreno?
+c: Para el músculo y la fuerza, muy poco. Es un amplificador del trabajo que pones tú.
+r: Lo que hace es dejarte sacar alguna repetición más. Sin entrenamiento de fuerza no hay nada que amplificar.
+r: Lo de la memoria es otra historia: hay varios metaanálisis que apuntan a una mejora pequeña, más clara en personas mayores. Es prometedor, no una razón para comprarla y quedarse en el sofá.
+r: Si solo vas a hacer una cosa, que sean dos días de fuerza a la semana. La creatina, después.
+f: 10.3389/fnut.2024.1424972 | Xu y cols., 2024, Front Nutr
+v: t2rx-YiSJHE 2:55
+m: boletin-como-tomar-creatina.html, empieza-aqui.html
+
+@@creatina-perder-grasa | creatina
+p: ¿Puedo tomar creatina si lo que quiero es perder grasa?
+c: Sí. No engorda ni frena la pérdida de grasa. La báscula puede subir medio kilo o un kilo al principio, y es agua dentro del músculo.
+r: Si lo sabes de antemano, no te asustas ni cambias la dieta por ese kilo. Para seguir el progreso esas semanas, fíate más de la cinta métrica que de la báscula.
+r: Y tiene sentido tomarla justo entonces: cuando pierdes peso, lo que te juegas es el músculo, y te ayuda a mantener el rendimiento en las pesas.
+f: 10.1186/s12970-021-00412-w | Antonio y cols., 2021, J Int Soc Sports Nutr
+v: QXWCjuXYvIg 9:10 Si la báscula sube medio kilo o un kilo las primeras semanas, es agua.
+m: boletin-ejercicio-para-perder-peso.html, cintura-altura.html
+
+@@creatina-calambres | creatina
+p: ¿La creatina da calambres?
+c: Es poco probable. Lo que se ha estudiado apunta a lo contrario.
+r: El calambre del final del partido tiene más que ver con la fatiga del músculo, la deshidratación y la sal que pierdes sudando.
+r: La creatina mete algo más de agua dentro del músculo. Con beber según la sed y comer normal, basta.
+f: 10.1186/s12970-021-00412-w | Antonio y cols., 2021, J Int Soc Sports Nutr
+v: QXWCjuXYvIg 7:24
+m: boletin-entrenar-con-calor.html, boletin-como-tomar-creatina.html
+
+@@creatina-largo-plazo | creatina
+p: ¿Qué pasa si tomo creatina durante años?
+c: Es de los suplementos con más datos de seguridad a largo plazo, y no ha saltado ninguna alarma en personas sanas.
+r: El dato que más me convence viene de un sitio inesperado. En un ensayo con 1.741 personas con párkinson, la mitad tomó 10 gramos al día, el doble de lo normal, con una mediana de cuatro años de seguimiento. No les frenó el párkinson, pero tampoco tuvieron más efectos adversos que con el placebo.
+r: Lo más habitual es alguna molestia de estómago con dosis altas y ese medio kilo de agua dentro del músculo.
+l: Faltan datos en el embarazo y en quien ya tiene enfermedad del riñón. Ahí, primero tu médico.
+f: 10.1001/jama.2015.120 | Kieburtz y cols., 2015, JAMA
+f: 10.1186/s12970-017-0173-z | Kreider y cols., 2017, J Int Soc Sports Nutr
+v: QXWCjuXYvIg 5:10
+m: boletin-creatina-y-rinones.html
+
+@@creatina-diabetes | creatina
+p: Tengo diabetes tipo 2, ¿puedo tomar creatina?
+c: En general sí, si tu riñón está bien. Cuéntaselo antes a tu médico.
+r: En un ensayo pequeño, de 25 personas con diabetes tipo 2 que entrenaban, quienes tomaron 5 gramos al día bajaron más la hemoglobina glicosilada que quienes tomaron placebo. Es una buena señal, no una prueba definitiva: son muy pocas personas y doce semanas.
+r: Lo que manda sigue siendo el ejercicio. La creatina, si acaso, acompaña.
+l: En la diabetes conviene vigilar el riñón, y la creatina sube un poco la creatinina de la analítica sin que el riñón filtre peor. Avisa de que la tomas para que nadie lea mal ese número.
+f: 10.1249/MSS.0b013e3181fcee7d | Gualano y cols., 2011, Med Sci Sports Exerc
+v: 2-2uJmOwLdg 2:27
+m: boletin-ejercicio-y-azucar.html, boletin-creatina-y-rinones.html
+
+@@creatina-antidepresivos | creatina
+p: Tomo un antidepresivo, ¿puedo tomar creatina?
+c: No se conoce ninguna interacción peligrosa. Aun así, que lo sepa quien te lo recetó.
+r: Actúan por vías distintas: el antidepresivo, sobre la serotonina; la creatina, sobre la energía de la célula.
+r: Hay incluso un ensayo doble ciego en el que 52 mujeres con depresión sumaron 5 gramos de creatina o un placebo a su escitalopram. Las de la creatina mejoraron más y sin más efectos adversos. Es un estudio pequeño, así que no la tomes como tratamiento.
+l: Si tienes un trastorno bipolar, pregúntalo antes a tu psiquiatra. Y no cambies ni dejes tu medicación por tu cuenta.
+f: 10.1176/appi.ajp.2012.12010009 | Lyoo y cols., 2012, Am J Psychiatry
+m: boletin-como-tomar-creatina.html, pauta-activa.html
+
+@@creatina-embarazo | creatina
+p: ¿Se puede tomar creatina en el embarazo o dando el pecho?
+c: Es una pregunta para tu ginecólogo o tu matrona, no para un vídeo. Faltan estudios.
+r: Buscando un embarazo, la vara de seguridad sube muchísimo, y lo que se sabe de la creatina en esa etapa no da para recomendarla. Llévalo a la consulta preconcepcional, que existe y merece la pena: ahí revisan suplementos, fármacos y hábitos de los dos.
+r: En la lactancia no hay señales de alarma, y la leche materna ya lleva creatina de forma natural. Pero faltan ensayos, así que coméntalo también.
+r: Entrenar fuerza, en cambio, sí suele ser buena idea, adaptada y con el visto bueno de quien te lleva.
+m: suplementos.html, boletin-como-se-receta-la-fuerza.html
+
+@@vitamina-d-k2 | suplementos
+p: ¿La vitamina D es mejor sola o con K2?
+c: Sola, y solo si una analítica dice que te falta.
+r: Juntar D3 y K2 encarece el bote, y no hay pruebas sólidas de que la K2 añada nada en personas sanas.
+r: La vitamina D también tiene letra pequeña. En el ensayo VITAL, con casi 26.000 personas, tomar 2.000 unidades al día durante unos cinco años no redujo el cáncer ni los infartos en población general. Tampoco los aumentó.
+r: Mi orden: analítica primero, déficit confirmado después, y la dosis que te ponga tu médico.
+l: Tomar mucha durante mucho tiempo puede subir el calcio en la sangre. No es un caramelo.
+f: 10.1056/NEJMoa1809944 | Manson y cols. (VITAL), 2019, N Engl J Med
+v: R2AHdLNdaOI 8:11
+m: suplementos.html, boletin-los-suplementos-que-si-compro.html
+
+@@omega-3-sin-pescado | suplementos
+p: No como pescado, ¿tomo omega-3?
+c: Es el caso en el que más sentido tiene. Primero el pescado; si no lo comes nunca, la cápsula es un parche razonable.
+r: En el ensayo grande de omega-3 en población sana, con 25.000 personas y cinco años, el resultado principal salió neutro. La señal de beneficio se concentró en quienes apenas comían pescado.
+r: ¿Y lo del cáncer de próstata? Sale de un estudio que midió el omega-3 en la sangre de hombres que participaban en un ensayo diseñado para otra cosa. Encontró una asociación, no que la cápsula lo provoque, y en el gran ensayo posterior el omega-3 no aumentó de forma significativa el cáncer. Si tienes antecedentes en la familia, pregúntalo antes.
+f: 10.1056/NEJMoa1811403 | Manson y cols. (VITAL), 2019, N Engl J Med
+f: 10.1093/jnci/djt174 | Brasky y cols., 2013, J Natl Cancer Inst
+v: VuhvlDsYH1w 8:39
+m: boletin-seis-suplementos-que-ya-no-compro.html, suplementos.html
+
+@@magnesio-vitamina-c | suplementos
+p: ¿El magnesio y la vitamina C son obligatorios si entreno?
+c: No. Ningún suplemento es obligatorio para todo el mundo.
+r: La vitamina C se cubre de sobra con fruta y verdura. Y tomar más no llega más lejos: a partir de unos 200 miligramos al día la sangre casi se satura, y con dosis altas lo que sobra se va por la orina.
+r: El magnesio, parecido: con frutos secos, legumbres y verdura de hoja verde llegas. Donde ayuda es cuando falta de verdad.
+r: La pregunta no es si el bote es bueno. Es si te falta. Si te falta, primero la comida.
+f: 10.1073/pnas.93.8.3704 | Levine y cols., 1996, Proc Natl Acad Sci U S A
+f: 10.1002/14651858.CD000980.pub4 | Hemilä y Chalker, 2013, Cochrane
+v: VuhvlDsYH1w 5:53 En población general, tomar vitamina C a diario no previene los resfriados.
+m: boletin-seis-suplementos-que-ya-no-compro.html, suplementos.html
+
+@@colageno-hidrolizado | suplementos
+p: ¿Y el colágeno hidrolizado? ¿Mejor con vitamina C?
+c: Casi todo el que se vende ya es hidrolizado. Para el músculo no supera a cualquier otra proteína.
+r: El colágeno que tragas se trocea en aminoácidos, como el resto de las proteínas. No viaja entero a tu rodilla.
+r: La vitamina C no hace que se absorba mejor: el cuerpo la usa para fabricar su propio colágeno. Tomarlo antes de cargar un tendón es una idea prometedora, con estudios pequeños todavía.
+r: Si te va bien, no te lo voy a discutir. Pero con lo que cuesta, antes miraría si llegas a tu proteína y si el tendón se está cargando como toca.
+v: R2AHdLNdaOI 7:07 El colágeno que tragas se trocea en aminoácidos, como cualquier proteína.
+m: suplementos.html, semaforo-dolor.html, boletin-los-suplementos-que-si-compro.html
+
+@@bicarbonato-carrera | suplementos
+p: ¿Sirve el bicarbonato para una carrera larga?
+c: No es su sitio. Ayuda en esfuerzos muy intensos de entre medio minuto y unos doce minutos.
+r: Lo que hace es amortiguar la acidez que aparece cuando vas al límite. En una tirada de dos horas a ritmo cómodo no estás ahí.
+r: Tendría sentido si tu prueba lleva tramos cortos a tope: series, una subida, el final. La dosis que se ha estudiado es de 0,2 a 0,3 gramos por kilo, entre una y tres horas antes.
+l: Da molestias de estómago con facilidad, y lleva mucho sodio: si tienes la tensión alta o un problema de corazón o de riñón, no es para ti sin preguntar. Y nunca lo estrenes el día de la carrera.
+f: 10.1186/s12970-021-00458-w | Grgic y cols., 2021, J Int Soc Sports Nutr
+m: suplementos.html, cafeina.html
+
+@@antioxidantes-nad-q10 | suplementos
+p: ¿Merecen la pena la coenzima Q10, el NAC o los precursores de NAD?
+c: Si estás sano, yo no gastaría el dinero ahí.
+r: Tienen algo en común: un uso médico concreto o un marcador que se mueve, y mucho marketing alrededor. La coenzima Q10 se ha estudiado en la insuficiencia cardiaca. El NAC es un mucolítico y el antídoto del paracetamol. Los precursores de NAD (NMN, NR) suben el NAD en la sangre.
+r: Lo que falta es lo importante: que en una persona sana eso se convierta en más músculo, mejor metabolismo o más años. Eso no está demostrado.
+r: El glutatión lo fabrica tu cuerpo. Dormir, entrenar y comer bien lo mantienen mejor que un bote.
+l: Si tomas alguno porque te lo ha indicado tu médico, sigue con él: hablo de tomarlos por tu cuenta.
+v: R2AHdLNdaOI 0:39
+m: boletin-los-suplementos-que-si-compro.html, boletin-edad-biologica-sin-test-de-400-euros.html
+
+@@zumos-verdes-rinon | suplementos
+p: ¿Los zumos verdes pueden dañar el riñón?
+c: Con riñones sanos y un vaso de vez en cuando, no debería pasar nada. El problema son los litros diarios.
+r: Las espinacas y las acelgas llevan oxalatos. Al licuar metes en un vaso lo que nunca te comerías en una ensalada. Hay casos publicados de daño renal agudo en personas que bebían mucho zumo rico en oxalatos, sobre todo con el riñón ya tocado.
+r: Tampoco es un buen cambio por la ensalada: al colar el zumo se queda fuera la fibra, que era media gracia. Si no te gusta la ensalada, prueba la verdura cocinada.
+l: Si has tenido piedras o tienes enfermedad renal, pregúntalo antes.
+f: 10.1016/j.amjmed.2013.03.019 | Getting y cols., 2013, Am J Med
+v: VuhvlDsYH1w 0:59
+m: boletin-seis-suplementos-que-ya-no-compro.html
+
+@@proteina-en-polvo | proteina
+p: ¿Merece la pena la proteína en polvo?
+c: Sí, si no llegas con la comida. No es un suplemento milagro: es comida cómoda.
+r: Es leche o guisante deshidratados. Si a media tarde te resulta más fácil un batido que cocinar, úsalo para cerrar el día. Si ya llegas con tus platos, no te aporta nada especial.
+r: La marca me da bastante igual. Mira que tenga proteína y poco más en la lista de ingredientes.
+f: 10.1136/bjsports-2017-097608 | Morton y cols., 2018, Br J Sports Med
+v: R2AHdLNdaOI 9:20 La proteína en polvo no la cuento como suplemento: es comida.
+m: boletin-cuanta-proteina-necesitas.html, recetas.html
+
+@@repartir-proteina | proteina
+p: ¿Tengo que repartir la proteína en varias comidas?
+c: Lo que más cuenta es el total del día. Repartirla es un ajuste fino, y pesa más con los años.
+r: Eso de que el cuerpo solo aprovecha 30 gramos por comida no se sostiene. En un estudio de 2023, tomar 100 gramos de golpe después de entrenar dio una respuesta mayor y más larga que 25, de más de doce horas.
+r: Con la edad cambia. El músculo se vuelve duro de oído y las raciones pequeñas apenas le dicen nada. Por eso a partir de los 60 me gusta que las comidas principales lleven 30 o 40 gramos.
+r: Y no, el músculo no se construye solo por la noche. Se estimula cada vez que comes proteína y después de entrenar.
+l: Con enfermedad del riñón, la cantidad la decide tu consulta.
+f: 10.1016/j.xcrm.2023.101324 | Trommelen y cols., 2023, Cell Rep Med
+f: 10.1016/j.jamda.2013.05.021 | Bauer y cols. (PROT-AGE), 2013, J Am Med Dir Assoc
+v: mM7urfzBtO4 2:58
+m: boletin-cuanta-proteina-necesitas.html, recetas.html
+
+@@cafe-o-cafeina | cafe
+p: Para entrenar, ¿café o cafeína en cápsulas?
+c: Para rendir, lo que cuenta es la cafeína, venga de donde venga. Con el café, el problema es que no sabes cuánta tomas.
+r: Un estudio comparó café y cafeína a la misma dosis en ciclistas y triatletas: los dos mejoraron la marca lo mismo, alrededor de un 5 %.
+r: La pega es la taza. Al medir 97 expresos de distintas cafeterías, el más flojo tenía 25 miligramos y el más cargado, 214.
+r: Para la salud, en cambio, parece que manda el café entero: el descafeinado sale asociado a beneficios parecidos. Mi posición: para entrenar, una dosis que conozcas; para vivir, café.
+f: 10.1371/journal.pone.0059561 | Hodgson y cols., 2013, PLoS One
+f: 10.1016/j.fct.2007.02.020 | Desbrow y cols., 2007, Food Chem Toxicol
+f: 10.1136/bmj.j5024 | Poole y cols., 2017, BMJ
+v: jjDj1QubAMM 5:15
+m: cafeina.html, boletin-soy-medico-y-abuso-de-la-cafeina.html
+
+@@cafe-ansiedad | cafe
+p: El café me pone nervioso, ¿debería acostumbrarme para entrenar mejor?
+c: No merece la pena. La cafeína es una ayuda opcional, no una necesidad.
+r: Si a ti te da ansiedad, el coste supera al beneficio: vas a entrenar mejor sin ella que entrenando nervioso.
+r: Hay personas mucho más sensibles que otras, y también al descafeinado, que lleva algo de cafeína. Saber cómo te sienta y hacer caso es justo el criterio correcto.
+f: 10.1186/s12970-020-00383-4 | Guest y cols., 2021, J Int Soc Sports Nutr
+v: jjDj1QubAMM 3:38
+m: cafeina.html, boletin-soy-medico-y-abuso-de-la-cafeina.html
+
+@@anos-durmiendo-mal | descanso
+p: Llevo años durmiendo mal, ¿por dónde empiezo?
+c: Por la cafeína y por pedir la terapia que mejor funciona. El insomnio de años tiene tratamiento, y no empieza por una pastilla.
+r: Primero, corta la cafeína a mediodía: tarda horas en irse.
+r: Segundo, si dura meses o años, la guía europea pone por delante la terapia cognitivo-conductual para el insomnio, presencial o digital. Funciona mejor a largo plazo que las pastillas.
+r: Tercero, coméntalo con tu médico. Hay que descartar causas como la apnea del sueño, y es quien puede derivarte a esa terapia.
+l: Si roncas mucho, te despiertas ahogándote o te duermes durante el día, no lo dejes pasar.
+f: 10.1111/jsr.14035 | Riemann y cols., 2023, J Sleep Res
+v: mPEMAS5oBFA 6:16 El punto bueno está entre 7 y 9 horas.
+m: cafeina.html, boletin-once-minutos-mas-de-sueno.html
+
+@@ejercicios-en-casa-a-los-50 | fuerza
+p: Tengo 50 años, ¿me sirven los ejercicios de fuerza en casa?
+c: Para arrancar, sí. Lo normal es que se te queden cortos pronto.
+r: La pista está en las dos últimas repeticiones. Si haces 15 sin esfuerzo, pasa a una variante más difícil o añade peso: una mochila con libros ya vale.
+r: Lo ideal a esa edad es entrenar fuerza con cargas que vayan subiendo, al menos dos días por semana. Da igual que sea en casa o en el gimnasio. Lo que no vale es quedarse un año con la misma garrafa.
+f: 10.1249/MSS.0000000000003897 | ACSM, 2026, Med Sci Sports Exerc
+v: EmNY6KhbAUg 5:10 Si haces 15 repeticiones con facilidad, pasa a una variante más difícil.
+m: hoja-nevera.html, boletin-la-fuerza-de-tus-padres.html, boletin-volver-al-gimnasio-a-los-40.html
+
+@@sesenta-minutos-es-poco | fuerza
+p: ¿60 minutos de fuerza a la semana no es poquísimo?
+c: No es un techo, es el suelo. A partir de ahí los estudios ya ven el beneficio en salud.
+r: Juntando muchos estudios de seguimiento, el menor riesgo de morir apareció con entre 30 y 60 minutos de fuerza a la semana. Es una dosis pensada para quien vuelve de cero o va justo de tiempo.
+r: Si lo que quieres es ganar músculo o rendir, sí hace falta más volumen. Pero es otra pregunta.
+l: Es una asociación en miles de personas, no una prueba de que cada minuto te sume vida.
+f: 10.1136/bjsports-2021-105061 | Momma y cols., 2022, Br J Sports Med
+v: V_F0dKynTys 1:06
+m: boletin-volver-al-gimnasio-a-los-40.html, volumen-semanal.html
+
+@@fuerza-o-musculo | fuerza
+p: Para vivir más, ¿qué importa más, la fuerza o el músculo?
+c: La fuerza. Pero no tienes que elegir.
+r: En un estudio con 2.292 personas de 70 a 79 años, tener menos fuerza se asoció con más riesgo de morir. La cantidad de músculo, apenas. Por eso el consenso europeo de la sarcopenia pone la fuerza como primer criterio.
+r: Aun así, el músculo es tu reserva si enfermas. Entrena con cargas que suban y viene incluido.
+l: Es una asociación: no demuestra que ganar fuerza alargue la vida por sí solo.
+f: 10.1093/gerona/61.1.72 | Newman y cols., 2006, J Gerontol A Biol Sci Med Sci
+f: 10.1093/ageing/afy169 | Cruz-Jentoft y cols., 2019, Age Ageing
+v: MMxYuCIf630 2:05
+m: boletin-fuerza-de-prension.html, boletin-a-partir-de-los-35-pierdes-musculo.html, prension.html
+
+@@rodilla-punta-del-pie | fuerza
+p: En la sentadilla, ¿la rodilla puede pasar la punta del pie?
+c: Sí. Lo de que lesiona es falso, aunque el consejo tiene su origen.
+r: Cuando la rodilla se adelanta, su carga sube algo. Eso es cierto. Pero al medir qué pasa si la frenas con una tabla, la carga no desaparece: se va a la cadera y a la zona lumbar, porque tienes que inclinar mucho más el tronco.
+r: Las revisiones sobre sentadilla profunda tampoco ven que sea peligrosa para una rodilla sana, con buena técnica y subiendo el peso poco a poco.
+r: Lo que sí cuido: que la rodilla siga la dirección de los dedos y no se meta hacia dentro. Si te duele, baja menos, no la frenes.
+l: El estudio de la tabla se hizo con siete hombres que ya entrenaban.
+f: 10.1519/1533-4287(2003)017<0629:eokpoh>2.0.co;2 | Fry y cols., 2003, J Strength Cond Res
+f: 10.1007/s40279-013-0073-6 | Hartmann y cols., 2013, Sports Med
+v: 5_EvJpdr0LQ 2:28
+m: boletin-rodilla-que-duele.html, semaforo-dolor.html
+
+@@rodilleras | fuerza
+p: ¿Las rodilleras previenen lesiones?
+c: No hay buenas pruebas de que las prevengan. Dan calor y sensación de estabilidad.
+r: Si te gustan, úsalas sin problema. Pero lo que de verdad protege tus rodillas, y tus hombros, es subir la carga poco a poco, cuidar la técnica antes que el peso y no encadenar sesiones cansado.
+f: 10.1136/bjsports-2013-092538 | Lauersen y cols., 2014, Br J Sports Med (la fuerza como prevención)
+v: 5_EvJpdr0LQ 0:57
+m: boletin-rodilla-que-duele.html, semaforo-dolor.html
+
+@@fuerza-con-protesis-de-rodilla | fuerza
+p: Con una prótesis de rodilla, ¿se puede entrenar fuerza?
+c: Sí, y quizá haga más falta. Cuánta carga lo decide tu traumatólogo o tu rehabilitador.
+r: Lo del cartílago que se alimenta como una esponja ya no aplica: en la prótesis las superficies son de metal y plástico.
+r: Lo que sí aplica es el músculo. El cuádriceps y el glúteo son los que mueven y estabilizan esa rodilla, y en una persona mayor además protegen de las caídas.
+l: Con prótesis cambia el semáforo. Si la rodilla está caliente, roja o hinchada, o hay fiebre, se consulta ese mismo día.
+v: 5_EvJpdr0LQ 5:52
+m: boletin-la-fuerza-de-tus-padres.html, boletin-rodilla-que-duele.html
+
+@@cardio-antes-de-pierna | fuerza
+p: ¿Cómo coloco el cardio si también entreno pierna?
+c: Deja el cardio duro lejos del día de pierna. El suave puede ir donde quieras.
+r: Si haces HIIT de piernas el jueves, el viernes llegas con ellas cansadas. Pásalo al principio de la semana y deja el día de antes para algo suave.
+r: Cada músculo dos veces por semana, series exigentes con una o dos repeticiones en la recámara, y apuntar los pesos para ver que suben. Con eso, el orden exacto es un detalle.
+f: 10.1007/s40279-021-01587-7 | Schumann y cols., 2022, Sports Med
+v: huO7o8Dusd8 2:57 El problema no es hacer cardio, es hacer solo cardio.
+m: boletin-solo-dos-dias-de-gimnasio.html, volumen-semanal.html
+
+@@correr-pierde-musculo | fuerza
+p: ¿Correr hace perder músculo?
+c: No. Lo que lo pierde es no hacer fuerza.
+r: Las pesas y el cardio no compiten: se complementan. Al juntar los estudios, combinarlos no redujo ni la fuerza máxima ni el músculo. Lo único que se resiente un poco es la fuerza explosiva, sobre todo si haces las dos cosas en la misma sesión.
+r: El problema sería hacer solo cardio. Si corres tres días, mete dos de fuerza y come proteína suficiente.
+f: 10.1007/s40279-021-01587-7 | Schumann y cols., 2022, Sports Med
+v: huO7o8Dusd8 1:55
+m: boletin-mitos-del-gimnasio-a-los-30.html, volumen-semanal.html
+
+@@isometrico-en-vez-de-sentadilla | fuerza
+p: ¿Aguantar en posición de sentadilla sustituye a la sentadilla?
+c: Como complemento, perfecto. Como sustituto, no del todo.
+r: Si aguantas varios minutos, la carga es baja. Y la fuerza de un ejercicio quieto se gana sobre todo en ese ángulo.
+r: La sentadilla trabaja todo el recorrido y te deja subir peso. Si se te hace dura, mejor una versión más fácil, como levantarte de una silla, que quitarla.
+r: Donde el isométrico brilla es en otra cosa: es el tipo de ejercicio que más bajó la tensión en reposo.
+f: 10.1136/bjsports-2022-106503 | Edwards y cols., 2023, Br J Sports Med
+v: 9Dy_ncFGwK8 3:00
+m: boletin-tension-alta-y-pesas.html, silla-camara.html
+
+@@ninguna-flexion | pruebas
+p: No me sale ni una flexión, ¿por dónde empiezo?
+c: Por la pared. Es la misma flexión con menos peso.
+r: Empieza con las manos en la pared. Cuando te salgan fáciles, pasa a una mesa o a la encimera. Después, en el suelo con las rodillas. Y luego, completas.
+r: Tres días por semana, unas semanas, y la primera llega. Es de las pruebas que más rápido suben cuando se empieza de cero.
+f: 10.1249/MSS.0000000000003897 | ACSM, 2026, Med Sci Sports Exerc
+v: O8E-sm07riQ 4:10 Si vienes de cero, la versión con las rodillas apoyadas vale.
+m: boletin-cuatro-pruebas-de-fuerza.html, hoja-nevera.html, boletin-fuerza-por-edad.html
+
+@@no-aguanto-colgado | pruebas
+p: No aguanto ni dos segundos colgado de una barra, ¿qué significa?
+c: En la mayoría de los casos, que el agarre y la espalda nunca se han entrenado. Tiene arreglo a cualquier edad.
+r: Empieza colgándote con los pies apoyados en el suelo o en un banco, para quitar parte del peso, y ve sumando segundos. Apretar una toalla enrollada también ayuda.
+r: El medio minuto que uso como referencia es un criterio práctico mío: el tiempo colgado no tiene tablas por edad y sexo. Y pesar más lo hace más difícil. Compárate contigo dentro de tres meses.
+l: Si te falta fuerza en las manos para cosas del día a día, como abrir un bote, o si han perdido fuerza en poco tiempo, coméntalo con tu médico.
+v: O8E-sm07riQ 5:53 La cuarta prueba: cuélgate de una barra.
+m: boletin-cuatro-pruebas-de-fuerza.html, prension.html
+
+@@pruebas-en-mujeres | pruebas
+p: ¿Las cuatro pruebas valen también para mujeres?
+c: Sí, con un cambio: las flexiones, con las rodillas apoyadas.
+r: El estudio que hizo famosas las flexiones solo incluyó a hombres. Por eso propongo apoyar las rodillas, y hay tabla propia: en mujeres, el nivel bueno empieza en 11 a los 40, en 7 a los 50 y en 5 a los 60.
+r: En la silla y en las escaleras la referencia es la misma. En la barra no hay tablas por sexo, y de media las mujeres tienen menos fuerza de agarre: toma tu tiempo como punto de partida.
+v: z-YvhaX1JMs 4:16 En mujeres, con las rodillas apoyadas: 11, 7 y 5.
+m: boletin-fuerza-por-edad.html, boletin-cuatro-pruebas-de-fuerza.html, silla-camara.html
+
+@@sin-escaleras | pruebas
+p: No tengo escaleras (o tengo mal la rodilla), ¿con qué cambio esa prueba?
+c: Con una cuesta, un escalón o la bici estática. No es el mismo baremo, pero la pista es la misma.
+r: Una cuesta empinada a buen paso durante un minuto, o subir y bajar un escalón bajo a ritmo constante dos o tres minutos. Si acabas sin poder hablar, tu motor pide trabajo.
+r: Con la rodilla tocada, la bicicleta estática a buen ritmo durante dos o tres minutos, sin impacto. Pregunta antes a tu fisio o a tu traumatólogo hasta qué intensidad.
+l: El estudio de los cuatro pisos se hizo con 165 personas con síntomas a las que ya iban a hacer una prueba de esfuerzo. Es una pista, no un diagnóstico.
+f: 10.1016/j.rec.2020.09.017 | Peteiro y cols., 2021, Rev Esp Cardiol
+v: O8E-sm07riQ 5:23
+m: boletin-cuatro-pruebas-de-fuerza.html, zonas-pulso.html
+
+@@agarre-tunel-carpiano | pruebas
+p: Tengo un túnel carpiano, ¿con qué cambio la prueba de agarre?
+c: Con la silla. La fuerza de piernas dice prácticamente lo mismo.
+r: Un túnel carpiano limita la mano sin decir nada del resto del cuerpo, así que tu agarre no te representa.
+r: En personas de 70 a 79 años, la fuerza del cuádriceps se asoció con la mortalidad igual que la de la mano. Y en 8.762 hombres seguidos casi 19 años, quienes tenían más fuerza en prensa de piernas y en press de banca también murieron menos.
+r: Si solo tienes tocada una mano, mide la otra.
+f: 10.1093/gerona/61.1.72 | Newman y cols., 2006, J Gerontol A Biol Sci Med Sci
+f: 10.1136/bmj.a439 | Ruiz y cols., 2008, BMJ
+v: JCMV2c1fI_Y 9:30
+m: silla-camara.html, boletin-fuerza-de-prension.html
+
+@@pasear-al-perro | cardio
+p: ¿Pasear al perro cuenta como cardio?
+c: Cuenta, si vas a buen paso. Si el paseo es de parar en cada farola, suma menos.
+r: Lo que recomienda la OMS son 150 a 300 minutos a la semana de actividad moderada y, además, dos días de fuerza. Un paseo ligero todos los días casi te lo da hecho.
+r: La prueba es sencilla: tienes que poder hablar, pero no cantar. Si puedes cantar, aprieta el paso o busca una cuesta.
+f: 10.1136/bjsports-2020-102955 | Bull y cols. (OMS), 2020, Br J Sports Med
+v: _MJvHGn3ZXM 7:51 Camina tan rápido que puedas hablar, pero no cantar.
+m: actividad-oms.html, boletin-caminar-el-ejercicio-que-despreciamos.html, pasos.html
+
+@@trabajo-fisico-cuenta | cardio
+p: Tengo un trabajo físico, ¿eso cuenta como ejercicio?
+c: No protege igual que el ejercicio que eliges tú. Tiene hasta nombre: la paradoja de la actividad física.
+r: Al juntar datos de 193.696 personas, los hombres con trabajos muy físicos tuvieron un 18 % más de riesgo de morir antes que los de trabajos tranquilos. En mujeres no se vio.
+r: Una explicación posible: cargar muchas horas, con poco descanso y sin poder elegir la intensidad, no es entrenar. Entrenar es dosis y recuperación.
+r: Si llegas a casa molido, no te pido otra jornada. El día que estés frito, una serie de cada ejercicio con el mismo peso: eso no es fallar, es ajustar la dosis. Lo que cuenta es no cortar la racha.
+l: Es una asociación, y en esos trabajos también pesan el tabaco, los turnos o el sueldo.
+f: 10.1136/bjsports-2017-098540 | Coenen y cols., 2018, Br J Sports Med
+v: V_F0dKynTys 6:57 Si una semana se tuerce, haz una serie e intenta mantener el peso.
+m: boletin-el-ejercicio-es-una-dosis.html, boletin-solo-dos-dias-de-gimnasio.html
+
+@@conduzco-todo-el-dia | cardio
+p: Paso el día sentado al volante, ¿qué puedo hacer?
+c: Aprovechar cada parada: cinco minutos andando o diez sentadillas. Lo del talón, nunca mientras conduces.
+r: Después de comer es cuando más cuenta moverse. Unos minutos andando alrededor del camión o del coche ya le abren el desagüe al azúcar.
+r: Si no puedes bajarte, las elevaciones de talón sentado son mejor que nada, pero parado: con el coche en marcha, el pie tiene que estar libre para los pedales.
+r: Y lo que entrenas fuera del trabajo es lo que más pesa.
+f: 10.2337/dc13-0084 | DiPietro y cols., 2013, Diabetes Care
+v: DY3y0rTOQqc 3:46 Levantarte y hacer 10 sentadillas es gratis.
+m: boletin-diez-minutos-despues-de-comer.html, pasos.html
+
+@@electroestimulador-abdominal | grasa
+p: ¿Los electroestimuladores de abdomen quitan barriga?
+c: La grasa, no. Algo de fuerza, si la intensidad es alta y bastante incómoda.
+r: Pasa lo mismo que con los abdominales: el músculo que trabajas no se come la grasa que tiene encima.
+r: Para el tronco, una plancha y un peso muerto trabajan más y son gratis. Para la grasa de dentro, lo que mejor funciona es el ejercicio aeróbico: andar rápido, la bici, nadar.
+v: lupvpmTEgWE 9:02 Haz abdominales para tener un tronco fuerte, no para bajar la grasa visceral.
+m: boletin-grasa-visceral-sin-escaner.html, cintura-altura.html
+
+@@resonancia-grasa-visceral | grasa
+p: ¿Pido una resonancia para ver mi grasa visceral?
+c: No hace falta. Tu cintura dividida entre tu altura ya te da la pista.
+r: En una resonancia se ve, y ni siquiera necesita contraste. Pero no se pide solo para eso.
+r: Lo práctico: mide la cintura y divídela entre tu altura. Si sale 0,5 o más, merece la pena comentarlo con tu médico de cabecera, que también te la puede valorar un internista o un endocrino.
+v: lupvpmTEgWE 2:28
+m: cintura-altura.html, boletin-grasa-visceral-sin-escaner.html
+
+@@lipoproteina-a-mi-edad | analiticas
+p: A mi edad, ¿tiene sentido medir la lipoproteína (a)?
+c: Sí, una vez en la vida, también a los 69.
+r: A la mayoría no se la han pedido nunca. Ayuda a valorar el resto de tu riesgo y, como es hereditaria, si sale alta les sirve también a tus hijos y a tus hermanos.
+r: El consenso europeo recomienda medirla al menos una vez en todos los adultos, no solo si tienes el colesterol alto. No hace falta repetirla: apenas cambia con la dieta ni con el ejercicio.
+r: Pruébalo así en tu próxima revisión: «He leído sobre la lipoproteína (a), ¿qué opinas para mi caso?».
+f: 10.1093/eurheartj/ehac361 | Kronenberg y cols. (EAS), 2022, Eur Heart J
+v: _epaDiCRfGo 2:47
+m: boletin-lipoproteina-a-analitica.html
+
+@@sensor-glucosa-sin-diabetes | analiticas
+p: No tengo diabetes, ¿me pongo un sensor de glucosa?
+c: No lo necesitas. Enseña cosas curiosas, pero es fácil acabar tratando el sensor en lugar de la salud.
+r: En personas sanas sin diabetes también hay picos. En un estudio con 153, pasaban alrededor de media hora al día por encima de 140, y era normal.
+r: El sensor mide el líquido de debajo de la piel, no la sangre: va con retraso y puede fallar en los valores bajos y haciendo ejercicio. Quitar la fruta por un pico es mirar el dedo en vez de la luna.
+r: Si te preocupa el azúcar, la hemoglobina glicosilada cuenta mejor la película. La pide tu médico y la interpreta él.
+l: Si tienes diabetes es otra historia: ahí el sensor sí cambia decisiones.
+f: 10.1210/jc.2018-02763 | Shah y cols., 2019, J Clin Endocrinol Metab
+v: _epaDiCRfGo 4:17 La glicosilada es mucho más fiable que la glucosa de un día.
+m: boletin-ejercicio-y-azucar.html, boletin-diez-minutos-despues-de-comer.html
+
+@@tension-normal-isometricos | analiticas
+p: Tengo la tensión normal, ¿me conviene hacer isométricos para bajarla más?
+c: Te los puedes ahorrar. El efecto depende de dónde partas: cuanto más alta, más baja.
+r: Con la tensión normal también baja, pero solo unos pocos milímetros. No te va a dejar con la tensión por los suelos, y tampoco te va a cambiar nada importante.
+r: Mejor seguir con fuerza y ejercicio aeróbico. Si te gustan los isométricos, como complemento.
+r: Y si mides en casa, hazlo bien: dos tomas por la mañana y dos por la noche durante una semana, sentado y con el brazo apoyado. Una toma suelta engaña.
+l: Si te mareas al levantarte, cuéntaselo a tu médico.
+f: 10.1136/bjsports-2022-106503 | Edwards y cols., 2023, Br J Sports Med
+v: 9Dy_ncFGwK8 2:29
+m: tension.html, boletin-tension-alta-y-pesas.html
+
+@@a-quien-creo | evidencia
+p: Unos dicen una cosa y otros la contraria, y todos «según la ciencia». ¿A quién creo?
+c: Desconfía de quien no cita el estudio, de quien habla con certezas absolutas y de quien te vende algo al final.
+r: Hay tantos estudios que para casi cualquier afirmación encuentras uno a favor. El problema no es encontrarlos, es leerlos bien. Por eso tiro de revisiones, que juntan todos los de una pregunta, y no de uno suelto.
+r: La evidencia de verdad casi siempre suena más aburrida: «depende», «se asocia», «en este grupo». Vende menos, y es más útil.
+r: Y una forma rápida de ponerme a prueba a mí: en cada artículo tienes los estudios enlazados. Ábrelos.
+m: evidencia.html, mapa-evidencia.html, mitos.html#leer

@@ -108,3 +108,9 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
 - `cuerpo.py` -> `cuerpo.html`: figura con doce zonas. Cada zona (`CU_Z`) lleva una frase de Pelayo, dos ideas de `en-un-minuto.txt` con su minuto (`_CU_MIN`, por el principio del texto: si se cambia allí, el generador se para y lo dice), artículos por `slug` y herramientas.
 - El dibujo sale de `ext/cuerpo-dibuja.py` (escribe `cuerpo.json`). Enlace directo a una zona: `cuerpo.html#z-rodillas`.
 - Prueba: `cuerpo.mjs`. Estilos `.cu-*` en `dic.css`.
+
+## Preguntas, enlaces cruzados y llms.txt (22/12/2026)
+- `preguntas.txt` -> `preguntas.py` -> `preguntas.html` y una página por pregunta (`pregunta-<slug>.html`). Salen de los comentarios de YouTube y las respuestas son las que Pelayo dio allí, ordenadas y con el estudio comprobado en PubMed. Nunca nombres ni datos de quien pregunta, y nada sobre el caso de una persona concreta: en general, y a su médico. Para añadir una, un bloque más en el texto; los artículos se escriben siempre `boletin-<slug>.html` aunque sean de vídeo. Los estudios nuevos, también en `mapa.txt` (el generador avisa).
+- `cruces.py`: la primera vez que un texto usa una palabra del glosario, enlaza a su definición (patrones en `_CR_G`, tope de cinco por texto); debajo de cada artículo, «Me lo habéis preguntado»; en cada herramienta, «Lo explico en»; en el glosario, «Sale en».
+- `ia.py`: `llms.txt` (índice) y `llms-full.txt` (texto) para ChatGPT, Claude, Perplexity y similares. Solo lo ya publicado. FBE Esencial no entra hasta el 3/1/2027: ese día, quitar el aviso de `ia.py` y añadirla.
+- Prueba: `preguntas.mjs`.

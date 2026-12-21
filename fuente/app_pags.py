@@ -30,6 +30,7 @@ _ULT_B = f'<a class="ap-bol" href="{_UB["u"]}" target="_blank" rel="noopener"><s
 # aprende.html
 AP_SEC = [('empieza-aqui.html', 'brujula', 'Empieza aquí', 'Seis rutas según tu caso, con sus pasos.'),
           ('videos.html', 'play', 'Vídeos', f'Los {len(VIDS)} vídeos del canal, por temas y con capítulos.'),
+          ('preguntas.html', 'chat', 'Preguntas que me hacéis', 'Las de los comentarios, con respuesta corta y el porqué.'),
           ('cuerpo.html', 'pulso', 'Tu cuerpo, por partes', 'Toca una zona y mira qué le hace el ejercicio.'),
           ('mitos.html', 'bombilla', 'Mitos y evidencia', f'{len(MITOS)} mitos, cada uno con su estudio y su veredicto.'),
           ('glosario.html', 'libro', 'Glosario', 'Cada término, explicado en dos líneas.'),
@@ -43,7 +44,7 @@ AP_SEC = [('empieza-aqui.html', 'brujula', 'Empieza aquí', 'Seis rutas según t
           ('novedades.html', 'rayo', 'Novedades', 'Lo último: vídeos, envíos y herramientas.')] + ([('medios.html', 'micro', 'En los medios', 'Entrevistas y pódcast.')] if len(MEDIOS) >= 2 else [])
 # Ilustracion de cada tecla (tanda 3 de imagenes, 11/12/2026): solo si estan todas; si falta una, siguen los iconos solos
 _AP_IMG = {'videos.html': 'ap-videos', 'mitos.html': 'ap-mitos', 'glosario.html': 'ap-glosario', 'recetas.html': 'ap-recetas', 'guias.html': 'ap-guias',
-           'newsletter.html': 'ap-boletin', 'boletin.html': 'ap-archivo', 'fuentes.html': 'ap-fuentes', 'evidencia.html': 'ap-evidencia', 'mapa-evidencia.html': 'web-evidencia', 'cuerpo.html': 'art-banco-longevidad',
+           'newsletter.html': 'ap-boletin', 'boletin.html': 'ap-archivo', 'fuentes.html': 'ap-fuentes', 'evidencia.html': 'ap-evidencia', 'mapa-evidencia.html': 'web-evidencia', 'preguntas.html': 'web-dudas', 'cuerpo.html': 'art-banco-longevidad',
            'novedades.html': 'ap-novedades', 'medios.html': 'ap-medios'}
 _AP_IMG_OK = _todas(*[_AP_IMG[u] for u, *_ in AP_SEC if u in _AP_IMG])
 def _ap_foto(u): return ilus(_AP_IMG[u], 'ap-t-foto') if _AP_IMG_OK and u in _AP_IMG else ''
@@ -149,7 +150,8 @@ pagina('mi-panel.html', 'Mi panel', 'Tu inicio personal en Fuerza Basada en Evid
 
 # ---------------------------------------------------------------------------------------------
 # novedades.html y feed.xml
-NOV_WEB = [('2026-12-21', 'Tu cuerpo, por partes: toca una zona y mira qué le hace el ejercicio', 'cuerpo.html'),
+NOV_WEB = [('2026-12-22', '49 preguntas de los comentarios, cada una con su respuesta y su estudio', 'preguntas.html'),
+           ('2026-12-21', 'Tu cuerpo, por partes: toca una zona y mira qué le hace el ejercicio', 'cuerpo.html'),
            ('2026-12-21', 'La silla, con la cámara: cinco levantadas contadas por tu móvil', 'silla-camara.html'),
            ('2026-12-21', 'Hoja para la nevera: cuatro ejercicios en casa, para imprimir', 'hoja-nevera.html'),
            ('2026-12-21', 'Mapa de la evidencia: los estudios de los vídeos, por temas', 'mapa-evidencia.html'),

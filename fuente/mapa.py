@@ -10,6 +10,12 @@ _MA_FUERA = set()  # citas de los artículos que no van en el mapa a propósito
 MAPA_K = {'meta': ('M', 'Metaanálisis'), 'ensayo': ('E', 'Ensayo o experimento'), 'obs': ('O', 'Observación'), 'guia': ('G', 'Guía o consenso'), 'rev': ('R', 'Revisión')}
 def _ma_norm(u): return _mu.unquote(u).lower().rstrip('/')
 MAPA = []
+# las preguntas (preguntas.txt) también citan estudios: slug, pregunta y sus DOI
+_MA_PR = []
+for _l in open('preguntas.txt', encoding='utf-8'):
+    if _l.startswith('@@'): _MA_PR.append({'arch': 'pregunta-' + _l[2:].partition('|')[0].strip() + '.html', 'titulo': '', 'd': set()})
+    elif _l.startswith('p: '): _MA_PR[-1]['titulo'] = _l[3:].strip()
+    elif _l.startswith('f: '): _MA_PR[-1]['d'].add(_ma_norm(_l[3:].partition(' | ')[0].strip()))
 for _l in open('mapa.txt', encoding='utf-8'):
     if _l.startswith('#') or not _l.strip(): continue
     _c = [x.strip() for x in _l.split('|')]
@@ -19,13 +25,16 @@ for _e in MAPA:
     _e['id'] = 'e-' + re.sub(r'[^a-z0-9]+', '-', _e['ref'].lower()).strip('-')[-28:].strip('-')
     _pm = _e['ref'][5:] if _e['ref'].startswith('pmid:') else ''
     _e['url'] = f'https://pubmed.ncbi.nlm.nih.gov/{_pm}/' if _pm else 'https://doi.org/' + _mu.quote(_e['ref'], safe='/.-')
-    _e['de'] = [a for a in ART if (f'pubmed.ncbi.nlm.nih.gov/{_pm}' in a['cuerpo'] if _pm else ('doi.org/' + _ma_norm(_e['ref'])) in _ma_norm(a['cuerpo']))]
+    _e['de'] = [a for a in ART if (f'pubmed.ncbi.nlm.nih.gov/{_pm}' in a['cuerpo'] if _pm else ('doi.org/' + _ma_norm(_e['ref'])) in _ma_norm(a['cuerpo']))] + [p for p in _MA_PR if _ma_norm(_e['ref']) in p['d']]
     _e['n'] = int(_e['n']) if _e['n'] else 0
 assert len({e['id'] for e in MAPA}) == len(MAPA), 'mapa.txt: dos estudios con el mismo identificador'
 _MA_REF = {_ma_norm(e['ref'][5:] if e['ref'].startswith('pmid:') else e['ref']) for e in MAPA}
 for _a in ART:
     for _u in re.findall(r'\]\(https?://(?:doi\.org/|pubmed\.ncbi\.nlm\.nih\.gov/)([^\s)]+)\)', _a['cuerpo']):
         if _ma_norm(_u) not in _MA_REF and _ma_norm(_u) not in _MA_FUERA: print(f'AVISO mapa: {_a["arch"]} cita {_u} y no está en mapa.txt', file=__import__('sys').stderr)
+for _p in _MA_PR:
+    for _u in _p['d']:
+        if _u not in _MA_REF: print(f'AVISO mapa: {_p["arch"]} cita {_u} y no está en mapa.txt', file=__import__('sys').stderr)
 def _ma_n(n): return f'{n:,}'.replace(',', '.') + (' persona' if n == 1 else ' personas')
 def _ma_px(n): return 34 if not n else round(24 + 8.6 * max(0, _mm.log10(n) - .7))
 def _ma_bola(e):

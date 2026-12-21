@@ -144,7 +144,7 @@ def _art_rel(u):
         if a['arch'] == b: return a.get('corto') or a['titulo'], 'libro'
     nombres = {'mitos.html': 'Mitos y evidencia', 'glosario.html': 'Glosario', 'recetas.html': 'Recetas con proteína', 'chequeo.html': 'Chequeo de 10 minutos',
                'empieza-aqui.html': 'Empieza aquí', 'pauta-activa.html': 'Pauta Activa', 'profesionales.html': 'Para profesionales sanitarios', 'mis-resultados.html': 'Mis resultados', 'puesta-a-punto.html': 'Puesta a punto',
-               'evidencia.html': 'Cómo trabajo la evidencia', 'fuentes.html': 'Fuentes', 'programas.html': 'Programas', 'videos.html': 'Vídeos', 'medios.html': 'En los medios', 'boletin.html': 'Archivo del boletín'}
+               'evidencia.html': 'Cómo trabajo la evidencia', 'mapa-evidencia.html': 'Mapa de la evidencia', 'cuerpo.html': 'Tu cuerpo, por partes', 'preguntas.html': 'Preguntas que me hacéis', 'fuentes.html': 'Fuentes', 'programas.html': 'Programas', 'videos.html': 'Vídeos', 'medios.html': 'En los medios', 'boletin.html': 'Archivo del boletín'}
     for t in TEMAS:
         if b == f"tema-{t['id']}.html": return f"Todo sobre {t['corto'].lower()}", 'libro'
     if b == 'mitos.html' and '#' in u:
