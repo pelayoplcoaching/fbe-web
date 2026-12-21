@@ -5,6 +5,7 @@ u: https://preview.mailerlite.io/preview/1626427/emails/204574372595238039
 titulo: Fíjate en cómo se levantan tus padres del sofá
 corto: La fuerza de tus padres
 desc: Cinco levantadas de una silla en quince segundos: una prueba para la sobremesa y cuatro ejercicios para la cocina, sin gimnasio y sin comprar nada.
+video: EmNY6KhbAUg
 img: art-padres
 rel: test-silla.html, equilibrio.html, tema-envejecer.html
 ---
