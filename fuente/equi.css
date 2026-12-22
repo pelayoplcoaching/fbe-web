@@ -1,0 +1,43 @@
+/* ================= EQUILIBRIO: 150 MEJORAS DE DISENO (desde el 22/12/2026) =================
+   Ultima capa de estilos: va detras de dic.css (sitio-cab.py). Lista y estado, en los docs del proyecto
+   claude/propuesta-diseno-150-mejoras-web.md y claude/diseno-150-mejoras-web-estado.md.
+   Regla que pidio Pelayo: no se deshace lo futurista. Se baja el volumen donde se pisan varios recursos
+   a la vez, y nada continuo. Cada bloque lleva el numero del punto de la lista. */
+
+/* ---------- A. PIEZAS (1 y 4): las fichas que usa todo el CSS nuevo ---------- */
+/* Redondeos: desde el 22/12/2026 en toda la web solo hay estos seis, mas la pildora (99px) y el circulo (50%).
+   Lo vigila pruebas/piezas.mjs; pruebas/redondeos.py --escribe los vuelve a dejar asi. */
+:root { --r-1: .2rem; --r-2: .4rem; --r-3: .7rem; --r-4: 1rem; --r-5: 1.4rem; --r-6: 2rem; --r-p: 99px;
+  --e-1: .25rem; --e-2: .5rem; --e-3: .75rem; --e-4: 1rem; --e-5: 1.5rem; --e-6: 2rem; --e-7: 3rem; --e-8: 4.5rem; --e-9: 7rem;
+  --t-1: 120ms; --t-2: 240ms; --t-3: 480ms; --curva: cubic-bezier(.2, .7, .2, 1); }
+
+/* ---------- D. COLOR (31): morado y oro mas vivos en pantallas de gama amplia (iPhone, Mac recientes) ---------- */
+/* En el resto de pantallas no cambia nada. Los valores oscuros van con los mismos selectores que en sitio.css. */
+@media (color-gamut: p3) {
+  :root { --marca: color(display-p3 .33 .225 .9); --marca-h: color(display-p3 .26 .15 .77); --marca-clara: color(display-p3 .63 .595 1); --oro: color(display-p3 .955 .785 .42); --acento: color(display-p3 .33 .225 .9); }
+  :root[data-theme="dark"] { --acento: color(display-p3 .63 .595 1); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --acento: color(display-p3 .63 .595 1); } }
+}
+
+/* ---------- B. EQUILIBRIO (13): un recurso por titulo ---------- */
+/* Donde el titulo ya lleva su numero (/01), la rayita de debajo se queda, pero mas corta y sin brillo. */
+.entrada[data-n] h2::after, [class^="pag-"] .entrada[data-n] h2::after { width: 2.6rem; box-shadow: none; opacity: .75; }
+
+/* ---------- F. CABECERAS INTERIORES EN MOVIL (56-58): mas bajas, para que asome el contenido ---------- */
+/* Compartir y Guardar pasan a ser dos botones redondos arriba a la derecha (siguen llamandose igual para los lectores
+   de pantalla), la firma pierde la caja y se aprieta el aire. No se quita ningun dato. */
+@media (max-width: 700px) {
+  .hero.mini > .in { padding-top: 1.15rem; padding-bottom: 1.2rem; }
+  /* Titulos con una palabra mas ancha que la pantalla ("electroestimuladores"): se salian por la derecha. */
+  .hero.mini .txt { min-width: 0; }
+  .hero.mini .txt > h1 { overflow-wrap: break-word; }
+  @supports (hyphenate-limit-chars: 16 5 5) { .hero.mini .txt > h1 { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 16 5 5; } }
+  .hero.mini .txt:has(> .compartir-b) { position: relative; }
+  .hero.mini .txt:has(> .compartir-b) > .miga { padding-right: 6.1rem; }
+  .hero.mini .txt > .compartir-b, .hero.mini:has(.firma) .txt > .compartir-b { position: absolute; top: -.75rem; right: 2.95rem; box-sizing: border-box; width: 2.6rem; height: 2.6rem; margin: 0; padding: 0; gap: 0; justify-content: center; font-size: 0; }
+  .hero.mini .txt > .compartir-b.fav-b, .hero.mini:has(.firma) .txt > .compartir-b.fav-b { right: 0; margin: 0; }
+  /* El hueco que se reservaba para los dos botones ya no hace falta: no empujan nada. */
+  .hero.mini .txt:not(:has(.cta)):not(:has(> .compartir-b))::after, .hero.mini:has(.firma) .txt:not(:has(.cta)):not(:has(> .compartir-b))::after { display: none; }
+  .hero.mini .txt > .compartir-b svg { width: 1.05rem; height: 1.05rem; }
+  .hero.mini .txt > .firma { margin-top: .85rem; padding: 0; background: none; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; gap: .6rem; }
+}

@@ -29,6 +29,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 - No cambiar DNS ni nada en IONOS o MailerLite sin su visto bueno expreso. Nunca tocar los registros MX ni los subdominios `atletas.` y `calculadoradeproteina.`.
 - No inventar datos (precios, plazos, cifras, testimonios). Los textos de testimonios son extractos de su web actual.
 - CSS nuevo: solo ASCII, colores por tokens (`--noche`, `--marca`, `--marca-clara`, `--oro`, `--sup`, `--fondo`, `--tinta`, `--lila`...) con versión oscura, movimiento respetando `prefers-reduced-motion`.
+- Redondeos de esquina: solo las seis fichas `--r-1`…`--r-6` de `fuente/equi.css` (.2, .4, .7, 1, 1.4 y 2 rem), la píldora (99px) y el círculo; lo vigila `pruebas/piezas.mjs`. Lo futurista no se quita (pedido de Pelayo, 22/12/2026): ver «150 mejoras «equilibrio»» en `fuente/notas/diseno.md`.
 - La clase `.tema` es el botón claro/oscuro: no reutilizarla. Fuera de un artifact hace falta `[hidden]{display:none!important}` e `img{height:auto}`.
 - Las fotos de personas reales (retrato, testimonios) deben ser fotos reales, nunca generadas.
 
