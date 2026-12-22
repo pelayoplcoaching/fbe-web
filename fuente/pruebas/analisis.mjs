@@ -49,7 +49,8 @@ await p.locator('.rec-b').first().click(); await p.waitForTimeout(200);
 ok(await p.isVisible('#rec-pill') && /de \d+ g/.test(await p.textContent('#rec-pill')), 'al añadir una, el aviso enseña la proteína del día');
 p = await pag('index.html', 390);
 ok(!lee('index.html').includes('portada.js'), 'portada: su código sigue dentro de la página (el archivo aparte la hacía más lenta)');
-ok(await p.evaluate(() => document.querySelectorAll('[role=region][tabindex="0"]').length === 3), 'portada en móvil: tres filas que se deslizan, con foco de teclado');
+// desde el 22/12/2026 la tercera fila («Los detalles que hacen que sigas») está en «La app por dentro»: la mira portada-corta.mjs
+ok(await p.evaluate(() => document.querySelectorAll('[role=region][tabindex="0"]').length === 2), 'portada en móvil: dos filas que se deslizan, con foco de teclado');
 ok(await p.evaluate(() => !!document.querySelector('.busca-b') && document.documentElement.classList.contains('js')), 'portada: el buscador y el resto del guion funcionan');
 ok(!errs.length, 'sin errores ' + errs.join(' | '));
 await b.close(); s.close();

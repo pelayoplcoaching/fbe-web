@@ -1,6 +1,6 @@
 # Tanda 4 de las 150 mejoras (bloque E: puntos 41, 42, 46 y 48). Portada mas corta y pagina nueva «La app por dentro».
-# SOLO se ejecuta con FBE_PORTADA_CORTA=1 (ver el final de interior.py, justo antes de orto.py), sobre el index.html ya terminado. Sin esa variable la web
-# sale como siempre: esta pendiente del visto bueno de Pelayo sobre la vista previa.
+# Publicada el 22/12/2026 con el OK de Pelayo a la vista previa («Perfecto puedes ponerte con la tanda 4 si», 20:33). La ejecuta interior.py al final,
+# justo antes de orto.py, sobre el index.html ya terminado. Con FBE_PORTADA_LARGA=1 no se ejecuta y la portada sale entera, como antes.
 # Que hace con la portada ya montada (la variable p):
 #   - saca de la portada siete bloques, ENTEROS y sin cambiar una letra, y los pone en la-app-por-dentro.html, en este orden:
 #     «Hecha para que lo cumplas», «Los detalles que hacen que sigas», «Y todavia hay mas», «Del recetario, a tu dia»,
@@ -92,4 +92,13 @@ _pc_doc = _pc_doc.replace('data-umami-event-desde="index"', 'data-umami-event-de
 _pc_doc = _rp.sub(r'<a href="' + _rp.escape(_PC_PAG) + r'"(?![^>]*aria-current)', f'<a href="{_PC_PAG}" aria-current="page"', _pc_doc)
 open(f'{SAL}/{_PC_PAG}', 'w', encoding='utf-8').write(_pc_capturas(_pc_doc, p))
 p = _pc_capturas(_pc_port, p)
+# mapa del sitio y buscador: los dos se escriben antes, con la portada entera
+_pc_sm = open(f'{SAL}/sitemap.xml', encoding='utf-8').read()
+if _pc_url not in _pc_sm: open(f'{SAL}/sitemap.xml', 'w', encoding='utf-8').write(_pc_sm.replace('</urlset>', f'  <url><loc>{_pc_url}</loc></url>\n</urlset>'))
+import json as _pj
+_pc_ix = _pj.load(open(f'{SAL}/buscar.json', encoding='utf-8')); _pc_ini = [x for x in _pc_ix if x.get('u') == 'index.html']; assert len(_pc_ini) == 1, 'portada corta: no encuentro la portada en el buscador'
+for _pc_t in _PC_FUERA: _pc_ini[0]['k'] = _rp.sub(r'\s+', ' ', _pc_ini[0].get('k', '').replace(_pc_t, ' ')).strip()   # lo que ya no esta en la portada no se busca en ella
+_pc_ix = [x for x in _pc_ix if x.get('u') != _PC_PAG]
+_pc_ix.insert(_pc_ix.index(_pc_ini[0]) + 1, {'t': 'La app por dentro', 'u': _PC_PAG, 'd': 'La app de FBE por dentro: hábitos, detalles, recetario, guías, la comparativa con otras apps y qué puedes esperar.', 'k': _PC_TIT + '. ' + ' '.join(_PC_FUERA), 'y': _pc_ini[0].get('y', 'Página')})
+open(f'{SAL}/buscar.json', 'w', encoding='utf-8').write(_pj.dumps(_pc_ix, ensure_ascii=False, separators=(',', ':')))
 print('portada corta:', len(_pc_bl), 'bloques ->', len(_pc_resto), 'en la portada y', len(_pc_mov), 'en', _PC_PAG)

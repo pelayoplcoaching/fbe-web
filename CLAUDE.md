@@ -18,6 +18,8 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 
 - `sitio-cab.py`: portada. Encadena `landing5.py` -> `landing4.py` -> `landing3.py` -> `landing2.py` (cada uno parchea al anterior) con `estilo3/4/5.css` y `guion3/4/5.js`. Capturas de la app en `w3/`.
 - `interior.py`: Quién soy, Programas, Puesta a punto, Guías, Newsletter, Dudas, 404, favicon, sitemap, robots.
+- `portada_corta.py` (22/12/2026): al final, saca siete bloques de la portada, enteros, a `la-app-por-dentro.html`. Si cambias un bloque de la portada, mira ahí (detalle: «Tanda 4» en `fuente/notas/diseno.md`).
+- `orto.py` (22/12/2026): lo último; une cada cifra con su unidad (`<x-nb>`) sin cambiar el texto.
 - `sitio.css` y `mini.js`: estilos y guion comunes de las interiores (se añaden por tandas al final).
 - `ext/`: el trazo del lobo (copiado de la app) y 10 recetas de muestra.
 - Todo lo demás de cómo está hecha (imágenes de `web-img/`, letra, `futuro.css`, `luz.js`, formulario del boletín, `correo/`, desvíos, og.mjs...): `fuente/notas/estructura.md`.

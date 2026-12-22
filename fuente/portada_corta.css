@@ -1,9 +1,0 @@
-/* Tanda 4 de las 150 (portada corta). Esta hoja SOLO se suma a los estilos con FBE_PORTADA_CORTA=1 (sitio-cab.py), para que sin esa variable la web salga identica.
-   El enlace de la portada a "La app por dentro". */
-.mas-app-a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem; border: 1px solid var(--linea); border-radius: var(--r-5); background: var(--sup); color: var(--tinta); text-decoration: none; box-shadow: var(--sombra-s); transition: border-color var(--t-2, .25s) var(--curva, ease), translate var(--t-2, .25s) var(--curva, ease); }
-.mas-app-a:hover { border-color: var(--marca); translate: 0 -2px; }
-.mas-app-a b { display: block; font-size: 1.15rem; }
-.mas-app-a small { display: block; margin-top: .25rem; font-size: .92rem; line-height: 1.4; color: var(--tinta-2); }
-.mas-app-a i { position: relative; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--marca); }
-.mas-app-a i::before { content: ""; position: absolute; inset: 0; margin: auto; width: .6rem; height: .6rem; border-top: 2px solid #fff; border-right: 2px solid #fff; rotate: 45deg; translate: -.12rem 0; }
-@media (prefers-reduced-motion: reduce) { .mas-app-a { transition: none; } .mas-app-a:hover { translate: none; } }
