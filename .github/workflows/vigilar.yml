@@ -1,0 +1,74 @@
+# Vigilancia de la web (22/12/2026). Cada hora mira que la web, la app, la calculadora y los formularios respondan.
+# Si algo falla dos veces seguidas (con cinco minutos entre medias) abre un aviso (issue) a nombre de Pelayo, y GitHub le manda un correo.
+# Cuando vuelve a responder, lo cierra solo. No toca nada mas. Los lunes, ademas, pasa la prueba de enlaces del sitio.
+name: Vigilar la web
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: vigilar
+  cancel-in-progress: false
+jobs:
+  responde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Mirar que todo responde
+        id: mira
+        run: |
+          revisa() {
+            malas=""
+            while read -r url texto; do
+              [ -z "$url" ] && continue
+              c=$(curl -sS -L -m 25 -o /tmp/p -w '%{http_code}' "$url" 2>/tmp/e || true)
+              if [ "$c" != "200" ]; then malas="$malas\n- $url: respuesta ${c:-ninguna}"; elif [ -n "$texto" ] && ! grep -q "$texto" /tmp/p; then malas="$malas\n- $url: responde, pero no es la pagina esperada"; fi
+            done <<'LISTA'
+          https://fuerzabasadaenevidencia.com/ Fuerza
+          https://fuerzabasadaenevidencia.com/herramientas.html Herramientas
+          https://fuerzabasadaenevidencia.com/programas.html Programas
+          https://fuerzabasadaenevidencia.com/revision/ evidencia
+          https://fuerzabasadaenevidencia.com/sitemap.xml urlset
+          https://atletas.fuerzabasadaenevidencia.com/
+          https://calculadoradeproteina.fuerzabasadaenevidencia.com/
+          LISTA
+          }
+          revisa
+          if [ -n "$malas" ]; then sleep 300; revisa; fi
+          printf '%b' "$malas" > /tmp/malas
+          if [ -n "$malas" ]; then echo "mal=1" >> "$GITHUB_OUTPUT"; cat /tmp/malas; else echo "mal=0" >> "$GITHUB_OUTPUT"; echo "Todo responde"; fi
+      - name: Avisar o cerrar el aviso
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          n=$(gh issue list --state open --search 'in:title "La web no responde bien"' --json number --jq '.[0].number // empty')
+          if [ "${{ steps.mira.outputs.mal }}" = "1" ]; then
+            if [ -z "$n" ]; then { echo "Dos intentos seguidos sin respuesta buena:"; echo; cat /tmp/malas; echo; echo; echo "Enseña este aviso a Claude en la conversación de la web. Se cerrará solo cuando vuelva a responder."; } > /tmp/cuerpo; gh issue create --title "La web no responde bien" --assignee "${{ github.repository_owner }}" --body-file /tmp/cuerpo; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment "Ya responde todo."; fi
+  enlaces:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Solo los lunes por la mañana
+        id: toca
+        run: if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" = "06" ]; }; then echo "si=1" >> "$GITHUB_OUTPUT"; else echo "si=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.toca.outputs.si == '1'
+      - name: Enlaces de fuera (sin contar los sitios que cierran la puerta a los robots)
+        if: steps.toca.outputs.si == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 fuente/pruebas/enlaces-fuera.py > /tmp/malos || true
+          cat /tmp/malos
+          n=$(gh issue list --state open --search 'in:title "Enlaces rotos en la web"' --json number --jq '.[0].number // empty')
+          if [ -s /tmp/malos ]; then
+            { echo "Estos enlaces a otras webs ya no llevan a ningún sitio:"; echo; cat /tmp/malos; echo; echo "Enseña este aviso a Claude en la conversación de la web para que los cambie."; } > /tmp/cuerpo
+            if [ -z "$n" ]; then gh issue create --title "Enlaces rotos en la web" --assignee "${{ github.repository_owner }}" --body-file /tmp/cuerpo; else gh issue edit "$n" --body-file /tmp/cuerpo; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment "Arreglados."; fi
