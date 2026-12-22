@@ -199,7 +199,7 @@ def articulo(m, b):
     return '---\n' + ''.join(f'{k}: {m[k]}\n' for k in ART if m.get(k)) + '---\n' + '\n\n'.join(ls) + '\n'
 if __name__ == '__main__':
     f = sys.argv[1]; m, b = lee(os.path.join(F, 'semanas', f + '.md')); m.setdefault('fecha', f); m.setdefault('titulo', m['asunto'])
-    h = correo(m, b, f); sal = os.path.join(AQUI, 'boletines', f + '-semana.html'); open(sal, 'w', encoding='utf-8').write(h); print('correo:', os.path.relpath(sal, F), len(h.encode()), 'bytes', '· OJO, Gmail corta a partir de 102 KB' if len(h.encode()) > 95000 else '')
+    h = (__import__('semana2').correo if m.get('diseno') == '2' else correo)(m, b, f); sal = os.path.join(AQUI, 'boletines', f + '-semana.html'); open(sal, 'w', encoding='utf-8').write(h); print('correo:', os.path.relpath(sal, F), len(h.encode()), 'bytes', '· OJO, Gmail corta a partir de 102 KB' if len(h.encode()) > 95000 else '')
     if not os.path.exists(os.path.join(os.path.dirname(F), 'correo', 'boletin', f + '-guia.jpg')) and m.get('guia'): print(f'AVISO: falta la portada de la guía, correo/boletin/{f}-guia.jpg (240 px de ancho)')
     if not m.get('video'): print('AVISO: sin `video:`, el botón lleva al canal')
     if '--web' in sys.argv:
