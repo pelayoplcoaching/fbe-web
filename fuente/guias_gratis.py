@@ -51,7 +51,7 @@ def _gg_c(g): return f'<li><a href="{g[0]}"><img src="{g[4]}" alt="" width="400"
 SEC_SIG['guias-gratis.html'] = (('aprende.html', 'Aprende'), ('herramientas.html', 'Herramientas'))
 pagina('guias-gratis.html', 'Guías gratuitas', f'{GG_N} guías gratuitas en PDF sobre fuerza, proteína, suplementos, tensión, rodilla o analíticas, escritas por un médico internista y con sus estudios.',
   'Guías gratuitas.', f'{GG_N} guías en PDF, una por vídeo, con sus estudios al final. Elige la tuya: te pido el correo para mandártela.', f'''
-<section><div class="in"><nav class="pr-i" aria-label="Temas">{"".join(f'<a href="#{k}">{h}</a>' for k, h, l in _gg if l)}</nav>
+<section><div class="in"><nav class="pr-i" aria-label="Temas">{"".join(f'<a href="#{k}"{chr(32) + 'aria-current="true"' if n == 0 else ''}>{h}</a>' for n, (k, h, l) in enumerate(x for x in _gg if x[2]))}</nav>
 {"".join(f'<div class="gg-g sube" id="{k}"><h2>{h}</h2><ul class="gg-l">{"".join(map(_gg_c, l))}</ul></div>' for k, h, l in _gg if l)}
 <p class="gw-n">Con la guía te llega también el boletín de los domingos. Te das de baja cuando quieras. Son información general, no una prescripción para tu caso: si tienes una enfermedad o tomas medicación, coméntalo con tu médico.</p>
 <p class="sec-enl sube"><b>Sigue por aquí</b><a href="videos.html">Los vídeos</a><a href="guias.html">Las guías de pago</a><a href="preguntas.html">Preguntas que me hacéis</a></p></div></section>''',

@@ -49,6 +49,18 @@ def _art_id(t):
     t = _aud.normalize('NFD', re.sub(r'<[^>]+>|\*\*|\{[\d:]+\}', '', t).strip()).encode('ascii', 'ignore').decode().lower()
     return 's-' + (re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:40] or 'x')
 _ART_FUENTE = re.compile(r'doi\.org|doi:|pubmed|\(\d{4}\)|^\[[^\]]+\]\(https?://', re.I)
+# La receta (22/12/2026; puntos 71, 72 y 80 de las 150 mejoras de diseño): en «Qué hacer con esto», las cifras van en una tarjeta
+# con forma de receta. No cambia ninguna cifra; añade el título, la firma y el aviso. Estilos .receta en equi.css.
+_RX = '<svg class="rx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3h6a4.5 4.5 0 0 1 0 9H6m5 0 8 9m0-7-6 7"/></svg>'
+_RECETA_A = f'<div class="receta"><p class="receta-t">{_RX}<span>La receta</span></p>'
+_RECETA_Z = ('<p class="receta-f"><span class="receta-q"><b>Pelayo Fernández Cidón</b>, médico internista<small>Col. n.º ' + str(globals().get('COLEGIADO', ''))
+             + '</small></span><small class="receta-a">Pauta general de ejercicio. No sustituye a tu médico.</small></p></div>')
+_RECETA_SEC = re.compile(r'qu[eé] hac(?:er|es) con esto', re.I)
+# Solo si TODAS las cifras son de ejercicio (series, repeticiones, dias, minutos...): el aviso aprobado dice «de ejercicio»,
+# asi que una lista con gramos de proteina, comidas o suplementos se queda como estaba.
+_RECETA_UD = re.compile(r'^[\d\s.,/\-–]+(?:series?|repeticiones|reps?|d[ií]as?|minutos?|min|segundos?|sesi[oó]n(?:es)?|veces|pasos|horas?|semanas?)\b', re.I)
+def _receta_vale(sec, cf):
+    return bool(_RECETA_SEC.search(sec)) and all(_RECETA_UD.match(re.sub(r'[*_]', '', c).strip()) for c, _ in cf)
 def _art_cifras(items):
     # (mejora 12) puntos que empiezan por una cifra en negrita: fichas con el número grande
     if not 2 <= len(items) <= 4: return None
@@ -60,6 +72,7 @@ def _art_cifras(items):
     return out
 def _art_html(md, indice=None):
     out, lista = [], []
+    sec = ''
     bloques = [b.strip() for b in re.split(r'\n\s*\n', md) if b.strip()]
     # (mejora 15) «La evidencia»: desde su título hasta el último bloque con una cita o un DOI, en un recuadro
     ev_ini = ev_fin = -1
@@ -84,7 +97,9 @@ def _art_html(md, indice=None):
         if all(l.strip().startswith('- ') for l in b.splitlines()):
             items = [l.strip()[2:] for l in b.splitlines()]
             cf = _art_cifras(items)
-            if cf: out.append('<ul class="art-cifras">' + ''.join(f'<li><b>{_art_inl(c)}</b><span>{_art_inl(r)}</span></li>' for c, r in cf) + '</ul>')
+            if cf:
+                ul = '<ul class="art-cifras">' + ''.join(f'<li><b>{_art_inl(c)}</b><span>{_art_inl(r)}</span></li>' for c, r in cf) + '</ul>'
+                out.append(_RECETA_A + ul + _RECETA_Z if _receta_vale(sec, cf) else ul)
             else: out.append('<ul class="art-puntos">' + ''.join(f'<li>{_art_inl(x)}</li>' for x in items) + '</ul>')
         elif re.fullmatch(r'\{\{graf [a-z]+\}\}', b): out.append(GRAF[b[7:-2]])
         elif re.fullmatch(r'\{\{anim [a-z]+\}\}', b): out.append(ANIM[b[7:-2]])
@@ -92,6 +107,7 @@ def _art_html(md, indice=None):
         elif b.startswith('## '):
             # (mejoras 9-11) id para el índice y ancla «#» al pasar el ratón
             t = _art_inl(b[3:]); i_ = _art_id(b[3:])
+            sec = b[3:]
             if indice is not None: indice.append((i_, re.sub(r'<[^>]+>', '', _art_inl(_ART_MIN.sub('', b[3:])))))
             out.append(f'<h2 id="{i_}">{t}<a class="art-ancla" href="#{i_}" aria-label="Enlace a esta sección">#</a></h2>')
         elif b.startswith('> '): out.append(f'<blockquote class="art-cita"><p>{_art_inl(b[2:])}</p></blockquote>')

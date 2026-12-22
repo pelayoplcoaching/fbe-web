@@ -13,3 +13,17 @@
   addEventListener('scroll', mirar, { passive: true }); mirar();
   var menu = $('.menu'); if (menu) menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.open = false; });
 })();
+
+/* 149 (22/12/2026). Guias gratuitas: en la tira de temas, que se queda arriba, marca el que se esta viendo */
+(function () {
+  var n = document.querySelector('.pag-guias-gratis .pr-i'); if (!n) return;
+  var as = [].slice.call(n.querySelectorAll('a[href^="#"]')), gs = as.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }), ult = -1, pend = false;
+  function mira() {
+    pend = false; var lim = 64 + n.offsetHeight + 30, act = 0;   /* cabecera (64) + la tira + un margen: vale con la cabecera a la vista o escondida */
+    gs.forEach(function (g, i) { if (g && g.getBoundingClientRect().top <= lim) act = i; });
+    if (act === ult) return; ult = act;
+    as.forEach(function (a, i) { if (i === act) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (n.scrollWidth > n.clientWidth) n.scrollLeft = Math.max(0, as[act].offsetLeft - 20);
+  }
+  addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(mira); } }, { passive: true }); mira();
+})();

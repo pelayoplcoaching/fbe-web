@@ -41,3 +41,58 @@
   .hero.mini .txt > .compartir-b svg { width: 1.05rem; height: 1.05rem; }
   .hero.mini .txt > .firma { margin-top: .85rem; padding: 0; background: none; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; gap: .6rem; }
 }
+
+/* ---------- M. MENU DEL MOVIL (126): a todo el ancho y en dos columnas ---------- */
+/* Antes era una lista de 34 enlaces en un panel de 274 px, con mas de dos pantallas de desplazamiento dentro. */
+@media (max-width: 700px) {
+  .menu .mm { position: fixed; left: .6rem; right: .6rem; top: 4.1rem; width: auto; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .3rem; align-content: start; max-height: calc(100vh - 10.6rem); max-height: calc(100dvh - 10.6rem); }
+  .menu .mm > .mm-h, .menu .mm > a.app { grid-column: 1 / -1; }
+  .menu .mm > a { display: flex; align-items: center; box-sizing: border-box; min-height: 2.75rem; padding: .35rem .8rem; font-size: 1rem; line-height: 1.25; }
+}
+
+/* ---------- H. LA RECETA (71, 72 y 80): las cifras de "Que hacer con esto", como una receta ---------- */
+/* La pone articulos.py alrededor de la lista .art-cifras de esa seccion. Las cifras son las del articulo, sin tocar. */
+.art .receta { position: relative; margin: 1.5rem 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--linea); border-radius: var(--r-5); background: var(--sup); box-shadow: var(--sombra-s); }
+.art .receta-t { display: flex; align-items: center; gap: .65rem; margin: 0; padding-bottom: .9rem; border-bottom: 1px dashed var(--linea); font: 700 .76rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acento); }
+.receta .rx { flex: none; box-sizing: border-box; width: 2.1rem; height: 2.1rem; padding: .4rem; border-radius: var(--r-3); background: var(--noche); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--marca-clara) 35%, transparent); fill: none; stroke: var(--oro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art .receta .art-cifras { margin: 0; gap: 0; grid-template-columns: 1fr; }
+.receta .art-cifras li { grid-template-columns: minmax(8.5rem, auto) 1fr; align-items: baseline; gap: .2rem 1.1rem; padding: .8rem 0; border: 0; border-bottom: 1px dotted var(--linea); border-radius: 0; background: none; overflow: visible; }
+.receta .art-cifras li::before { content: none; }
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 561px) {
+    .art .receta .art-cifras { grid-template-columns: auto 1fr; column-gap: 1.4rem; }
+    .receta .art-cifras li { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  }
+}
+.art .receta-f { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .6rem 1.4rem; margin: 0; padding-top: .9rem; font-size: .86rem; line-height: 1.35; color: var(--tinta-2); }
+.receta-q b { color: var(--tinta); }
+.receta-q small { display: block; margin-top: .2rem; font: 600 .68rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.receta-a { max-width: 15rem; font-size: .78rem; text-align: right; }
+@media (max-width: 560px) { .receta .art-cifras li { grid-template-columns: 1fr; } .receta-a { max-width: none; text-align: left; } }
+@media print { .art .receta { box-shadow: none; border-color: #999; } .receta .rx { background: none; box-shadow: none; stroke: #000; } }
+
+/* ---------- N. GUIAS GRATUITAS (149): la tira de temas se queda arriba al bajar y marca el tema que se esta viendo ---------- */
+/* El tema actual lo marca mini.js con aria-current. La cabecera fina mide 53 px; si se esconde al bajar, la tira sube a 0. */
+.pag-guias-gratis .pr-i { position: sticky; top: 52px; z-index: 12; padding-block: .55rem; background: color-mix(in srgb, var(--fondo) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: top var(--t-2) var(--curva); }
+.cab.oculta ~ main .pr-i { top: 0; }
+#contenido .pr-i a[aria-current="true"] { background: var(--marca); border-color: var(--marca); color: var(--sobre); }
+/* (se suma al scroll-padding-top de 4 rem que ya tiene la pagina por la cabecera) */
+.pag-guias-gratis .gg-g { scroll-margin-top: 4.6rem; }
+@media (prefers-reduced-motion: reduce) { .pag-guias-gratis .pr-i { transition: none; } }
+
+/* ---------- O. MOVILES MUY ESTRECHOS (320 px): cosas que ensanchaban la pagina ---------- */
+/* Repaso de las 194 paginas a 320 px (22/12/2026): 50 se salian, 46 por "Anterior / Siguiente". A 390 px no pasaba. */
+.sigue .in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sigue a { min-width: 0; }
+@media (max-width: 370px) {
+  .sigue a { padding-inline: .7rem; }
+  .sigue a:first-child { padding-left: 1.9rem; }
+  .sigue a.der { padding-right: 1.9rem; }
+  .sigue b { font-size: .92rem; font-stretch: 100%; overflow-wrap: anywhere; }
+  .indice-p ol, .indice-p li { min-width: 0; max-width: 100%; }
+  .indice-p a { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  /* una palabra que no cabe (el correo, una direccion) se parte en vez de ensanchar la pagina */
+  #contenido { overflow-wrap: anywhere; }
+  .prosa-priv { grid-template-columns: minmax(0, 1fr); }
+  .prosa-priv > * { min-width: 0; }
+}

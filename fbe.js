@@ -14,6 +14,20 @@
   var menu = $('.menu'); if (menu) menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.open = false; });
 })();
 
+/* 149 (22/12/2026). Guias gratuitas: en la tira de temas, que se queda arriba, marca el que se esta viendo */
+(function () {
+  var n = document.querySelector('.pag-guias-gratis .pr-i'); if (!n) return;
+  var as = [].slice.call(n.querySelectorAll('a[href^="#"]')), gs = as.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }), ult = -1, pend = false;
+  function mira() {
+    pend = false; var lim = 64 + n.offsetHeight + 30, act = 0;   /* cabecera (64) + la tira + un margen: vale con la cabecera a la vista o escondida */
+    gs.forEach(function (g, i) { if (g && g.getBoundingClientRect().top <= lim) act = i; });
+    if (act === ult) return; ult = act;
+    as.forEach(function (a, i) { if (i === act) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (n.scrollWidth > n.clientWidth) n.scrollLeft = Math.max(0, as[act].offsetLeft - 20);
+  }
+  addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(mira); } }, { passive: true }); mira();
+})();
+
 (function () { var n = 0; [].forEach.call(document.querySelectorAll('.entrada'), function (e) { if (e.closest('.cierre, .lema-banda')) return; n++; e.setAttribute('data-n', (n < 10 ? '0' : '') + n); }); })();
 (function () { if (!window.matchMedia || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.addEventListener('pointermove', function (e) { if (document.documentElement.classList.contains('quieto')) return; var c = e.target && e.target.closest && e.target.closest('.plan, .guia, .idea, .correo, .voz, .pegada'); if (!c) return; var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; c.style.setProperty('--lx', x + 'px'); c.style.setProperty('--ly', y + 'px'); if (c.classList.contains('guia') || c.classList.contains('plan')) { c.style.setProperty('--ry', ((x / r.width - 0.5) * 4).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((0.5 - y / r.height) * 4).toFixed(2) + 'deg'); } }, { passive: true }); })();
 (function () {
