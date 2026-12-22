@@ -232,7 +232,8 @@
     "Los mitos, con su estudio",
     "mitos.html"
    ]
-  ]
+  ],
+  "sub_web": "Qué te venden, qué dicen los estudios y el veredicto de seis botes. Y los dos por los que yo sí pago."
  },
  "suplementos-2": {
   "archivo": "guia-12-suplementos",
@@ -250,6 +251,7 @@
   ],
   "cambios": [
    "HMB: añadida la revisión de 2025 en mayores."
-  ]
+  ],
+  "sub_web": "La saga entera: qué te venden, qué dicen los estudios y el veredicto de doce botes. Y los cuatro que sobreviven a mi filtro."
  }
 }

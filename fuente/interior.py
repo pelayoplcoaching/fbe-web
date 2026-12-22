@@ -595,6 +595,7 @@ exec(open('preguntas.py', encoding='utf-8').read())  # preguntas de los comentar
 exec(open('prensa.py', encoding='utf-8').read())  # para la prensa: presentación, temas, foto y logotipo (22/12/2026)
 exec(open('revista.py', encoding='utf-8').read())  # archivo de la Revisión de evidencia: número 0 y buscador (22/12/2026)
 exec(open('animaciones_pag.py', encoding='utf-8').read())  # página de las animaciones (22/12/2026)
+exec(open('guias_web.py', encoding='utf-8').read())  # guías gratuitas de los vídeos anteriores, con su formulario (22/12/2026)
 exec(open('cruces.py', encoding='utf-8').read())  # enlaces cruzados: glosario, herramientas, artículos y preguntas (22/12/2026)
 exec(open('ia.py', encoding='utf-8').read())  # llms.txt: la web contada a los buscadores con IA (22/12/2026)
 exec(open('comun.py', encoding='utf-8').read())  # lo común a todas las páginas, también a las que se crean al final (22/12/2026)

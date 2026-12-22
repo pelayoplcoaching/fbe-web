@@ -12,6 +12,13 @@ Notas de trabajo de fbe-web. El índice, las reglas que valen siempre y el mapa 
 - `guia-primeras-semanas/` (landing de la guia «Como empezar: las primeras 4 semanas», video del 3/1/2027): carpeta autocontenida, con cabecera blanca de papel cuadriculado y acentos morados, fichas de las cuatro semanas y sus propios `extra.css` y `extra.js`. Formulario insertado de MailerLite «Guía · Primeras semanas (web)» (`data-form="GdLzWU"`), grupo «Atletas PL coaching». Debe redirigir a `guia-primeras-semanas/gracias.html`. No esta enlazada desde la pagina de Guias.
 - Llevan `noindex` como el resto mientras la web este en pruebas; al pasar al dominio se quita de `index.html` y se deja en `gracias.html`.
 
+## Guías antiguas con el diseño nuevo (22/12/2026)
+- Las quince guías de los vídeos anteriores tienen página propia, `guia-<nombre>.html` (`guias_web.py`), y su PDF rehecho en `pdf/` (cómo se hacen: `guias-pdf/LEEME.md`). Se llega desde la ficha y el artículo de cada vídeo. Fuera del sitemap y sin enlazar desde Guías, como las demás landings.
+- Formulario propio, sin el guion de MailerLite: envía a «Guías (web) · todas» (id 207540036333209439, `67y8QX`; grupo «Atletas PL coaching»; doble confirmación, sin reCAPTCHA, como el de la Revisión) con dos campos ocultos, «Guía pedida» (3103236, `guia_pedida`, el nombre del archivo) y «Título guía pedida» (3103237). Al enviarlo, la guía se abre ahí mismo.
+- Una sola automatización para todas, «Guías de la web · entrega» (207541406598694584): si «Guía pedida» tiene algo, manda el correo de `fuente/correos/entrega.py` con el enlace a `pdf/{$guia_pedida}.pdf`. Se puede repetir, para quien pide varias. Al confirmar, la persona entra además en la bienvenida, como con las guías antiguas.
+- Las páginas antiguas de MailerLite (los subdominios de cada guía) siguen vivas porque las enlazan las descripciones de YouTube: sus quince automatizaciones mandan ya el PDF nuevo, desde newsletter@.
+- Prueba: `guias.mjs`. Estilos `.gw-*` en `dic.css`.
+
 ## Revisión de evidencia: página del número 1 gratis (carpeta suelta, 24/11/2026)
 - `revision/` (index.html, gracias.html, img/): hecha a mano como las landings de guías; el generador no la toca. Textos y cifras sacados del número 0 (los de la plantilla del correo, aprobados por Pelayo); capturas reales del número 0 en `img/` (ficha 01 recortada, gráfico de la ficha 02, miniaturas de sus seis ilustraciones y la portada).
 - Formulario insertado de MailerLite «Revisión · Número 1 gratis (web)» (id 205039842112833210, `data-form="22Ka8V"`): grupos «Revisión · número 1 gratis» (205039417754125370) y «Atletas PL coaching»; doble confirmación (MailerLite no se la pide a quien ya está activo); sin reCAPTCHA; redirige a `revision/gracias.html` (noindex).

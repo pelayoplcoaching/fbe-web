@@ -48,6 +48,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 - `condiciones-<fecha>.pdf`: copia fechada de cada versión publicada de las condiciones.
 - `correo/` entero (bienvenida, `correo/revision/`, `correo/boletin/`, `correo/cabeceras/`): los correos ya enviados cargan de ahí sus imágenes.
 - `revision/pago.css`: lo carga la página de pago de la Revisión en MailerLite.
+- `pdf/`: las guías gratuitas y sus muestras. No la escribe `generar.sh` (sale de `fuente/guias-pdf/publica.py`) y los correos enlazan a sus archivos.
 - `postura/`: el detector de la prueba de la silla con la cámara (silla-camara.html). Va en la propia web para que el vídeo no salga del móvil.
 
 ## Ojo: nombres que ya tienen dueño
@@ -60,12 +61,12 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 
 ## Mapa de las notas (`fuente/notas/`)
 - `estructura.md`: cómo está hecha la web por dentro. «Cómo se genera (detalle)» (imágenes de `web-img/`, fotos reales, letra Archivo, privacidad, `futuro.css`, `luz.js`, formulario del boletín, imágenes de `correo/`, gracias.html, desvíos de la web vieja, og.mjs), «Mejoras del 24/11/2026» (direcciones cortas y QR, letra de reserva, recetas con foto, Umami, CSS por página, boletines como artículos) y «Análisis del 8/12/2026» (Lighthouse, cabecera compacta, recetas en móvil, correo de confirmación de Pedir plaza con Resend).
-- (En `secciones.md`, al final: artículos de vídeo, «En un minuto», Mapa de la evidencia y Tu cuerpo, por partes, 21/12/2026. En `herramientas.md`, al final: la silla con la cámara, la hoja de la nevera, curvas y balanceo.)
+- (En `secciones.md`, al final: artículos de vídeo, «En un minuto», Mapa de la evidencia y Tu cuerpo, por partes, 21/12/2026. En `herramientas.md`, al final: la silla con la cámara, la hoja de la nevera, curvas y balanceo. Animaciones y sus vídeos, prensa, preguntas, gráficas y Tu año, 22/12/2026: también al final de `secciones.md`.)
 - `herramientas.md`: Herramientas y Pauta Activa; las cinco primeras calculadoras; la segunda tanda; «Otros cinco» (ajustes de lectura, historial, OMS, cintura/altura, prensión); «Diez mejoras más» (calorías, test de mitos, calendario, Mis resultados, escuchar, compartir, datos para buscadores, imagen por página). Cifras y fuentes de cada calculadora.
 - `secciones.md`: Empieza aquí, Vídeos, Profesionales, Mitos, En los medios; buscador, Mis resultados, web instalable, glosario y archivo del boletín; las «20 mejoras» M1-M19 (accesibilidad, Fuentes, firma y fecha, Cómo trabajo la evidencia, páginas de tema, 404, Mi evolución, chequeo, compartir resultado, recetas, vídeos en cuadrícula); «la web como app» (pestañas, Mi panel, favoritos, Mis datos, Aprende, sin conexión, cinco herramientas nuevas, vídeos conectados, logros, Ayuda); tres programas y tarifas; texto definitivo del 23/11; formación y número de colegiado.
 - `diseno.md`: las tandas de mejoras visuales (futurista 501-1000, capa de app 1-50, 100 mejoras del 7-8/12) y las cuatro tandas de imágenes del 11/12 (nombres, recortes y dónde sale cada una; banco de cabeceras de artículos y cuáles se han usado).
 - `dominio-y-servicios.md`: paso al dominio (DNS de IONOS, Stripe, formularios de MailerLite, Search Console); avisos de Search Console (lo visto cada mes: la revisión mensual apunta aquí su línea); calculadora de proteína en Netlify; formulario propio «Pedir plaza»; Netlify sin créditos.
-- `guias-y-revision.md`: landings de guías (carpetas sueltas, formularios de MailerLite) y la Revisión de evidencia (página del número 1 y página de pago en MailerLite).
+- `guias-y-revision.md`: landings de guías (carpetas sueltas, formularios de MailerLite), las quince guías antiguas rehechas (`guia-*.html`, `pdf/`, `fuente/guias-pdf/LEEME.md`), el archivo de la Revisión y la Revisión de evidencia (página del número 1 y página de pago en MailerLite).
 - `esencial.md`: FBE Esencial (página, cifras, cobro en Stripe, función de reservas, correos del lanzamiento, plan B), condiciones de contratación, reservas abiertas y condiciones publicadas, pago en la propia web y botón del App Store.
 - `correos.md`: correos de MailerLite (responder a, guías antiguas, bienvenida y series, altas de robots, felicitaciones, boletines de los domingos y modo oscuro de Gmail) y el panel mensual.
 

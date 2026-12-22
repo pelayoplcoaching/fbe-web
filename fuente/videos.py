@@ -83,7 +83,7 @@ def vid_guia(i):
     e = _VXJ.get(i, {})
     if not e.get('g'): return None
     # g = subdominio antiguo de la guía (https://<g>.fuerzabasadaenevidencia.com/) o, en las guías nuevas, su dirección completa o relativa
-    g = e['g']; u = g if g.startswith('http') or '/' in g else f'https://{g}.fuerzabasadaenevidencia.com/'
+    g = e['g']; u = g if g.startswith('http') or '/' in g or g.endswith('.html') else f'https://{g}.fuerzabasadaenevidencia.com/'
     return [u, e.get('gt', 'La guía del vídeo')]
 # «En un minuto» (en-un-minuto.txt, 21/12/2026): las ideas de cada vídeo con su minuto. Sale en su ficha y en su artículo.
 EN_MIN = {}

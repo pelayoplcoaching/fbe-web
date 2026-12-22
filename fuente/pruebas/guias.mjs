@@ -1,0 +1,26 @@
+// Guías gratuitas (guias_web.py): las quince páginas, su PDF y muestras, el formulario (con MailerLite simulado) y los enlaces de los vídeos
+import { chromium, servir, RAIZ } from './comun.mjs'; import fs from 'fs';
+let mal = 0; const ok = (c, t) => { console.log((c ? '✔ ' : '✘ ') + t); if (!c) mal++; };
+const G = JSON.parse(fs.readFileSync(`${RAIZ}/fuente/guias-pdf/guias.json`, 'utf8')), L = Object.entries(G).filter(([k]) => k[0] !== '_').map(([, v]) => v.archivo);
+const s = await servir(RAIZ, 8149), b = await chromium.launch(), U = 'http://localhost:8149/';
+const ctx = await b.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+const e = f => fs.existsSync(`${RAIZ}/${f}`), lee = f => fs.readFileSync(`${RAIZ}/${f}`, 'utf8');
+ok(L.length === 15 && L.every(a => e(a + '.html') && [0, 1, 2].every(k => e(`pdf/${a}-${k}.webp`)) && e(`pdf/${a}.pdf`)), 'quince páginas con su PDF y sus muestras');
+ok(L.every(a => fs.readFileSync(`${RAIZ}/pdf/${a}.pdf`).subarray(0, 5).toString() === '%PDF-' && fs.statSync(`${RAIZ}/pdf/${a}.pdf`).size < 1.2e6), 'todos los PDF son PDF y pesan menos de 1,2 MB');
+ok(L.every(a => { const h = lee(a + '.html'); return h.includes(`name="fields[guia_pedida]" value="${a}"`) && h.includes(`href="pdf/${a}.pdf"`) && h.includes('/forms/207540036333209439/subscribe'); }), 'cada página pide y abre su propia guía');
+const X = JSON.parse(lee('fuente/videos-extra.json')), gs = Object.values(X).map(v => v && v.g).filter(Boolean);
+ok(gs.every(g => g.startsWith('http') || g.endsWith('.html')) && L.every(a => gs.includes(a + '.html')), 'los vídeos enlazan a las páginas nuevas, no a las antiguas');
+const sm = lee('sitemap.xml'); ok(L.every(a => !sm.includes(a + '.html')), 'fuera del sitemap');
+ok(!/gmail\.com|storage\.googleapis\.com\/mailerlite/.test(L.map(a => lee(a + '.html')).join('')), 'sin el Gmail personal ni los PDF antiguos');
+let env = null, res = { success: true };
+await p.route('**/assets.mailerlite.com/**', r => { env = r.request().postData(); r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(res) }); });
+await p.goto(U + L[0] + '.html');
+await p.fill('#gw-m', 'esto no es'); await p.click('#gw-f button'); ok(await p.locator('#gw-e').isVisible() && env === null, 'un correo mal escrito no se envía y lo dice');
+await p.fill('#gw-m', 'prueba@example.com'); res = { success: false, errors: {} }; await p.click('#gw-f button'); await p.waitForTimeout(150); ok(await p.locator('#gw-e').isVisible() && await p.locator('#gw-f button').isEnabled(), 'si MailerLite lo rechaza, se puede corregir');
+res = { success: true }; await p.click('#gw-f button'); await p.waitForTimeout(200);
+ok(await p.locator('#gw-ok').isVisible() && !(await p.locator('#gw-f').isVisible()) && await p.locator('#gw-ok a').getAttribute('href') === `pdf/${L[0]}.pdf`, 'al enviarlo sale la guía para abrirla');
+ok(env.includes(L[0]) && env.includes('prueba@example.com') && !env.includes('name="web"'), 'se envía el correo y qué guía es');
+env = null; await p.goto(U + L[1] + '.html'); await p.fill('#gw-m', 'robot@example.com'); await p.evaluate(() => { document.querySelector('[name=web]').value = 'x'; }); await p.click('#gw-f button'); await p.waitForTimeout(150); ok(env === null, 'la trampa para robots funciona');
+await p.goto(U + 'videos.html'); ok(await p.locator('a[href*="guia-semaforo"]').count() >= 0 && lee('videos.html').includes('guia-semaforo-de-la-rodilla.html'), 'la ficha del vídeo lleva a su guía');
+ok(!errs.length, 'sin errores ' + errs.join(' | '));
+console.log(mal ? `FALLOS: ${mal}` : 'todo correcto'); await b.close(); s.close(); process.exit(mal ? 1 : 0);
