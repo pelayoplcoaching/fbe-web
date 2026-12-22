@@ -161,3 +161,60 @@ footer .rubrica { width: 6.4rem; margin: .1rem 0 1.1rem; color: var(--oro); opac
   .hero .escena { margin-top: 0; }
 }
 @media print { .hero-yo, .hero-yo-m { display: none !important; } }
+
+/* ===== Tanda 3 de las 150 (22/12/2026): anadidos que no quitan nada ===== */
+/* 94. Dos opciones con una siempre marcada (Hombre / Mujer, edad, modo...): un solo interruptor con una pastilla que se desliza.
+   Las pastillas de tres o mas opciones y las preguntas sin respuesta marcada (.rev-q, .sppb-q) se quedan como estaban.
+   Solo CSS: mismos radios, mismas etiquetas. Sin :has() se ven las dos pastillas de siempre. */
+.seg-t:not(.rev-q):not(.sppb-q) > div:has(> label:nth-child(2):last-child):has(input:checked) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: .24rem; border: 1px solid var(--linea); border-radius: 99px; background: var(--fondo); box-shadow: inset 0 1px 3px rgba(20, 11, 58, .08); isolation: isolate; }
+.seg-t:not(.rev-q):not(.sppb-q) > div:has(> label:nth-child(2):last-child):has(input:checked)::before { content: ""; position: absolute; z-index: -1; top: .24rem; bottom: .24rem; left: .24rem; width: calc(50% - .24rem); border-radius: 99px; background: linear-gradient(160deg, var(--marca-clara), var(--marca) 60%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 2px 0 color-mix(in srgb, var(--marca) 55%, #000), 0 .6rem 1.4rem -.7rem var(--marca); transition: translate var(--t-2, .25s) var(--curva, ease); }
+.seg-t:not(.rev-q):not(.sppb-q) > div:has(> label:nth-child(2):last-child):has(> label:nth-child(2) input:checked)::before { translate: 100% 0; }
+.seg-t:not(.rev-q):not(.sppb-q) > div:has(> label:nth-child(2):last-child):has(input:checked) span { display: grid; place-items: center; height: 100%; box-sizing: border-box; padding-block: .42rem; background: none; border-color: transparent; box-shadow: none; animation: none; }
+.seg-t:not(.rev-q):not(.sppb-q) > div:has(> label:nth-child(2):last-child):has(input:checked) label:hover span { border-color: transparent; color: var(--marca); }
+.seg-t:not(.rev-q):not(.sppb-q) > div:has(> label:nth-child(2):last-child):has(input:checked) input:checked + span { background: none; box-shadow: none; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .seg-t > div::before { transition: none !important; } }
+
+/* 96. Panel de resultado en espera: mientras el numero grande es solo una raya, se esconde esa raya y la escala baja de tono.
+   En cuanto hay resultado, todo vuelve. La clase .res-espera la pone mini.js. */
+.tool-res.res-espera > .res-grande { display: none; }
+.tool-res.res-espera > :is(.g-barra, .k5-esc, .sppb-escala, .sppb-partes) { opacity: .5; }
+.tool-res.res-espera > .res-veredicto { margin-top: .35rem; }
+
+/* 34. Semaforo con forma ademas de color, para quien no distingue verde, ambar y rojo: circulo = bien, rombo = atencion, cuadrado = bajo o consulta.
+   Es la regla que ya usaba Mi evolucion (.evo-zc); aqui se extiende a los puntos del resultado, las listas, el diario y su grafica, y a la insignia del veredicto. */
+.z-medio .res-chip::before, .res-lista li.at::before, .d-entradas li.k-a i { border-radius: 0; rotate: 45deg; scale: .88; }
+.z-bajo .res-chip::before, .res-lista li.mal::before, .d-entradas li.k-r i { border-radius: 0; }
+.d-graf .pt.k-a { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.d-graf .pt.k-r { clip-path: inset(9%); }
+/* la insignia: verde, cuadrada con visto (como estaba); ambar, rombo con "!"; roja, cuadrada con "!" (como estaba) */
+.tool-res.z-medio .res-veredicto::before { width: 1.62rem; height: 1.62rem; left: -.08rem; top: -.04rem; border-radius: 0; box-shadow: none; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--at) 70%, transparent));
+  background: linear-gradient(to bottom right, transparent 50%, var(--at) 50.5%) top left / 50% 50% no-repeat, linear-gradient(to bottom left, transparent 50%, var(--at) 50.5%) top right / 50% 50% no-repeat, linear-gradient(to top right, transparent 50%, var(--at) 50.5%) bottom left / 50% 50% no-repeat, linear-gradient(to top left, transparent 50%, var(--at) 50.5%) bottom right / 50% 50% no-repeat; font-size: .72rem; }
+
+/* 27. Cifra y unidad juntas: no se parten en dos lineas y el espacio entre las dos es fino. La etiqueta <x-nb> la pone orto.py; el texto no cambia. */
+x-nb { white-space: nowrap; word-spacing: -.07em; }
+
+/* 105. Tablas. Las de datos de las graficas ("Los numeros"): cifras de ancho fijo, para que casen en columna, y filas con mas aire para el dedo.
+   La del 1RM en movil: la fila de cabecera (RIR 0-3) se queda arriba al bajar, debajo de la cabecera de la web.
+   overflow: clip recorta las esquinas igual que antes, pero deja que la cabecera se pegue a la pantalla (sin soporte, se queda como estaba).
+   Las comparativas, las tarifas y las condiciones ya tenian su version de movil: no se tocan. */
+.gf-pie table { font-variant-numeric: tabular-nums; }
+.gf-pie th, .gf-pie td { padding-block: .5rem; }
+.gf-pie tbody th { font-weight: 650; }
+@media (max-width: 700px) {
+  .tabla-t-caja { overflow: clip; }
+  .tabla-t thead th { position: sticky; top: 52px; z-index: 3; transition: top var(--t-2, .25s) var(--curva, ease); }
+  .tabla-t thead th:first-child { z-index: 4; }
+  .cab.oculta ~ main .tabla-t thead th { top: 0; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .tabla-t thead th { transition: none; } }
+
+/* 85. Glosario al margen (ordenador): la definicion del termino que se esta leyendo sale en la columna de al lado, debajo del indice.
+   La crea mini.js solo si la columna va pegada (pantalla ancha y alta); en movil no existe y el termino sigue llevando al glosario. */
+.gl-nota { visibility: hidden; opacity: 0; translate: 0 .3rem; padding: .85rem 1rem; border: 1px dashed color-mix(in srgb, var(--marca) 45%, var(--linea)); border-radius: var(--r-4); background: var(--sup); font-size: .86rem; line-height: 1.45; color: var(--tinta-2); transition: opacity var(--t-2, .25s) var(--curva, ease), translate var(--t-2, .25s) var(--curva, ease), visibility 0s linear var(--t-2, .25s); }
+.gl-nota.ver { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
+.gl-nota small { display: block; margin-bottom: .45rem; font: 600 .68rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--marca); }
+.gl-nota b { display: block; margin-bottom: .2rem; font-size: .95rem; color: var(--tinta); }
+.gl-nota b::first-letter { text-transform: uppercase; }
+.art a.gl.gl-act { border-radius: var(--r-1); background: color-mix(in srgb, var(--marca) 12%, transparent); }
+@media (prefers-reduced-motion: reduce) { .gl-nota { transition: none; translate: none; } }
+@media print { .gl-nota { display: none; } }

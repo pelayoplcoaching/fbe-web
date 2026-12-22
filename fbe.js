@@ -28,6 +28,43 @@
   addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(mira); } }, { passive: true }); mira();
 })();
 
+/* 96 (22/12/2026). Panel de resultado en espera: mientras el numero grande es solo una raya, el panel lleva .res-espera (equi.css lo deja mas discreto) */
+(function () {
+  [].forEach.call(document.querySelectorAll('.tool-res'), function (q) {
+    var g = [].filter.call(q.children, function (e) { return e.classList.contains('res-grande'); })[0]; if (!g || !window.MutationObserver) return;   /* solo si el numero es hijo directo: el del cronometro de Equilibrio va dentro del reloj y no se toca */
+    function v() { q.classList.toggle('res-espera', /^[\u2013\u2014-]/.test(g.textContent.replace(/\s+/g, ''))); }
+    v(); new MutationObserver(v).observe(g, { childList: true, characterData: true, subtree: true });
+  });
+})();
+
+/* 85 (22/12/2026). Glosario al margen: en ordenador, la definicion del termino que se esta leyendo sale en la columna de al lado */
+(function () {
+  var lado = document.querySelector('.art-lado'), ts = [].slice.call(document.querySelectorAll('.art a.gl[title]'));
+  if (!lado || !ts.length || !window.IntersectionObserver || !window.matchMedia) return;
+  var mq = matchMedia('(min-width: 1000px)'), nota = null, vis = [], act = null;
+  function pinta() {
+    var t = vis[0] || null;
+    /* solo si la columna, con la nota, cabe entera en la pantalla (va pegada arriba y no se puede desplazar) */
+    if (t && (parseFloat(getComputedStyle(lado).top) || 88) + lado.offsetHeight > innerHeight - 8) t = null;
+    if (t === act) return;
+    if (act) act.classList.remove('gl-act'); act = t;
+    if (!t) { nota.classList.remove('ver'); return; }
+    nota.querySelector('b').textContent = t.textContent; nota.querySelector('span').textContent = t.getAttribute('title');
+    nota.classList.add('ver'); t.classList.add('gl-act');
+  }
+  function arma() {
+    if (nota || !mq.matches || getComputedStyle(lado).position !== 'sticky') return;
+    nota = document.createElement('aside'); nota.className = 'gl-nota'; nota.setAttribute('aria-hidden', 'true');
+    nota.innerHTML = '<small>Glosario</small><b></b><span></span>'; lado.appendChild(nota);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var i = vis.indexOf(e.target); if (e.isIntersecting && i < 0) vis.push(e.target); if (!e.isIntersecting && i >= 0) vis.splice(i, 1); });
+      vis.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; }); pinta();
+    }, { rootMargin: '-15% 0px -30% 0px' });
+    ts.forEach(function (t) { io.observe(t); });
+  }
+  arma(); if (mq.addEventListener) mq.addEventListener('change', arma);
+})();
+
 (function () { var n = 0; [].forEach.call(document.querySelectorAll('.entrada'), function (e) { if (e.closest('.cierre, .lema-banda')) return; n++; e.setAttribute('data-n', (n < 10 ? '0' : '') + n); }); })();
 (function () { if (!window.matchMedia || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.addEventListener('pointermove', function (e) { if (document.documentElement.classList.contains('quieto')) return; var c = e.target && e.target.closest && e.target.closest('.plan, .guia, .idea, .correo, .voz, .pegada'); if (!c) return; var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; c.style.setProperty('--lx', x + 'px'); c.style.setProperty('--ly', y + 'px'); if (c.classList.contains('guia') || c.classList.contains('plan')) { c.style.setProperty('--ry', ((x / r.width - 0.5) * 4).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((0.5 - y / r.height) * 4).toFixed(2) + 'deg'); } }, { passive: true }); })();
 (function () {

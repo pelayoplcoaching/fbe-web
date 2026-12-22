@@ -854,3 +854,5 @@ for _f in glob.glob(f'{SAL}/*.html'):
     _t = open(_f, encoding='utf-8').read()
     _n = _t.replace('href="index.html"', 'href="./"').replace('href="index.html#', 'href="./#')
     if _n != _t: open(_f, 'w', encoding='utf-8').write(_n)
+# Ortotipografia (27, 22/12/2026): cifra y unidad juntas. Va lo ultimo, con las paginas ya escritas; no cambia ningun caracter (ver orto.py).
+exec(open('orto.py', encoding='utf-8').read())
