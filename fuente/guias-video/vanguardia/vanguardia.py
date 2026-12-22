@@ -113,13 +113,52 @@ L = [
  ('Línea del pie de morado a oro', '.fbe-foot'), ('Rombo de oro al inicio de la línea del pie', '.fbe-foot'), ('Bloques de cierre junto a la línea del pie', '.fbe-foot'),
 ]
 
+# ---- Landings sin generador: guia-mes-a-mes (27/12/2026) y guia-primeras-semanas (3/1/2027). Se hicieron a mano, asi que la capa
+# se les pone una vez con `python3 vanguardia.py fija` (si ya la llevan, no las toca). Cada una suma a la hoja comun sus hojas propias.
+FIJAS = {'guia-mes-a-mes': ('mas-mes-a-mes.css', 'mas-gracias.css'), 'guia-primeras-semanas': ('mas-primeras-semanas.css', 'mas-gracias.css')}
+
+def aplica_gracias(h):
+    """La pagina de gracias de esas landings: la hoja y el fondo fijo. No cambia ni una letra del texto."""
+    if MARCA in h: return h
+    a = '<link rel="stylesheet" href="extra.css">'; assert h.count(a) == 1; h = h.replace(a, a + '\n' + MARCA)
+    m = re.search(r'<body[^>]*>', h); assert m; return h[:m.end()] + '\n' + FONDO + h[m.end():]
+
+def pon_fija(carpeta):
+    """Pone la capa en index.html y en gracias.html de una landing sin generador y escribe su vanguardia.css (la comun + las suyas)."""
+    nombre = os.path.basename(carpeta.rstrip('/'))
+    for f, fn in (('index.html', aplica), ('gracias.html', aplica_gracias)):
+        r = os.path.join(carpeta, f); h = open(r, encoding='utf-8').read(); n = fn(h)
+        if n != h: open(r, 'w', encoding='utf-8').write(n)
+    css = ''.join(open(os.path.join(AQUI, x), encoding='utf-8').read().rstrip('\n') + '\n' for x in ('vanguardia.css',) + FIJAS[nombre])
+    open(os.path.join(carpeta, 'vanguardia.css'), 'w', encoding='utf-8').write(css)
+
+# Lo propio de cada una (mas-<nombre>.css): solo piezas nuevas; lo que solo adapta una mejora de la lista comun no se cuenta otra vez.
+L_MAS = {
+ 'guia-mes-a-mes': [
+  ('Esquineras de visor en la cabecera oscura', '.fbe-hero .vg-h'),
+  ('Sombra dura en cada tramo del calendario', '.fbe-tl>li'), ('Borde t\u00e9cnico lila en los tramos', '.fbe-tl>li'), ('\u00daltimo tramo con sombra dura de oro', '.fbe-tl>li'),
+  ('N\u00famero de cada tramo en trazo hueco', '.fbe-tl>li'), ('P\u00edldora de fechas con aro y sombra dura', '.fbe-tl__k'), ('Esquinera en cada tramo', '.fbe-tl__k'),
+  ('Rombo de oro delante del t\u00edtulo de cada tramo', '.fbe-tl h3'), ('Marca de regla delante de \u00abNotas\u00bb y \u00abEs\u00bb', '.fbe-tl dt'),
+  ('Fila \u00abToca\u00bb con borde de trazos y sombra dura', '.fbe-tl dl div'), ('Carril del calendario con remate de oro (m\u00f3vil)', '.fbe-tl'), ('Nodos del carril con aro, el \u00faltimo de oro (m\u00f3vil)', '.fbe-tl>li'),
+ ],
+ 'guia-primeras-semanas': [  # el bloque de FBE Esencial, que la pagina ensena del 3/1 al 10/1/2027
+  ('FBE Esencial: tarjeta con aro y sombra dura', '.fbe-esen__card'), ('FBE Esencial: esquineras de visor', '.fbe-esen__card'), ('FBE Esencial: regla de marcas al pie', '.fbe-esen__card'),
+  ('FBE Esencial: m\u00f3vil con doble aro y sombra dura', '.fbe-esen__tel'), ('FBE Esencial: l\u00ednea de luz tras la etiqueta', '.fbe-esen .fbe-eyebrow'), ('FBE Esencial: rombo de oro en el titular', '.fbe-esen h2'),
+  ('FBE Esencial: filete de oro junto a las fechas', '.fbe-esen .fbe-esen__fecha'), ('FBE Esencial: bot\u00f3n con sombra dura', '.fbe-esen .fbe-btn'),
+ ],
+}
+
 def cuenta(carpeta):
     from bs4 import BeautifulSoup
     s = BeautifulSoup(open(os.path.join(carpeta, 'index.html'), encoding='utf-8').read(), 'html.parser')
-    return [(n, sel) for n, sel in L if s.select_one(sel)]
+    return [(n, sel) for n, sel in L + L_MAS.get(os.path.basename(carpeta.rstrip('/')), []) if s.select_one(sel)]
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == 'cuenta':
         ok = cuenta(sys.argv[2]); print(os.path.basename(sys.argv[2].rstrip('/')), '·', len(ok), 'mejoras de', len(L))
         if 'detalle' in sys.argv: print('\n'.join(f'{i:3d}. {n}' for i, (n, _) in enumerate(ok, 1)))
+    elif len(sys.argv) > 1 and sys.argv[1] == 'fija':
+        raiz = os.path.abspath(os.path.join(AQUI, '..', '..', '..'))
+        for c in (sys.argv[2:] or FIJAS):
+            pon_fija(os.path.join(raiz, c)); print(c, '\u00b7', len(cuenta(os.path.join(raiz, c))), 'mejoras')
     else: print(__doc__)

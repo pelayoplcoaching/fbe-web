@@ -1,0 +1,43 @@
+
+/* ==== Capa "vanguardia": lo propio de guia-mes-a-mes (22/12/2026) ====
+   Cabecera oscura y calendario de los cuatro tramos. vanguardia.py (pon_fija) lo anade al final del vanguardia.css de esa carpeta.
+   Solo pinta: no cambia medidas ni saltos de linea. Solo ASCII. */
+
+/* ---- cabecera oscura: los adornos de .vg-h pasan a violeta claro, que si se ve sobre el negro ---- */
+.fbe-lp .vg-h .vg-ho .a{stroke:rgba(201,162,240,.5)}
+.fbe-lp .vg-h .vg-ho .b{stroke:rgba(201,162,240,.3)}
+.fbe-lp .vg-h .vg-hd .a{stroke:rgba(201,162,240,.5)}
+.fbe-lp .vg-h .vg-hd .t{stroke:rgba(201,162,240,.62)}
+.fbe-lp .vg-h .vg-hr{background:repeating-linear-gradient(90deg,rgba(201,162,240,.75) 0 1px,transparent 1px 8px)}
+.fbe-lp .vg-h .vg-hm{background:radial-gradient(circle,rgba(201,162,240,.8) 1px,transparent 1.5px) 0 0/8px 8px}
+.fbe-lp .vg-h .vg-hz{background:repeating-linear-gradient(135deg,#6B21A8 0 4px,#F2B544 4px 8px)}
+.fbe-lp .vg-h .vg-hb{background:repeating-linear-gradient(rgba(201,162,240,.8) 0 2px,transparent 2px 4px,rgba(201,162,240,.8) 4px 5px,transparent 5px 9px,rgba(201,162,240,.8) 9px 12px,transparent 12px 14px)}
+.fbe-lp .vg-h .vg-hi{background:linear-gradient(#F2B544,#F2B544) 0 0/10px 4px no-repeat,repeating-linear-gradient(90deg,rgba(201,162,240,.6) 0 10px,transparent 10px 14px)}
+.fbe-lp .vg-h .vg-hx{background:linear-gradient(rgba(201,162,240,.85),rgba(201,162,240,.85)) 50% 0/1px 100% no-repeat,linear-gradient(rgba(201,162,240,.85),rgba(201,162,240,.85)) 0 50%/100% 1px no-repeat}
+/* esquineras de visor en las cuatro esquinas (la otra landing ya las trae en su extra.css) */
+.fbe-lp .vg-h::before{content:"";position:absolute;left:12px;top:12px;right:12px;bottom:12px;pointer-events:none;background:linear-gradient(#C9A2F0,#C9A2F0) 0 0/18px 1.5px no-repeat,linear-gradient(#C9A2F0,#C9A2F0) 0 0/1.5px 18px no-repeat,linear-gradient(#C9A2F0,#C9A2F0) 100% 0/18px 1.5px no-repeat,linear-gradient(#C9A2F0,#C9A2F0) 100% 0/1.5px 18px no-repeat,linear-gradient(#C9A2F0,#C9A2F0) 0 100%/18px 1.5px no-repeat,linear-gradient(#C9A2F0,#C9A2F0) 0 100%/1.5px 18px no-repeat,linear-gradient(#C9A2F0,#C9A2F0) 100% 100%/18px 1.5px no-repeat,linear-gradient(#C9A2F0,#C9A2F0) 100% 100%/1.5px 18px no-repeat}
+.fbe-lp .fbe-hero .fbe-eyebrow{box-shadow:none}
+.fbe-lp .fbe-hero .fbe-eyebrow::after{background:linear-gradient(90deg,rgba(201,162,240,.75),rgba(201,162,240,0))}
+.fbe-lp .fbe-hero .fbe-checks li{box-shadow:inset 3px 0 0 #8B3FD0,4px 4px 0 rgba(139,63,208,.34)}
+.fbe-lp .fbe-hero .fbe-checks li::after{background:linear-gradient(rgba(201,162,240,.9),rgba(201,162,240,.9)) 100% 100%/100% 1.5px no-repeat,linear-gradient(rgba(201,162,240,.9),rgba(201,162,240,.9)) 100% 100%/1.5px 100% no-repeat}
+.fbe-lp .fbe-hero__note::before{background:linear-gradient(#B57BEA,#B57BEA) 0 100%/3px 5px no-repeat,linear-gradient(#B57BEA,#B57BEA) 5px 100%/3px 8px no-repeat,linear-gradient(#F2B544,#F2B544) 10px 100%/3px 12px no-repeat}
+/* aqui la etiqueta del formulario es mas ancha: en los moviles de 320 px las dos lineas de los lados se salian 1 px */
+@media (max-width:360px){.fbe-lp .fbe-formintro .fbe-eyebrow::before,.fbe-lp .fbe-formintro .fbe-eyebrow::after{width:30px}}
+
+/* ---- el calendario: los cuatro tramos (.fbe-tl) ---- */
+.fbe-lp .fbe-tl>li{border-color:#D8C5F1;box-shadow:0 18px 40px -28px rgba(30,12,56,.5),6px 6px 0 rgba(107,33,168,.12)}
+.fbe-lp .fbe-tl>li:last-child{box-shadow:0 18px 40px -28px rgba(30,12,56,.5),6px 6px 0 rgba(242,181,68,.42)}
+.fbe-lp .fbe-tl>li::after{color:transparent;opacity:1;-webkit-text-stroke:1.5px rgba(107,33,168,.22)}
+.fbe-lp .fbe-tl__k{position:relative;box-shadow:0 0 0 3px rgba(107,33,168,.1),3px 3px 0 rgba(107,33,168,.22)}
+.fbe-lp .fbe-tl__k::before{content:"";position:absolute;left:-13px;top:-9px;width:10px;height:10px;pointer-events:none;background:linear-gradient(rgba(107,33,168,.7),rgba(107,33,168,.7)) 0 0/100% 1.5px no-repeat,linear-gradient(rgba(107,33,168,.7),rgba(107,33,168,.7)) 0 0/1.5px 100% no-repeat}
+.fbe-lp .fbe-tl h3{position:relative;z-index:1}
+.fbe-lp .fbe-tl h3::before{content:"";position:absolute;left:-13px;top:.42em;width:6px;height:6px;transform:rotate(45deg);background:#F2B544}
+.fbe-lp .fbe-tl dt{position:relative}
+.fbe-lp .fbe-tl dt::before{content:"";position:absolute;left:-12px;top:8px;width:3px;height:7px;background:#B57BEA}
+.fbe-lp .fbe-tl dl div:last-child dt::before{display:none}
+.fbe-lp .fbe-tl dl div:last-child{border:1px dashed #B57BEA;box-shadow:3px 3px 0 rgba(107,33,168,.12)}
+/* en movil el calendario lleva un carril con un nodo por tramo */
+.fbe-lp .fbe-tl::before{background:linear-gradient(180deg,#D8C5F1,#6B21A8 58%,#131118 86%,#F2B544)}
+.fbe-lp .fbe-tl>li::before{box-shadow:0 0 0 4px #ECE2F9,0 0 0 5px #B57BEA}
+.fbe-lp .fbe-tl>li:last-child::before{box-shadow:0 0 0 4px #ECE2F9,0 0 0 5px #F2B544}
+@media (max-width:759px){.fbe-lp .fbe-tl>li::after{-webkit-text-stroke:1px rgba(107,33,168,.16)}}
