@@ -149,5 +149,10 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
   - 1ah9vpIhEic (longevidad): primera línea nueva con `/video-cinco-numeros-de-longevidad`; bloque con `/prension`, `/zonas-pulso` y `/chequeo`.
   - R2AHdLNdaOI (2 suplementos): la guía, de `guiasuplementos1.…` a `/guia-6-suplementos`; bloque con `/suplementos` y `/guia-creatina-doce-respuestas`.
 - Se hace en YouTube Studio desde su Chrome (`/video/<id>/edit`; en segundo plano tarda en cargar: hacer una captura la despierta). En una descripción, los enlaces siempre con https://.
-- Sin tocar: otros once vídeos siguen enlazando la página vieja de su guía en MailerLite (funciona), y cuatro (z-YvhaX1JMs, EmNY6KhbAUg, xd_PT3hMMFM, HsOL8cev4d4) dicen que el número 1 de la Revisión «sale el 25 de diciembre y es gratis», que deja de valer ese día. Propuesto a Pelayo.
-
+- **Otros once vídeos, a la página nueva de su guía (22/12/2026, 12:50, con el OK de Pelayo: «adelante con todo sisi»).** Solo cambió la dirección; el resto del texto, igual. Las páginas viejas de MailerLite siguen en marcha. Dirección vieja (todas `https://….fuerzabasadaenevidencia.com/`) y nueva (`/guia-…`):
+  - V_F0dKynTys `vueltaalgym` → `volver-al-gimnasio-12-semanas` · 9Dy_ncFGwK8 `hipertensionyentrenamiento` → `tension-alta-y-pesas` · 5_EvJpdr0LQ `semaforoparaturodilla` → `semaforo-de-la-rodilla` · _epaDiCRfGo `revisa-tu-analitica` → `tu-analitica-con-evidencia`
+  - DY3y0rTOQqc `10minutosdespuesdecomer` → `10-minutos-despues-de-comer` · lupvpmTEgWE `guiagrasavisceral` → `mide-tu-grasa-visceral` · x-Jve7a5kH8 `llegafuertealhospital` → `llegar-fuerte-al-hospital` · QXWCjuXYvIg `creatinafaq` → `creatina-doce-respuestas`
+  - VuhvlDsYH1w `guiasuplementosfinal` → `12-suplementos` · mM7urfzBtO4 `tunumerodeproteina` → `tu-numero-de-proteina` · OGkpWToqQhA `guiasarcopenia2026` → `sarcopenia-traducida`
+  - Falta wqcMLc2v2WM (alcohol): sigue en `estudiosalcohol2026`; no estaba en la lista que aprobó y se le ha preguntado. Iría a `/guia-alcohol-los-dos-informes`.
+- **25/12/2026, 12:10 (recordatorio puesto, con su OK):** en z-YvhaX1JMs, EmNY6KhbAUg, xd_PT3hMMFM y HsOL8cev4d4, «El número 1 sale el 25 de diciembre y es gratis para quien se apunte aquí:» pasa a «La suscripción se abre el 1 de enero, por 0,99 € al mes:», con el mismo enlace a `/revision/`.
+- En Studio, guardar puede tardar un minuto con la página en gris: esperar a «Changes saved» o a que el botón Save se apague antes de pasar al siguiente.
