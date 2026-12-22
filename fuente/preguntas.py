@@ -61,6 +61,7 @@ for _p in PREG:
 <div class="art-rel sube"><p class="art-rel-t">Otras preguntas</p><ul>{oh}</ul></div><p class="art-mas"><a class="enl" href="preguntas.html">Todas las preguntas</a></p></div></div></section>''',
            padre=('preguntas.html', 'Preguntas'), extra='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
     f_ = f'{SAL}/{_p["arch"]}'; h = open(f_, encoding='utf-8').read()
+    if os.path.exists(f'web-img/web-preg-{_p["t"]}.webp'): h = re.sub(r'<div class="marca-agua">.*?</div>', lambda m: ilus(f'web-preg-{_p["t"]}'), h, count=1, flags=re.S)  # cabecera del tema, si existe
     fi = (f'<p class="firma">{FIRMA_FOTO}<span class="firma-t"><span class="firma-q">Por <a href="quien-soy.html">Pelayo Fernández Cidón</a>, médico internista</span>'
           f'<span class="firma-m"><span class="firma-f">Publicado el <time datetime="{PR_PUB}" title="{fecha_es(PR_PUB)}">{_dmy(PR_PUB)}</time></span><a class="firma-e" href="evidencia.html">Cómo trabajo la evidencia</a></span></span></p>')
     h = re.sub(r'(<header class="hero mini[^>]*>.*?<p class="sub">.*?</p>)', lambda m: m.group(1) + fi, h, count=1, flags=re.S)

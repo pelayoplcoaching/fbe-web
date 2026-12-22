@@ -3,7 +3,7 @@ import { chromium } from '../pruebas/comun.mjs'; import path from 'path'; import
 const F = path.resolve(import.meta.dirname, '..'), [out, ids = 'todas', fm = 'v,h'] = process.argv.slice(2), FPS = 30; fs.mkdirSync(out, { recursive: true });
 const s = http.createServer((q, r) => { try { r.end(fs.readFileSync(path.join(F, decodeURIComponent(q.url.split('?')[0])))) } catch { r.statusCode = 404; r.end() } }).listen(0); await once(s, 'listening');
 const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => { console.log('ERROR', e.message); process.exit(1) });
-await p.goto(`http://localhost:${s.address().port}/animaciones/hoja.html`); await p.evaluate(() => Promise.all([document.fonts.load('800 80px Archivo'), document.fonts.load('600 30px Archivo'), document.fonts.load('700 30px Archivo')]));
+await p.goto(`http://localhost:${s.address().port}/animaciones/hoja.html`); await p.evaluate(() => Promise.all([document.fonts.load('800 80px Archivo'), document.fonts.load('600 30px Archivo'), document.fonts.load('700 30px Archivo'), fondos()]));
 const E = await p.evaluate(() => Object.fromEntries(Object.entries(FBEanim.E).map(([k, e]) => [k, e.d])));
 for (const id of ids === 'todas' ? Object.keys(E) : ids.split(',')) for (const m of fm.split(',')) {
   const [W, H] = m === 'h' ? [1920, 1080] : [1080, 1920], fin = path.join(out, `fbe-${id}-${m === 'h' ? 'horizontal' : 'vertical'}.mp4`), tmp = fin.replace('.mp4', '.tmp.mp4'), N = Math.round(E[id] * FPS), t0 = Date.now();
