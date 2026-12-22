@@ -1,0 +1,820 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "Lo que no cabe en un rótulo vive aquí: el protocolo exacto de cada prueba, el corte con su origen —estudio revisado, guía europea, comunicación de congreso o criterio práctico, siempre etiquetado—, la versión de treinta segundos de la silla con baremos por franja de edad y sexo, y la media página que te dice por dónde empezar según lo que hayas fallado. Si estás pensando en volver al gimnasio después de unos años, hazlas antes de pisarlo."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Cómo usar esta guía",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Dos minutos de letra pequeña que cambian cómo mirar tu nota",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "**Predicen, no condenan.** Cuando la ciencia sigue a cientos de miles de personas durante años, la fuerza aparece una y otra vez **asociada** a vivir más y mejor. Ojo al verbo: asociada. Que los fuertes vivan más no demuestra por sí solo que hacerse fuerte alargue la vida; pero la asociación es tan consistente, tan grande y tan repetida que ignorarla sería absurdo, y el ensayo clínico de entrenar fuerza mejora casi todo lo que se ha medido. Suspender una prueba no es una sentencia: es información que llega a tiempo.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "**Un punto por prueba pasada**, de cero a cuatro. Las que no puedas hacer hoy —las escaleras al salir, la barra en el parque— cuentan cuando las hagas: el examen no caduca. La nota de hoy es la foto del punto de partida, no el examen final.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "SEGURIDAD, INNEGOCIABLE"
+    ],
+    [
+     "p",
+     "**Silla:** si una rodilla, una cadera o una prótesis te protesta de verdad, te la saltas y la apuntas como pendiente; aprobar con una rodilla rota no puntúa. **Escaleras:** si subiendo notas mareo o dolor en el pecho, eso no es una nota baja: es una consulta pendiente, y va antes que cualquier vídeo. **Barra:** con un hombro inestable u operado hace poco, progresión antes que prueba. Ante la duda, quédate corto."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Y el 80/20 de siempre:** estas pruebas miden el resultado de tus palancas —entrenamiento, comida y sueño—, no lo sustituyen. La nota se sube de una sola manera, y por eso se vende mal: entrenando fuerza, a cualquier edad.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Prueba 1 — La silla, en dos niveles",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Nivel 1: cinco levantadas contra el reloj · Nivel 2: treinta segundos con baremos por edad",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "NIVEL 1 · CINCO LEVANTADAS CRONOMETRADAS (la del vídeo)"
+    ],
+    [
+     "p",
+     "Silla normal, contra la pared si baila, brazos cruzados sobre el pecho. Cinco veces seguidas, levantarte del todo y volver a sentarte, lo más rápido que puedas; cronómetro del móvil desde el primer impulso hasta que quedas de pie la quinta vez."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Tu tiempo",
+     "Lectura",
+     "Origen del corte"
+    ],
+    [
+     "7 segundos o menos",
+     "Sobresaliente: el 10 % más rápido de la cohorte europea, con un 26 % menos de mortalidad que la mediana",
+     "SHARE 2025 (percentil 10)"
+    ],
+    [
+     "Menos de 10 segundos",
+     "**Prueba pasada**: primera nota en el bolsillo",
+     "Criterio conservador entre la mediana SHARE (11 s) y el corte EFIM (12 s)"
+    ],
+    [
+     "10 a 12 segundos",
+     "**Zona gris, sin punto todavía**: en la mediana de los europeos de 50 o más; es la zona que más se mueve con tres meses de fuerza",
+     "SHARE 2025 (mediana 11 s)"
+    ],
+    [
+     "12 segundos o más",
+     "Señal de alarma: fuerza baja, sospecha de pérdida de músculo según la guía europea de medicina interna",
+     "EFIM 2026 (5STS ≥12 s, recomendación fuerte). El consenso europeo de sarcopenia (EWGSOP2) es menos estricto: más de 15 s"
+    ],
+    [
+     "No consigues completar las cinco",
+     "Es información importante: en una cohorte de mediana edad, no completar la prueba se asoció a más del doble de mortalidad que hacerla rápido. Consulta, y empieza por la sección 06",
+     "Mode, Zonderman y Evans 2026 (cohorte de mediana edad, 18 años)"
+    ]
+   ],
+   "an": [
+    23,
+    46,
+    31
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO — SHARE, Núñez-Cortés 2025 (Braz J Phys Ther)"
+    ],
+    [
+     "p",
+     "El más grande hasta la fecha: **43.605 europeos de 50 años o más** (media 65), seguidos 7,3 años, 4.154 muertes. Cuanto más tardabas en levantarte cinco veces, más probable era no estar vivo al final del seguimiento, con una relación curvilínea. Tiempo típico: **11 segundos**; los que lo hacían en 7 tenían un **26 % menos de mortalidad** (HR 0,74; IC 0,69-0,80) que los de 11. Es asociación en gente de 50 o más: por eso el corte de la guía europea (12 s) y la mediana (11 s) se leen como señal, no como sentencia. Para el que tiene 40-50 años, los valores de referencia recién publicados (45.470 personas de 14 países, GeroScience 2026) sitúan a los de 50-64 entre 1 y 4 segundos más rápidos que los mayores de 65: si andas por los diez, no estás en tu mejor versión."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "NIVEL 2 · LEVANTADAS EN TREINTA SEGUNDOS (la que no cabe en un rótulo)"
+    ],
+    [
+     "p",
+     "Misma silla, mismos brazos cruzados: durante **30 segundos**, cuantas levantadas completas puedas. Es la prueba validada por Jones, Rikli y Beam en 1999 como medida de fuerza del tren inferior, y de la que salen los baremos del Senior Fitness Test, construidos sobre **7.183 personas de 60 a 94 años** en 21 estados. Es el nivel dos porque te da lo que la de cinco levantadas no: **tu franja por edad y por sexo**."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Edad",
+     "Hombres (rango normal)",
+     "Mujeres (rango normal)"
+    ],
+    [
+     "60-64",
+     "14 - 19",
+     "12 - 17"
+    ],
+    [
+     "65-69",
+     "12 - 18",
+     "11 - 16"
+    ],
+    [
+     "70-74",
+     "12 - 17",
+     "10 - 15"
+    ],
+    [
+     "75-79",
+     "11 - 17",
+     "10 - 15"
+    ],
+    [
+     "80-84",
+     "10 - 15",
+     "9 - 14"
+    ],
+    [
+     "85-89",
+     "8 - 14",
+     "8 - 13"
+    ],
+    [
+     "90-94",
+     "7 - 12",
+     "4 - 11"
+    ]
+   ],
+   "an": [
+    23,
+    39,
+    39
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Fuente: baremos normativos de Rikli y Jones (rango intercuartílico: el 50 % central de la población). Dentro o por encima de tu franja: nivel dos pasado. Por debajo del mínimo: señal clara de que el tren inferior pide trabajo.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "¿Y SI TIENES MENOS DE 60? — criterio práctico, no baremo con papers"
+    ],
+    [
+     "p",
+     "Honestidad de la casa: **no existen baremos validados de los treinta segundos por debajo de los 60 años**; el estudio más citado en jóvenes (19-35 años) es pequeño (n=81) y da una media de unas 33 repeticiones. Mi criterio como prescriptor, etiquetado como lo que es: entre los 40 y los 59 deberías superar con holgura el techo de la franja de 60-64 — pon el aprobado en **20 o más** y la nota alta desde unas 25. Si con 45 años no llegas al rango de un hombre de 62, el mensaje es nítido."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Prueba 2 — Las flexiones",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "El estudio de los bomberos, con todas sus cifras y su letra pequeña",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "EL PROTOCOLO"
+    ],
+    [
+     "p",
+     "Flexiones completas y seguidas: cuerpo en tabla, el pecho baja de verdad, sin pausas largas, a ritmo constante. En el estudio original el ritmo lo marcaba un **metrónomo a 80 golpes por minuto** y se contaba hasta 80, hasta perder el ritmo tres veces o hasta parar. En casa: ritmo constante y sin trampas de rango. Antes de empezar, di en voz alta cuántas crees que haces; luego cuenta. Casi nadie acierta, y casi todo el mundo se pasa de optimista."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO — Yang 2019 (JAMA Network Open)"
+    ],
+    [
+     "p",
+     "**1.104 bomberos varones en activo** (edad media 39,6 años) de Indiana, seguidos **10 años** con exámenes anuales. Su capacidad de flexiones al inicio predijo los problemas cardiovasculares futuros mejor que la prueba de esfuerzo en cinta del mismo día. Se registraron 37 eventos, y todos menos uno ocurrieron en hombres que no pasaban de 40 flexiones; los que superaban las 40 tuvieron un **96 % menos de eventos** que los que no llegaban a 10. La letra pequeña, que no se esconde: bomberos, hombres, en forma, y solo 37 eventos. Es una asociación en un grupo muy concreto; la dirección del mensaje se traslada, los números exactos no."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Tu resultado",
+     "Lectura",
+     "Origen del criterio"
+    ],
+    [
+     "Menos de 10 seguidas",
+     "Zona de más riesgo del estudio: suspenso y punto de partida",
+     "Yang 2019 (varones ~40 años)"
+    ],
+    [
+     "10 - 19",
+     "**Zona gris, sin punto todavía**: hay gradiente y cada flexión extra cuenta, pero el punto está en 20",
+     "Yang 2019, franjas intermedias"
+    ],
+    [
+     "20 - 39",
+     "**Prueba pasada**",
+     "Criterio práctico FBE sobre Yang 2019"
+    ],
+    [
+     "40 o más",
+     "La franja del 96 %: sobresaliente",
+     "Yang 2019"
+    ]
+   ],
+   "an": [
+    26,
+    43,
+    31
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "MUJERES Y VERSIÓN CON RODILLAS — la adaptación honesta"
+    ],
+    [
+     "p",
+     "El estudio no incluyó mujeres, así que aplicarles sus umbrales sin matiz sería justo el tipo de trampa que este canal señala en otros. Si eres mujer o vienes de cero, la versión con las rodillas apoyadas vale, apuntada aparte y comparada contigo misma: tu número de hoy es tu punto de partida y el objetivo es que el de dentro de tres meses lo supere."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Prueba 3 — Las escaleras",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Cuatro pisos contra el reloj: esta mide el motor; las otras tres, el chasis",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "EL PROTOCOLO"
+    ],
+    [
+     "p",
+     "Cuatro pisos (~60 escalones), a buen paso, sin correr y sin pararte, cronómetro en mano. Se puntúa subiendo; baja en ascensor si quieres. Recuerda el aviso de la sección 00: mareo o dolor en el pecho subiendo no es una nota baja, es una consulta pendiente. La puedes suspender aunque levantes pesas tres días a la semana: no sirve de nada tener piernas de ciclista con corazón de sofá, y si vas a volver al gimnasio, esta te dice a qué velocidad puedes empezar."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Cuatro pisos (60 escalones)",
+     "Lectura"
+    ],
+    [
+     "Menos de 40-45 segundos",
+     "**Prueba pasada**: la capacidad de esfuerzo que se asocia a mortalidad muy baja (≥9-10 METs)"
+    ],
+    [
+     "Entre 45 segundos y 1:30",
+     "**Zona gris, sin punto todavía**: margen de mejora claro; el punto está por debajo de 45 segundos"
+    ],
+    [
+     "Más de 1:30",
+     "Suspenso de la prueba y motivo razonable para comentarlo con tu médico: más de la mitad de los que tardaban esto tenían la prueba de esfuerzo alterada"
+    ]
+   ],
+   "an": [
+    36,
+    64
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL CRITERIO DEL RELOJ — Peteiro y Bouzas-Mosquera 2021 (Rev Esp Cardiol), con su estatus real"
+    ],
+    [
+     "p",
+     "La ciencia aquí tiene acento gallego: el cardiólogo Jesús Peteiro (CHU de A Coruña) cronometró a **165 pacientes** con síntomas, remitidos a prueba de esfuerzo, subiendo cuatro tramos (60 escalones) a paso rápido sin correr, justo después de la ergometría. Los que tardaban **menos de 40-45 segundos** alcanzaban en la cinta más de 9-10 METs, el nivel que en la literatura se asocia a mortalidad anual en torno al 1 %. De los que pasaban del minuto y medio, el **58 %** tenía la prueba alterada, frente al 32 % de los que bajaban del minuto. Estatus dicho como es: presentado en el congreso EACVI 2020 y **publicado como carta científica** en Revista Española de Cardiología. Es un criterio de triaje en pacientes sintomáticos, no un baremo poblacional; en sanos, el mismo tiempo suele corresponder a mejor pronóstico aún."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA OTRA CAPA — subir escaleras y mortalidad, con su estatus"
+    ],
+    [
+     "p",
+     "Una cohorte publicada del UK Biobank (**280.423 personas**, 11 años) asocia subir escaleras a diario con menor mortalidad prematura; y un metaanálisis presentado en el congreso ESC Preventive Cardiology 2024 (Paddock; ~480.000 personas) estimó un 24 % menos de mortalidad total y un 39 % menos cardiovascular. La cohorte está publicada con revisión por pares; el metaanálisis, a fecha de esta guía, es comunicación de congreso. Todo es asociación: predice, no condena."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Prueba 4 — La barra",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Colgarse: la que no pasa casi nadie que haya cruzado los cuarenta",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "EL PROTOCOLO"
+    ],
+    [
+     "p",
+     "Barra firme (la del parque vale, y es gratis): agarre completo, **brazos estirados, pies en el aire**, y aguantar. Cronómetro desde que los pies dejan el suelo hasta que sueltas. Sin balanceos. Si hoy no te pilla una barra a mano, apúntala como pendiente, pero no la perdones: el examen no caduca."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA REINA DE LA LITERATURA — Leong 2015 (The Lancet, estudio PURE)"
+    ],
+    [
+     "p",
+     "Esta prueba esconde a la medida con más papers de toda la literatura de fuerza: el agarre. PURE siguió a **139.691 adultos de 17 países** (35-70 años) durante una mediana de 4 años, midiéndoles el agarre con dinamómetro. Por cada **5 kg menos de agarre**, un 16 % más de mortalidad total (HR 1,16), un 17 % más cardiovascular, un 7 % más de infarto y un 9 % más de ictus. Y el titular que dio la vuelta al mundo: el agarre predijo la mortalidad mejor que la presión arterial sistólica. Con dinamómetro ya te la examiné en las cinco pruebas de longevidad; colgado no hay aparato que te salve."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "EL CRITERIO DE LA CASA — tiempo colgado (criterio práctico, NO baremo con papers)"
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "p",
+     "La distinción que es el sello de este canal: el **agarre** tiene papers; el **tiempo colgado** como tal no tiene estudios de mortalidad, y te lo digo tal cual. Lo que sí hace la barra es examinar tres cosas a la vez: tu agarre al límite, cuánto pesas de más —cada kilo que te sobra cuelga contigo— y cómo andan tus hombros. Como criterio de trabajo de prescriptor: medio minuto ya habla bien de ti; el minuto, en mi quinta, es nota alta. Referencia de entrenador, no umbral científico."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Tiempo colgado",
+     "Lectura (criterio práctico FBE)"
+    ],
+    [
+     "Menos de 15 segundos",
+     "Suspenso: agarre, peso u hombros piden trabajo urgente"
+    ],
+    [
+     "15 - 29 segundos",
+     "**Zona gris, sin punto todavía**: vas, pero el punto está en 30"
+    ],
+    [
+     "30 - 59 segundos",
+     "Prueba pasada con solvencia"
+    ],
+    [
+     "60 segundos o más",
+     "Nota alta en cualquier década"
+    ]
+   ],
+   "an": [
+    33,
+    67
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Tu nota, del cero al cuatro",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Un punto por prueba pasada; las pendientes cuentan cuando las hagas",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Prueba",
+     "Pasada si...",
+     "Tu resultado",
+     "Nota"
+    ],
+    [
+     "1. La silla (5 levantadas)",
+     "Menos de 10 segundos (nivel 2: dentro de tu franja de los 30 segundos, o ≥20 si tienes 40-59)",
+     "________ s",
+     "[ ]"
+    ],
+    [
+     "2. Las flexiones",
+     "≥20 seguidas (mujeres o desde cero: rodillas, apuntadas aparte y a mejorarlas)",
+     "________",
+     "[ ]"
+    ],
+    [
+     "3. Las escaleras",
+     "Cuatro pisos en menos de 45 segundos (zona gris hasta 1:30)",
+     "________",
+     "[ ]"
+    ],
+    [
+     "4. La barra",
+     "≥30 segundos colgado (criterio de la casa)",
+     "________ s",
+     "[ ]"
+    ],
+    [
+     "**Total**",
+     "",
+     "",
+     "____ / 4"
+    ]
+   ],
+   "an": [
+    26,
+    47,
+    16,
+    11
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Baja a comentarios del vídeo y déjame tu número, del cero al cuatro, con tu década (“tres de cuatro, cuarenta y cinco años”). Te leo y te contesto. Y si has sacado un cero o un uno, escúchame bien: no acabas de suspender, acabas de encontrar exactamente por dónde empezar. Eso vale más que un cuatro. Por dónde, exactamente: sección siguiente.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 06",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Qué repetir primero según la que hayas fallado",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "No es la misma para todos: cada prueba fallada señala un sitio distinto",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Si has fallado...",
+     "Lo que te está contando",
+     "Por dónde empezar (las próximas 12 semanas)",
+     "Repite primero"
+    ],
+    [
+     "**La silla**",
+     "Piernas y potencia: el tren inferior es el que decide caídas, escaleras y levantarse de un sofá a los 80. Es la prueba que más peso tiene en las guías de sarcopenia",
+     "Levantadas de silla a diario (bajando lento, subiendo rápido; con un peso en el pecho cuando salgan fáciles); sentadilla a una caja; subir escalones; 2-3 sesiones de fuerza por semana con las piernas primero. Proteína en cada comida",
+     "La silla, a las 4 semanas (suele ser la que antes se mueve)"
+    ],
+    [
+     "**Las flexiones**",
+     "Empuje y tronco: fuerza-resistencia del tren superior y una cadena que en mujeres y en quien vuelve de cero suele estar sin entrenar, no rota",
+     "Flexiones en pared, luego en la encimera, luego en el suelo con rodillas, luego completas: tres veces por semana, series cortas y muchas. Plancha para el tronco. Si entrenas en gimnasio, un press horizontal en cada sesión",
+     "Las flexiones, a las 6 semanas"
+    ],
+    [
+     "**Las escaleras**",
+     "Motor, no chasis: la capacidad cardiorrespiratoria. Se puede suspender levantando pesas tres días a la semana. Si hubo mareo o dolor en el pecho, esto no es una nota: es una consulta antes de nada",
+     "Caminar rápido con cuestas o subir escaleras 3-5 días por semana, con tramos que te hagan respirar fuerte; bici o intervalos cortos si los toleras. La fuerza se mantiene, no se sustituye",
+     "Las escaleras, a las 6-8 semanas (el motor tarda más en cambiar la cifra)"
+    ],
+    [
+     "**La barra**",
+     "Agarre, peso y hombros, en ese orden de sospecha: cada kilo que te sobra cuelga contigo. Es la única de las cuatro cuya nota sube por dos vías: más fuerza y menos lastre",
+     "Colgarte en tandas cortas y acumular tiempo (5 × 10 s, luego 5 × 15…); remo y peso muerto o paseo del granjero para el agarre; y si sobran kilos, el déficit modesto de siempre. Con un hombro dudoso, progresión con los pies apoyados antes que la prueba",
+     "La barra, a las 8-12 semanas"
+    ]
+   ],
+   "an": [
+    16,
+    28,
+    38,
+    19
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "SI HAS FALLADO DOS O MÁS"
+    ],
+    [
+     "p",
+     "Empieza por la silla y por el motor: piernas y caminar rápido con cuestas. Son las dos que más cambian lo que pasa en un ingreso, en una caída y en cómo envejeces, y las dos que se mueven en menos tiempo. Las flexiones y la barra llegan solas cuando lo anterior está en marcha. Y si pasas de los cuarenta, hay algo que necesitas saber antes de volver al gimnasio: entrenar como a los veinticinco ya no te va a dar lo mismo. Se llama resistencia anabólica y tiene su propio vídeo y su propia guía."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Cada baremo de esta guía lleva su origen etiquetado: estudio con revisión por pares, guía europea, comunicación de congreso o criterio práctico. Las fuentes, verificadas una a una.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "ref",
+   "x": "**Bernabeu-Wittel M, et al.** Identification and management of sarcopenia in patients with multimorbidity: an EFIM guideline. *Eur J Intern Med.* 2026. doi: 10.1016/j.ejim.2026.107121",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Cinco levantadas en 12 s o más = fuerza baja, sospecha de sarcopenia (recomendación fuerte); alternativa oficial al dinamómetro.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Núñez-Cortés R, et al.** Five-times sit-to-stand performance and all-cause mortality in adults aged 50 and over: the SHARE cohort. *Braz J Phys Ther.* 2025;29(6):101529. PMID 40992236.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "43.605 adultos ≥50 (media 65), 7,3 años, 4.154 muertes; mediana 11 s; percentil 10 (7 s) HR 0,74 (IC 0,69-0,80) frente a 11 s; asociación curvilínea.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Mode NA, Zonderman AB, Evans MK.** Middle-aged chair stands predict mortality risk. 2026 (cohorte de mediana edad, 30-64 años, CST-5 en cuatro visitas, mortalidad a 18 años, 2004-2022).",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "No poder completar las cinco levantadas: más del doble de mortalidad que los que la completaban rápido. La base de la última fila de la tabla del nivel 1.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Grgic J, Schoenfeld BJ, Maier AB, et al.** Reference values for the five-times-sit-to-stand test: a pooled analysis including 45,470 participants from 14 countries. *GeroScience.* 2026;48:3059-67. doi: 10.1007/s11357-025-01863-8",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Referencia por sexo y edad: los de 50-64 años, 1-4 s más rápidos que los de 65 o más.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Jones CJ, Rikli RE, Beam WC.** A 30-s chair-stand test as a measure of lower body strength in community-residing older adults. *Res Q Exerc Sport.* 1999;70(2):113-9. · Rikli RE, Jones CJ. Functional fitness normative scores for community-residing older adults, ages 60-94. *J Aging Phys Act.* 1999;7(2):162-81.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El nivel 2: validación de la prueba de 30 s y los baremos por franja (7.183 personas, 21 estados). Sin baremos validados por debajo de 60 años.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Yang J, et al.** Association between push-up exercise capacity and future cardiovascular events among active adult men. *JAMA Netw Open.* 2019;2(2):e188341. doi: 10.1001/jamanetworkopen.2018.8341",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "1.104 bomberos varones, 10 años, 37 eventos: >40 frente a <10, 96 % menos.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Peteiro J, Bouzas-Mosquera A.** Time to climb 4 flights of stairs provides relevant information on exercise testing performance and results. *Rev Esp Cardiol.* 2021;74(4):354-5. doi: 10.1016/j.recesp.2020.09.028 (carta científica; presentada en EACVI Best of Imaging 2020).",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "165 pacientes sintomáticos, 60 escalones: <40-45 s ≈ >9-10 METs; ≥1,5 min: 58 % con prueba alterada frente a 32 % en <1 min. Criterio de triaje, no baremo poblacional.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Sanchez-Lastra MA, et al.** Stair climbing and mortality: a prospective cohort study from the UK Biobank. *J Cachexia Sarcopenia Muscle.* 2021;12(2):298-307. doi: 10.1002/jcsm.12679 · Paddock S, et al. ESC Preventive Cardiology 2024 (abstract de congreso).",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "280.423 personas, 11 años; Paddock (−24 % / −39 %): comunicación de congreso.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Leong DP, et al.** Prognostic value of grip strength: findings from the PURE study. *Lancet.* 2015;386(9990):266-73. doi: 10.1016/S0140-6736(14)62000-6",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "139.691 adultos, 17 países: cada 5 kg menos de agarre, +16 % mortalidad total; mejor predictor que la presión sistólica. La literatura que hereda la barra.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Criterios prácticos FBE.** Silla nivel 1 pasada por debajo de 10 s; silla de 30 s en menores de 60 (≥20); lectura intermedia de flexiones (20-39); tiempo colgado (30 s / 60 s); plazos de la sección 06.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Referencias de prescriptor, etiquetadas como tales; así se dice también en el vídeo.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "Repítelas dentro de tres meses y cuéntame cuánto ha cambiado la foto.",
+    "Estas cuatro pruebas son la foto del punto de partida, no el examen final. La nota se sube de una sola manera, y por eso se vende mal: entrenando fuerza, a cualquier edad. El examen no caduca.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "¿Pasarías estas 4 pruebas de fuerza?",
+ "cita": "“Tu analítica puede salir perfecta y tu cuerpo estar suspendiendo. Estas pruebas predicen, no condenan: suspender una te da información, y la información buena es la que llega a tiempo de cambiar el resultado.”",
+ "sub": "(la guía de baremos FBE: la silla en dos niveles con su franja por edad y sexo, el origen de cada corte —estudio o criterio mío—, y qué repetir primero según la que hayas fallado)",
+ "meta": "Guía del vídeo · Protocolos, baremos y estudios verificados · Sin gimnasio y sin comprarte nada",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**Cómo usar esta guía (léelo antes de puntuarte)",
+  "**01**Prueba 1 — La silla, en dos niveles: cinco levantadas y treinta segundos",
+  "**02**Prueba 2 — Las flexiones: el estudio de los bomberos",
+  "**03**Prueba 3 — Las escaleras: cuatro pisos contra el reloj",
+  "**04**Prueba 4 — La barra: la que no pasa casi nadie",
+  "**05**Tu nota, del cero al cuatro",
+  "**06**Qué repetir primero según la que hayas fallado",
+  "Referencias completas"
+ ]
+}

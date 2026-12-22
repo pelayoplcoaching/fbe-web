@@ -122,3 +122,9 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
 
 ## Para la prensa (22/12/2026)
 - `prensa.py` -> `prensa.html`: presentación en tres largos con botón de copiar, temas con su artículo, retrato real y logotipos para descargar (de `fuente/prensa/`, se copian a `prensa/`) y contacto. Solo datos que ya están en Quién soy y En los medios. Si Pelayo manda fotos en más tamaño, a `fuente/prensa/` y a la lista. Prueba: `prensa.mjs`.
+
+## Animaciones y vídeos cortos (22/12/2026)
+- `animaciones.html` («Explicado en medio minuto»): ocho animaciones, un dato cada una y su estudio al lado (silla, músculo, comer, cama, pasos, pared, proteína, forma). Se mueven solo al pulsar o al entrar en pantalla, y con «reducir movimiento» sale la escena final quieta. Página en `animaciones_pag.py`; datos y figura en `animaciones.py`; motor y dibujo en `fuente/animaciones/motor.js` y `escenas.js` (canvas, sin librerías). En un artículo se pone `{{anim nombre}}`.
+- Las cifras son las mismas de `graficas.py` y `en-un-minuto.txt`, comprobadas en PubMed. Para una nueva, igual.
+- Vídeos sin voz para Shorts, Reels o montaje: `node fuente/animaciones/grabar.mjs <nombre> vertical|horizontal <salida.mp4>` (43 a 52 s, 1080 × 1920 o 1920 × 1080). `fotos.mjs` saca fotogramas sueltos para mirar antes de grabar. Los mp4 no van al repositorio.
+- Clase de la figura: `.anim` (no `.an`: es de los anillos de la portada). Prueba: `animaciones.mjs`.

@@ -1,0 +1,626 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "Esta guía es la regla del vídeo, impresa. El semáforo nace de un modelo sueco para el tendón de Aquiles y hoy se usa en rodillas por práctica clínica: te lo digo con todas las letras aquí y en cada página donde haga falta. Y la regla de la casa: con cualquiera de las tres señales rojas de la sección 02, el semáforo no aplica y esa rodilla la ve alguien antes de volver a cargarla."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "El semáforo en una página",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Dos preguntas, tres colores, y qué hacer con el peso, el rango y la frecuencia en cada uno",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LAS DOS PREGUNTAS"
+    ],
+    [
+     "p",
+     "**Primera, durante el ejercicio:** ¿el dolor pasa de cinco sobre diez? Cero es nada y diez es el peor dolor que te imaginas. Hasta cinco, sigue. De cinco para arriba, baja el peso o el rango hasta que vuelva a cinco. **Segunda, a la mañana siguiente (la que importa):** ¿la rodilla está como antes de entrenar? Si sí, el dolor que tuviste era el precio de mejorar. Si está peor, te has pasado: la siguiente sesión con menos. Si está peor y además hinchada, para y pasa a la sección 02."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Color",
+     "Qué ves",
+     "Peso",
+     "Rango",
+     "Frecuencia",
+     "Decisión"
+    ],
+    [
+     "**VERDE**",
+     "Dolor de 5 o menos durante el ejercicio, y a la mañana siguiente la rodilla está como antes",
+     "El de la sesión; la siguiente, un poco más",
+     "El que te deja el dolor en 5 o por debajo: profunda si la técnica te lo permite, a una silla si hay dolor",
+     "La prevista en tu programa",
+     "Sigue. Era el precio de mejorar"
+    ],
+    [
+     "**ÁMBAR**",
+     "Dolor por encima de 5 durante el ejercicio, o a la mañana siguiente está peor que antes (sin hinchazón)",
+     "Baja hasta que el dolor vuelva a 5; la siguiente sesión, un poco menos",
+     "Acorta: sentadilla a una silla, o menos profundidad, hasta volver a 5",
+     "La prevista, con menos carga",
+     "Te has pasado: ajusta y repite"
+    ],
+    [
+     "**ROJO**",
+     "A la mañana siguiente está peor y además hinchada; o cualquiera de las tres señales de la sección 02",
+     "Ninguno",
+     "Ninguno",
+     "Ninguna hasta que te vean",
+     "Para. El semáforo no aplica: consulta, y vuelve con la sección 03"
+    ]
+   ],
+   "an": [
+    10,
+    27,
+    17,
+    20,
+    13,
+    14
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "DE DÓNDE SALE EL SEMÁFORO, CON TODAS LAS LETRAS"
+    ],
+    [
+     "p",
+     "Es el modelo de monitorización del dolor de Silbernagel y cols. (Am J Sports Med 2007): 38 pacientes con tendinopatía de Aquiles; seguir corriendo y saltando bajo la regla (dolor hasta 5/10, igual a la mañana siguiente) no empeoró el resultado a un año frente a reposo activo. El modelo es de tendón de Aquiles: su uso en rodillas de artrosis, de corredores y de operados es extrapolación de práctica clínica, no una regla validada en ensayos de rodilla. Por eso va con las tres señales rojas al lado."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Por qué entrenar con dolor controlado es seguro",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Los seis estudios del vídeo, cada cifra con su población y su letra pequeña",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Estudio",
+     "Quién",
+     "Qué encontró",
+     "Letra pequeña"
+    ],
+    [
+     "**Lawford 2024, revisión Cochrane**",
+     "139 ensayos y 12.468 personas con artrosis de rodilla, la rodilla ya desgastada",
+     "En una escala de 0 a 100, el ejercicio redujo el dolor 13 puntos frente a no tratar y unos 9 frente a un placebo o a recibir solo atención. La función mejoró entre 11 y 13 puntos",
+     "Certeza de baja a moderada y efecto modesto: los propios autores dudan de que se note siempre en la vida diaria. Puede haber alguna molestia más al principio"
+    ],
+    [
+     "**Bricca 2019, Br J Sports Med**",
+     "9 ensayos con resonancia en personas con artrosis de rodilla o en riesgo",
+     "El ejercicio con carga no parece dañar el cartílago",
+     "Evidencia de calidad baja. Dice que no lo daña, no que lo regenere"
+    ],
+    [
+     "**Alentorn-Geli 2017, metaanálisis**",
+     "25 estudios, 125.810 personas: corredores aficionados, de competición y no corredores",
+     "Artrosis de cadera o rodilla: 3,5 % en aficionados, 10,2 % en quienes no corrían, 13,3 % en los de competición",
+     "Asociación, no causa: el sofá empata con la élite y el aficionado gana, pero no demuestra que correr proteja"
+    ],
+    [
+     "**Hartmann 2013, Sports Med**",
+     "Revisión de más de 160 artículos sobre biomecánica de la sentadilla",
+     "Presión máxima detrás de la rótula a 90°; al seguir bajando, muslo y gemelo se tocan y la carga se reparte. Lo que desgasta a largo plazo son las medias sentadillas con pesos enormes",
+     "Con técnica aprendida y carga progresiva, la profunda protege. Sin técnica: sentadilla a una silla"
+    ],
+    [
+     "**Smith 2017, Br J Sports Med**",
+     "7 ensayos, 385 personas con dolor crónico de articulaciones y tendones",
+     "Los programas que permiten dolor al entrenar mejoran un poco más a corto plazo; a medio y largo plazo, igual. El dolor durante el ejercicio no es barrera para el resultado",
+     "Beneficio pequeño (SMD -0,27), evidencia moderada. Controlado es la palabra: para eso está la regla"
+    ],
+    [
+     "**Silbernagel 2007, Am J Sports Med**",
+     "38 pacientes con tendinopatía de Aquiles",
+     "Seguir corriendo y saltando con el modelo de monitorización no empeoró el resultado frente a reposo activo",
+     "Es el origen del semáforo. Tendón, no rodilla: la extrapolación se dice"
+    ]
+   ],
+   "an": [
+    20,
+    25,
+    32,
+    24
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "CARTÍLAGO = ESPONJA, NO SUELA"
+    ],
+    [
+     "p",
+     "El cartílago no tiene vasos sanguíneos: se alimenta cuando lo aprietas y lo sueltas, como una esponja que absorbe agua al soltarla. Sin carga, se muere de hambre. Y si llevas semanas sin entrenar “por la rodilla”, lo normal es que ahora duela más, porque la esponja lleva semanas sin que nadie la apriete."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA RESPUESTA CORTA A LA PREGUNTA DEL TÍTULO"
+    ],
+    [
+     "p",
+     "Sigue. La larga es cómo: un número al entrenar, la rodilla al levantarte y las tres señales rojas aprendidas. Lo que no dice ninguno de estos estudios: que el ejercicio regenere el cartílago, que correr prevenga la artrosis, ni qué grado de artrosis tienes tú."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Las tres señales rojas",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Criterio clínico, como las miro en urgencias: con cualquiera de ellas, el semáforo no aplica",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "Con lo de antes solo, vas a pensar que todo vale. Hay tres señales que convierten cualquier dolor en una consulta. Todo lo demás (duele al hacer sentadilla, molesta un rato y a la mañana siguiente se ha ido) es tu rodilla adaptándose.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Señal",
+     "Cómo se ve",
+     "Qué hacer",
+     "A quién ir"
+    ],
+    [
+     "**1. Se hincha**",
+     "No “la noto cargada”: hinchada, con el contorno de la rodilla borrado, sobre todo tras un golpe o un mal gesto",
+     "Parar de cargarla. No es una sesión con menos peso: es una consulta",
+     "Golpe o mal gesto con hinchazón en las primeras horas: urgencias. Hinchazón sin golpe: médico de familia, y traumatología si lo ve necesario"
+    ],
+    [
+     "**2. Se bloquea o se va**",
+     "No puedes estirarla del todo, o al apoyar notas que cede sola",
+     "Parar. Una rodilla que se bloquea o falla no se “prueba” con una sentadilla a ver qué pasa",
+     "Médico de familia para valorarla y derivar a traumatología; si no puedes apoyar, urgencias"
+    ],
+    [
+     "**3. Duele en reposo o de noche**",
+     "Te despierta, duele sin moverla, o va con fiebre, o la rodilla está caliente y roja",
+     "Parar. Este dolor no es de entrenar; hay que saber de qué es",
+     "Médico ese día. Si hay fiebre o la rodilla está caliente y roja, urgencias sin esperar"
+    ]
+   ],
+   "an": [
+    19,
+    27,
+    26,
+    28
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "CON CUALQUIERA DE LAS TRES"
+    ],
+    [
+     "p",
+     "El semáforo no aplica: esa rodilla la ve alguien antes de volver a cargarla. Y cuando te digan “puedes volver”, la vuelta no es al peso de antes: es la sección siguiente."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Las dos semanas después de un episodio rojo",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "El protocolo de vuelta cuando ya te han visto y te dicen “puedes volver”; es lo que me preguntan siempre",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "Lo que no cabía en el vídeo. Te han visto, no hay nada que operar ni que inmovilizar, y te dicen que puedes volver. La vuelta se hace con el mismo semáforo, pero empezando más abajo de donde lo dejaste y subiendo solo cuando la rodilla lo apruebe dos veces seguidas.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Semana",
+     "Qué haces",
+     "Cuánto",
+     "Criterio para pasar a la siguiente"
+    ],
+    [
+     "**Semana 1**",
+     "Sentadilla a una silla alta (o con un cojín encima): bajar lento, subir rápido, sin peso",
+     "2 series, las repeticiones que te dejen el dolor en 5 o por debajo",
+     "Semáforo verde dos sesiones seguidas: dolor de 5 o menos durante, y a la mañana siguiente como antes"
+    ],
+    [
+     "**Semana 2**",
+     "Sentadilla a una silla normal, sin peso",
+     "Las series y repeticiones de tu programa",
+     "Verde dos sesiones seguidas. Si sale ámbar, repites la semana; no se salta"
+    ],
+    [
+     "**Semana 3**",
+     "Carga: una mancuerna en el pecho o la barra, con el peso que te deje el dolor en 5 o por debajo",
+     "Tu programa, empezando con menos peso del que tenías antes del episodio",
+     "Verde dos sesiones seguidas antes de cada subida de peso. Desde aquí, el semáforo normal"
+    ]
+   ],
+   "an": [
+    13,
+    32,
+    25,
+    30
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Tres reglas: no se sube de semana sin dos verdes seguidos; un ámbar repite la semana, no la retrocede; una señal roja, en cualquier semana, vuelve a consulta. Criterio clínico de progresión, no protocolo de ensayo.",
+   "tam": 8.2,
+   "col": "555555"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Tu hoja de registro",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Una línea por sesión: el número, la mañana siguiente y lo que decides",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Fecha",
+     "Ejercicio",
+     "Dolor durante (0-10)",
+     "Mañana siguiente",
+     "Color",
+     "Decisión"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ],
+    [
+     "______",
+     "__________",
+     "______",
+     "igual / peor / hinchada",
+     "______",
+     "más / menos / consulta"
+    ]
+   ],
+   "an": [
+    13,
+    21,
+    17,
+    22,
+    11,
+    16
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Ámbar dos sesiones seguidas: baja un escalón más. “Hinchada”: la hoja se cierra y se abre la sección 02.",
+   "tam": 8.2,
+   "col": "555555"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Para llevarte a casa",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Lo que tiene que quedarte del vídeo, en cuatro cajas; referencias verificadas en PubMed el 14-10-2026",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "Parar “por si acaso” es lo que peor le sienta",
+     "139 ensayos en artrosis de rodilla (Cochrane 2024): el ejercicio reduce algo el dolor y mejora algo la función. 9 ensayos con resonancia (Bricca 2019): la carga no daña el cartílago (evidencia baja)."
+    ],
+    [
+     "Los que más “gastan” no son los que peor salen",
+     "125.810 personas: artrosis en el 3,5 % de corredores aficionados, 10,2 % de no corredores, 13,3 % de competición. Asociación, no causa."
+    ],
+    [
+     "Profunda, con técnica, protege",
+     "Presión máxima detrás de la rótula a 90°; al bajar más se reparte. Lo que desgasta son las medias sentadillas con pesos enormes (Hartmann 2013)."
+    ],
+    [
+     "La regla, en una línea",
+     "Dolor de 5 o menos al entrenar, y a la mañana siguiente como antes: sigue. Peor: menos. Hinchada, bloqueada o dolor de noche: consulta."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "El motor del vídeo, por escrito: dime en comentarios tu número y tu color de mañana, en dos palabras: ‘cuatro, verde’."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "ref",
+   "x": "**Lawford BJ, Hall M, Hinman RS, et al.** Exercise for osteoarthritis of the knee. *Cochrane Database Syst Rev.* 2024;12:CD004376. doi: 10.1002/14651858.CD004376.pub4",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "139 ensayos, 12.468 personas con artrosis de rodilla. Dolor: 13 puntos menos (de 100) que sin tratar; función: 11-13 puntos mejor. Certeza de baja a moderada.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Bricca A, Juhl CB, Steultjens M, Wirth W, Roos EM.** Impact of exercise on articular cartilage in people at risk of, or with established, knee osteoarthritis: a systematic review of randomised controlled trials. *Br J Sports Med.* 2019;53(15):940-7. doi: 10.1136/bjsports-2017-098661",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "9 ensayos con resonancia: el ejercicio con carga no parece dañar el cartílago; calidad de la evidencia baja.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Alentorn-Geli E, Samuelsson K, Musahl V, et al.** The association of recreational and competitive running with hip and knee osteoarthritis: a systematic review and meta-analysis. *J Orthop Sports Phys Ther.* 2017;47(6):373-90. doi: 10.2519/jospt.2017.7137",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "125.810 personas. Artrosis de cadera/rodilla: 3,5 % aficionados, 10,2 % controles, 13,3 % competición. Asociación.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Hartmann H, Wirth K, Klusemann M.** Analysis of the load on the knee joint and vertebral column with changes in squatting depth and weight load. *Sports Med.* 2013;43(10):993-1008. doi: 10.1007/s40279-013-0073-6",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Compresión retropatelar máxima a 90°; con más flexión se reparte; medias sentadillas con cargas supremáximas desgastan.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Smith BE, Hendrick P, Smith TO, et al.** Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis. *Br J Sports Med.* 2017;51(23):1679-87. doi: 10.1136/bjsports-2016-097383",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "7 ensayos, 385 participantes: beneficio pequeño a corto plazo con dolor permitido (SMD -0,27); igual a medio y largo plazo.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Silbernagel KG, Thomeé R, Eriksson BI, Karlsson J.** Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. *Am J Sports Med.* 2007;35(6):897-906. doi: 10.1177/0363546506298279",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "38 pacientes: seguir con el modelo (dolor hasta 5/10, igual a la mañana siguiente) no empeoró el resultado. Origen del semáforo.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "La rodilla no se desgasta por usarla, se desgasta por no pedirle nada.",
+    "La próxima vez que la rodilla opine, ya sabes qué te pide: que la vuelvas a apretar con un poco menos y la mires por la mañana. Eso es todo el secreto, y tiene ciento treinta y nueve ensayos detrás.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "El semáforo de la rodilla",
+ "cita": "“Hay dolores de rodilla que son el precio de mejorar, y hay dolores que son otra cosa. La diferencia se aprende en un minuto: un número al entrenar y mirarte la rodilla al levantarte.”",
+ "sub": "(las dos preguntas para saber si sigues o paras, la tabla de qué hacer en cada color, las tres señales que no se negocian y las dos semanas después de un episodio rojo)",
+ "meta": "Guía del vídeo · Seis estudios verificados en PubMed · Sin resonancia y sin que nadie te diga qué tienes · Referencia general, no prescripción individual",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**El semáforo en una página: las dos preguntas y la tabla por color",
+  "**01**Por qué entrenar con dolor controlado es seguro: los seis estudios, con su población",
+  "**02**Las tres señales rojas: qué hacer y a quién ir",
+  "**03**Las dos semanas después de un episodio rojo (lo que no cabía en el vídeo)",
+  "**04**Tu hoja de registro",
+  "**05**Para llevarte a casa",
+  "Referencias completas"
+ ]
+}

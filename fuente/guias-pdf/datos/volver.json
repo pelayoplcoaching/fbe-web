@@ -1,0 +1,681 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "Esta guía paga lo que la guía de las cuatro pruebas te dejó pendiente: por dónde empezar, con qué peso, y durante cuánto tiempo. Cuatro movimientos, dos días a la semana, doce semanas escritas, y la prueba que fallaste como brújula. Nada que no quepa en cuarenta minutos ni que necesite más que una mancuerna, una silla y una garrafa de agua."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "La dosis: cuánto hay que hacer de verdad",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Un medicamento tiene dosis; esto también",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO — Momma 2022 (Br J Sports Med): la curva en jota"
+    ],
+    [
+     "p",
+     "Un metaanálisis de **16 cohortes** midió cuántos minutos de fuerza a la semana hacía la gente y qué le pasaba en los años siguientes. El mayor beneficio —entre un **10 y un 20 % menos de riesgo** de morir por cualquier causa y de tener enfermedad cardiovascular o cáncer— aparecía con **30-60 minutos a la semana**, y la curva tenía forma de jota: por encima de la hora no bajaba más. Es asociación, no un ensayo: la gente que entrena también hace otras cosas bien. Pero la forma de la curva te cambia el plan: no hace falta vivir en el gimnasio. Combinado con ejercicio aeróbico, la asociación era aún mayor (RR 0,60 para mortalidad total)."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA REVISIÓN — Iversen 2021 (Sports Med): entrenar con poco tiempo"
+    ],
+    [
+     "p",
+     "Lo que manda es el **total semanal**, no los días: como mínimo **cuatro series a la semana por grupo muscular**, de 6 a 15 repeticiones, con movimientos que usen medio cuerpo a la vez — al menos un empuje de pierna, un empuje y una tracción de tren superior. Y al empezar, una serie dos o tres veces por semana ya mueve la aguja en novatos y en mayores. Piensa en un medicamento: tiene dosis mínima eficaz, y doblarla no dobla el efecto, solo los efectos secundarios. Para salud, la dosis es mucho más baja de lo que te han vendido."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "El músculo se acuerda",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Las dos excusas de los cuarenta, con su estudio",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "La excusa",
+     "El estudio",
+     "Lo que dice"
+    ],
+    [
+     "**“A mi edad ya es tarde”**",
+     "Peterson 2010 (Ageing Res Rev): metaanálisis de **47 estudios** en mayores de 50 que empezaron a entrenar fuerza",
+     "**+29 % en prensa de pierna, +24 % en press de pecho**, +33 % en extensión de rodilla, +25 % en jalón; y cuanto más pesado entrenaban, más ganaban. Empezando de cero, pasados los cincuenta"
+    ],
+    [
+     "**“Con el parón lo he perdido todo”**",
+     "Blocquiaux 2020 (Exp Gerontol): **30 hombres mayores**, 12 semanas de fuerza, 12 de parón, 12 de vuelta",
+     "Con el parón perdieron entre un **5 y un 15 %** de fuerza; al volver, en **menos de 8 semanas** estaban donde lo habían dejado. Si entrenaste alguna vez, no vuelves de cero: vuelves con ventaja"
+    ]
+   ],
+   "an": [
+    23,
+    36,
+    41
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Los cuatro movimientos",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Cuatro patrones, no cuarenta máquinas; y cada uno arregla una prueba",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "Tu cuerpo hace cuatro cosas: se agacha, se dobla por la cadera, empuja y tira. Cuatro movimientos, cada uno con su versión de gimnasio y de casa, y cada uno ligado a una de las cuatro pruebas de fuerza.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Patrón",
+     "En el gimnasio",
+     "En casa",
+     "La prueba que arregla"
+    ],
+    [
+     "**1. Agacharse** (sentadilla)",
+     "Sentadilla con una mancuerna pegada al pecho",
+     "Sentarse y levantarse de una silla; cuando salga fácil, con una mochila cargada",
+     "La silla"
+    ],
+    [
+     "**2. Doblarse por la cadera** (bisagra)",
+     "Peso muerto con mancuernas",
+     "El mismo gesto con una garrafa de agua: espalda recta, cadera atrás, y vuelves apretando el glúteo. Es el gesto de coger al niño del suelo o la maleta del maletero",
+     "Las escaleras (con la sentadilla: tu motor de piernas)"
+    ],
+    [
+     "**3. Empujar**",
+     "Press con mancuernas tumbado",
+     "Flexiones con las manos en una mesa, luego en una silla, luego en el suelo. La progresión es bajar las manos, no sumar repeticiones sin fin",
+     "Las flexiones"
+    ],
+    [
+     "**4. Tirar** (el que todo el mundo se salta)",
+     "Remo con mancuerna, o jalón",
+     "Remo con la garrafa, o colgarte de la barra del parque y aguantar. Prueba ahora: junta los omóplatos como si sujetaras un lápiz entre ellos, tres segundos. Eso que cuesta es un músculo que lleva años sin trabajar",
+     "La barra: agarre, espalda y hombros"
+    ]
+   ],
+   "an": [
+    20,
+    23,
+    37,
+    20
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Regla de la casa: por cada empuje, un tirón. Si solo tienes tiempo para uno, tira. A los cuarenta y cinco, lo primero que se queja de tanto empujar y nada tirar son los hombros.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Con qué peso y qué versión empiezas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Según tu nota en cada prueba (guía de las cuatro pruebas)",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Tu resultado",
+     "Empiezas con",
+     "Cambias a"
+    ],
+    [
+     "**Silla ≥12 s** (o no la completas)",
+     "Sentadilla a una silla alta, sin carga; media sentadilla si la rodilla protesta",
+     "Silla normal → mochila cargada → mancuerna al pecho"
+    ],
+    [
+     "**Silla 10-12 s**",
+     "Silla normal con mochila ligera",
+     "Mancuerna al pecho"
+    ],
+    [
+     "**Silla <10 s**",
+     "Mancuerna pegada al pecho",
+     "Más mancuerna"
+    ],
+    [
+     "**Escaleras >1:30**",
+     "Sentadilla y bisagra con la versión de tu silla, y caminar rápido con cuestas 3-5 días: el motor no se arregla solo con fuerza",
+     "Según la silla"
+    ],
+    [
+     "**Flexiones <10**",
+     "Manos en una mesa",
+     "Manos en una silla → suelo"
+    ],
+    [
+     "**Flexiones 10-19**",
+     "Manos en una silla",
+     "Suelo"
+    ],
+    [
+     "**Flexiones ≥20**",
+     "Suelo (o press con mancuernas en el gimnasio)",
+     "Más carga, o pies elevados"
+    ],
+    [
+     "**Barra <15 s**",
+     "Remo con garrafa, y colgarte en tandas de 10 s acumulando tiempo",
+     "Remo con mancuerna; tandas de 15-20 s"
+    ],
+    [
+     "**Barra 15-29 s**",
+     "Remo con mancuerna ligera; colgarte en tandas de 15 s",
+     "Más mancuerna o jalón"
+    ],
+    [
+     "**Barra ≥30 s**",
+     "Remo con mancuerna o jalón",
+     "Más carga; dominadas asistidas si las hay"
+    ],
+    [
+     "**Más de un año sin entrenar**",
+     "La semana 1, una serie de cada movimiento en vez de dos, sea cual sea tu nota",
+     "Dos series desde la semana 2"
+    ]
+   ],
+   "an": [
+    24,
+    46,
+    30
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Las doce semanas, escritas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Dos días a la semana, no seguidos; los cuatro movimientos cada día; cuarenta minutos",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "El peso, siempre el que te deje **dos repeticiones en la recámara**: podrías hacer dos más, y paras. Con los descansos de 1-2 minutos salen cuarenta minutos. Ni calentamiento de veinte minutos, ni estiramientos de media hora, ni cinco ejercicios de bíceps.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Sem.",
+     "Series × repeticiones (cada movimiento, cada día)",
+     "Qué pasa esta semana"
+    ],
+    [
+     "1",
+     "2 × 8 (1 × 8 si llevas más de un año parado)",
+     "Aprender el gesto con la versión de tu nota; peso cómodo, sin buscar el límite"
+    ],
+    [
+     "2",
+     "2 × 8",
+     "Mismo peso; el gesto ya sale solo"
+    ],
+    [
+     "3",
+     "2 × 8-10",
+     "Añade repeticiones hasta 10 si siguen quedando dos en la recámara"
+    ],
+    [
+     "4",
+     "2 × 8-12",
+     "El día que hagas 12 en las dos series: la regla de la sección 05"
+    ],
+    [
+     "5",
+     "2 × 8 (peso nuevo)",
+     "Primera subida de peso o de versión"
+    ],
+    [
+     "6",
+     "2 × 8-10",
+     "Repite las cuatro pruebas por curiosidad: la silla suele ser la primera que se mueve"
+    ],
+    [
+     "7",
+     "2 × 8-12",
+     "Hacia la segunda subida"
+    ],
+    [
+     "8",
+     "2 × 8 (peso nuevo)",
+     "Revisa versiones: ¿silla → mancuerna? ¿mesa → suelo? ¿garrafa → mancuerna?"
+    ],
+    [
+     "9",
+     "2 × 8-10",
+     "Si una articulación protesta más de dos días seguidos, baja la carga, no el movimiento"
+    ],
+    [
+     "10",
+     "2 × 8-12",
+     "Hacia la tercera subida"
+    ],
+    [
+     "11",
+     "2 × 8 (peso nuevo)",
+     "Última subida; la 12 se mantiene"
+    ],
+    [
+     "12",
+     "2 × 8-10",
+     "**Repite las cuatro pruebas** y compara con tu hoja de la guía de las pruebas"
+    ]
+   ],
+   "an": [
+    10,
+    39,
+    51
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Cuatro series por semana de cada patrón: justo la dosis de la revisión. Si una semana vienes de guardia, de viaje o de resfriado, una serie en vez de dos y el mismo peso; no se empieza de cero.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "La regla de progresión, y cuándo cambiar de ejercicio",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Una sola regla, y tres cambios de versión",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "SUBIR PESO"
+    ],
+    [
+     "p",
+     "El día que hagas 12 en las dos series, el siguiente día un poco más de peso —una mancuerna más, un libro más en la mochila, más agua en la garrafa— y vuelves a 8. Nada más. Como con cualquier medicamento, la dosis se ajusta, no se abandona."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Movimiento",
+     "Cambias de versión cuando...",
+     "De → a"
+    ],
+    [
+     "Agacharse",
+     "La versión fácil llega a 2 × 12 con dos en la recámara dos días seguidos",
+     "Silla alta → silla normal → mochila → mancuerna al pecho"
+    ],
+    [
+     "Doblarse",
+     "Igual",
+     "Garrafa → mancuernas"
+    ],
+    [
+     "Empujar",
+     "Igual",
+     "Manos en mesa → en silla → en el suelo → pies elevados o press"
+    ],
+    [
+     "Tirar",
+     "Las tandas colgado llegan a 20 s; el remo a 2 × 12",
+     "Garrafa → mancuerna → jalón; tandas colgado 10 → 15 → 20 s"
+    ]
+   ],
+   "an": [
+    17,
+    43,
+    40
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 06",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Las dos objeciones, con su estudio",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "La rodilla y la lesión",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "“ME DUELE LA RODILLA, ¿NO LO EMPEORO?” — Cochrane, Lawford 2024"
+    ],
+    [
+     "p",
+     "La revisión Cochrane de 2024, con **139 ensayos** en personas con artrosis de rodilla, encontró lo contrario: el ejercicio reduce algo el dolor y mejora algo la función. El efecto es modesto, y la certeza, de baja a moderada. Con dolor agudo, media sentadilla a una silla alta. **El dolor que baja a los dos días es el que vale**; el que sube, pide bajar carga o consulta. No es que cure la artrosis: es que moverse con carga la lleva mejor que no moverse."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "“ME VOY A LESIONAR” — Keogh y Winwood 2017"
+    ],
+    [
+     "p",
+     "Los deportes de fuerza tienen entre **1 y 4 lesiones por cada 1.000 horas** de entrenamiento (el culturismo, entre 0,24 y 1), menos que cualquier deporte de equipo. La aritmética: dos días por semana, unas 50 semanas al año, son 100 horas al año; mil horas son diez años. Lo que lesiona a los cuarenta y cinco es entrenar como a los veinticinco, no entrenar."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "SEGURIDAD, INNEGOCIABLE"
+    ],
+    [
+     "p",
+     "Esto es una referencia general construida sobre los ensayos, no una prescripción para tu caso. Con enfermedad cardiaca, respiratoria o renal conocida, una prótesis o una operación reciente, el programa se adapta con tu médico. Dolor en el pecho, mareo o falta de aire desproporcionada: se para y se consulta. Y las dos repeticiones en la recámara no son una sugerencia: son la diferencia entre entrenar a los cuarenta y lesionarse a los cuarenta."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 07",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Para llevarte a casa",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Si solo guardas una página de esta guía, que sea esta",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "La dosis es más baja de lo que te han vendido",
+     "30-60 min de fuerza a la semana es donde la curva en jota toca fondo (16 cohortes; asociación). Cuatro series por semana y grupo muscular, de 6 a 15 repeticiones."
+    ],
+    [
+     "No es tarde, y el músculo se acuerda",
+     "Mayores de 50 que empezaron: +29 % prensa, +24 % press (47 estudios). Tras 12 semanas de parón, −5 a −15 %, recuperado en menos de 8 (30 hombres mayores)."
+    ],
+    [
+     "Cuatro movimientos, no cuarenta máquinas",
+     "Agacharse, doblarse, empujar, tirar: cada uno arregla una prueba. Por cada empuje, un tirón; si solo hay tiempo para uno, tira."
+    ],
+    [
+     "Tu nota te dice por dónde empezar",
+     "Silla ≥12 s → silla alta; flexiones <10 → manos en mesa; barra <15 s → garrafa y tandas de 10 s. Más de un año parado: una serie la semana 1."
+    ],
+    [
+     "Dos días, 2 × 8-12, dos en la recámara",
+     "Cuarenta minutos con descansos. El día que hagas 12 en las dos series: un poco más de peso y vuelves a 8. Nada más."
+    ],
+    [
+     "La rodilla y la lesión, con cifras",
+     "Cochrane 2024 (139 ensayos): el ejercicio reduce algo el dolor en artrosis. 1-4 lesiones por 1.000 h: mil horas son diez años. Lo que lesiona es entrenar como a los 25."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "El motor del vídeo, por escrito: dime en comentarios con cuál de los cuatro empiezas y qué prueba fallaste, en dos palabras: ‘tirar, barra’. Y repite las cuatro pruebas dentro de doce semanas; la silla suele moverse la primera, la barra la última."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Todas las cifras de esta guía se apoyan en las fuentes siguientes, verificadas contra los textos originales. El programa es una referencia general construida sobre esos ensayos, no una prescripción individual.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "ref",
+   "x": "**Momma H, Kawakami R, Honda T, Sawada SS.** Muscle-strengthening activities are associated with lower risk and mortality in major non-communicable diseases: a systematic review and meta-analysis of cohort studies. *Br J Sports Med.* 2022;56(13):755-63. doi: 10.1136/bjsports-2021-105061",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "16 cohortes: curva en J, reducción máxima (~10-20 %) a 30-60 min/semana para mortalidad total, enfermedad cardiovascular y cáncer; combinado con aeróbico, RR 0,60. Asociación, no ensayo.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Iversen VM, Norum M, Schoenfeld BJ, Fimland MS.** No time to lift? Designing time-efficient training programs for strength and hypertrophy: a narrative review. *Sports Med.* 2021;51(10):2079-95. doi: 10.1007/s40279-021-01490-1 (PMC8449772)",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Mínimo 4 series/semana por grupo muscular, 6-15 repeticiones, multiarticulares bilaterales (un empuje de pierna, un empuje y una tracción); el total semanal manda; una serie 2-3 veces/semana eficaz en novatos y mayores.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Peterson MD, Rhea MR, Sen A, Gordon PM.** Resistance exercise for muscular strength in older adults: a meta-analysis. *Ageing Res Rev.* 2010;9(3):226-37. PMC2892859",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "47 estudios, ≥50 años: +29 % prensa de pierna, +24 % press de pecho, +33 % extensión de rodilla, +25 % jalón; a mayor intensidad, mayor ganancia.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Blocquiaux S, Gorski T, Van Roie E, et al.** The effect of resistance training, detraining and retraining on muscle strength and power, myofibre size, satellite cells and myonuclei in older men. *Exp Gerontol.* 2020;133:110860. doi: 10.1016/j.exger.2020.110860",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "30 hombres mayores: 12 semanas de fuerza, 12 de parón, 12 de vuelta; −5 a −15 % con el parón; 1RM recuperado en menos de 8 semanas.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Lawford BJ, Hall M, Hinman RS, et al.** Exercise for osteoarthritis of the knee. *Cochrane Database Syst Rev.* 2024;12:CD004376. doi: 10.1002/14651858.CD004376.pub4",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "139 ensayos y 12.468 personas: el ejercicio reduce algo el dolor y mejora algo la función en artrosis de rodilla. Certeza de baja a moderada.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Keogh JWL, Winwood PW.** The epidemiology of injuries across the weight-training sports. *Sports Med.* 2017;47(3):479-501. doi: 10.1007/s40279-016-0575-0",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Deportes de fuerza: ~1-4 lesiones por 1.000 h de entrenamiento (culturismo 0,24-1); tasas bajas frente a los deportes de equipo.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Fuerza Basada en Evidencia.** Guía de baremos: ¿Pasarías estas 4 pruebas de fuerza? · Guía de proteína: tu número y tu reparto.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "La nota de cada prueba que usa la sección 03, y la proteína que hace que todo esto rinda, sobre todo después de los cuarenta.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "Dos días, cuatro movimientos, doce semanas. Nos vemos en las pruebas.",
+    "Sesenta minutos a la semana ya se asocian con lo mejor que mide la curva, y caben en dos tardes. Tiempo tienes; lo que te faltaba era el orden, y el orden te lo da la prueba que fallaste. Todo esto rinde menos si la proteína no acompaña: tu número, en la guía de proteína.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "Volver al gimnasio a los 40: el programa de 12 semanas",
+ "cita": "“Tienes cuarenta y tantos, una hora libre dos días a la semana y una rodilla que opina. Lo que falta no es tiempo: es orden. Y el orden te lo da la prueba que fallaste: ella te dice por dónde empezar.”",
+ "sub": "(la dosis que dicen los ensayos, los cuatro movimientos con su versión de gimnasio y de casa, con qué peso empezar según tu nota en las cuatro pruebas, y cuándo subirlo)",
+ "meta": "Guía del vídeo · Evidencia verificada contra los ensayos originales · Dos días, cuarenta minutos · Referencia general, no prescripción individual",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**La dosis: cuánto hay que hacer de verdad",
+  "**01**El músculo se acuerda: las dos excusas de los cuarenta",
+  "**02**Los cuatro movimientos, con su versión de gimnasio y de casa",
+  "**03**Con qué peso y qué versión empiezas, según tu nota en cada prueba",
+  "**04**Las doce semanas, escritas",
+  "**05**La regla de progresión, y cuándo cambiar de ejercicio",
+  "**06**Las dos objeciones con su estudio: la rodilla y la lesión",
+  "**07**Para llevarte a casa",
+  "Referencias completas"
+ ]
+}

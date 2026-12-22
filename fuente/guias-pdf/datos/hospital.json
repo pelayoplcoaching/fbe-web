@@ -1,0 +1,778 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "Casi nadie sale del hospital mejor de lo que entró. Esta guía es lo que haces antes: el modelo que explica por qué dos pacientes con la misma neumonía salen distintos, la evidencia de cada pieza con su capa, un programa de seis semanas en casa adaptado de los ensayos que funcionaron, las preguntas para el médico antes de un ingreso, y la lista de lo que se quita primero. Para ti, y para tus padres."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "El modelo: frágil, robusto, antifrágil",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Tres cuerpos ante el mismo golpe, y en qué se equivoca el que inventó la palabra",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "Hay tres formas de responder a un golpe. **Lo frágil se rompe**: una copa de cristal. **Lo robusto aguanta y se queda igual**: una piedra. Y hay una tercera, que a la mayoría le cuesta creer que exista: **algo que con el golpe se hace más fuerte**. La palabra la inventó un matemático que venía de las finanzas, no de la medicina: antifrágil. Tu músculo es exactamente eso: le das un golpe pequeño —una sesión de fuerza— y responde haciéndose más fuerte de lo que era. Tu hueso, igual. Tu corazón, igual.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA CORRECCIÓN"
+    ],
+    [
+     "p",
+     "Él lo cuenta como si lo antifrágil fuera un rasgo: o lo eres o no. En un hospital no funciona así. **El hospital nunca te hace más fuerte; nadie sale mejor.** El ingreso es el golpe grande, y del golpe grande solo se sale entero si antes te has dado muchos golpes pequeños. **La antifragilidad es el trabajo previo. La robustez es su resultado.** Los dos hombres de la neumonía recibieron el mismo golpe grande: uno llevaba diez años dándose golpes pequeños; el otro, diez años ‘cuidándose’, que en su caso quería decir no hacer nada que le cansara."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "LAS TRES CAPAS, PARA LEER LA TABLA SIGUIENTE"
+    ],
+    [
+     "p",
+     "**Capa 1 — ensayos:** se cambia una cosa y se mide qué pasa; responde “¿me hace algo?”. **Capa 2 — mecanismos:** cómo podría pasar. **Capa 3 — asociaciones:** quién hace más y qué le pasa, sin saber qué es causa. En la tabla, cada estudio lleva su capa al lado, para que sepas cuánto pesa."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "LA TABLA — lo que un ingreso le hace a un cuerpo, y lo que lo protege",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Cada estudio con su tamaño, su resultado y su capa de evidencia",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "h3",
+   "x": "Lo que un hospital le hace a un cuerpo",
+   "tam": 13.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Estudio",
+     "Qué se hizo",
+     "Resultado",
+     "Capa"
+    ],
+    [
+     "**Kortebein 2007 y 2008** (JAMA; J Gerontol A)",
+     "11-12 adultos sanos de 67 años, 10 días en la cama comiendo bien, con su proteína. Sin enfermedad: solo cama",
+     "−1,5 kg de masa magra (IC 0,62-2,48), la mayoría de las piernas (~1 kg); fuerza de pierna −13 a −16%; potencia en escaleras −14%; capacidad aeróbica −12%; síntesis proteica −30%. Más pérdida en 10 días a los 67 que en 28 días a los 38 (<0,4 kg de pierna)",
+     "1 (experimento en personas)"
+    ],
+    [
+     "**Covinsky 2003** (J Am Geriatr Soc)",
+     "2.293 pacientes de 70 o más (media 80) ingresados en planta por enfermedad médica, en dos hospitales",
+     "Al alta, el **35%** estaba peor que dos semanas antes de enfermar en lo básico (bañarse, vestirse, comer, moverse, ir al baño); la proporción sube con la edad. Revisión JAMA 2011: más del 30%",
+     "3 (cohorte)"
+    ],
+    [
+     "**Cohorte LIFE** (1.635 mayores)",
+     "Qué pasa con la movilidad tras un ingreso, por causa",
+     "Ingreso por neumonía: 2,8 veces más riesgo de discapacidad de movilidad en los 6 meses siguientes (ictus 4,0; fractura 3,0; infarto 2,0)",
+     "3 (cohorte)"
+    ]
+   ],
+   "an": [
+    19,
+    26,
+    42,
+    13
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Lo que lo protege",
+   "tam": 13.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Estudio",
+     "Qué se hizo",
+     "Resultado",
+     "Capa"
+    ],
+    [
+     "**PURE — Leong 2015** (Lancet)",
+     "~140.000 personas de 35-70 años en 17 países, 4 años; fuerza de agarre con dinamómetro",
+     "Por cada 5 kg menos de agarre, +16% de mortalidad total (HR 1,16; IC 1,13-1,20) y +17% cardiovascular. Predice la muerte mejor que la tensión sistólica",
+     "3 (cohorte)"
+    ],
+    [
+     "**Mandsager 2018** (JAMA Netw Open)",
+     "122.007 pacientes con prueba de esfuerzo, 8,4 años",
+     "La forma física predice menos mortalidad, sin techo: el grupo ‘élite’ (≥2 desviaciones) tenía el riesgo más bajo de todos",
+     "3 (cohorte)"
+    ],
+    [
+     "**Barberan-Garcia 2018** (Ann Surg; Hospital Clínic, Barcelona)",
+     "Ensayo aleatorizado ciego: 125 pacientes de alto riesgo antes de cirugía abdominal mayor; prehabilitación personalizada 4-6 semanas (entrevista motivacional, bici a intervalos supervisada 1-3 veces/semana, más actividad diaria)",
+     "**La mitad de complicaciones** postoperatorias: 31% frente a 62% (RR 0,5). Metaanálisis posteriores: PREHAB (JAMA Surg 2023, 251), Ann Surg Oncol 2024 (27 ensayos, 2.532), mayores frágiles con cáncer digestivo 2025 (RR 0,67)",
+     "**1 (ensayo)**"
+    ],
+    [
+     "**LIFE — Pahor 2014** (JAMA)",
+     "Ensayo aleatorizado: 1.635 sedentarios de 70-89 años con limitación física; programa estructurado (centro 2×/sem + casa 3-4×/sem: marcha, fuerza, flexibilidad) frente a educación en salud, 2,6 años",
+     "Discapacidad de movilidad mayor (no poder andar 400 m): **30,1% frente a 35,5%** (HR 0,82; IC 0,69-0,98): un 18% menos. Persistente: 14,7% frente a 19,8% (HR 0,72)",
+     "**1 (ensayo)**"
+    ]
+   ],
+   "an": [
+    19,
+    28,
+    39,
+    13
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Hormesis de escaparate: los tres estresores de moda, con su capa",
+   "tam": 13.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Estresor",
+     "Lo mejor que tiene",
+     "Lo que no tiene",
+     "Capa"
+    ],
+    [
+     "**Sauna**",
+     "Laukkanen 2015 (JAMA Intern Med): 2.315 hombres finlandeses, ~20 años; los que más iban, menos mortalidad",
+     "Asociación, en un país donde la sauna la usa el que puede. Ningún ensayo de resultados",
+     "3"
+    ],
+    [
+     "**Agua fría**",
+     "Cain 2025 (PLoS One): revisión de 11 ensayos, 3.177 personas; menos estrés a las 12 h, mejor sueño y calidad de vida",
+     "Pocos ensayos, muestras pequeñas, días o semanas; nada en inmunidad inmediata ni en infartos, ingresos o caídas — lo dicen sus propios autores",
+     "1, corto"
+    ],
+    [
+     "**Ayuno**",
+     "Ensayos de peso",
+     "Ensayos de resultados duros: no",
+     "1, sustituto"
+    ],
+    [
+     "**Fuerza y entrenamiento**",
+     "Barberan-Garcia 2018 y LIFE 2014: ensayos de resultados (complicaciones, discapacidad)",
+     "—",
+     "**1, resultados**"
+    ]
+   ],
+   "an": [
+    16,
+    36,
+    38,
+    10
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Ninguno de los tres primeros tiene un ensayo donde alguien entre a un hospital y salga mejor por haberlos hecho. Levantar peso, sí. La sauna no es mala: es que, si tienes una hora, ya sabes en qué gastarla.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Prehabilitación en casa: seis semanas, sin gimnasio",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Adaptado de lo que funcionó en los ensayos: referencia general, no prescripción",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "ANTES DE EMPEZAR — SEGURIDAD"
+    ],
+    [
+     "p",
+     "Esto es una **referencia general** construida sobre los programas que ganaron en los ensayos (Barcelona: intensidad y actividad diaria; LIFE: marcha, fuerza y flexibilidad varias veces por semana), no una prescripción para tu caso. Si hay una operación o un ingreso programado, **enséñaselo a tu médico** y pregúntale cuánto puedes hacer (sección 03). Si aparece dolor en el pecho, mareo, falta de aire desproporcionada o un dolor articular que empeora, se para y se consulta. Con enfermedad cardiaca, respiratoria o renal conocida, el programa se adapta en consulta: en el ensayo de Barcelona, cada paciente tenía el suyo."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Los cuatro ingredientes",
+   "tam": 13.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Ingrediente",
+     "Qué es",
+     "De dónde sale"
+    ],
+    [
+     "**Fuerza con el peso del cuerpo y una silla**",
+     "Levantarse y sentarse de una silla, subir un escalón, flexiones contra la pared o la encimera, puente de glúteo, equilibrio a una pierna junto a la mesa",
+     "LIFE (fuerza como componente) y guía EFIM 2026 de sarcopenia: fuerza 2-3 veces/semana; en frágiles, cargas moderadas o gomas siguen funcionando"
+    ],
+    [
+     "**Caminar, con cuestas**",
+     "Marcha diaria con un tramo que te haga respirar más fuerte (una cuesta, unas escaleras); pasos contados si te ayuda",
+     "Barcelona: la promoción de actividad diaria con objetivo de pasos era parte del programa; LIFE: marcha como base"
+    ],
+    [
+     "**Un poco de intensidad**",
+     "Dos o tres veces por semana, tramos cortos más rápidos (bici estática o cuesta) alternando con recuperación",
+     "Barcelona: bici a intervalos supervisada, 1-3 sesiones/semana, adaptada a cada uno"
+    ],
+    [
+     "**Proteína en cada comida**",
+     "Carne, pescado, huevos, lácteos, legumbres en las tres comidas principales; en mayores, cada comida con su ración de verdad",
+     "Guía EFIM 2026: 1,2-1,5 g/kg/día con sarcopenia confirmada (individualizar si el filtrado renal es <30); en Kortebein, la proteína sola no evitó la pérdida: hace falta el movimiento"
+    ]
+   ],
+   "an": [
+    24,
+    40,
+    36
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Las seis semanas, como referencia",
+   "tam": 13.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Semanas",
+     "Fuerza (2-3 días/semana)",
+     "Marcha e intensidad",
+     "La regla"
+    ],
+    [
+     "**1-2**",
+     "Un circuito: levantadas de silla, escalón, flexión en pared, puente, equilibrio. Una o dos rondas de cada ejercicio, hasta notar esfuerzo sin llegar al límite",
+     "Caminar a diario lo que hoy puedas más 5-10 minutos; una cuesta suave a la semana",
+     "Aprender el gesto y no faltar. Si duele, se cambia de ejercicio, no se abandona"
+    ],
+    [
+     "**3-4**",
+     "Dos o tres rondas; en la silla, más lento al bajar; escalón más alto o con mochila ligera; flexiones en la encimera",
+     "Dos días con tramos de 1-2 minutos a paso vivo (cuesta o escaleras) alternando con recuperación",
+     "Progresar poco y seguido: un poco más de peso, repeticiones o pendiente cada semana"
+    ],
+    [
+     "**5-6**",
+     "Tres rondas; levantadas de silla con un peso en el pecho (una garrafa, una mochila); escalón con cambio de pierna; equilibrio sin apoyo si es seguro",
+     "Tres días de intensidad corta; el resto, marcha diaria con cuestas",
+     "Llegar al ingreso o a la operación con la rutina hecha, no agotado: la última semana se mantiene, no se sube"
+    ]
+   ],
+   "an": [
+    11,
+    36,
+    30,
+    23
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Mide al empezar y al acabar: fuerza de agarre si tienes dinamómetro, levantadas de silla y el tiempo de subir cuatro pisos (sección 05). Seis semanas es lo que duró la prehabilitación de Barcelona; LIFE mantuvo el programa dos años y medio — la prehabilitación empieza en las seis semanas y no termina.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Qué preguntar antes de un ingreso programado",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "La pregunta no es cuánto reposo: es cuánto puede entrenar antes",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "La pregunta, tal cual",
+     "Por qué la haces",
+     "Anota la respuesta"
+    ],
+    [
+     "**“¿Cuánto puedo entrenar antes de la operación? ¿Hay programa de prehabilitación en este hospital?”**",
+     "En Barcelona, 4-6 semanas de entrenamiento redujeron las complicaciones a la mitad. Cada vez más hospitales tienen programa; si no lo hay, la sección 02 es tu referencia para acordar uno con tu médico",
+     "__________________ ____"
+    ],
+    [
+     "**“¿Quién revisa mi lista de medicación antes del ingreso? ¿Cuáles de estas aumentan el riesgo de caída?”**",
+     "Cada medicamento por encima de cuatro se asocia a un 14% más de riesgo de caída; psicótropos, antiepilépticos, anticolinérgicos y algunos cardiovasculares son los que más. Revisar la lista es parte de toda prevención de caídas que funciona. Nunca se quita nada por cuenta propia",
+     "__________________ ____"
+    ],
+    [
+     "**“¿Cuándo me levanto el primer día? ¿Hay protocolo de movilización temprana?”**",
+     "Diez días de cama restan 1,5 kg de músculo y un 13% de fuerza a un sano de 67 años. El paciente que se levanta el primer día, aunque sea a la silla, es el que se ve salir antes y mejor en planta",
+     "__________________ ____"
+    ],
+    [
+     "**“¿Cómo se asegura mi proteína durante el ingreso?”**",
+     "Con fiebre y sin apetito se come poco; la guía EFIM contempla suplementos orales cuando la comida no llega. Preguntarlo antes evita descubrirlo el cuarto día",
+     "__________________ ____"
+    ],
+    [
+     "**“¿Qué rehabilitación hay al alta, y desde cuándo?”**",
+     "Uno de cada tres mayores sale peor de lo que entró (Covinsky). Lo que se recupera, se recupera moviéndose desde la primera semana",
+     "__________________ ____"
+    ]
+   ],
+   "an": [
+    33,
+    43,
+    24
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "CÓMO ENTRAR EN LA CONSULTA"
+    ],
+    [
+     "p",
+     "Con esta hoja, la lista de medicación completa (incluidos suplementos y lo de la farmacia sin receta) y tus analíticas de los últimos años. La frase de entrada: **“Quiero llegar lo más fuerte posible al ingreso: ¿qué puedo hacer en estas semanas y qué debo evitar?”** Tu médico es tu aliado; llega con preguntas, no con exigencias. Y si no hay ingreso programado, la pregunta es exactamente la misma."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "La vía negativa: reposo, pastillas de más y la silla",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Antes de añadir nada, hay que quitar",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "1 · “GUARDE REPOSO” — la receta más repetida de la historia"
+    ],
+    [
+     "p",
+     "Con los datos de Kortebein ya sabes lo que hacen diez días de cama en unas piernas de setenta años: 1,5 kg de músculo, un 13-16% de fuerza y un 12% de capacidad aeróbica, comiendo bien. El reposo se critica aquí como receta genérica, no como la orden concreta de un médico que conoce tu caso: hay situaciones que lo exigen (una fractura inestable, una descompensación cardiaca aguda). Lo que no hay es ninguna evidencia de que ‘no hacer nada que canse’ durante años prepare a nadie para el examen. La pregunta que sustituye al reposo: “¿qué sí puedo hacer, y desde cuándo?”"
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "2 · PASTILLAS DE MÁS — la lista se revisa, no se recorta en casa"
+    ],
+    [
+     "p",
+     "Cada medicamento por encima de cuatro se asocia a un **14% más de riesgo de caída** (Freeland 2012), y hay evidencia fuerte de qué clases lo elevan más: todos los psicótropos, antiepilépticos, anticolinérgicos y algunos cardiovasculares (posicionamiento europeo sobre las Guías Mundiales de Caídas). Revisar la medicación es un componente de todas las estrategias multifactoriales que han reducido caídas. La honestidad que debes saber: quitar fármacos por sí solo, sin lo demás, no redujo las caídas en el metaanálisis de Lee 2021 — la revisión funciona dentro de un plan, y la hace el médico. **Nada se retira por cuenta propia**: retirar mal un psicofármaco o un cardiovascular hace más daño que la lista larga."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "3 · LA SILLA — lo que se hace en una planta de mayores"
+    ],
+    [
+     "p",
+     "El paciente que se levanta el primer día, aunque sea a la silla, es el que sale antes y sale mejor. Es lo que se ve cada semana en planta, y es coherente con todo lo anterior: cada hora sentado o de pie es una hora que no cuenta como cama. Se dice como lo que se hace, no como una instrucción para saltarse a nadie: el primer día se pregunta “¿puedo levantarme a la silla?”, y casi siempre la respuesta es sí."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Mide antes del examen",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "En su analítica no había nada que los distinguiera; en un dinamómetro, sí",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Prueba",
+     "Cómo",
+     "Qué te dice",
+     "Fuente"
+    ],
+    [
+     "**Fuerza de agarre** (dinamómetro, ~30 euros)",
+     "Tres intentos con cada mano, de pie, brazo pegado al cuerpo; te quedas con el mejor. Es la prueba del dinamómetro del vídeo de las cinco pruebas de longevidad",
+     "Por debajo de 27 kg en hombres y 16 kg en mujeres: fuerza baja según el corte europeo. Cada 5 kg menos, +16% de mortalidad (PURE)",
+     "EWGSOP2 / EFIM 2026; Leong 2015"
+    ],
+    [
+     "**Cinco levantadas de silla** (sin aparatos)",
+     "Silla estable, brazos cruzados: levantarse y sentarse cinco veces seguidas lo más rápido posible, cronometrado",
+     "12 segundos o más: fuerza baja, sospecha de sarcopenia. Es la alternativa oficial al dinamómetro en la guía europea",
+     "EFIM 2026 (5STS ≥12 s). El consenso EWGSOP2 pone la alarma en más de 15 s"
+    ],
+    [
+     "**Levantadas de silla en 30 segundos**",
+     "Misma silla, brazos cruzados: cuantas más completas en 30 segundos",
+     "Referencia validada a los 60-64 años: 14-19 en hombres, 12-17 en mujeres (baja con cada franja de edad); por debajo, señal clara",
+     "Rikli y Jones (Senior Fitness Test)"
+    ],
+    [
+     "**Cuatro pisos de escaleras**",
+     "A buen paso, sin correr, cronometrado; con dolor en el pecho o mareo, se para y se consulta",
+     "Menos de 45-60 s: capacidad de esfuerzo buena (≥9-10 METs); más de 1:30: motivo de consulta",
+     "Peteiro 2021 (Rev Esp Cardiol)"
+    ]
+   ],
+   "an": [
+    21,
+    29,
+    34,
+    16
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Si tus padres no pasan dos de estas pruebas, ya tienes la analítica más importante del año. Repítelas al acabar las seis semanas: ese es el único examen que puedes preparar.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 06",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Para llevarte a casa",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Si solo guardas una página de esta guía, que sea esta",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "Casi nadie sale mejor de lo que entró",
+     "10 días de cama a los 67: −1,5 kg de músculo, −13-16% de fuerza (Kortebein). Uno de cada tres mayores sale peor en lo básico (Covinsky). Un ingreso es un examen sorpresa."
+    ],
+    [
+     "La antifragilidad es el trabajo previo",
+     "El hospital nunca te hace más fuerte. Del golpe grande se sale entero si antes hubo muchos golpes pequeños. La robustez es el resultado."
+    ],
+    [
+     "Se puede medir antes",
+     "Cada 5 kg menos de agarre, +16% de mortalidad; predice mejor que la tensión (PURE). Dinamómetro de 30 euros, silla y escaleras: sección 05."
+    ],
+    [
+     "Y se puede entrenar antes: ensayos",
+     "Barcelona: 4-6 semanas de prehabilitación, la mitad de complicaciones (31 vs 62%). LIFE: 1.635 mayores, −18% de discapacidad de movilidad."
+    ],
+    [
+     "Hormesis de escaparate",
+     "Sauna (asociación), agua fría (ensayos cortos de ánimo y sueño), ayuno (peso): ninguno tiene un ensayo de salir mejor del hospital. Levantar peso, sí."
+    ],
+    [
+     "Antes de añadir, quitar",
+     "Reposo genérico y pastillas de más (cada una por encima de cuatro, +14% de caídas). La lista la revisa el médico; la silla, el primer día."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "Lo que haces esta semana, con tus padres o contigo: mide (sección 05), pregunta (sección 03) y una hora al día, no como fuerza de voluntad, que se acaba, sino como identidad: yo soy de los que entrenan."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Todas las cifras de esta guía se apoyan en las fuentes siguientes, verificadas contra los textos originales. El programa de la sección 02 es una referencia general construida sobre los ensayos que funcionaron, no una prescripción individual.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "ref",
+   "x": "**Kortebein P, Ferrando A, Lombeida J, Wolfe R, Evans WJ.** Effect of 10 days of bed rest on skeletal muscle in healthy older adults. *JAMA.* 2007;297(16):1772-4. · Kortebein P, et al. Functional impact of 10 days of bed rest in healthy older adults. *J Gerontol A Biol Sci Med Sci.* 2008;63(10):1076-81.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Masa magra −1,5 kg (IC 0,62-2,48), sobre todo de las piernas; fuerza −15,6% (2007) y −13,2% (2008); potencia en escaleras −14%; VO2 máx −12%; síntesis proteica −30%. Comparación con 28 días a los 38 años: Paddon-Jones 2004 (<0,4 kg de pierna).",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Covinsky KE, et al.** Loss of independence in activities of daily living in older adults hospitalized with medical illnesses. *J Am Geriatr Soc.* 2003;51(4):451-8. · Covinsky KE, Pierluissi E, Johnston CB. Hospitalization-associated disability. *JAMA.* 2011;306(16):1782-93.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "2.293 pacientes ≥70 (media 80): el 35% sale peor que dos semanas antes de enfermar en actividades básicas; sube con la edad. Revisión: más del 30%.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Leong DP, et al.** Prognostic value of grip strength: findings from the PURE study. *Lancet.* 2015;386(9990):266-73. doi: 10.1016/S0140-6736(14)62000-6",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "~140.000 personas, 17 países, 4 años: cada 5 kg menos de agarre, +16% mortalidad total (HR 1,16; IC 1,13-1,20), +17% cardiovascular; mejor predictor que la tensión sistólica.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Mandsager K, et al.** Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing. *JAMA Netw Open.* 2018;1(6):e183605.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "122.007 pacientes, 8,4 años: la forma física predice menos mortalidad sin techo; el grupo élite, el riesgo más bajo.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Barberan-Garcia A, et al.** Personalised prehabilitation in high-risk patients undergoing elective major abdominal surgery: a randomized blinded controlled trial. *Ann Surg.* 2018;267(1):50-6.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "125 pacientes de alto riesgo, prehabilitación 4-6 semanas (entrevista motivacional, bici a intervalos supervisada, promoción de actividad diaria): complicaciones 31% frente a 62% (RR 0,5). Metaanálisis: PREHAB, JAMA Surg 2023 (251); Ann Surg Oncol 2024 (27 ensayos, 2.532); mayores frágiles con cáncer digestivo 2025 (RR 0,67).",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Pahor M, et al.** Effect of structured physical activity on prevention of major mobility disability in older adults: the LIFE study randomized clinical trial. *JAMA.* 2014;311(23):2387-96.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "1.635 sedentarios de 70-89 años, 2,6 años: discapacidad de movilidad mayor 30,1% frente a 35,5% (HR 0,82; IC 0,69-0,98; p=0,03); persistente 14,7% frente a 19,8% (HR 0,72). Programa: centro 2×/sem + casa 3-4×/sem (marcha, fuerza, flexibilidad). Cohorte LIFE: ingreso por neumonía, OR 2,76 de discapacidad de movilidad a corto plazo.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Laukkanen T, et al.** Association between sauna bathing and fatal cardiovascular and all-cause mortality events. *JAMA Intern Med.* 2015;175(4):542-8.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "2.315 hombres finlandeses, ~20 años: asociación con menor mortalidad. Capa 3.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Cain T, Brinsley J, Bennett H, Nelson M, Maher C, Singh B.** Effects of cold-water immersion on health and wellbeing: a systematic review and meta-analysis. *PLoS One.* 2025;20(1):e0317615. doi: 10.1371/journal.pone.0317615",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "11 ensayos, 3.177 personas: menos estrés a las 12 h, mejor sueño y calidad de vida; sin efecto inmediato en inmunidad; sin resultados duros. Los autores: pocos ensayos, muestras pequeñas.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Freeland KN, et al.** Medication use and associated risk of falling in a geriatric outpatient population. *Ann Pharmacother.* 2012;46(9):1188-92. · Seppala LJ, et al. European position paper on polypharmacy and fall-risk-increasing drugs (World Guidelines for Falls Prevention). *Eur Geriatr Med.* 2023. · Lee J, et al. Deprescribing fall-risk-increasing drugs: systematic review and meta-analysis. 2021.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Cada medicamento por encima de cuatro, +14% de riesgo de caída; evidencia fuerte para psicótropos, antiepilépticos, anticolinérgicos y algunos cardiovasculares; la revisión de medicación como componente de la prevención multifactorial; desprescribir por sí solo no redujo caídas.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Peteiro J, et al.** Time to climb 4 flights of stairs provides relevant information on exercise testing performance and results. *Rev Esp Cardiol (Engl Ed).* 2021;74(4). · Rikli RE, Jones CJ. Functional fitness normative scores for community-residing older adults, ages 60-94. *J Aging Phys Act.* 1999;7(2):162-81.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Escaleras: <45-60 s ≈ ≥9-10 METs; >1:30 ≈ <8 METs. Silla en 30 s: baremos por edad y sexo (7.183 personas de 60-94 años).",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Bernabeu-Wittel M, et al.** Identification and management of sarcopenia in patients with multimorbidity: an EFIM guideline. *Eur J Intern Med.* 2026. doi: 10.1016/j.ejim.2026.107121",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Fuerza 2-3 sesiones/semana con cargas moderadas o gomas en frágiles; proteína 1,2-1,5 g/kg/día con sarcopenia (individualizar si filtrado <30); suplementos orales si la comida no llega; cortes de agarre 27/16 kg y silla ≥12 s; revisar reposo y polifarmacia.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "El examen sorpresa va a caer. Lo único que decides es con qué cuerpo llegas.",
+    "Mide, pregunta y una hora al día. No como fuerza de voluntad, que se acaba, sino como identidad: yo soy de los que entrenan. Es la única receta que he visto funcionar en los dos lados de la bata.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "Llegar fuerte al hospital",
+ "cita": "“El examen sorpresa va a caer, para ti y para ellos. No sabes cuándo, no puedes estudiar la semana de antes, y la nota la pone lo que llevabas hecho. Lo único que decides es con qué cuerpo llegas.”",
+ "sub": "(prehabilitación en casa en seis semanas, qué preguntar antes de un ingreso, y lo que se quita antes de añadir nada)",
+ "meta": "Guía del vídeo · Evidencia verificada contra los ensayos originales · Programa como referencia general, no como prescripción individual",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**El modelo: frágil, robusto, antifrágil (y la corrección)",
+  "**01**LA TABLA — lo que un ingreso le hace a un cuerpo, y lo que lo protege",
+  "**02**Prehabilitación en casa: seis semanas, sin gimnasio",
+  "**03**Qué preguntar antes de un ingreso programado",
+  "**04**La vía negativa: reposo, pastillas de más y la silla",
+  "**05**Mide antes del examen: dinamómetro, silla y escaleras",
+  "**06**Para llevarte a casa",
+  "Referencias completas"
+ ]
+}

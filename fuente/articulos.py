@@ -193,7 +193,7 @@ for _k, a in enumerate(ART):
 </div></section>{ART_IND_JS if ind_h else ''}
 {_bc_bloque(tema)}'''
     if 'class="gf"' in cuerpo: cuerpo += GRAF_JS
-    if 'class="an"' in cuerpo: cuerpo += ANIM_JS
+    if 'class="anim"' in cuerpo: cuerpo += ANIM_JS
     pagina(arch, corto, a['desc'], _ah.escape(a['titulo']), f'Del {"vídeo" if ev else "boletín"} del {fecha_es(f)} · lectura de {_art_min(a["cuerpo"])} minutos', cuerpo,
            padre=('videos.html', 'Vídeos') if ev else ('newsletter.html', 'Boletín'))
     p = f'{SAL}/{arch}'; h = open(p, encoding='utf-8').read()

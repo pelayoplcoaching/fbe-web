@@ -1,0 +1,77 @@
+{
+"rodilla": {
+"n": 9,
+"kb": 386,
+"alto": 906
+},
+"tension": {
+"n": 11,
+"kb": 449,
+"alto": 906
+},
+"volver": {
+"n": 10,
+"kb": 438,
+"alto": 906
+},
+"comer": {
+"n": 9,
+"kb": 403,
+"alto": 906
+},
+"pruebas": {
+"n": 12,
+"kb": 476,
+"alto": 906
+},
+"analitica": {
+"n": 16,
+"kb": 574,
+"alto": 906
+},
+"miostatina": {
+"n": 11,
+"kb": 442,
+"alto": 906
+},
+"grasa-visceral": {
+"n": 11,
+"kb": 461,
+"alto": 906
+},
+"hospital": {
+"n": 12,
+"kb": 471,
+"alto": 906
+},
+"creatina": {
+"n": 11,
+"kb": 448,
+"alto": 906
+},
+"proteina": {
+"n": 13,
+"kb": 499,
+"alto": 906
+},
+"alcohol": {
+"n": 10,
+"kb": 419,
+"alto": 906
+},
+"sarcopenia": {
+"n": 12,
+"kb": 473,
+"alto": 906
+},
+"suplementos-1": {
+"n": 16,
+"kb": 546,
+"alto": 906
+},
+"suplementos-2": {
+"n": 25,
+"kb": 737,
+"alto": 906
+}
+}

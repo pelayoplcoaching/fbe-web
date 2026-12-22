@@ -1,0 +1,822 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "Esta guía es la parte práctica del vídeo, con los números que en cámara se olvidan y en papel se cumplen. Dos reglas antes de empezar: quien decide tu pastilla y tu dosis es tu médico con tu tensiómetro, no un vídeo ni una guía; y con cualquiera de las señales rojas de la sección 04, el semáforo no aplica."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "El semáforo en una página",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Tu tensión de reposo decide el color; el color decide cómo entrenas hoy",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL NÚMERO QUE ENGAÑA Y EL QUE IMPORTA"
+    ],
+    [
+     "p",
+     "320/250 es lo que midieron con un catéter dentro de la arteria de cinco culturistas en el segundo de empujar una prensa al máximo, hasta el fallo y sin respirar (MacDougall 1985). Es real y no es tu número: es un pico de un segundo. La que te hace daño es la de reposo, día tras día; y esa, en las horas siguientes a una sesión, baja unos 5 de alta y 3 de baja, con pastilla y sin ella (65 estudios, Carpio-Rivera 2016)."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Color",
+     "Tu tensión de reposo",
+     "¿Entrenas fuerza?",
+     "Las reglas"
+    ],
+    [
+     "**VERDE**",
+     "Controlada de forma habitual: por debajo de 140/90 en consulta (135/85 en casa), con pastilla o sin ella",
+     "Sí, como cualquiera",
+     "Una regla innegociable: **el aire sale cuando empujas**. Nunca aguantes la respiración en una serie; eso, y no el peso, es lo que disparaba al culturista."
+    ],
+    [
+     "**ÁMBAR**",
+     "Te acaban de diagnosticar, o la pastilla todavía no la controla (140/90 o más de forma habitual, pero por debajo de 200/110)",
+     "Sí, con tres cambios",
+     "**Uno:** series de 8 a 15 y paras con 2-3 repeticiones en la recámara; nada de fallo. **Dos:** menos peso y más control en lo que carga la espalda. **Tres:** descansos largos, y la tensión medida en casa una vez por semana, a la misma hora, para enseñársela a tu médico (sección 05)."
+    ],
+    [
+     "**ROJO**",
+     "Ese día, en reposo, 200 o más de alta, o 110 o más de baja. O cualquier señal de la sección 04",
+     "No, ese día",
+     "La sesión se cancela y llamas a tu médico. Con dolor en el pecho, mareo con el esfuerzo, visión borrosa o dolor de cabeza de golpe: urgencias, no “me tomo la pastilla y veo”."
+    ]
+   ],
+   "an": [
+    10,
+    27,
+    15,
+    48
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "DE DÓNDE SALEN LOS NÚMEROS"
+    ],
+    [
+     "p",
+     "140/90 es el umbral de hipertensión de la guía europea (ESC 2024), que recomienda 150 minutos semanales de aeróbico moderado (o 75 vigoroso) más fuerza, dinámica o isométrica, 2-3 veces por semana. 200/110 es el criterio del ACSM para no entrenar ese día. Las señales rojas son criterio clínico, como las miro en urgencias."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "La sentadilla en pared, tal como la hacen los ensayos",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "El ejercicio que más baja la tensión de reposo en 270 ensayos, con sus minutos, series, altura y semanas",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "h3",
+   "x": "Por qué la pared: los 270 ensayos, modalidad a modalidad",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Tipo de ejercicio",
+     "Alta (mmHg)",
+     "Baja (mmHg)",
+     "Lectura"
+    ],
+    [
+     "**Caminar, correr, bici (aeróbico)**",
+     "-4,5",
+     "-2,5",
+     "Lo clásico. Funciona"
+    ],
+    [
+     "**Pesas (fuerza dinámica)**",
+     "-4,6",
+     "-3,0",
+     "Lo mismo que el cardio: el miedo tenía el dato al revés"
+    ],
+    [
+     "**Pesas + cardio**",
+     "-6,0",
+     "-2,5",
+     "Sumar ayuda, sobre todo a la alta"
+    ],
+    [
+     "**Intervalos de alta intensidad**",
+     "-4,1",
+     "-2,5",
+     "No gana por ser más duro"
+    ],
+    [
+     "**Apretar sin moverte (isométrico)**",
+     "**-8,2**",
+     "**-4,0**",
+     "**El doble que cualquier otro; la pared, el submodo más eficaz**"
+    ]
+   ],
+   "an": [
+    29,
+    13,
+    13,
+    45
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Edwards 2023: 270 ensayos, 15.827 personas, tensión de reposo. La escala de cada punto: en 147 ensayos de pastillas, bajar 10 de alta o 5 de baja redujo los eventos coronarios un 22 % y los ictus un 41 % (Law 2009). Escala, no promesa.",
+   "tam": 8.2,
+   "col": "555555"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "El protocolo, en casa y sin aparatos",
+     "Cómo",
+     "De dónde sale"
+    ],
+    [
+     "**Posición**",
+     "Espalda apoyada en una pared firme, pies adelantados hasta que la espinilla quede vertical, tronco recto. Cuanto más bajas, más duro: de 135° de rodilla (fácil) a 90° (muy duro)",
+     "Goldring y Wiles 2013: la intensidad se regula con el ángulo de rodilla"
+    ],
+    [
+     "**Series y tiempo**",
+     "**4 series de 2 minutos**, con **2 minutos de descanso** de pie entre series. Son 14 minutos en total",
+     "Wiles 2017 y Lea 2023; es el protocolo de los ensayos de Edwards 2023"
+    ],
+    [
+     "**Veces por semana**",
+     "**3 días**, con 48 horas entre sesiones (lunes, miércoles, viernes vale)",
+     "Mismos ensayos"
+    ],
+    [
+     "**Semanas hasta notarlo**",
+     "**4 semanas** (12 sesiones) es lo que duraron los ensayos que midieron la bajada; después se mantiene como hábito, no se abandona",
+     "Wiles 2017; Lea 2023"
+    ],
+    [
+     "**A qué altura (la intensidad)**",
+     "Método del esfuerzo percibido, de 0 a 10: elige una altura con la que la **primera serie te deje en un 4/10**; la segunda debe sentirse un 5-6, la tercera un 7, y la cuarta **un 8-9, nunca un 10**. Si te quedas corto o te pasas, sube o baja la altura 1-2 cm en la siguiente sesión. Marca la altura en la pared con cinta y usa siempre la misma",
+     "Lea, O’Driscoll y Wiles 2023: sin pulso ni laboratorio, misma bajada que el método con pulsaciones"
+    ],
+    [
+     "**Respiración**",
+     "**Normal, todo el rato.** Si notas que aprietas la garganta o la cara, estás aguantando el aire: respira en voz baja, cuenta, habla. Aguantar el aire es justo lo que convierte un ejercicio seguro en el 320/250",
+     "Instrucción explícita de los ensayos (evitar Valsalva)"
+    ],
+    [
+     "**Qué esperar**",
+     "En normotensos, unos -4/-3 mmHg (Wiles 2017); en prehipertensos, -9/-6 en consulta y -8 en la de 24 horas (Lea 2023); en el conjunto de ensayos, -8/-4 (Edwards 2023). Se suma a la pastilla, no la sustituye",
+     "Los tres estudios citados"
+    ],
+    [
+     "**Para quién no**",
+     "En rojo, no. En ámbar, sí, sin pasar del 8/10 y con la tensión semanal en casa. Si aparece mareo, dolor de cabeza o visión borrosa durante una serie, paras y es la sección 04",
+     "Criterio clínico, coherente con el semáforo"
+    ]
+   ],
+   "an": [
+    19,
+    48,
+    32
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Respirar: cómo soltar el aire en cada ejercicio",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "La regla que convierte las pesas en un ejercicio seguro para tu tensión: el aire sale cuando empujas",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "Lo que disparaba la tensión del culturista no era el peso en sí: era empujar al máximo con el aire retenido y la glotis cerrada (el estudio midió presiones en la boca de 30-50 mmHg durante los levantamientos). Soltar el aire en la parte dura de cada repetición es lo que más cambia el pico. Así se hace en los cuatro movimientos del programa:",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Ejercicio",
+     "Coges aire",
+     "Sueltas el aire",
+     "Truco para no aguantarlo"
+    ],
+    [
+     "**Sentadilla (a una silla, con mancuerna o barra)**",
+     "Al bajar, despacio",
+     "Al subir, desde el primer centímetro",
+     "Sopla como si empañaras un cristal mientras subes"
+    ],
+    [
+     "**Bisagra de cadera / peso muerto**",
+     "Arriba, antes de bajar",
+     "Al subir, cuando la barra pasa la rodilla",
+     "Si no puedes soltar el aire, el peso es demasiado"
+    ],
+    [
+     "**Empuje (flexiones, press)**",
+     "Al bajar el pecho o la barra",
+     "Al empujar",
+     "Cuenta la repetición en voz baja al empujar"
+    ],
+    [
+     "**Tirón (remo, jalón)**",
+     "Con los brazos estirados",
+     "Al tirar hacia ti",
+     "Mismo gesto: soplar al tirar"
+    ],
+    [
+     "**Sentadilla en pared (isométrica)**",
+     "Todo el rato",
+     "Todo el rato",
+     "Respira a ritmo normal; si la cara se tensa, aguantas el aire: sube 2 cm"
+    ]
+   ],
+   "an": [
+    26,
+    20,
+    22,
+    32
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Prueba del habla: entre repetición y repetición tienes que poder decir una frase corta. Si no puedes, en ámbar es señal de bajar el peso; en verde, de que estás cerca del fallo, que es donde no quieres estar con la tensión alta.",
+   "tam": 8.2,
+   "col": "555555"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Tu pastilla cambia una regla",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "La tabla fármaco por fármaco: qué cambia en fuerza, qué cambia en cardio y qué vigilar",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "Busca tu principio activo (viene en la caja, debajo del nombre comercial). Si tomas una combinación, te aplican las dos filas. Nada de esto cambia la dosis ni la hora de la pastilla: eso es de tu médico. Y si quieres la respuesta para lo tuyo escrito tal cual pone en la caja, está en Pauta Activa, la herramienta gratuita del canal (enlace en la descripción; está en pruebas, y si encuentras un fallo me lo dices).",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Familia (ejemplos)",
+     "Qué cambia en fuerza",
+     "Qué cambia en cardio",
+     "Qué vigilar"
+    ],
+    [
+     "**Betabloqueante** bisoprolol, atenolol, metoprolol, carvedilol, nebivolol",
+     "Poco. Las reglas del color de siempre; el reloj de pulsaciones no te sirve para medir el esfuerzo",
+     "**El reloj te miente:** el pulso no sube como subiría. La fórmula 220 - edad no vale; en pacientes con betabloqueante la máxima real se acerca más a 164 - 0,7 × edad (Brawner 2004). Mide el esfuerzo con el habla: hablar sí, cantar no",
+     "Mareo al levantarte del banco; cansancio al principio del tratamiento; si tienes asma, que tu médico lo sepa"
+    ],
+    [
+     "**Diurético** hidroclorotiazida, clortalidona, indapamida, furosemida, torasemida",
+     "Calambres si entrenas deshidratado. Agua a mano",
+     "El calor es el riesgo: nada de sesión larga a las tres de la tarde en agosto. Hidrátate antes y durante",
+     "Calambres, mareo, orina muy oscura. Si vomitas o tienes diarrea un día, no entrenes y pregunta por la pastilla"
+    ],
+    [
+     "**IECA / ARA-II** enalapril, ramipril, lisinopril / losartán, valsartán, candesartán, olmesartán, telmisartán",
+     "Pocos cambios. Es la familia más cómoda para entrenar",
+     "Pocos cambios. Al empezar el tratamiento, puede haber mareo al terminar: enfría caminando",
+     "No te automediques con ibuprofeno o similares para las agujetas: con estas pastillas (y más si llevas diurético) cargan el riñón. Tos seca con IECA: no te limita, pero díselo a tu médico"
+    ],
+    [
+     "**Calcioantagonista** amlodipino, nifedipino, lercanidipino; diltiazem, verapamilo",
+     "Pocos cambios en la serie; **la trampa está al terminar:** no te sientes en seco, camina 2-3 minutos",
+     "Enfriamiento de 2-3 minutos siempre. Diltiazem y verapamilo también bajan el pulso: con ellos, el reloj tampoco mide tu esfuerzo",
+     "Mareo al acabar o al levantarte; tobillos hinchados por la tarde (es de la pastilla, no una lesión)"
+    ],
+    [
+     "**Alfabloqueante** doxazosina",
+     "Levantarte despacio del banco y del suelo; nada de pasar de tumbado a de pie de golpe",
+     "Es la que más baja la tensión al parar: enfriamiento largo y sentarte si notas que te vas",
+     "Mareo o desmayo al incorporarte, sobre todo las primeras semanas y si la tomas de noche"
+    ]
+   ],
+   "an": [
+    23,
+    23,
+    27,
+    26
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Las reglas de esta tabla son criterio clínico sobre el efecto conocido de cada familia (ficha técnica), no ensayos de entrenamiento con cada pastilla. La cifra del betabloqueante viene de pacientes coronarios (Brawner 2004) y es orientativa.",
+   "tam": 8.2,
+   "col": "555555"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Señales rojas y a quién ir",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Con cualquiera de ellas, el semáforo no aplica",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Qué notas",
+     "Qué haces",
+     "A quién ir"
+    ],
+    [
+     "**Dolor u opresión en el pecho con el esfuerzo**",
+     "Paras en el acto. No “termino la serie”",
+     "**Urgencias** (112 si no cede en minutos o va con sudor frío, náuseas o falta de aire)"
+    ],
+    [
+     "**Mareo intenso o desmayo con el esfuerzo**",
+     "Paras, te sientas o te tumbas con las piernas en alto",
+     "**Urgencias** si no cede en pocos minutos o si has llegado a perder el conocimiento"
+    ],
+    [
+     "**Visión borrosa o dolor de cabeza de golpe mientras entrenas**",
+     "Paras y te mides la tensión si puedes",
+     "**Urgencias**: puede ser una emergencia hipertensiva"
+    ],
+    [
+     "**En reposo, 200 o más de alta o 110 o más de baja, sin síntomas**",
+     "No entrenas ese día. Repites la medida a los 5 minutos, sentado y tranquilo",
+     "**Tu médico ese día**; si va con cualquier síntoma de arriba, urgencias"
+    ],
+    [
+     "**Mareo leve al terminar que cede sentado en un par de minutos**",
+     "Enfriamiento activo la próxima vez: 2-3 minutos caminando antes de sentarte",
+     "No es urgencia. Comentáselo a tu médico: suele ser de la pastilla (sección 03)"
+    ],
+    [
+     "**Lecturas de casa por encima de 135/85 de forma habitual, con pastilla**",
+     "Sigues en ámbar y llevas la hoja de la sección 05",
+     "**Médico de familia** en las próximas semanas, con la hoja: toca revisar la dosis"
+    ]
+   ],
+   "an": [
+    29,
+    31,
+    40
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Cómo medir la tensión en casa para enseñarla",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Una medida mal hecha vale menos que ninguna; así la pide la guía europea",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LAS CONDICIONES"
+    ],
+    [
+     "p",
+     "Tensiómetro de brazo validado, manguito de tu talla. Sentado cinco minutos antes, espalda apoyada, pies en el suelo sin cruzar, brazo apoyado a la altura del corazón, sin hablar. Sin café, tabaco ni ejercicio en los 30 minutos anteriores y con la vejiga vacía. **Dos o tres tomas separadas por uno o dos minutos; apuntas la media de las dos últimas.** Por la mañana antes de la pastilla y por la noche antes de cenar. **Para el diagnóstico o para ajustar la dosis:** siete días seguidos, descartando el primero, y la media de todo. En casa, 135/85 equivale al 140/90 de la consulta. **Para el semáforo en ámbar:** una vez por semana, el mismo día y a la misma hora, en un día sin entrenar; y un día suelto, mídete una hora después de una sesión para ver con tus ojos la bajada de la que habla el vídeo."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Tu hoja para la consulta",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Fecha",
+     "Momento",
+     "Toma 1",
+     "Toma 2",
+     "Toma 3",
+     "Media (2 últimas)",
+     "Pulso",
+     "Color de hoy"
+    ],
+    [
+     "______",
+     "mañana / noche",
+     "___/___",
+     "___/___",
+     "___/___",
+     "___/___",
+     "____",
+     "V / A / R"
+    ],
+    [
+     "______",
+     "mañana / noche",
+     "___/___",
+     "___/___",
+     "___/___",
+     "___/___",
+     "____",
+     "V / A / R"
+    ],
+    [
+     "______",
+     "mañana / noche",
+     "___/___",
+     "___/___",
+     "___/___",
+     "___/___",
+     "____",
+     "V / A / R"
+    ],
+    [
+     "______",
+     "mañana / noche",
+     "___/___",
+     "___/___",
+     "___/___",
+     "___/___",
+     "____",
+     "V / A / R"
+    ],
+    [
+     "______",
+     "mañana / noche",
+     "___/___",
+     "___/___",
+     "___/___",
+     "___/___",
+     "____",
+     "V / A / R"
+    ],
+    [
+     "______",
+     "mañana / noche",
+     "___/___",
+     "___/___",
+     "___/___",
+     "___/___",
+     "____",
+     "V / A / R"
+    ],
+    [
+     "______",
+     "mañana / noche",
+     "___/___",
+     "___/___",
+     "___/___",
+     "___/___",
+     "____",
+     "V / A / R"
+    ],
+    [
+     "______",
+     "mañana / noche",
+     "___/___",
+     "___/___",
+     "___/___",
+     "___/___",
+     "____",
+     "V / A / R"
+    ]
+   ],
+   "an": [
+    12,
+    15,
+    11,
+    11,
+    11,
+    15,
+    9,
+    15
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Lleva esta hoja (o la foto) a tu médico. Es lo que convierte “me sube” en un dato.",
+   "tam": 8.2,
+   "col": "555555"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 06",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Para llevarte a casa",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Lo que tiene que quedarte del vídeo, en seis cajas",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "320/250 no es tu número",
+     "Es un pico de un segundo en cinco culturistas, al máximo y sin respirar. El tuyo es el del tensiómetro mañana por la mañana; y ese, tras entrenar, baja (-5/-3 durante horas, 65 estudios)."
+    ],
+    [
+     "Las pesas bajan tu tensión tanto como el cardio",
+     "270 ensayos, 15.827 personas: fuerza -4,6/-3,0; cardio -4,5/-2,5; las dos juntas -6,0/-2,5. Apretar sin moverte, -8,2/-4,0: el doble."
+    ]
+   ]
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "El semáforo, en una línea",
+     "Por debajo de 140/90: entrenas como cualquiera, soltando el aire. 140/90 o más: las tres reglas del ámbar. 200/110 o síntomas: hoy la barra se queda donde está."
+    ],
+    [
+     "La pared, en una línea",
+     "4 series de 2 minutos, 2 de descanso, 3 días por semana, 4 semanas; altura que te deje en 4/10 la primera serie y en 8-9/10 la cuarta; respirando normal."
+    ],
+    [
+     "Tu pastilla cambia una regla",
+     "Betabloqueante: olvídate del pulso, usa el habla. Diurético: agua y nada de calor. Vasodilatador: no pares en seco, camina 2-3 minutos."
+    ],
+    [
+     "Se suman, no se sustituyen",
+     "La pared y las pesas se suman a la pastilla. Quien decide la dosis es tu médico con tu tensiómetro: la hoja de la sección 05 es tu argumento."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "El motor del vídeo, por escrito: dime en comentarios qué pastilla tomas y en qué color te has visto. La que más se repita la meto en Pauta Activa esa semana."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Referencias verificadas en PubMed el 18 de octubre de 2026. Las señales rojas y las reglas por fármaco son criterio clínico. Referencia general, no prescripción individual.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "ref",
+   "x": "**Edwards JJ, Deenmamode AHP, Griffiths M, et al.** Exercise training and resting blood pressure: a large-scale pairwise and network meta-analysis of randomised controlled trials. *Br J Sports Med.* 2023;57(20):1317-26. doi: 10.1136/bjsports-2022-106503",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "270 ECA, 15.827 participantes. Aeróbico -4,49/-2,53; fuerza dinámica -4,55/-3,04; combinado -6,04/-2,54; HIIT -4,08/-2,50; isométrico -8,24/-4,00 mmHg. Sentadilla en pared isométrica: submodo más eficaz para la sistólica.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**MacDougall JD, Tuxen D, Sale DG, Moroz JR, Sutton JR.** Arterial blood pressure response to heavy resistance exercise. *J Appl Physiol.* 1985;58(3):785-90. doi: 10.1152/jappl.1985.58.3.785",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Cinco culturistas, registro intraarterial. Prensa doble de piernas al fallo: media 320/250 mmHg, un sujeto por encima de 480/350; curl a un brazo al fallo, 255/190. Presiones en boca de 30-50 mmHg: parte de la subida es la maniobra de Valsalva.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Carpio-Rivera E, Moncada-Jiménez J, Salazar-Rojas W, Solera-Herrera A.** Acute effects of exercise on blood pressure: a meta-analytic investigation. *Arq Bras Cardiol.* 2016;106(5):422-33. doi: 10.5935/abc.20160064",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "65 estudios: -4,80 mmHg de sistólica y -3,19 de diastólica en las horas posteriores a una sesión, con y sin antihipertensivo, con ejercicio aeróbico y de fuerza.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Law MR, Morris JK, Wald NJ.** Use of blood pressure lowering drugs in the prevention of cardiovascular disease: meta-analysis of 147 randomised trials. *BMJ.* 2009;338:b1665. doi: 10.1136/bmj.b1665",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Por cada 10 mmHg menos de sistólica o 5 de diastólica: -22 % de eventos coronarios y -41 % de ictus. Es la escala de lo que vale cada punto.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**McEvoy JW, McCarthy CP, Bruno RM, et al.** 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. *Eur Heart J.* 2024;45(38):3912-4018. doi: 10.1093/eurheartj/ehae178",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Hipertensión: 140/90 o más en consulta (135/85 en casa). Ejercicio: 150 min/semana de aeróbico moderado o 75 vigoroso, más fuerza dinámica o isométrica 2-3 veces por semana. Protocolo de automedida: sentado, 2-3 tomas, mañana y noche, 7 días.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**American College of Sports Medicine.** ACSM’s Guidelines for Exercise Testing and Prescription. 11.ª ed. Wolters Kluwer; 2021. Capítulo de hipertensión.",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Diferir el ejercicio con tensión de reposo de 200 o más de sistólica o 110 o más de diastólica; evitar la maniobra de Valsalva; fuerza de intensidad moderada.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Wiles JD, Goldring N, Coleman D.** Home-based isometric exercise training induced reductions resting blood pressure. *Eur J Appl Physiol.* 2017;117(1):83-93. doi: 10.1007/s00421-016-3501-0",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "28 normotensos, 4 semanas de sentadilla en pared en casa: 4 × 2 min, 2 min de descanso, 3 días/semana. Reposo: -4/-3 mmHg frente a control.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Lea JWD, O’Driscoll JM, Wiles JD.** The implementation of a home-based isometric wall squat intervention using ratings of perceived exertion to select and control exercise intensity. *Eur J Appl Physiol.* 2024;124(1):281-93. doi: 10.1007/s00421-023-05269-2",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "30 adultos normotensos y prehipertensos; mismo protocolo, intensidad elegida por esfuerzo percibido (serie 1 en 4/10, serie 4 en 8-9/10). Sentado: -9/-6 mmHg; ambulatoria de 24 h: -8 de sistólica. Origen del método sin aparatos.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Goldring N, Wiles JD, Coleman D.** The effects of isometric wall squat exercise on heart rate and blood pressure in a normotensive population. *J Sports Sci.* 2014;32(2):129-36. doi: 10.1080/02640414.2013.809471",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "La intensidad de la pared se regula con el ángulo de rodilla, de 135° a 90°.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Brawner CA, Ehrman JK, Schairer JR, Cao JJ, Keteyian SJ.** Predicting maximum heart rate among patients with coronary heart disease receiving beta-adrenergic blockade therapy. *Am Heart J.* 2004;148(5):910-4. doi: 10.1016/j.ahj.2004.04.035",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Con betabloqueante, frecuencia máxima = 164 - 0,7 × edad (error típico 18 lpm): a los 50, unos 129 en vez de los 170 de la fórmula clásica. Pacientes coronarios; orientativo.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "La tensión que importa no es la de la serie. Es la de mañana por la mañana. Mídela.",
+    "Si llevas meses sin saber si puedes entrenar, con el tensiómetro en el móvil y la misma pregunta, para eso he abierto la Puesta a punto: una videoconsulta con tu analítica delante, tu tensión de casa y tu medicación, y un plan de doce semanas escrito para ti, con la pared y con la barra, y la cita con tu médico marcada para revisar la dosis. Una llamada, un plan, y a entrenar. El enlace está en la descripción del vídeo.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "Tensión alta y pesas: el semáforo",
+ "cita": "“La tensión que importa no es la de la serie. Es la de mañana por la mañana. Mídela.”",
+ "sub": "(los umbrales de cada color, las tres reglas del ámbar, la sentadilla en pared tal como la hacen los ensayos, cómo respirar, la tabla pastilla por pastilla y cómo medirte en casa para enseñarlo)",
+ "meta": "Guía del vídeo · Referencias verificadas en PubMed · Umbrales de las guías europea (ESC 2024) y americana (ACSM) · Referencia general, no prescripción individual",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**El semáforo en una página: verde, ámbar y rojo, con sus números",
+  "**01**La sentadilla en pared, tal como la hacen los ensayos (minutos, series, altura y semanas)",
+  "**02**Respirar: cómo soltar el aire en cada ejercicio básico",
+  "**03**Tu pastilla cambia una regla: la tabla fármaco por fármaco",
+  "**04**Señales rojas y a quién ir",
+  "**05**Cómo medir la tensión en casa para enseñarla",
+  "**06**Para llevarte a casa",
+  "Referencias completas"
+ ]
+}

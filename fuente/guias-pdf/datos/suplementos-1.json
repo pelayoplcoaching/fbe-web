@@ -1,0 +1,1080 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "Esta guía acompaña al vídeo. Aquí tienes lo que en diez minutos de vídeo no cabe: para cada suplemento, el estudio que rompió históricamente el mito y el más reciente que lo confirma, explicados con su diseño, su tamaño y sus límites, para que no tengas que creerme a mí. Compruébalo tú."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "El marco: el principio de Pareto, el 80/20",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Lo que explica todo lo demás",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "El principio de Pareto dice que, en casi cualquier ámbito, el 80% de los resultados sale del 20% de las causas. En tu físico, ese 20% que lo decide casi todo tiene tres nombres: **entrenamiento, comida y sueño**. Un suplemento, por definición, **suplementa** esa base: en el mejor de los casos pelea por una fracción del 20% de resultados restante. Y la industria vive de venderte ese pico como si fuera la montaña: de cobrarte el detalle final a quien todavía no ha construido la base.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "El tamaño del negocio ayuda a entender la presión comercial que recibes: el mercado global de suplementos dietéticos se estima en torno a los **200.000 millones de dólares anuales** (estimaciones de 2025, según la consultora que mires oscila entre 150.000 y 220.000 millones). Para ponerlo en contexto: más que el PIB de muchos países europeos. Y todo ese dinero se mueve con una regulación mucho más laxa que la de un fármaco: en la Unión Europea los suplementos se regulan como **alimentos**, no como medicamentos. Nadie exige demostrar eficacia antes de ponerlos a la venta. El fabricante solo tiene prohibido atribuirles propiedades de curar enfermedades; prometer “rendimiento”, “vitalidad” o “recuperación” sale gratis.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "ANTES DE SEGUIR: ESTO NO VA DE TRATAMIENTOS"
+    ],
+    [
+     "p",
+     "Si tienes un déficit diagnosticado —hierro, vitamina D, B12, lo que sea— y tu médico te ha pautado un suplemento, **eso no es esta lista. Eso es un tratamiento. Sigue con él.** Esta guía habla de la persona sana que compra botes por si acaso. Ante cualquier duda sobre tu caso concreto, la respuesta está en tu consulta, no en un PDF ni en un vídeo."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Con el marco claro, vamos a lo prometido: seis suplementos que la evidencia ha dejado retratados, con los estudios encima de la mesa. Y al final, los dos únicos por los que yo sigo pagando.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "BCAA — los ladrillos que ya tenías",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "El bote más repetido en cualquier bolsa de gimnasio",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "**Qué te venden.** Leucina, isoleucina y valina: tres aminoácidos esenciales, “los ladrillos del músculo”. La lógica parece impecable: si el músculo se construye con ellos, tomarlos aparte debería construir más músculo.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "**Qué dice la evidencia.** El fallo está en la premisa: si comes suficiente proteína al día —y si entrenas, seguramente ya lo haces— tus ladrillos están cubiertos. Ni el estudio que desmontó el mecanismo hace una década ni la revisión más reciente de los ensayos encuentran lo que promete la etiqueta.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO HISTÓRICO — Wolfe, 2017 (J Int Soc Sports Nutr)"
+    ],
+    [
+     "p",
+     "Robert Wolfe, uno de los mayores expertos mundiales en metabolismo proteico, publicó la revisión que puso título al problema: *“BCAA y síntesis proteica muscular en humanos: ¿mito o realidad?”*. Su conclusión desmonta el argumento de venta desde el mecanismo: para construir músculo necesitas los **veinte** aminoácidos, no tres. Tomar solo BCAA es como enviar a la obra tres tipos de ladrillo y esperar que la casa se levante sola: faltan piezas, y el cuerpo acaba sacándolas de tus propias proteínas."
+    ],
+    [
+     "p",
+     "Su búsqueda de la literatura no encontró **ni un solo estudio en humanos** que cuantificara la síntesis proteica con BCAA orales en solitario; y en los dos únicos con BCAA intravenosos, la síntesis proteica **bajó** en vez de subir. La conclusión textual: afirmar que los BCAA en solitario producen una respuesta anabólica en humanos “no está justificado”."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO RECIENTE — Julea y Saleh, 2025 (Cureus)"
+    ],
+    [
+     "p",
+     "Revisión sistemática de los ensayos aleatorizados con BCAA puros: **22 ensayos, 511 participantes**, dosis de 1,5 a 82 g diarios, entrenados y no entrenados. Resultado: **solo 1 de los 22 estudios encontró diferencias en composición corporal**, y la evidencia para fuerza y resistencia es, en palabras de los autores, inconsistente. Ocho años después de Wolfe, con toda la investigación acumulada, el resultado sigue siendo el mismo."
+    ],
+    [
+     "p",
+     "El matiz honesto que te debo: la revisión encuentra apoyo moderado para **menos agujetas** tras entrenar. Es real, pero ponlo en su sitio: menos agujetas no es más músculo ni más fuerza, y una proteína completa —más barata— te da eso mismo con todos los aminoácidos incluidos."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**¿Y los estudios que sí les ven efecto?** Comparan BCAA contra **nada**, en gente que comía poca proteína. En ese escenario cualquier aporte de aminoácidos mejora las cosas: el mérito era de la proteína, no del bote. Es el clásico dato que engaña, y lo vas a ver repetido en casi todos los suplementos de esta lista.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "cita",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "VEREDICTO. Si tu proteína diaria está cubierta, los BCAA no aportan nada medible. Un filete se lo come con patatas."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Glutamina — herencia de los noventa",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "La eterna compañera de estantería de los BCAA",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "**Qué te venden.** Recuperación muscular, más masa, mejor sistema inmune. Se vende con el mismo argumento desde los años noventa: es el aminoácido más abundante del músculo, luego tomarlo aparte debe ayudar al músculo.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "**Qué dice la evidencia.** Tu cuerpo fabrica glutamina solo y la comida la aporta de sobra: es un aminoácido **no esencial** precisamente por eso. Y este mito tiene la particularidad de que quedó roto hace un cuarto de siglo y se sigue vendiendo igual.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO HISTÓRICO — Candow, 2001 (Eur J Appl Physiol)"
+    ],
+    [
+     "p",
+     "El ensayo que debería haber cerrado la tienda: aleatorizado, doble ciego, 31 adultos jóvenes entrenando fuerza 6 semanas, con dosis **gigantescas** —0,9 g por kilo de masa magra al día, más de 45 g diarios en la mayoría, varias veces lo que trae cualquier bote comercial—. Se midió de todo: sentadilla y press 1RM, torque de extensión de rodilla, masa magra por densitometría y hasta degradación proteica muscular en orina."
+    ],
+    [
+     "p",
+     "Resultado: los dos grupos mejoraron con el entrenamiento (sentadilla +30%, press +14%) **sin ninguna diferencia entre glutamina y placebo** en nada de lo medido. Con dosis que nadie alcanza en la vida real y midiendo con lo mejor de la época, el bote empató con la maltodextrina."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO RECIENTE — Ramezani Ahmadi, 2019 (Clinical Nutrition)"
+    ],
+    [
+     "p",
+     "El metaanálisis de referencia: juntó los ensayos de suplementación con glutamina en deportistas y población sana entrenada, mirando composición corporal, rendimiento e inmunidad. Resultado: **sin efecto sobre la masa magra ni el rendimiento aeróbico**; en fuerza, datos no concluyentes —pocos ensayos, resultados dispares—. Tras treinta años en el mercado, que la mejor respuesta disponible siga siendo “no está claro” es en sí misma una respuesta."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Glutamina, segunda parte: ¿y para la tolerancia digestiva?",
+   "tam": 13.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Cada vez más gente toma glutamina no por el músculo, sino por el intestino: para “sellar la barrera intestinal”, mejorar digestiones pesadas o calmar un intestino irritable. Aquí la respuesta honesta tiene dos partes, y te las debo las dos.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "LO QUE DICE LA EVIDENCIA DIGESTIVA — Zhou, 2019 (Gut)"
+    ],
+    [
+     "p",
+     "Existe un ensayo serio y llamativo: aleatorizado, doble ciego, en pacientes con **intestino irritable con diarrea tras una infección intestinal y con hiperpermeabilidad demostrada en laboratorio**. Con 5 g tres veces al día durante 8 semanas, el 79,6% del grupo glutamina alcanzó el objetivo de mejoría frente al 5,8% del placebo, y la permeabilidad intestinal se normalizó. Un resultado enorme."
+    ],
+    [
+     "p",
+     "Ahora, el contexto que el marketing omite: es **un único ensayo**, en un perfil de paciente muy concreto —posinfeccioso, con permeabilidad medida, diagnosticado—, y sus propios autores piden ensayos grandes que lo confirmen antes de generalizarlo. Nada de eso se parece a una persona sana que se hincha después de comer."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Mi posición.** En persona sana, tomar glutamina “para la salud intestinal” no tiene respaldo: no hay evidencia de que mejore la digestión de quien no tiene una patología. Y si tienes síntomas digestivos de verdad —hinchazón persistente, diarrea, dolor—, el camino no es un bote: es una consulta y un diagnóstico, porque detrás puede haber desde una intolerancia hasta una celiaquía. Si algún día la glutamina te toca, será como tratamiento pautado en un contexto clínico concreto, no como suplemento de mantenimiento.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "cita",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "VEREDICTO. Para el músculo, relleno caro: roto desde 2001. Para el intestino, prometedora solo en un contexto clínico muy concreto que se diagnostica en consulta, no en la tienda."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Potenciadores de testosterona — virilidad embotellada",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Tribulus y todas esas fórmulas con nombres de gladiador",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "**Qué te venden.** Más testosterona, más músculo, más energía, más libido. Etiquetas con toros, lobos y gladiadores. El marketing más agresivo de toda la industria, dirigido a una inseguridad muy concreta.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "**Qué dice la evidencia.** Aquí la ciencia ha sido especialmente cruel, y lo lleva siendo veinte años: los ensayos en hombres sanos no encuentran subida de testosterona. Ninguna que importe.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO HISTÓRICO — Neychev y Mitev, 2005 (J Ethnopharmacol)"
+    ],
+    [
+     "p",
+     "El ensayo que desnudó al rey de la categoría, el *Tribulus terrestris*. Hombres jóvenes sanos aleatorizados a placebo o a dosis de hasta **20 mg/kg al día** —el doble de lo habitual en los botes— durante 4 semanas, midiendo testosterona, androstenediona y LH en seis momentos distintos."
+    ],
+    [
+     "p",
+     "Resultado: **las tres hormonas, clavadas al placebo** en todas las mediciones. La conclusión de los autores: las saponinas del Tribulus no poseen propiedades androgénicas ni directas ni indirectas. Veinte años después, se sigue vendiendo con un toro en la etiqueta."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO RECIENTE — Revisión sistemática, 2025 (Nutrients)"
+    ],
+    [
+     "p",
+     "La foto actual de toda la categoría: reunió los ensayos publicados sobre suplementos “potenciadores de testosterona” y su efecto en el perfil hormonal masculino. Resultado: **8 de 10 estudios no encontraron ningún cambio en el perfil androgénico**."
+    ],
+    [
+     "p",
+     "¿Y los dos que sí? Eran hombres con hipogonadismo —testosterona patológicamente baja, es decir, pacientes, no población sana— y aun así la subida fue de 60-70 ng/dL: clínicamente irrelevante. Para situarlo: el rango normal en el varón adulto va aproximadamente de 264 a 916 ng/dL. Una subida de 60 puntos dentro de ese rango no te cambia ni el músculo, ni la energía, ni nada que puedas notar."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "LO QUE SÍ SUBE LA TESTOSTERONA (Y ES GRATIS)"
+    ],
+    [
+     "p",
+     "Dormir tus horas. Perder la grasa que te sobra. Entrenar fuerza. Lo aburrido, lo que no cabe en un bote. La privación de sueño, el exceso de grasa corporal y el sedentarismo son supresores documentados del eje hormonal masculino; corregirlos es la única “fórmula” con evidencia consistente detrás."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "VEREDICTO. Te venden virilidad embotellada y te llevas polvo de planta a precio de oro."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Quemagrasas — la categoría con historia negra",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Aquí subo el tono, porque algunos han hecho daño",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "**Qué te venden.** Acelerar el metabolismo, “quemar” grasa mientras haces tu vida. La promesa más rentable del sector, porque apunta al objetivo de más gente.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "**Qué dice la evidencia.** Este es el único bloque de la guía con registro de alerta médica real: no es solo que no funcionen, es que la historia de esta categoría tiene ingredientes retirados del mercado por daño cardiovascular serio. La **efedra** fue prohibida por la FDA en 2004 —tras miles de notificaciones de efectos adversos, incluidas muertes súbitas en jóvenes sanos— y el **DMAA**, un estimulante sintético vendido como “extracto de geranio”, siguió el mismo camino en 2013 tras infartos y hemorragias cerebrales. Ninguno está permitido en la Unión Europea.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO HISTÓRICO — Shekelle, 2003 (JAMA)"
+    ],
+    [
+     "p",
+     "El metaanálisis encargado a la corporación RAND que precipitó la primera gran prohibición: 52 ensayos controlados más el análisis de cientos de notificaciones de efectos adversos sobre efedra y efedrina, el quemagrasas estrella de la época."
+    ],
+    [
+     "p",
+     "Resultado en eficacia: una pérdida de **~0,9 kg al mes más que placebo** a corto plazo, **sin un solo ensayo que superara los 6 meses**. Resultado en seguridad: entre 2,2 y 3,6 veces más probabilidad de síntomas psiquiátricos, autonómicos, digestivos y palpitaciones. Un año después, la FDA prohibía la efedra: la primera prohibición total de un ingrediente de suplementos en la historia de la agencia. Fíjate en la ironía: el quemagrasas que **mejor** funcionó jamás compraba un kilo al mes al precio de jugarte el corazón."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO RECIENTE — Clark y Welch, 2021 (Nutrition and Health)"
+    ],
+    [
+     "p",
+     "¿Y los quemagrasas legales de hoy? Este metaanálisis reunió 21 estudios de al menos 8 semanas sobre termogénicos y quemagrasas comerciales en personas con sobrepeso. Resultado: el intervalo de confianza del efecto **cruza el cero** —es decir, compatible con no hacer absolutamente nada— y, comparados con dieta y ejercicio sin suplemento, los resultados fueron **peores**. Lo de siempre le gana al bote también aquí."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**El único ingrediente que hace algo medible** en casi todas esas fórmulas es la cafeína. Que ya tomas en el café de la mañana, por céntimos. Estás pagando treinta euros por cafeína disfrazada con polvos de colores.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "cita",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "VEREDICTO. Los eficaces se prohibieron por peligrosos y los legales empatan con no tomar nada. El único activo real es la cafeína de tu café."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Multivitamínicos — el seguro que no asegura nada",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "El que duele porque parece el más razonable",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "**Qué te venden.** Un seguro de vida en pastilla. Y sé exactamente lo que estás pensando: “ya, doctor, pero por si acaso... ¿qué daño hace?”. Es la objeción más razonable de toda la guía, así que merece los datos más grandes que existen.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO HISTÓRICO — Fortmann, 2013 (Annals of Internal Medicine)"
+    ],
+    [
+     "p",
+     "La revisión de evidencia encargada por la USPSTF —el panel independiente que revisa toda la prevención en EE. UU.— que analizó los estudios de calidad sobre vitaminas y minerales en adultos sin déficits: **más de 324.000 personas** en los trabajos de nutrientes individuales, más los grandes ensayos de multivitamínicos."
+    ],
+    [
+     "p",
+     "Resultado: evidencia limitada de cualquier beneficio en prevención de infarto o cáncer. Y un recordatorio de que “por si acaso” puede salir caro: el betacaroteno **aumentó** el riesgo de cáncer de pulmón en fumadores. Esta revisión motivó uno de los editoriales más citados de la medicina preventiva moderna, cuyo título lo dice todo: *“Enough is enough: stop wasting money on vitamin and mineral supplements”* —basta ya de tirar el dinero en suplementos vitamínicos."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO RECIENTE — Loftfield, 2024 (JAMA Network Open)"
+    ],
+    [
+     "p",
+     "La mejor respuesta actual a la pregunta “¿el multivitamínico diario alarga la vida?”: tres cohortes de los Institutos Nacionales de Salud de EE. UU. combinadas, **390.124 adultos sanos seguidos durante más de veinte años**."
+    ],
+    [
+     "p",
+     "Resultado: las personas que tomaban multivitamínico a diario **no vivieron ni un día más**. Sin reducción de mortalidad total, ni cardiovascular, ni por cáncer. Con ese tamaño de muestra, si existiera un beneficio relevante, se habría visto."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**“¿Y el famoso estudio que encontró menos cáncer?”** Existe, y te lo cuento porque en los anuncios lo vas a ver. Es el Physicians' Health Study II (JAMA, 2012): unos 14.600 médicos varones estadounidenses mayores de 50 años, aleatorizados a multivitamínico o placebo durante más de una década. Encontró un **8% menos de incidencia de cáncer** (hazard ratio 0,92, en el límite de la significación), sin ningún efecto en la mortalidad, y sin efecto en las mujeres del otro gran ensayo. Un 8% aislado, en una población muy concreta, que nadie ha vuelto a replicar, es el dato perfecto para un anuncio. Te lo cuento yo antes de que te lo cuente la publicidad, con su contexto delante.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "EL MATIZ HONESTO, PORQUE LOS HAY"
+    ],
+    [
+     "p",
+     "Poblaciones concretas —embarazo, dietas muy restrictivas, cirugía bariátrica, mayores con poca ingesta— pueden necesitar suplementación **dirigida**. Dirigida: con análisis delante y pauta concreta. No un perdigonazo de todo a ciegas."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "VEREDICTO. Con 390.000 personas seguidas veinte años, el multivitamínico diario no añadió ni un día de vida. Compra tranquilidad, no salud."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 06",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Colágeno — el que más duele",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Para las articulaciones, para la piel, para todo",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "**Qué te venden.** Que tomando colágeno repones el colágeno de tus articulaciones y tu piel. Directo, intuitivo... y fisiológicamente falso.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "**Qué dice la fisiología.** Piensa un segundo en cómo funciona tu digestión: el colágeno que tragas se trocea en aminoácidos, como cualquier otra proteína. Tu cuerpo no recibe una orden que diga “esto va a la rodilla”. Recibe piezas. Y resulta que el colágeno, como proteína, es de las más pobres que existen: **carece de triptófano**, un aminoácido esencial, lo que lo convierte técnicamente en proteína incompleta. Un huevo o un yogur te dan aminoácidos de más calidad, mejor y más barato.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "**¿Y los metaanálisis positivos que cita la industria?** Existen, y conviene mirarlos de frente: revisiones como la de Pu (2023, Nutrients), con 26 ensayos y 1.721 participantes, encuentran mejoras significativas en hidratación y elasticidad de la piel. Suena definitivo... hasta que alguien hace la pregunta que nadie había hecho: ¿quién pagó cada ensayo y qué calidad tenía?",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO QUE ROMPIÓ EL MITO (Y ES EL MÁS RECIENTE) — Myung y Park, 2025 (American Journal of Medicine)"
+    ],
+    [
+     "p",
+     "Aquí el estudio histórico y el reciente coinciden, porque este mito no lo rompió el tiempo: lo rompió una idea. Este metaanálisis fue el **primero en separar los 23 ensayos (1.474 participantes) por fuente de financiación y por calidad metodológica**, y ahí se acabó la magia."
+    ],
+    [
+     "p",
+     "El agregado de todos los ensayos daba mejoras en hidratación, elasticidad y arrugas. Pero al separar: los estudios **sin financiación de la industria no encontraron efecto en nada**; los financiados por fabricantes, sí. Y los estudios de **calidad alta no encontraron efecto significativo en ninguna categoría**; el efecto solo sobrevivía en los de calidad baja. La conclusión textual de los autores: no existe actualmente evidencia clínica que respalde el colágeno para prevenir o tratar el envejecimiento de la piel. Cuando un efecto solo aparece en los estudios malos o pagados, el efecto no era del suplemento: era del método."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "En artrosis de rodilla, los efectos sobre el dolor son pequeños y la evidencia que los sostiene es de baja calidad. No es un “no rotundo” como el de los BCAA, pero está muy lejos de justificar lo que cuesta el bote. **Para tus articulaciones** hay algo con evidencia aplastante y que ya conoces: moverlas y darles carga. El cartílago y el tendón responden a la carga mecánica progresiva, no a los polvos disueltos en el café.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "cita",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "VEREDICTO. Proteína incompleta a precio premium. El efecto en la piel desaparece en cuanto separas los estudios independientes de los pagados; para las articulaciones, la carga progresiva le gana por goleada."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 07",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Los dos por los que sí pago",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Porque esto no va de que todo sea mentira: va de distinguir el 80 del 20",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "Dos suplementos sobreviven a mi filtro. No porque sean mágicos, sino porque cumplen las tres condiciones que ningún otro de esta guía cumple: efecto real medido en ensayos de calidad, seguridad demostrada a largo plazo y precio razonable.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "h3",
+   "x": "Creatina monohidrato",
+   "tam": 13.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "El suplemento con más evidencia de la historia del deporte. Eficaz para fuerza y masa muscular, seguro y barato. Eso sí: la mayoría de la gente lleva años tomándola mal —fases de carga innecesarias, marcas caras “micronizadas”, horarios mágicos—. De eso hice un vídeo entero; la versión corta: monohidrato normal, todos los días, a cualquier hora.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "LA EVIDENCIA — Posicionamiento ISSN (Kreider, 2017)"
+    ],
+    [
+     "p",
+     "La Sociedad Internacional de Nutrición Deportiva revisó cientos de ensayos acumulados en más de dos décadas y concluyó que la creatina monohidrato es el suplemento ergogénico más eficaz disponible para aumentar la capacidad de trabajo a alta intensidad y la masa magra, con un perfil de seguridad excelente incluso en uso prolongado. No hay otro producto de esta industria con un respaldo comparable."
+    ],
+    [
+     "p",
+     "Mi pauta: **1 g por cada 10 kg de peso corporal al día**, todos los días, con o sin entreno. Sello de calidad tipo Informed Sport o NSF si es posible. Sin fase de carga: solo acelera unos días lo que la dosis diaria consigue igual."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Vitamina D — con una condición innegociable",
+   "tam": 13.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "La condición: **analítica delante y déficit confirmado**. Con niveles normales, suplementar no te da superpoderes. Con déficit real, corregirlo importa, y mucho: hueso, músculo, y en mi consulta lo veo con frecuencia en gente que entrena y no lo sospecha.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "LA EVIDENCIA — Ensayo VITAL (NEJM, 2019)"
+    ],
+    [
+     "p",
+     "El mayor ensayo aleatorizado de vitamina D jamás hecho: 25.871 adultos de población general estadounidense, sin seleccionar por déficit, tomando 2.000 UI diarias o placebo durante una mediana de 5,3 años. Resultado: **sin beneficio cardiovascular ni oncológico**. Es la demostración perfecta de la regla de esta guía: suplementar a quien no lo necesita no aporta nada."
+    ],
+    [
+     "p",
+     "Lo que VITAL **no** dice es que corregir un déficit no sirva: sus participantes tenían, de media, niveles adecuados de partida. Por eso la condición es la analítica: primero se mide, después se decide. Nunca al revés."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "¿Y la proteína en polvo? No la cuento como suplemento: es **comida**. Un complemento alimenticio útil si no llegas a tu proteína diaria con alimento real, e innecesario si llegas. Ni magia ni peligro: un alimento en polvo."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 08",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Cómo leer un estudio de suplementos sin que te engañen",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Los cuatro trucos que has visto repetirse en esta guía",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "Los seis suplementos anteriores comparten algo: todos tienen “estudios” que citar en el anuncio. La diferencia entre la publicidad y la evidencia no es que una tenga papers y la otra no: es cómo se usan. Estos son los cuatro trucos que acabas de ver en acción, para que los caces tú solo la próxima vez.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "1. Comparar contra nada"
+    ],
+    [
+     "p",
+     "Un suplemento comparado contra placebo en gente con carencias casi siempre “funciona”: el mérito es de cubrir la carencia, no del bote. Lo viste en los BCAA: solo mejoran a quien comía poca proteína. Pregunta siempre: ¿contra qué se comparó y en quién?"
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "2. Significativo no significa relevante"
+    ],
+    [
+     "p",
+     "“Estadísticamente significativo” solo dice que el efecto probablemente no es azar; no dice que sea grande ni que lo notes. Los 60-70 ng/dL de los potenciadores de testosterona eran significativos y clínicamente irrelevantes a la vez. Pregunta siempre: ¿de qué tamaño es el efecto?"
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "3. El subgrupo perfecto para el anuncio"
+    ],
+    [
+     "p",
+     "Un resultado aislado, en una población concreta, sin replicar, es marketing disfrazado de ciencia. El 8% del Physicians' Health Study II —médicos varones mayores, sin efecto en mortalidad, nunca replicado— es el ejemplo de libro. Pregunta siempre: ¿alguien lo ha reproducido?"
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "4. Mirar quién paga y qué calidad tiene"
+    ],
+    [
+     "p",
+     "Cuando un efecto aparece en los estudios cortos, pequeños y pagados por el fabricante, y desaparece en los estudios buenos e independientes, el efecto era del método, no del producto. Es exactamente lo que pasa con el colágeno y la piel. Pregunta siempre: ¿qué dicen solo los estudios de calidad alta?"
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 09",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Para llevarte a casa",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Si solo guardas una página de esta guía, que sea esta",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "El 80/20 de tus resultados",
+     "Entrenamiento, comida y sueño son el 20% de causas que produce el 80% de resultados. Ningún bote arregla una base que no existe."
+    ],
+    [
+     "BCAA y glutamina: no",
+     "Rotos desde Wolfe 2017 y Candow 2001. La glutamina digestiva solo promete en un contexto clínico concreto que se diagnostica en consulta."
+    ],
+    [
+     "Potenciadores de testosterona: no",
+     "8 de 10 ensayos sin cambio hormonal alguno. Lo que sí la sube es gratis: dormir, perder grasa y entrenar fuerza."
+    ],
+    [
+     "Quemagrasas: no (y cuidado)",
+     "Historia negra de retiradas por daño cardiovascular. En los legales, el único activo real es la cafeína de tu café."
+    ],
+    [
+     "Multivitamínico diario: no",
+     "390.124 personas, veinte años de seguimiento: ni un día más de vida. Suplementación solo dirigida, con análisis delante."
+    ],
+    [
+     "Colágeno: no",
+     "Proteína incompleta sin triptófano. El efecto en piel se sostiene solo en estudios de baja calidad. Para la articulación: carga progresiva."
+    ],
+    [
+     "Creatina monohidrato: sí",
+     "El suplemento con más evidencia de la historia. 1 g por cada 10 kg de peso al día, todos los días, a cualquier hora. Sello de calidad si puedes."
+    ],
+    [
+     "Vitamina D: sí, con analítica",
+     "Déficit confirmado: corregirlo importa. Niveles normales: no aporta nada (ensayo VITAL). Primero se mide, después se decide."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "La regla que me habría ahorrado cientos de euros: antes de comprar un bote, pregúntate si estás puliendo el 20% final cuando todavía no has construido el 80 que de verdad importa."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Todas las afirmaciones de esta guía se apoyan en las fuentes siguientes. Los títulos están en inglés porque así se publican; cualquiera de ellas se localiza en PubMed en segundos.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "ref",
+   "x": "**Wolfe RR.** Branched-chain amino acids and muscle protein synthesis in humans: myth or reality? *J Int Soc Sports Nutr.* 2017;14:30. doi: 10.1186/s12970-017-0184-9",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El histórico de los BCAA: desmonta el mecanismo; ni un estudio en humanos respalda la respuesta anabólica de los BCAA en solitario.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Julea M, Saleh SN.** The effect of oral pure branched-chain amino acid supplementation on exercise performance and body composition: a systematic review. *Cureus.* 2025;17(11):e96017. doi: 10.7759/cureus.96017",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El reciente: 22 ensayos, 511 participantes; solo 1 con cambios en composición corporal; apoyo moderado únicamente para menos agujetas.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Candow DG, et al.** Effect of glutamine supplementation combined with resistance training in young adults. *Eur J Appl Physiol.* 2001;86(2):142-9. doi: 10.1007/s00421-001-0523-y",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El histórico de la glutamina: dosis gigantescas, 6 semanas, cero diferencias con placebo en fuerza, masa magra y degradación proteica.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Ramezani Ahmadi A, et al.** The effect of glutamine supplementation on athletic performance, body composition, and immune function: systematic review and meta-analysis. *Clin Nutr.* 2019;38(3):1076-91.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El reciente: sin efecto en masa magra ni rendimiento aeróbico; no concluyente en fuerza.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Zhou Q, et al.** Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome. *Gut.* 2019;68(6):996-1002. doi: 10.1136/gutjnl-2017-315136",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El digestivo: resultado enorme, pero en pacientes posinfecciosos con hiperpermeabilidad demostrada; un único ensayo pendiente de replicación.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Neychev VK, Mitev VI.** The aphrodisiac herb Tribulus terrestris does not influence the androgen production in young men. *J Ethnopharmacol.* 2005;101(1-3):319-23. doi: 10.1016/j.jep.2005.05.017",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El histórico del Tribulus: dosis dobles de las comerciales, 4 semanas; testosterona, androstenediona y LH clavadas al placebo.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Revisión sistemática.** Suplementos “potenciadores de testosterona” y perfil androgénico en varones. *Nutrients.* 2025.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El reciente: 8 de 10 ensayos sin cambios; los 2 positivos, en hipogonadismo y con efecto clínicamente irrelevante (60-70 ng/dL).",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Shekelle PG, et al.** Efficacy and safety of ephedra and ephedrine for weight loss and athletic performance: a meta-analysis. *JAMA.* 2003;289(12):1537-45. doi: 10.1001/jama.289.12.1537",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El histórico de los quemagrasas: ~0,9 kg/mes a corto plazo, sin datos a largo plazo y 2,2-3,6 veces más efectos adversos; precipitó la prohibición de la efedra (FDA, 2004; el DMAA cayó en 2013).",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Clark JE, Welch S.** Comparing effectiveness of fat burners and thermogenic supplements to diet and exercise for weight loss and cardiometabolic health. *Nutr Health.* 2021;27(4):445-59. doi: 10.1177/0260106020982362",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El reciente: 21 estudios; efecto compatible con cero y peores resultados que dieta y ejercicio sin suplemento.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Fortmann SP, et al.** Vitamin and mineral supplements in the primary prevention of cardiovascular disease and cancer: updated systematic evidence review for the USPSTF. *Ann Intern Med.* 2013;159(12):824-34. doi: 10.7326/0003-4819-159-12-201312170-00729",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El histórico de los multivitamínicos: más de 324.000 personas en estudios de calidad, sin beneficio claro; motivó el editorial “Enough is enough”.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Loftfield E, et al.** Multivitamin use and mortality risk in 3 prospective US cohorts. *JAMA Netw Open.* 2024;7(6):e2418729.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El reciente: 390.124 adultos sanos, más de 20 años de seguimiento, sin beneficio en mortalidad.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**US Preventive Services Task Force.** Vitamin, mineral, and multivitamin supplementation to prevent cardiovascular disease and cancer. *JAMA.* 2022;327(23):2326-33.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "La recomendación vigente: evidencia insuficiente para el multivitamínico en prevención en adultos sanos.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Gaziano JM, et al.** Multivitamins in the prevention of cancer in men: the Physicians' Health Study II. *JAMA.* 2012;308(18):1871-80.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El estudio del 8% (HR 0,92): incidencia de cáncer en médicos varones mayores, sin efecto en mortalidad, no replicado desde entonces.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Pu SY, et al.** Effects of oral collagen for skin anti-aging: a systematic review and meta-analysis. *Nutrients.* 2023;15(9):2080. doi: 10.3390/nu15092080",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El metaanálisis positivo que cita la industria: 26 ensayos agregados sin separar calidad ni financiación.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Myung SK, Park Y.** Effects of collagen supplements on skin aging: a systematic review and meta-analysis of randomized controlled trials. *Am J Med.* 2025;138(9):1264-77. doi: 10.1016/j.amjmed.2025.04.034",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El que rompió el mito del colágeno: al estratificar 23 ensayos por financiación y calidad, el efecto desaparece en los estudios independientes y de calidad alta.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Kreider RB, et al.** International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation. *J Int Soc Sports Nutr.* 2017;14:18.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El posicionamiento de referencia sobre creatina: eficaz, segura y barata; el suplemento mejor estudiado del deporte.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Manson JE, et al.** Vitamin D supplements and prevention of cancer and cardiovascular disease (VITAL). *N Engl J Med.* 2019;380:33-44.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "25.871 adultos sin seleccionar por déficit: sin beneficio. La razón de exigir analítica antes de suplementar.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Grand View Research y otras consultoras.** Dietary supplements market size reports, 2025-2026.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Estimaciones del mercado global en torno a 150.000-220.000 millones de dólares anuales.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "Vacía el cajón. Quédate con lo que funciona.",
+    "Yo tardé años en aprenderlo, con quince años de gimnasio y una carrera de medicina por el camino, así que no te sientas mal si tu cajón se parece al mío. El dinero que ahorres, gástatelo en comida de verdad.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "Los 6 suplementos en los que tiras el dinero",
+ "cita": "“El principio de Pareto: el 80% de tus resultados sale del 20% de las cosas. Entrenamiento, comida y sueño son ese 20%. Los suplementos pelean por las migajas del resto.”",
+ "sub": "(y los 2 por los que yo sí pago)",
+ "meta": "Guía de evidencia del vídeo · Todos los estudios, explicados",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**El marco: el principio de Pareto, el 80/20",
+  "**01**BCAA — los ladrillos que ya tenías",
+  "**02**Glutamina — herencia de los noventa",
+  "**03**Potenciadores de testosterona — virilidad embotellada",
+  "**04**Quemagrasas — la categoría con historia negra",
+  "**05**Multivitamínicos — el seguro que no asegura nada",
+  "**06**Colágeno — el que más duele",
+  "**07**Los dos por los que sí pago",
+  "**08**Cómo leer un estudio de suplementos sin que te engañen",
+  "**09**Para llevarte a casa",
+  "Referencias completas"
+ ]
+}

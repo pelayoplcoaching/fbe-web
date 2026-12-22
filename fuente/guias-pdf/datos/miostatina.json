@@ -1,0 +1,679 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "Esta guía es la letra pequeña del vídeo: la nota de prensa, los dos ensayos y el protocolo que no cabe en un rótulo. Cada cifra lleva al lado su población y su estudio, porque un porcentaje sin población no es un dato, es un titular. Y una regla antes de empezar: si estás con uno de estos fármacos, lo que decidas con esta guía lo hablas con quien te lo receta."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "La noticia en una página",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Qué es Isembyld, para quién se ha aprobado, cómo se administra y en qué punto está en Europa",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "MIOSTATINA = FRENO DE MANO"
+    ],
+    [
+     "p",
+     "La miostatina es la proteína que frena el crecimiento del músculo. Tu cuerpo la lleva de serie porque evolucionamos pasando hambre, y tener más músculo del necesario es caro de mantener. La vaca azul belga no la fabrica por una mutación natural, y el caso humano publicado en el New England es un niño alemán con la misma mutación que a los cuatro años tenía los muslos de un pequeño velocista (Schuelke 2004). Cuando sueltas el freno, el músculo crece. Hasta ahí, la biología es verdad y es espectacular. Lo que viene ahora es dónde está hoy la medicina, que no es donde está la vaca."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "La pregunta",
+     "La respuesta, con su fuente"
+    ],
+    [
+     "**Qué es**",
+     "Apitegromab, nombre comercial Isembyld (Scholar Rock). Un anticuerpo que bloquea la activación de la miostatina: una proteína grande que hay que poner en vena."
+    ],
+    [
+     "**Quién lo ha aprobado y cuándo**",
+     "La FDA (EE. UU.), anunciado el 11 de septiembre de 2026. Es el primer tratamiento dirigido al músculo para esta enfermedad, y la empresa recibió además un bono de revisión prioritaria pediátrica."
+    ],
+    [
+     "**Para quién**",
+     "Una sola indicación: atrofia muscular espinal (AME) en adultos y niños desde los 2 años que ya están con una terapia dirigida al gen (nusinersen o risdiplam). Es una enfermedad genética rara que destruye las neuronas que mueven los músculos."
+    ],
+    [
+     "**Cómo se pone**",
+     "En vena, 10 mg por kilo, cada cuatro semanas, puesto por un profesional sanitario (hospital, centro de infusión o, si el caso lo permite, en el domicilio con un profesional)."
+    ],
+    [
+     "**Qué demostró**",
+     "Ensayo SAPPHIRE (Lancet Neurology, 2025): 188 pacientes de 2 a 21 años, un año. En los de 2 a 12 años, +1,8 puntos en la escala motora HFMSE frente a placebo (IC 95 % 0,3 a 3,3; p = 0,019). Efectos adversos similares a placebo."
+    ],
+    [
+     "**En Europa**",
+     "Todavía no está aprobado. La empresa retiró su solicitud en agosto de 2026 por un problema en la fábrica que envasaba el fármaco y la volvió a presentar en octubre, con otra fábrica. Espera la opinión del comité europeo en la primera mitad de 2027."
+    ],
+    [
+     "**¿Y para ti?**",
+     "No está aprobado. No está en farmacias, no te lo pinchas tú y no se vende en el mercado gris: va del laboratorio a la bolsa de infusión. El que te diga que se lo va a poner para ponerse fuerte, o no sabe de qué habla, o tiene la enfermedad."
+    ]
+   ],
+   "an": [
+    25,
+    75
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "POR QUÉ HAY QUE DECIRLO BIEN"
+    ],
+    [
+     "p",
+     "La atrofia muscular espinal es grave y este fármaco es un avance real para esas familias. El ridículo es de quien convierte un tratamiento de enfermedad rara en un suplemento de gimnasio, nunca de la enfermedad."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "El 55 % con su letra pequeña",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "EMBRAZE, el ensayo del que sale la cifra que vas a oír estas semanas, fila a fila",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "“Preserva el 55 % del músculo cuando adelgazas con Ozempic.” Es verdad, y esta es la tabla de la que sale. Léela entera: las tres últimas filas son las que no caben en el titular.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Dato",
+     "Lo que dice el ensayo"
+    ],
+    [
+     "**El ensayo**",
+     "EMBRAZE: fase 2, aleatorizado, doble ciego, con placebo. Publicado en Nature Medicine el 8 de junio de 2026 (Pratley y cols.)."
+    ],
+    [
+     "**Quién**",
+     "102 adultos con obesidad, sin diabetes, mayoría mujeres. Todos con tirzepatida (la prima mayor del Ozempic); la mitad recibía además apitegromab en vena, la otra mitad placebo."
+    ],
+    [
+     "**Cuánto tiempo**",
+     "24 semanas de tratamiento, con 16 semanas más de seguimiento sin fármaco."
+    ],
+    [
+     "**Peso perdido**",
+     "El mismo en los dos grupos: 11,2 kg con el fármaco y 12,5 kg con placebo, en torno al 12-13 % del peso de partida."
+    ],
+    [
+     "**Masa magra perdida, como parte del peso perdido**",
+     "30,2 % con placebo. 14,6 % con el fármaco. Medida con DXA, “la máquina” del vídeo."
+    ],
+    [
+     "**En kilos**",
+     "1,9 kg de masa magra conservados frente a placebo a las 24 semanas. Ocho semanas después de dejar el fármaco, la diferencia era de 0,9 kg."
+    ],
+    [
+     "**De dónde sale el 55 %**",
+     "Es la reducción relativa de la masa magra perdida frente a placebo que comunica la empresa. En kilos, 1,9. En porcentaje del peso perdido, del 30 al 15."
+    ],
+    [
+     "**Fuerza y función física**",
+     "Fuerza de agarre con dinamómetro y levantarse de la silla, a las 24 y a las 32 semanas: sin diferencias entre grupos. Conservó kilos en la báscula; no ha demostrado que conserve fuerza."
+    ],
+    [
+     "**Efectos adversos**",
+     "Alguno en el 76 % con el fármaco frente al 71 % con placebo; graves, 2 % en ambos; abandono por efectos adversos, 4 % frente a 6 %."
+    ],
+    [
+     "**Estadística**",
+     "Diseñado con intervalos de confianza del 80 %, no del 95 % habitual, y sin ajuste por comparaciones múltiples: es un ensayo para decidir si merece una fase 3, no para demostrar."
+    ],
+    [
+     "**Estado**",
+     "Fase 2. No está aprobado para obesidad ni para acompañar a ningún GLP-1. Le quedan años de ensayos, y el que importa es una fase 3 con fuerza medida."
+    ]
+   ],
+   "an": [
+    26,
+    74
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "LO QUE NO TE VAN A DECIR, EN TRES LÍNEAS"
+    ],
+    [
+     "p",
+     "**Uno:** ciento dos personas, seis meses, fase dos. **Dos:** midió masa magra en una máquina y no encontró mejora de fuerza ni de función física. **Tres:** el precio, que será el de un fármaco de enfermedad rara, se dirá cuando sea público, no cuando lo diga un youtuber. ¿Es prometedor? Sí, mucho. ¿Es lo que te han vendido? No."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Lo que sí te afecta",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "El músculo que se pierde con estos fármacos, y el anti-miostatina con ensayo en el New England que ya existe",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "Lo que te afecta de EMBRAZE está en el grupo placebo, no en el fármaco: con tirzepatida sola, el 30 % de lo que perdían era masa magra. Con semaglutida (Ozempic, Wegovy), en el subestudio de composición corporal de su ensayo grande salió cerca del 40 %. Es decir: de cada diez kilos que pierdes con estos fármacos, tres o cuatro no son grasa. Y a partir de los cuarenta y cinco, ese músculo no vuelve solo. Esa es la noticia que importa, y lleva años publicada.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "h3",
+   "x": "La tabla del rótulo, con las poblaciones puestas",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Situación",
+     "Quién y cuánto tiempo",
+     "Masa magra perdida",
+     "Fuerza"
+    ],
+    [
+     "**Tirzepatida + placebo**",
+     "102 adultos con obesidad, 24 semanas (EMBRAZE)",
+     "30 % del peso perdido",
+     "Sin diferencia frente al fármaco"
+    ],
+    [
+     "**Tirzepatida + apitegromab**",
+     "Mismo ensayo",
+     "15 % del peso perdido",
+     "Sin mejora demostrada"
+    ],
+    [
+     "**Semaglutida 2,4 mg**",
+     "140 adultos con obesidad, 68 semanas (STEP 1, subestudio DXA)",
+     "≈39-40 % del peso perdido",
+     "No medida"
+    ],
+    [
+     "**Dieta + cardio**",
+     "160 mayores de 65 años con obesidad, 6 meses (Villareal 2017)",
+     "5 % de su masa magra (2,7 kg de 9 perdidos)",
+     "+4 %"
+    ],
+    [
+     "**Dieta + fuerza**",
+     "Mismo ensayo",
+     "2 % de su masa magra (1,0 kg de 8,5 perdidos)",
+     "**+19 %**"
+    ],
+    [
+     "**Dieta + fuerza y cardio**",
+     "Mismo ensayo",
+     "3 % de su masa magra (1,7 kg de 8,5 perdidos)",
+     "+18 %"
+    ]
+   ],
+   "an": [
+    20,
+    30,
+    27,
+    22
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Ojo a las unidades: EMBRAZE y STEP 1 dan la masa magra como parte del peso perdido; Villareal, como porcentaje de la masa magra que tenías. En la misma medida, con los kilos del propio ensayo: cardio, en torno al 30 % del peso perdido (lo mismo que tirzepatida sola); fuerza, en torno al 12 %, algo menos que el fármaco. Poblaciones distintas (mayores con obesidad y dieta, no con GLP-1): no es cabeza a cabeza, es lo que protege en gente real.",
+   "tam": 8.2,
+   "col": "555555"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ANTI-MIOSTATINA QUE YA PUEDES EMPEZAR HOY"
+    ],
+    [
+     "p",
+     "Villareal y cols., New England 2017: 160 adultos mayores con obesidad perdieron un 9 % de su peso con dieta (unos 500-750 kcal menos al día, con alrededor de 1 g de proteína por kilo). Los que solo hacían cardio perdieron un 5 % de su músculo. Los que entrenaban fuerza tres días a la semana, un 2 %, y además ganaron un 19 % de fuerza. Compáralo: el fármaco, en seis meses y en vena, bajó la pérdida del 30 al 15 sin mover la fuerza. Entrenar fuerza, con una dieta, dejó la pérdida en el 2 % de su músculo y encima los hizo más fuertes, que es justo lo que el fármaco no demostró. “Anti-miostatina” aquí es una forma de hablar: lo que se ha medido no es la miostatina, es el músculo que conserva."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Protocolo si estás con Ozempic o tirzepatida",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Las tres cosas del vídeo, con el detalle que no cabe en cámara: desde el primer mes, no cuando lo dejes",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "Es la pregunta de consulta de cada semana: “Estoy con Ozempic, ¿qué hago?”. Tres cosas mientras lo tomes, no cuando lo dejes. Gratis, y con ensayo. Y una cuarta para que tu médico mire la fuerza además del peso.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Qué",
+     "Cómo, en concreto",
+     "Por qué"
+    ],
+    [
+     "**1. Fuerza, dos días a la semana, desde el primer mes**",
+     "Dos sesiones a la semana mientras dure el tratamiento. Piernas primero (levantarte de una silla con peso en el pecho, sentadilla a una caja, escalones), más un empuje y un tirón. Empieza con lo que puedas hacer 8-12 veces y sube el peso cuando salga fácil. Una mancuerna en casa vale.",
+     "En Villareal, fuerza tres días a la semana dejó la pérdida de músculo en el 2 % y subió la fuerza un 19 %. El músculo que no pierdes mientras adelgazas es el que no tienes que recuperar después."
+    ],
+    [
+     "**2. Proteína en cada comida**",
+     "Con menos apetito es lo primero que se cae del plato: pon la proteína antes que el resto en cada comida. Tu número por kilo y el reparto, en la calculadora de proteína FBE.",
+     "Villareal se hizo con ~1 g por kilo al día; la calculadora te da tu cifra según tu peso real."
+    ],
+    [
+     "**3. Mide tu fuerza cada mes: la silla o el dinamómetro**",
+     "**Opción A, la silla (sin aparatos):** brazos cruzados sobre el pecho, cinco levantadas completas lo más rápido que puedas; cronómetro desde el primer impulso hasta que quedas de pie la quinta vez. **Opción B, el dinamómetro de mano (unos 30 euros):** de pie, codo a 90 grados y brazo pegado al cuerpo, tres intentos con cada mano; te quedas con el mejor. Apunta el primer día y repite cada mes, siempre con la misma prueba.",
+     "Son las dos pruebas de fuerza que EMBRAZE usó y que el fármaco no movió. Cortes de la guía europea de medicina interna (EFIM 2026): silla, **12 segundos o más**; agarre, **menos de 27 kg en hombres y de 16 kg en mujeres** = fuerza baja. Si la silla sube o el agarre cae mientras pierdes peso, no es una nota: es una consulta."
+    ],
+    [
+     "**4. Que tu médico mire la fuerza, no solo el peso**",
+     "Pídele a quien te lo receta que apunte tu silla o tu agarre junto al peso en cada revisión. Y la analítica, leída con criterio (qué pedir, qué no y cómo leer lo que ya tienes): guía de analítica FBE, enlace en la descripción.",
+     "Una báscula no distingue grasa de músculo. Una silla con cronómetro o un dinamómetro, sí."
+    ]
+   ],
+   "an": [
+    19,
+    46,
+    35
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Tu hoja de fuerza (imprímela o cópiala en el móvil; rellena la columna de la prueba que uses)",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Mes",
+     "Fecha",
+     "Peso (kg)",
+     "Silla: 5 levantadas (s)",
+     "Agarre: mejor mano (kg)",
+     "¿En zona de alarma?"
+    ],
+    [
+     "**Mes 0 (antes de empezar)**",
+     "______",
+     "______",
+     "______",
+     "______",
+     "[ ]"
+    ],
+    [
+     "**Mes 1**",
+     "______",
+     "______",
+     "______",
+     "______",
+     "[ ]"
+    ],
+    [
+     "**Mes 2**",
+     "______",
+     "______",
+     "______",
+     "______",
+     "[ ]"
+    ],
+    [
+     "**Mes 3**",
+     "______",
+     "______",
+     "______",
+     "______",
+     "[ ]"
+    ]
+   ],
+   "an": [
+    23,
+    13,
+    13,
+    20,
+    20,
+    12
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "Zona de alarma: silla en 12 s o más según la guía europea de medicina interna de 2026 (el consenso europeo de sarcopenia la pone en más de 15); agarre por debajo de 27 kg (hombres) o 16 kg (mujeres). Si el peso baja y la silla sube o el agarre cae, estás perdiendo lo que no querías perder: enseña esta hoja en consulta.",
+   "tam": 8.2,
+   "col": "555555"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Las cinco preguntas para tu médico",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Antes de empezar con un anti-miostatina, cuando lo haya para ti; es la parte que ningún titular lleva",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "Vendrán más fármacos de este tipo: varias empresas ya ensayan versiones pensadas para acompañar a los GLP-1. El día que te ofrezcan uno, estas cinco preguntas valen para todos; al lado, cómo se contestan hoy para Isembyld.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "La pregunta",
+     "Qué buscas en la respuesta",
+     "Hoy, para Isembyld"
+    ],
+    [
+     "**1. ¿Para qué indicación está aprobado?**",
+     "El nombre de la enfermedad y la agencia que lo aprobó. Si tu caso no es esa enfermedad, es uso fuera de indicación, y eso se dice con todas las letras.",
+     "Atrofia muscular espinal desde los 2 años, FDA. Para obesidad o pérdida de músculo con GLP-1: no."
+    ],
+    [
+     "**2. ¿Midió fuerza o solo masa?**",
+     "Que el ensayo tenga una prueba de fuerza o de función (dinamómetro, silla, marcha) con diferencia frente a placebo. Kilos en una máquina no son fuerza.",
+     "Solo masa magra. Fuerza de agarre y silla: sin diferencias."
+    ],
+    [
+     "**3. ¿Cuántos pacientes y cuántos meses?**",
+     "Cientos de pacientes y, al menos, un año; y que sea fase 3. Con decenas de personas y seis meses se decide si merece otro ensayo, no si merece tu vena.",
+     "102 personas, 24 semanas, fase 2."
+    ],
+    [
+     "**4. ¿Quién paga la infusión?**",
+     "El precio por dosis y por año, quién lo cubre y qué pasa si lo dejas. Un fármaco de enfermedad rara tiene precio de enfermedad rara.",
+     "Precio público pendiente; fuera de indicación no lo cubre nadie."
+    ],
+    [
+     "**5. ¿Qué alternativa sin fármaco me propones primero?**",
+     "Que te hable de fuerza dos días a la semana y de proteína antes que de ninguna infusión. Si no sale en la respuesta, pregunta por qué.",
+     "La de la sección 03: en gente real, protege más músculo que lo que ha demostrado el fármaco, y sube la fuerza."
+    ]
+   ],
+   "an": [
+    23,
+    41,
+    36
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Para llevarte a casa",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Lo que tiene que quedarte del vídeo, en seis cajas",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "Aprobado, sí; para ti, no",
+     "Isembyld (apitegromab) lo aprobó la FDA el 11 de septiembre de 2026 para la atrofia muscular espinal desde los 2 años. En vena, cada cuatro semanas, puesto por un profesional. Europa, en revisión."
+    ],
+    [
+     "El 55 % es verdad, y es pequeño",
+     "102 adultos con obesidad, 24 semanas, fase 2: la masa magra perdida bajó del 30 al 15 % del peso perdido, 1,9 kg. Mismo peso perdido en los dos grupos."
+    ],
+    [
+     "Kilos en la báscula, no fuerza",
+     "Dinamómetro y silla: sin diferencias frente a placebo. Nadie ha demostrado todavía que conserve fuerza, y no está aprobado para obesidad."
+    ],
+    [
+     "Lo que te afecta es el placebo",
+     "Con tirzepatida sola, el 30 % de lo perdido era masa magra; con semaglutida, cerca del 40. De cada diez kilos, tres o cuatro no son grasa."
+    ],
+    [
+     "El anti-miostatina que ya existe",
+     "Villareal 2017: 160 mayores con obesidad y dieta; con fuerza, 2 % de músculo perdido y +19 % de fuerza. Población distinta, no cabeza a cabeza: lo que protege en gente real."
+    ],
+    [
+     "Si estás con Ozempic: tres cosas",
+     "Fuerza dos días a la semana mientras lo tomes, proteína en cada comida (tu número, en la calculadora) y la silla o el dinamómetro cada mes, con tu médico mirando esa cifra además del peso."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "El motor del vídeo, por escrito: dime en comentarios si estás con uno de estos fármacos y tu silla de hoy, en dos palabras: ‘Ozempic, 11’. Y repítelo dentro de un mes; ese número es el que ningún fármaco ha medido todavía por ti."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Fuentes verificadas contra los textos originales el 8 de octubre de 2026. Referencia general, no prescripción individual.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "ref",
+   "x": "**Scholar Rock.** Scholar Rock Announces FDA Approval of ISEMBYLD (apitegromab-mstn), the First and Only Muscle-Targeted Treatment for Children and Adults with Spinal Muscular Atrophy. Nota de prensa, Cambridge (Massachusetts), 11 de septiembre de 2026. investors.scholarrock.com",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "AME desde los 2 años en terapia dirigida a SMN2; 10 mg/kg en vena cada 4 semanas. Europa: solicitud retirada en agosto de 2026 y presentada otra vez en octubre; opinión del CHMP esperada en la primera mitad de 2027 (nota de prensa de Scholar Rock, 8-10-2026).",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Crawford TO, Servais L, Mercuri E, et al.** Safety and efficacy of apitegromab in nonambulatory type 2 or type 3 spinal muscular atrophy (SAPPHIRE): a phase 3, double-blind, randomised, placebo-controlled trial. *Lancet Neurol.* 2025;24(9):727-39. doi: 10.1016/S1474-4422(25)00225-X",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "188 pacientes de 2 a 21 años en nusinersen o risdiplam, 12 meses. HFMSE, dosis combinadas frente a placebo en 2-12 años: +1,8 puntos (IC 95 % 0,30-3,32; p = 0,019); 20 mg/kg sola, +1,4 (p = 0,11). Efectos adversos similares a placebo.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Pratley RE, et al.** Apitegromab for lean mass preservation during tirzepatide-induced weight loss: a randomized, double-blind, placebo-controlled phase 2 trial (EMBRAZE). *Nat Med.* 2026;32(7):2673-8. Publicado en línea el 8 de junio de 2026. doi: 10.1038/s41591-026-04440-4",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "n = 102, 24 semanas + 16 de seguimiento. Masa magra perdida como parte del peso perdido: 14,6 % frente a 30,2 %; diferencia 1,9 kg (IC 80 % 1,2-2,7); peso -11,2 frente a -12,5 kg. Dinamometría y silla sin diferencias. Efectos adversos 76 % frente a 71 %.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Wilding JPH, Batterham RL, Calanna S, et al.** Once-weekly semaglutide in adults with overweight or obesity (STEP 1). *N Engl J Med.* 2021;384(11):989-1002. doi: 10.1056/NEJMoa2032183",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Subestudio DXA (n = 140): en torno al 39-40 % del peso perdido con semaglutida 2,4 mg fue masa magra.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Villareal DT, Aguirre L, Gurney AB, et al.** Aerobic or resistance exercise, or both, in dieting obese older adults. *N Engl J Med.* 2017;376(20):1943-55. doi: 10.1056/NEJMoa1616338",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "160 adultos ≥65 con obesidad, 6 meses, ~1 g/kg de proteína, ejercicio 3 días/semana. Peso -9 %. Masa magra: -5 % aeróbico (-2,7 kg), -2 % fuerza (-1,0 kg), -3 % combinado (-1,7 kg). Fuerza: +4 %, +19 %, +18 %.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Schuelke M, Wagner KR, Stolz LE, et al.** Myostatin mutation associated with gross muscle hypertrophy in a child. *N Engl J Med.* 2004;350(26):2682-8. doi: 10.1056/NEJMoa040933",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "ref",
+   "x": "**Bernabeu-Wittel M, Marín-León I, Angermann C, et al.** Identification and management of sarcopenia in patients with multimorbidity: an EFIM critically appraised and adapted guideline. *Eur J Intern Med.* 2026. doi: 10.1016/j.ejim.2026.107121",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Cortes de la sección 03: silla ≥12 s = fuerza baja (recomendación fuerte; alternativa oficial al dinamómetro); agarre <27 kg hombres / <16 kg mujeres.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Cruz-Jentoft AJ, Bahat G, Bauer J, et al.** Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2). *Age Ageing.* 2019;48(1):16-31. doi: 10.1093/ageing/afy169",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Origen de los cortes de agarre: <27 kg hombres, <16 kg mujeres.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "El freno de mano se suelta con una mancuerna.",
+    "Hoy no hay adiós a los esteroides: un anticuerpo en vena para una enfermedad rara y un ensayo pequeño en obesidad que conserva kilos y no ha demostrado fuerza. Lo que sí hay, con ensayo y gratis: fuerza dos días a la semana, proteína en cada comida y una silla con cronómetro o un dinamómetro. Cuando llegue una fase tres con fuerza medida, te la cuento aquí.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "¿Adiós a los esteroides? Lo que la FDA ha aprobado de verdad",
+ "cita": "“La parte buena de esta noticia existe, pero no es la que te están vendiendo. Lo que hay es un anticuerpo en vena, para una enfermedad rara, con un ensayo pequeño en obesidad que conserva kilos y no ha demostrado fuerza. Y un anti-miostatina que ya puedes empezar hoy.”",
+ "sub": "(la noticia en una página, el 55 % con su letra pequeña, el protocolo si estás con Ozempic o tirzepatida y las preguntas para tu médico antes de un anti-miostatina)",
+ "meta": "Guía del vídeo · Cifras verificadas contra la nota de prensa y los ensayos originales · Referencia general, no prescripción individual",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**La noticia en una página: qué es Isembyld, para quién y cómo se pone",
+  "**01**El 55 % con su letra pequeña: EMBRAZE, cifra a cifra",
+  "**02**Lo que sí te afecta: el músculo que se va con estos fármacos y el anti-miostatina que ya existe",
+  "**03**Protocolo si estás con Ozempic o tirzepatida (lo que no cabía en el vídeo)",
+  "**04**Las cinco preguntas para tu médico antes de un anti-miostatina",
+  "**05**Para llevarte a casa",
+  "Referencias completas"
+ ]
+}

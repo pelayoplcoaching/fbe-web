@@ -1,0 +1,1019 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "Tu analítica no miente. Está incompleta, y mal interpretada. Esta guía la completa con los cinco análisis que de verdad cambian decisiones, te enseña a leer los tres números que ya están en tu hoja y te cuenta, con sus ensayos, por qué hay dos análisis de moda que yo no me pedí. Cada rango lleva su origen al lado: laboratorio, guía europea o “óptimo” de internet, con quién lo dice y qué evidencia tiene."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Cómo leer esta guía",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Normal es estadística, óptimo es opinión, en medio está la evidencia",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "**Qué significa “normal” en tu analítica.** El rango de referencia es estadística: el laboratorio coge a mucha gente, mira dónde cae el 95% central, y a eso le pone la etiqueta de normal. No está diciendo “sano”: está diciendo “como la mayoría”. Y si la mayoría se mueve poco y come regular, tener los valores como la mayoría no siempre es una señal de salud con la que quedarte tranquilo. Hasta aquí, los vídeos de longevidad tienen razón.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "p",
+   "x": "**El problema viene después,** cuando sustituyen ese rango por otro más estrecho al que llaman “óptimo” y que sale de la opinión de un médico famoso o de algún experto, no de ensayos que hayan demostrado que ahí se vive más o se rinde mejor. Por eso esta guía tiene tres columnas para cada marcador: el rango del laboratorio, el objetivo o umbral con evidencia (guías europeas, criterios internacionales, ensayos) y el “óptimo” que circula por internet, con la etiqueta de qué hay detrás. La tercera columna no está para burlarse: a veces el “óptimo” coincide con la evidencia. Está para que sepas cuándo no.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA PREGUNTA QUE VALE PARA TODOS LOS ANÁLISIS DE ESTA GUÍA"
+    ],
+    [
+     "p",
+     "Si persigo este número, ¿hay algún estudio que diga que voy a estar mejor? Si lo hay, hablamos de evidencia. Si no lo hay, es una cifra bonita en un libro, o un dato bueno para soltar en un pódcast. Úsala con cada marcador de la sección 02, y úsala también conmigo."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Las dos correcciones del vídeo (también la mía)",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "En el vídeo anterior sobre mi propia analítica usé el marco de “normal no es óptimo” y dije dos cosas que hoy retiro, porque la evidencia no las sostiene. Las dejo aquí por escrito, con el ensayo detrás de cada una.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "CORRECCIÓN 1 — la TSH y el examen · TRUST (Stott y cols., N Engl J Med 2017)"
+    ],
+    [
+     "p",
+     "Dije que mi TSH de 3,11 “no era especialmente bonita” y usé la comparación del examen: no es lo mismo aprobar con un cinco que sacar un sobresaliente. No hay evidencia que lo apoye. En TRUST, 737 adultos de 65 años o más con hipotiroidismo subclínico real (TSH entre 4,60 y 19,99) recibieron levotiroxina o placebo durante un año: la TSH bajó de 6,40 a 3,63 con el fármaco y no hubo ninguna diferencia en síntomas de hipotiroidismo ni en cansancio. Si bajar una TSH alta de verdad no sirvió, bajar una TSH en rango normal no tiene ni un estudio detrás. **Etiqueta honesta:** TRUST es gente mayor con la TSH alta; lo que dice sobre una TSH normal de 3 es que no hay dato, no que haya un dato a favor. La comparación del examen se retira entera: en una analítica nadie ha demostrado dónde está el sobresaliente."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "CORRECCIÓN 2 — la vitamina D de 30 y el “claro margen de mejora” · VITAL (Manson y cols., N Engl J Med 2019)"
+    ],
+    [
+     "p",
+     "Dije que mi vitamina D de 30 ng/mL tenía “claro margen de mejora”. Treinta no es déficit. Y sin déficit, el mayor ensayo que existe (VITAL, 25.871 adultos, 2.000 UI al día frente a placebo durante una mediana de 5,3 años) no encontró beneficio al suplementar. Perseguir el “óptimo de 40 a 60” era otra opinión, también mía. Más sobre la vitamina D, y sobre el “con K2”, en el bonus de la sección 03."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "LAS TRES REGLAS DE LA CASA"
+    ],
+    [
+     "p",
+     "**Uno: nada se toca por tu cuenta.** Ni medicación ni suplementos por un número en una hoja. Esta guía se interpreta con tu médico, en tu contexto. Un valor fuera de sitio no es una pastilla nueva ni un bote: es una conversación en consulta. **Dos: la analítica es una foto; tu historial es la película.** Un valor “normal” que lleva cinco años subiendo te cuenta más que cualquier análisis nuevo de moda. Pide tus analíticas antiguas y ponlas en fila."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "**Tres: el 80/20 de siempre.** Ninguna analítica sustituye al ejercicio físico, a un descanso adecuado y a una alimentación equilibrada. La analítica sirve para saber si ese 80% va por buen camino. Y si algo sale fuera de sitio, la respuesta casi siempre es más fuerza, mejor sueño y menos barriga."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "LA TABLA — cada marcador con sus tres columnas",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Laboratorio · con evidencia · “óptimo” de internet (y qué hay detrás)",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "Unidades en mg/dL salvo que se indique. Los rangos de laboratorio varían algo entre centros: el tuyo manda. La columna “con evidencia” cita las guías ESC/EAS 2019 (actualización 2025), el consenso EAS 2022 de Lp(a), los criterios ADA, los cortes AHA/CDC y los ensayos de la sección 02. Todo, en las referencias.",
+   "tam": 8.4,
+   "col": "222222"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Marcador",
+     "Rango de laboratorio",
+     "Con evidencia (guías / ensayos)",
+     "“Óptimo” de internet — y qué hay detrás"
+    ],
+    [
+     "**LDL**",
+     "Hasta ~115-130",
+     "ESC/EAS, por riesgo: <116 bajo · <100 moderado · <70 alto · <55 muy alto (con ensayos por categoría)",
+     "“<70 para todos” — extrapola a sanos objetivos probados en alto riesgo; sin ensayos en bajo riesgo"
+    ],
+    [
+     "**ApoB**",
+     "No suele venir; si viene, ~<120-130",
+     "ESC/EAS, objetivo secundario por riesgo: <100 moderado · <80 alto · <65 muy alto. Mejor que el LDL si hay triglicéridos altos, diabetes u obesidad; con triglicéridos bajos, el no-HDL se le acerca mucho",
+     "“<60-80 para todos” — misma extrapolación; la dirección es correcta, el número universal no tiene ensayo"
+    ],
+    [
+     "**No-HDL (total − HDL)**",
+     "Calculado; no siempre se imprime",
+     "ESC/EAS, objetivo secundario: <130 moderado · <100 alto · <85 muy alto. Gratis en cualquier analítica",
+     "Rara vez lo mencionan: no vende análisis nuevos"
+    ],
+    [
+     "**Lp(a)**",
+     "Según el lab: <125 nmol/L o <30 mg/dL",
+     "ESC/EAS 2025: al menos una vez en la vida; por encima de 50 mg/dL (≈105 nmol/L) es un factor que aumenta el riesgo. EAS 2022: <30 mg/dL descarta, 30-50 zona gris. Dieta y ejercicio apenas la mueven",
+     "Aquí internet y la evidencia coinciden. Ojo: aún no hay fármaco aprobado para bajarla, y el primer gran ensayo (pelacarsen) no redujo los eventos; lo que cambia es el manejo del resto del riesgo"
+    ],
+    [
+     "**HbA1c (%)**",
+     "<5,7 (algunos <6)",
+     "ADA: <5,7 normal · 5,7-6,4 prediabetes · ≥6,5 diabetes. Engaña con anemia, hemoglobinopatías o recambio anormal de glóbulos rojos",
+     "“<5,3 óptimo” — opinión; sin ensayos. Lo que sí vale: la tendencia de años"
+    ],
+    [
+     "**Glucosa ayunas**",
+     "70-100 (o 110)",
+     "ADA: <100 normal · 100-125 prediabetes · ≥126 diabetes (repetida)",
+     "“<85 óptimo” — asociación epidemiológica; sin ensayos de decisión"
+    ],
+    [
+     "**PCR ultrasensible (mg/L)**",
+     "PCR estándar: “<5” en muchos labs (no sirve aquí); algunos leen por debajo de 1",
+     "AHA/CDC: <1 bajo · 1-3 intermedio · >3 alto. Repetir a las 4-6 semanas sin infección ni lesión. Ensayos: JUPITER, CANTOS",
+     "“<0,5” — extrapolación; el gradiente existe, el corte no tiene ensayo"
+    ],
+    [
+     "**Insulina ayunas (**µ**U/mL)**",
+     "Hasta ~20-25",
+     "Sin corte estandarizado: el ensayo cambia entre laboratorios y el HOMA-IR varía por población (en España, 2,05-3,46 según el criterio). Señal, no número",
+     "“<6-8 óptimo” — opinión con dos decimales sobre una medida no estandarizada"
+    ],
+    [
+     "**Triglicéridos**",
+     "<150",
+     "ESC/EAS: <150 deseable; su riesgo se explica por las partículas ApoB (no-HDL), que es el objetivo. Leerlos con el HDL al lado",
+     "“<70-100” — asociación; el patrón TG altos + HDL bajo sí tiene literatura (población europea)"
+    ],
+    [
+     "**HDL**",
+     ">40 H / >50 M",
+     "Bajo = marcador de riesgo, no diana: los fármacos que lo suben no han reducido eventos",
+     "“Cuanto más alto mejor” — falso: por encima de ~80-90, la asociación se invierte"
+    ],
+    [
+     "**GGT / ALT (U/L)**",
+     "GGT <~55 H, <~40 M · ALT <~40",
+     "Hígado graso ≈ el doble de riesgo de diabetes futura (Mantovani 2018). La tendencia dentro del rango es la señal; con barriga y sin apenas alcohol: sospecha",
+     "“ALT <20 óptimo” — sale de cortes de estudios de hígado graso; no de ensayos de decisión"
+    ],
+    [
+     "**Vitamina D (25-OH, ng/mL)**",
+     "<20 déficit · 20-30 insuficiencia · >30",
+     "Medir con motivo (poco sol, síntomas, osteoporosis, tratamientos). Con déficit, suplementar; sin déficit, VITAL (25.871): nada",
+     "“40-60 óptimo” — sin ensayos de resultados. “Con K2 para que el calcio vaya al hueso”: sin ensayos de resultados"
+    ],
+    [
+     "**TSH (mUI/L)**",
+     "~0,4-4 (varía por lab)",
+     "Alta de verdad (hipotiroidismo subclínico) en mayores: tratarla no mejoró síntomas ni cansancio (TRUST). Dentro del rango no hay “sobresaliente” demostrado",
+     "“1-2 óptimo” o “rango eficiente” — opinión; ningún ensayo de que una TSH normal más baja rinda más"
+    ],
+    [
+     "**Homocisteína (**µ**mol/L)**",
+     "<15",
+     "Bajarla con vitaminas B no reduce infarto ni mortalidad (HOPE-2, NORVIT, VITATOPS, SEARCH; Cochrane 2017: ictus RR 0,90, pequeño). Marcador, no diana",
+     "“<8 óptimo” — opinión sobre un marcador cuya diana fracasó en ensayos"
+    ],
+    [
+     "**GlycA**",
+     "No disponible en labs habituales",
+     "Asociación con eventos en cohortes; cero ensayos de que medirla cambie una decisión; requiere resonancia (RMN)",
+     "“El marcador secreto” — secreto porque no ha demostrado nada aún, no porque tu médico esté anticuado"
+    ]
+   ],
+   "an": [
+    15,
+    18,
+    34,
+    33
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "H = hombres, M = mujeres. Categorías de riesgo ESC/EAS: muy alto (enfermedad cardiovascular establecida, diabetes con daño de órgano, filtrado <30, riesgo calculado ≥10%), alto (un factor muy elevado, diabetes de más de 10 años, filtrado 30-59, riesgo 5-9%), moderado (riesgo 1-4%) y bajo. Tu categoría la calcula tu médico, no un vídeo. Ningún valor tuyo se compara con un objetivo sin esa categoría delante.",
+   "tam": 8.2,
+   "col": "555555"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Los cinco que sí, por orden de evidencia",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Cada uno con su estudio, su corte y cómo pedirlo",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "h3",
+   "x": "1 · Apolipoproteína B (ApoB) — el que mejor evidencia tiene",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "El colesterol no va suelto por la sangre: va metido en partículas. Cada partícula capaz de clavarse en la pared de una arteria lleva exactamente una etiqueta, y esa etiqueta es la ApoB. El análisis de LDL pesa cuánto colesterol llevan entre todas; la ApoB cuenta las etiquetas, cuántas partículas hay. Y la arteria se daña por cuántas chocan contra su pared, da igual cuánto colesterol lleve cada una. Dos personas con el mismo LDL pueden tener un número muy distinto de partículas; la que tiene más, tiene más riesgo.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA EVIDENCIA — guías ESC/EAS 2019 (actualización 2025)"
+    ],
+    [
+     "p",
+     "Las guías europeas de lípidos reconocen la ApoB como medida del riesgo aterogénico y fijan objetivos secundarios por categoría de riesgo: <100 mg/dL en riesgo moderado, <80 en alto y <65 en muy alto. La prefieren al LDL justo cuando el LDL engaña: triglicéridos altos, diabetes, obesidad o LDL muy bajo. **¿Y el “óptimo para todos”?** Coge objetivos probados en gente de alto riesgo y los extrapola a gente sana. La dirección es buena; el número universal no tiene ensayo. Tus objetivos, por categoría, en la tabla de la sección 01. **Cómo pedirla:** “apolipoproteína B”, en la misma orden que el perfil lipídico; no hace falta ayuno. En la Seguridad Social depende del laboratorio; en privado se hace en cualquier centro. **Cuándo basta con la resta:** si tus triglicéridos están bajos, el colesterol no-HDL de la sección 04 te da casi toda la información, y ya lo tienes hecho; con triglicéridos altos, la ApoB sigue siendo mejor."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "2 · Lipoproteína (a) — una vez en la vida",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Una partícula especialmente dañina cuyo nivel viene marcado sobre todo por la genética, casi como el grupo sanguíneo: la dieta y el ejercicio apenas la mueven, y por eso se recomienda medirla al menos una vez en la vida. Pocos vídeos la ponen en las primeras posiciones; para mí es de las que más decisiones cambia.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA EVIDENCIA — guías ESC/EAS (actualización 2025) y consenso EAS 2022"
+    ],
+    [
+     "p",
+     "Las guías europeas piden medirla al menos una vez en la vida a todo adulto, y por encima de **50 mg/dL (unos 105 nmol/L)** la consideran un factor que aumenta el riesgo: no una enfermedad, sino un dato que puede cambiar tu categoría de riesgo. Por debajo de 30 mg/dL (75 nmol/L) se descarta; entre 30 y 50, zona gris. Aproximadamente una de cada cinco personas la tiene elevada sin saberlo, y la relación con el riesgo es continua: cuanto más alta, más. Si sale baja, te la quitas de la cabeza para siempre. **“Si apenas puedo bajarla con dieta o ejercicio, ¿para qué medirla?”** Porque si la tienes alta cambia cómo manejas todo lo demás: el colesterol, la tensión, el tabaco o el exceso de grasa dejan de ser un “ya lo miraremos” y pasan a ser prioridad. Son las palancas que sí podemos mover. **Dato español:** una carta en Revista Española de Cardiología (2022) sobre hospitales de Andalucía y Extremadura la califica de infradiagnosticada e infrautilizada: casi nadie la pide y casi nadie la mira, con un coste para el sistema de unos 5 euros, una vez en la vida. **Cómo pedirla:** “Lp(a)”, en nmol/L si es posible, en la sanidad pública o en cualquier laboratorio privado."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "LO ÚLTIMO — pelacarsen y el ensayo Lp(a)HORIZON, noviembre de 2026"
+    ],
+    [
+     "p",
+     "Por primera vez se están probando fármacos diseñados específicamente para bajar la Lp(a). Uno de ellos, pelacarsen, la redujo de forma importante (hasta un 80% en el ensayo de fase 2). Pero su gran ensayo de resultados, Lp(a)HORIZON, publicado en el New England el 7 de noviembre de 2026, no redujo los eventos cardiovasculares. Fueron 8.322 personas con enfermedad cardiovascular y Lp(a) alta, seguidas una mediana de 4,7 años: la Lp(a) bajó de 236 a 64 nmol/L, y los eventos fueron los mismos, un 12,3 % con el fármaco y un 12,1 % con placebo (HR 1,02; IC 95 % 0,90-1,15). **Lo que significa hoy:** medir la Lp(a) ya sirve para conocer mejor tu riesgo y ser más exigente con todo lo que sí puedes modificar. La historia de cómo tratarla directamente todavía se está escribiendo."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "3 · Hemoglobina glicosilada (HbA1c) — con sus límites",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "La media de tu glucosa de los últimos dos o tres meses: el azúcar se va pegando a los glóbulos rojos, que viven unos tres meses, y ese número es lo que se ha ido pegando en todo ese tiempo. Mucho más fiable que la glucosa de un día, y en la Seguridad Social te la piden sin problema.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA EVIDENCIA — criterios ADA"
+    ],
+    [
+     "p",
+     "Los cortes con evidencia son los de toda la vida: **<5,7% normal · 5,7-6,4% prediabetes · ≥6,5% diabetes**. ¿Y el “óptimo por debajo de 5,3”? Un 5,3 significa normal, nada más: nadie ha demostrado que con 5,3 vivas más o rindas mejor que con 5,5. **Lo que sí vale** (y aquí coincido con los de longevidad): la tendencia. Si hace cinco años tenías 5,2 y hoy 5,6, cada analítica suelta te dirá “normal”; las cinco puestas en fila te dicen que vas hacia arriba. **La letra pequeña de internista:** con anemia, o con una de esas hemoglobinopatías que vienen de familia, o si tus glóbulos rojos viven más o menos de lo habitual, este número miente y hay que medirlo de otra forma. Tu médico sabe cuál."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "4 · Proteína C reactiva ultrasensible (PCR-us)",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Mide la inflamación de fondo, la que no duele y va desgastando las arterias durante años. Y aquí hay algo que casi ningún análisis de moda tiene: ensayos donde se contaron infartos, no solo asociación.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LOS ENSAYOS — JUPITER (2008) y CANTOS (2017)"
+    ],
+    [
+     "p",
+     "**JUPITER:** 17.802 personas con el colesterol normal (LDL <130) pero PCR-us ≥2 mg/L, tratadas con estatina o placebo: 44% menos de eventos cardiovasculares. El matiz honesto: la estatina baja el colesterol y la inflamación a la vez, así que no dice cuál de las dos cosas hizo el trabajo. **CANTOS:** 10.061 personas que ya habían tenido un infarto y tenían PCR ≥2, tratadas con un anticuerpo antiinflamatorio (canakinumab) que no toca el colesterol: 15% menos de eventos, y el beneficio fue proporcional a cuánto bajó la PCR. Esa es la prueba de que la inflamación, por sí sola, cuenta."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LOS CORTES, EL NOMBRE Y LA TRAMPA QUE LA MAYORÍA SE SALTA"
+    ],
+    [
+     "p",
+     "**Cortes AHA/CDC:** <1 mg/L bajo · 1-3 intermedio · >3 alto. **El nombre:** en tu hoja puede poner “proteína C reactiva” a secas y aun así leer por debajo de 1 mg/L: algunos laboratorios bajan hasta ahí con su PCR estándar. Pero muchos se quedan en “<5”, y eso para esto no sirve. Pídela como “ultrasensible” (PCR-us o hs-CRP), o pregunta hasta dónde lee la de tu laboratorio. **La trampa:** la PCR sube con cualquier catarro, una lesión o una paliza de gimnasio el día antes. Un valor alto suelto no vale nada: se repite a las 4-6 semanas, sin catarro, sin lesión y sin paliza detrás."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "5 · Insulina en ayunas — sin número, por honestidad",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "El concepto es bueno: tu glucosa puede salir normal porque el páncreas está trabajando el doble para mantenerla ahí, como un coche que va a la misma velocidad de siempre pero con el motor a fondo. Ese sobreesfuerzo es la resistencia a la insulina, y aparece años antes de que la glucosa se dispare. Medir la insulina es mirar cuánto está trabajando el páncreas.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA HONESTIDAD QUE NO TE DAN EN INTERNET"
+    ],
+    [
+     "p",
+     "El mismo tubo de sangre da un número de insulina distinto según el laboratorio, porque cada uno la mide con un método diferente. Y el índice que se calcula con ella (HOMA-IR) tiene el mismo problema: en un estudio español de 2.459 adultos (EPIRCE), el punto a partir del cual se llamaba “resistencia” iba de 3,46 a 2,05 según cómo se definiera, y 1,85 en hombres. Con esa base te dan un “óptimo” con dos decimales: una opinión bien vestida. **Cómo la leo yo:** como una señal, con la glucosa y los triglicéridos al lado, no como un número mágico. Una insulina baja puede ser eficiencia o puede ser comer poco y tirar de estrés: el número solo no distingue una cosa de la otra; hay que leerlo con lo que tienes al lado y con cómo estás. Y si sale alta, lo que mueve la aguja no es una pastilla: es el entrenamiento de fuerza y bajar tu porcentaje graso."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "El orden de esta lista es el diferencial de la guía: por evidencia, no por lo que vende. ApoB con guías y objetivos; Lp(a) con guías y una vez en la vida; glicosilada con criterios y límites; PCR-us con ensayos de resultados; insulina como señal honesta. Ninguno se interpreta solo, y ninguno cambia nada por sí solo: lo que cambian es la conversación que tienes con tu médico."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Los dos de moda que yo no me pedí, y por qué",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Lo que no está en el vídeo: homocisteína y GlycA con sus ensayos, y el bonus de la vitamina D",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "En mi hoja hay cuatro de los cinco análisis de la sección 02. Estos dos, que salen en la mayoría de vídeos de longevidad, no están, y no es un olvido. La pregunta de la sección 00 vale también aquí: si persigo este número, ¿hay algún estudio que diga que voy a estar mejor?",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "h3",
+   "x": "Homocisteína — los ensayos que fracasaron",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "La historia es seductora, y toda verdad: sube cuando faltan vitaminas B, se asocia a infarto, ictus y deterioro cognitivo, y baja rápido con un suplemento barato. Lo que no te cuentan es qué pasó en los ensayos grandes de bajarla:",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LOS ENSAYOS — HOPE-2, NORVIT, VITATOPS y SEARCH — y la Cochrane que los junta"
+    ],
+    [
+     "p",
+     "**HOPE-2** (5.522 personas de alto riesgo, 5 años): homocisteína −18-20%; muerte cardiovascular e infarto, sin cambios. **NORVIT** (3.749 post-infarto): sin beneficio, con señal de daño. **VITATOPS** (8.164 post-ictus): sin reducción significativa. **SEARCH** (12.064): nada. **La revisión Cochrane 2017** (15 ensayos, 71.422 personas): ni un infarto menos (RR 1,02 en 46.699 personas) y la misma mortalidad (RR 1,01 en 44.817). El matiz honesto, que aquí no se esconde: una pequeña reducción de ictus (RR 0,90 en 44.224 personas; del 5,1% al 4,3%). Y en deterioro cognitivo leve, VITACOG frenó la atrofia cerebral con homocisteína alta: interesante, pequeño, y no es prevención cardiovascular."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "p",
+     "VEREDICTO. Marca riesgo, pero no es la diana: bajarla no compra lo que su asociación promete. Como análisis de longevidad para todo el mundo: no. Marcador no es diana, la misma lección que el HDL en la sección 04."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "GlycA — el “marcador secreto”",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTADO REAL DE LA EVIDENCIA"
+    ],
+    [
+     "p",
+     "Una señal de inflamación medida por resonancia magnética nuclear en suero: papers interesantes de asociación con eventos futuros (Women's Health Study, MESA, PREVEND) y menos variabilidad que la PCR. Lo que no tiene: ni un ensayo que demuestre que medirla cambie una decisión. Solo la hacen laboratorios especializados con RMN, y los propios revisores la sitúan aún en el terreno de los ensayos clínicos. Cuando te venden un análisis que “la mayoría de médicos no conoce”, pregúntate por qué: a veces están anticuados; a veces el análisis no ha demostrado nada. Este es el segundo caso. Si quieres medir inflamación con ensayos detrás, ya tienes la PCR ultrasensible."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "Bonus — la vitamina D y el “óptimo de 40 a 60”",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "MEDIRLA SÍ, CON MOTIVO; PERSEGUIR EL ÓPTIMO, NO"
+    ],
+    [
+     "p",
+     "Medirla tiene sentido con motivo: poco sol, síntomas, osteoporosis, ciertos tratamientos. Con déficit confirmado, corregirlo importa. Sin evidencia: perseguir el “óptimo de 40 a 60”. VITAL (25.871 personas, ya en la guía de suplementos) no encontró beneficio en quien no lo necesita, y 30 no es déficit: es la corrección 2 de la sección 00. Y lo de “tómala con K2 para que el calcio vaya al hueso y no a la arteria”: bonita frase, sin ensayos de resultados detrás. Dato que engaña, de manual."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Lo que ya tienes en el cajón y nadie lee",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Tres números gratis, en cualquier analítica de la Seguridad Social",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "p",
+   "x": "Este bloque no está en ningún vídeo de longevidad porque no vende análisis nuevos. Coge tu última analítica, la de siempre, y hazlo conmigo.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "h3",
+   "x": "1 · El ApoB gratis: el colesterol no-HDL",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA RESTA QUE PUEDES HACER ESTA NOCHE"
+    ],
+    [
+     "p",
+     "**Colesterol total − HDL = colesterol no-HDL.** Es todo el colesterol que viaja en partículas dañinas (LDL, VLDL, remanentes), y está en cualquier analítica aunque no venga escrito: en algunas hojas viene impreso, en la mayoría no, pero el número está siempre, porque es una resta. Las guías ESC/EAS lo usan como objetivo secundario precisamente porque se acerca mucho a la ApoB sin costar nada: <130 en riesgo moderado, <100 en alto, <85 en muy alto. No es idéntico: con triglicéridos altos, la ApoB sigue siendo mejor. Con los triglicéridos bajos, esta resta te da casi toda la información, y ya la tienes hecha. Por eso la ApoB puede ser el único de los cinco que no haga falta pedir."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "2 · Los triglicéridos, leídos con el HDL al lado",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "LA FIRMA DE LA RESISTENCIA A LA INSULINA EN UNA ANALÍTICA NORMAL"
+    ],
+    [
+     "p",
+     "Triglicéridos altos con HDL bajo es el patrón clásico de la resistencia a la insulina, años antes de que la glucosa se mueva: la versión gratis de la insulina en ayunas. En población europea el cociente TG/HDL funciona como marcador (“criterios lipídicos”: TG ≥130 y cociente ≥3, validados en caucásicos; los cortes orientativos rondan 2,5-3), con una salvedad publicada: no vale en población afroamericana, donde el perfil lipídico se comporta distinto. Léelo como un patrón que hay que confirmar, no como una sentencia. **Y el HDL, ya que lo tienes delante:** “cuanto más alto, mejor” es falso. El HDL es un marcador, no una diana: te avisa, pero los fármacos que lo suben no han evitado ni un infarto. Es como la luz del salpicadero: te dice que algo pasa en el motor, y desenroscar la bombilla no arregla el motor."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "x": "3 · La GGT y las transaminasas: el hígado graso",
+   "tam": 11.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO — Mantovani, 2018 (Diabetes Care): el hígado graso predice la diabetes"
+    ],
+    [
+     "p",
+     "Metaanálisis de 19 cohortes y 296.439 personas: tener hígado graso (el sobrepeso por dentro) se asoció al doble de riesgo de diabetes futura (HR 2,22), y más cuanto más avanzado; la actualización en Gut (2021) lo confirmó con 501.022 personas. En cohortes grandes, GGT y ALT elevadas predicen diabetes por sí solas (GGT: ~1,5 veces más riesgo). Una GGT que sube poco a poco en alguien con barriga y que apenas bebe suele ser hígado graso. Nadie te lo señala porque sigue “dentro del rango”: los asteriscos del laboratorio marcan lo que se sale del rango, no lo que importa. Para saber si tu GGT te cuenta algo no te sirve una hoja: te sirven las de los últimos cinco años puestas en fila."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "La regla que resume el vídeo: una analítica es una foto. Tu historial es la película. Casi nadie sabe cuánto le ha subido la GGT en cinco años, porque cada analítica suelta sale en verde. Pide tus analíticas antiguas, ponlas en fila y mira la dirección. Es gratis, y es lo que hago yo cada mañana con las de mis pacientes."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "La plantilla para tu médico",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Imprímela, lleva tus analíticas antiguas y no entres con “en internet dicen”",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "CÓMO PEDIRLO SIN QUE NADIE SE PONGA A LA DEFENSIVA"
+    ],
+    [
+     "p",
+     "Entra con: **“He leído sobre estos marcadores y me gustaría saber qué opinas para mi caso.”** Tu médico de cabecera es tu aliado, no tu obstáculo: llega con preguntas, no con exigencias. Si alguno no te lo cubren, los dos primeros se hacen en cualquier laboratorio privado. Y si te sale algo fuera de sitio, ya sabes: no es una pastilla ni un bote, es una conversación — y, casi siempre, más fuerza, mejor sueño y menos barriga."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Análisis",
+     "Cómo pedirlo (nombre exacto)",
+     "Por qué",
+     "Cada cuánto",
+     "Pedido / fecha"
+    ],
+    [
+     "**Apolipoproteína B**",
+     "“Apolipoproteína B” junto al perfil lipídico; sin ayuno necesario",
+     "Cuenta partículas; objetivo por riesgo en guías ESC/EAS",
+     "Con cada perfil lipídico (o la resta del no-HDL)",
+     "[ ] ____/____"
+    ],
+    [
+     "**Lipoproteína (a)**",
+     "“Lp(a)”; pide el resultado en nmol/L si es posible",
+     "Genética; una de cada cinco la tiene alta sin saberlo",
+     "Una vez en la vida",
+     "[ ] ____/____"
+    ],
+    [
+     "**HbA1c**",
+     "“Hemoglobina glicosilada”",
+     "Media de glucosa de 2-3 meses; la tendencia importa",
+     "Anual; cada 6 meses si prediabetes",
+     "[ ] ____/____"
+    ],
+    [
+     "**PCR ultrasensible**",
+     "“PCR ultrasensible” (no la estándar), o pregunta hasta dónde lee la de tu laboratorio",
+     "Inflamación crónica; ensayos JUPITER y CANTOS",
+     "Una; repetir a las 4-6 semanas si sale alta, en frío",
+     "[ ] ____/____"
+    ],
+    [
+     "**Insulina en ayunas**",
+     "“Insulina basal”, con glucosa y perfil lipídico el mismo día",
+     "Señal de resistencia insulínica; sin corte estandarizado",
+     "Con el chequeo, leída con TG y glucosa al lado",
+     "[ ] ____/____"
+    ]
+   ],
+   "an": [
+    18,
+    25,
+    25,
+    19,
+    14
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Ya en tu analítica",
+     "Qué hacer con ello hoy",
+     "Resultado"
+    ],
+    [
+     "**Colesterol no-HDL**",
+     "Total − HDL. Compáralo con el objetivo de tu categoría de riesgo (tabla, sección 01)",
+     "____ − ____ = ____ mg/dL"
+    ],
+    [
+     "**Triglicéridos + HDL**",
+     "TG altos con HDL bajo = patrón de resistencia insulínica, a confirmar",
+     "TG ____ · HDL ____"
+    ],
+    [
+     "**GGT y ALT**",
+     "Ponlas en fila con las analíticas de años anteriores: mira la dirección",
+     "____ / ____ U/L"
+    ]
+   ],
+   "an": [
+    21,
+    52,
+    27
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "PARA LLEVAR A LA CITA"
+    ],
+    [
+     "p",
+     "[ ] Esta hoja [ ] Mis analíticas de los últimos 3-5 años, en orden [ ] Mi lista de medicación y suplementos [ ] Antecedentes familiares de infarto o ictus antes de los 60 [ ] Una pregunta escrita, no diez."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 06",
+   "tam": 8.5,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Para llevarte a casa",
+   "tam": 17.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Si solo guardas una página de esta guía, que sea esta",
+   "tam": 9.6,
+   "col": "555555"
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "Normal es estadística, óptimo es opinión",
+     "El rango es el 95% de una población que se mueve poco. El “óptimo” de internet sale de un libro. Entre medias: la evidencia, marcador a marcador (sección 01). Y la opinión también puede ser la mía: la TSH y la vitamina D del vídeo anterior, corregidas con TRUST y VITAL (sección 00)."
+    ],
+    [
+     "Los cinco, por evidencia",
+     "ApoB (objetivos ESC/EAS por riesgo) · Lp(a) una vez en la vida (ESC/EAS 2025; >50 mg/dL ≈ 105 nmol/L) · HbA1c 5,7/6,5 (ADA) · PCR-us 1/3 repetida en frío (JUPITER, CANTOS) · insulina como señal, sin número."
+    ],
+    [
+     "Los dos que yo no me pedí",
+     "Homocisteína: bajarla no bajó infartos ni mortalidad (Cochrane 2017, 71.422). GlycA: asociación sin ensayos y sin laboratorio. Marcador no es diana."
+    ],
+    [
+     "Los tres que ya tienes",
+     "No-HDL = total − HDL (objetivo secundario ESC/EAS; con triglicéridos bajos, casi toda la información). TG altos + HDL bajo = patrón de resistencia insulínica. GGT/ALT en tendencia = hígado graso, doble riesgo de diabetes."
+    ],
+    [
+     "La foto y la película",
+     "Un “normal” que sube cinco años seguidos dice más que cualquier análisis nuevo. Lo importante no lleva asterisco. Analíticas antiguas en fila: gratis."
+    ],
+    [
+     "Nada se toca por tu cuenta",
+     "Un valor fuera de sitio no es una pastilla ni un bote: es una conversación con tu médico y, casi siempre, más fuerza, mejor sueño y menos barriga. El 80% de siempre."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "El motor del vídeo, por escrito: de los cinco de la sección 02, ¿cuántos te han pedido alguna vez en tu vida? Del cero al cinco, en comentarios, con tu década. Sin bata, apuesto a que la Lp(a) gana el cero."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Fuentes verificadas una a una contra los textos originales (PubMed, 20-10-2026). Los títulos están en inglés porque así se publican; cualquiera se localiza en PubMed en segundos.",
+   "tam": 9.6,
+   "col": "222222"
+  },
+  {
+   "t": "ref",
+   "x": "**Mach F, Baigent C, Catapano AL, et al.** 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J. 2020;41(1):111-88. doi: 10.1093/eurheartj/ehz455 · Mach F, Koskinas KC, Roeters van Lennep JE, et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines. Eur Heart J. 2025. doi: 10.1093/eurheartj/ehaf190",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "Objetivos por riesgo: LDL <116/100/70/55; ApoB <100/80/65; no-HDL <130/100/85 (secundarios). Actualización 2025: medir Lp(a) al menos una vez en la vida; >50 mg/dL (>105 nmol/L) como factor que aumenta el riesgo (IIa, B).",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Kronenberg F, Mora S, Stroes ESG, et al.** Lipoprotein(a) in atherosclerotic cardiovascular disease and aortic stenosis: a European Atherosclerosis Society consensus statement. Eur Heart J. 2022;43(39):3925-46. doi: 10.1093/eurheartj/ehac361",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "<30 mg/dL descarta, 30-50 zona gris, >50 mg/dL riesgo; relación continua; ~1 de cada 5 por encima.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Cho L, Nicholls SJ, Frndak S, et al.** Pelacarsen and cardiovascular outcomes in patients with high lipoprotein(a). *N Engl J Med.* 2026. doi: 10.1056/NEJMoa2610159 · Fase 2: Tsimikas S, et al. N Engl J Med. 2020;382(3):244-55. doi: 10.1056/NEJMoa1905239",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "8.322 personas con enfermedad cardiovascular y Lp(a) de 70 mg/dL o más, 4,7 años: pelacarsen bajó la Lp(a), pero no los eventos cardiovasculares (12,3 % frente a 12,1 %; HR 1,02). La fase 2 había mostrado reducciones de hasta el 80%.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Rev Esp Cardiol (carta científica).** Lipoproteína (a) en una selección de hospitales de Andalucía y Extremadura: ¿infradiagnosticada e infrautilizada? 2022.",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "El dato español: coste aproximado de 5 euros por determinación, una vez en la vida, y uso muy bajo en la práctica.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**American Diabetes Association.** Standards of Care in Diabetes — 2. Diagnosis and classification of diabetes. Diabetes Care (actualización anual; 2025;48(Suppl 1)). doi: 10.2337/dc25-S002",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "HbA1c <5,7 / 5,7-6,4 / ≥6,5; glucosa <100 / 100-125 / ≥126. Limitaciones de la HbA1c: anemia, hemoglobinopatías, recambio eritrocitario anormal.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Ridker PM, Danielson E, Fonseca FA, et al.** Rosuvastatin to prevent vascular events in men and women with elevated C-reactive protein (JUPITER). N Engl J Med. 2008;359(21):2195-207. doi: 10.1056/NEJMoa0807646",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "ref",
+   "x": "**Ridker PM, Everett BM, Thuren T, et al.** Antiinflammatory therapy with canakinumab for atherosclerotic disease (CANTOS). N Engl J Med. 2017;377(12):1119-31. doi: 10.1056/NEJMoa1707914",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "ref",
+   "x": "**Pearson TA, Mensah GA, Alexander RW, et al.** Markers of inflammation and cardiovascular disease: application to clinical and public health practice (AHA/CDC). Circulation. 2003;107(3):499-511. doi: 10.1161/01.CIR.0000052939.59093.45",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "ref",
+   "x": "**Gayoso-Diz P, Otero-González A, Rodriguez-Alvarez MX, et al.** Insulin resistance (HOMA-IR) cut-off values and the metabolic syndrome in a general adult population: EPIRCE cross-sectional study. BMC Endocr Disord. 2013;13:47. doi: 10.1186/1472-6823-13-47",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "2.459 adultos españoles: corte de HOMA-IR de 3,46 a 2,05 según el criterio; 1,85 en hombres.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Stott DJ, Rodondi N, Kearney PM, et al.** Thyroid hormone therapy for older adults with subclinical hypothyroidism (TRUST). N Engl J Med. 2017;376(26):2534-44. doi: 10.1056/NEJMoa1603825",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "737 adultos ≥65 años, TSH 4,60-19,99; levotiroxina frente a placebo, 1 año: sin diferencia en síntomas ni cansancio.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Manson JE, Cook NR, Lee IM, et al.** Vitamin D supplements and prevention of cancer and cardiovascular disease (VITAL). N Engl J Med. 2019;380(1):33-44. doi: 10.1056/NEJMoa1809944",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "25.871 adultos sin déficit seleccionado, 2.000 UI/día, mediana 5,3 años: sin beneficio.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Martí-Carvajal AJ, Solà I, Lathyris D, Dayer M.** Homocysteine-lowering interventions for preventing cardiovascular events. Cochrane Database Syst Rev. 2017;(8):CD006612. doi: 10.1002/14651858.CD006612.pub5",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "15 ensayos, 71.422 personas: infarto RR 1,02 (46.699), mortalidad RR 1,01 (44.817), ictus RR 0,90 (44.224). Incluye HOPE-2 (NEJM 2006), NORVIT (NEJM 2006), VITATOPS (Lancet Neurol 2010) y SEARCH (JAMA 2010).",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "ref",
+   "x": "**Otvos JD, Shalaurova I, Wolak-Dinsmore J, et al.** GlycA: a composite nuclear magnetic resonance biomarker of systemic inflammation. Clin Chem. 2015;61(5):714-23. doi: 10.1373/clinchem.2014.232918 · Ballout RA, Remaley AT. GlycA: a new biomarker for systemic inflammation and CVD risk assessment. J Lab Precis Med. 2020;5:17.",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "ref",
+   "x": "**Sumner AE, Finley KB, Genovese DJ, Criqui MH, Boston RC.** Fasting triglyceride and the triglyceride-HDL cholesterol ratio are not markers of insulin resistance in African Americans. Arch Intern Med. 2005;165(12):1395-400. doi: 10.1001/archinte.165.12.1395",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "ref",
+   "x": "**Mantovani A, Byrne CD, Bonora E, Targher G.** Nonalcoholic fatty liver disease and risk of incident type 2 diabetes: a meta-analysis. Diabetes Care. 2018;41(2):372-82. doi: 10.2337/dc17-1902 · Actualización: Mantovani A, et al. Gut. 2021;70(5):962-9. doi: 10.1136/gutjnl-2020-322572",
+   "tam": 8.6,
+   "col": "222222"
+  },
+  {
+   "t": "nota",
+   "x": "19 cohortes, 296.439 personas: hígado graso = HR 2,22 de diabetes incidente; actualización con 501.022 personas.",
+   "tam": 8.0,
+   "col": "555555"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "Tu analítica no miente. Está incompleta, y mal interpretada.",
+    "Cinco análisis con evidencia, dos de moda que yo no me pedí, tres que ya tenías. Y una regla que vale más que todos: una analítica es una foto; tu historial es la película. Ponla en fila, llévala a tu médico con la plantilla, y recuerda que lo que casi siempre cambia un número es lo de siempre: más fuerza, mejor sueño y menos barriga.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "Tu analítica, leída con evidencia",
+ "cita": "“Normal es estadística. Óptimo es opinión (también la mía). Y entre medias hay un sitio que se llama evidencia: para cada análisis, aquí te digo si hay datos de que cambiar la decisión mejore tu salud, o solo una cifra bonita en un libro.”",
+ "sub": "(los 5 análisis que tu chequeo no incluye, los 3 que ya tienes y nadie interpreta, la tabla que pone cada rango en su sitio — y, solo aquí, los 2 de moda que yo no me pedí)",
+ "meta": "Guía del vídeo · Evidencia verificada contra guías europeas y ensayos · Con plantilla para llevar a consulta",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**Cómo leer esta guía: normal, óptimo y evidencia (y las dos correcciones del vídeo)",
+  "**01**LA TABLA — cada marcador con sus tres columnas",
+  "**02**Los cinco que sí, por orden de evidencia",
+  "**03**Los dos de moda que yo no me pedí, y por qué (lo que no está en el vídeo)",
+  "**04**Lo que ya tienes en el cajón y nadie lee",
+  "**05**La plantilla para tu médico (imprimible)",
+  "**06**Para llevarte a casa",
+  "Referencias completas"
+ ]
+}

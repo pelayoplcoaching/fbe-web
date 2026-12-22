@@ -1,0 +1,255 @@
+{
+ "_foto": "img/foto-pelayo.webp",
+ "_firma": "Pelayo Fernández Cidón · médico internista · Edición revisada en diciembre de 2026",
+ "rodilla": {
+  "archivo": "guia-semaforo-de-la-rodilla",
+  "img": "art-rodilla-que-duele",
+  "corto": "El semáforo de la rodilla",
+  "sigue": [
+   [
+    "El semáforo del dolor, interactivo",
+    "semaforo-dolor.html"
+   ],
+   [
+    "Todo sobre dolor y lesiones",
+    "tema-dolor.html"
+   ]
+  ],
+  "cambios": [
+   "La revisión Cochrane es ahora la de 2024: 139 ensayos y 12.468 personas. Antes citaba la de 2015, con 54. El beneficio se mantiene, pero es más modesto."
+  ]
+ },
+ "tension": {
+  "archivo": "guia-tension-alta-y-pesas",
+  "img": "art-banco-corazon-2",
+  "corto": "Tensión alta y pesas",
+  "sigue": [
+   [
+    "El semáforo de la tensión, interactivo",
+    "tension.html"
+   ],
+   [
+    "Medicación y ejercicio",
+    "tema-medicacion.html"
+   ]
+  ]
+ },
+ "volver": {
+  "archivo": "guia-volver-al-gimnasio-12-semanas",
+  "img": "art-volver-al-gimnasio-a-los-40",
+  "corto": "Volver al gimnasio a los 40",
+  "sigue": [
+   [
+    "Las doce semanas, para ir marcando",
+    "semanas.html"
+   ],
+   [
+    "La prueba de la silla",
+    "test-silla.html"
+   ]
+  ],
+  "cambios": [
+   "La revisión Cochrane sobre la rodilla es ahora la de 2024, con 139 ensayos. Antes citaba la de 2015, con 54.",
+   "El beneficio de los 30-60 minutos a la semana, explicado mejor: menos riesgo de morir y de enfermar, no solo de morir."
+  ]
+ },
+ "comer": {
+  "archivo": "guia-10-minutos-despues-de-comer",
+  "img": "art-diez-minutos-despues-de-comer",
+  "corto": "Los 10 minutos después de comer",
+  "sigue": [
+   [
+    "Los pasos, con cabeza",
+    "pasos.html"
+   ],
+   [
+    "Todo sobre alimentación",
+    "tema-nutricion.html"
+   ]
+  ]
+ },
+ "pruebas": {
+  "archivo": "guia-cuatro-pruebas-de-fuerza",
+  "img": "art-cuatro-pruebas-de-fuerza",
+  "corto": "Las 4 pruebas de fuerza",
+  "sigue": [
+   [
+    "La prueba de la silla",
+    "test-silla.html"
+   ],
+   [
+    "La fuerza de agarre",
+    "prension.html"
+   ]
+  ],
+  "cambios": [
+   "La prueba de la silla: el cronómetro se para cuando quedas de pie la quinta vez, y hay dos cortes, 12 y 15 segundos, según la guía."
+  ]
+ },
+ "analitica": {
+  "archivo": "guia-tu-analitica-con-evidencia",
+  "img": "art-lipoproteina-a-analitica",
+  "corto": "Tu analítica, con evidencia",
+  "sigue": [
+   [
+    "Tu analítica si entrenas fuerte",
+    "video-tu-analitica-si-entrenas-fuerte.html"
+   ],
+   [
+    "Cumplir años con fuerza",
+    "tema-envejecer.html"
+   ]
+  ],
+  "cambios": [
+   "Lipoproteína (a): los resultados completos de Lp(a)HORIZON, publicados en noviembre de 2026."
+  ]
+ },
+ "miostatina": {
+  "archivo": "guia-lo-que-ha-aprobado-la-fda",
+  "img": "art-anti-miostatina-y-fuerza",
+  "corto": "Lo que la FDA ha aprobado de verdad",
+  "sigue": [
+   [
+    "Medicación y ejercicio",
+    "tema-medicacion.html"
+   ],
+   [
+    "La prueba de la silla",
+    "test-silla.html"
+   ]
+  ],
+  "cambios": [
+   "Europa, al día: la empresa retiró su solicitud en agosto y la volvió a presentar en octubre de 2026.",
+   "La prueba de la silla: el cronómetro se para cuando quedas de pie la quinta vez, y hay dos cortes, 12 y 15 segundos, según la guía."
+  ]
+ },
+ "grasa-visceral": {
+  "archivo": "guia-mide-tu-grasa-visceral",
+  "img": "art-grasa-visceral-sin-escaner",
+  "corto": "Mide tu grasa visceral",
+  "sigue": [
+   [
+    "Cintura y altura, con tu número",
+    "cintura-altura.html"
+   ],
+   [
+    "Todo sobre alimentación",
+    "tema-nutricion.html"
+   ]
+  ]
+ },
+ "hospital": {
+  "archivo": "guia-llegar-fuerte-al-hospital",
+  "img": "art-banco-hospital",
+  "corto": "Llegar fuerte al hospital",
+  "sigue": [
+   [
+    "Salir andando del hospital",
+    "video-salir-andando-del-hospital.html"
+   ],
+   [
+    "La prueba de la silla",
+    "test-silla.html"
+   ]
+  ],
+  "cambios": [
+   "La prueba de la silla tiene dos cortes, 12 y 15 segundos, según la guía."
+  ]
+ },
+ "creatina": {
+  "archivo": "guia-creatina-doce-respuestas",
+  "img": "guia-creatina",
+  "corto": "Creatina: doce respuestas",
+  "sigue": [
+   [
+    "Preguntas sobre creatina",
+    "preguntas.html"
+   ],
+   [
+    "Los suplementos, uno a uno",
+    "suplementos.html"
+   ]
+  ]
+ },
+ "proteina": {
+  "archivo": "guia-tu-numero-de-proteina",
+  "img": "art-cuanta-proteina-necesitas",
+  "corto": "Tu número de proteína",
+  "sigue": [
+   [
+    "Las recetas, con su proteína",
+    "recetas.html"
+   ],
+   [
+    "Todo sobre alimentación",
+    "tema-nutricion.html"
+   ]
+  ]
+ },
+ "alcohol": {
+  "archivo": "guia-alcohol-los-dos-informes",
+  "img": "art-alcohol-la-copita-no-es-medicina",
+  "corto": "Alcohol: los dos informes",
+  "sigue": [
+   [
+    "La copita no es medicina",
+    "boletin-alcohol-la-copita-no-es-medicina.html"
+   ],
+   [
+    "Todo sobre alimentación",
+    "tema-nutricion.html"
+   ]
+  ]
+ },
+ "sarcopenia": {
+  "archivo": "guia-sarcopenia-traducida",
+  "img": "art-sarcopenia-farmacos-y-musculo",
+  "corto": "Sarcopenia: la guía europea, traducida",
+  "sigue": [
+   [
+    "La prueba de la silla",
+    "test-silla.html"
+   ],
+   [
+    "Cumplir años con fuerza",
+    "tema-envejecer.html"
+   ]
+  ],
+  "cambios": [
+   "La prueba de la silla: cuándo se para el cronómetro, y el otro corte que usa el consenso europeo, 15 segundos."
+  ]
+ },
+ "suplementos-1": {
+  "archivo": "guia-6-suplementos",
+  "img": "art-banco-suplementos-3",
+  "corto": "Los 6 suplementos",
+  "sigue": [
+   [
+    "Los suplementos, uno a uno",
+    "suplementos.html"
+   ],
+   [
+    "Los mitos, con su estudio",
+    "mitos.html"
+   ]
+  ]
+ },
+ "suplementos-2": {
+  "archivo": "guia-12-suplementos",
+  "img": "art-banco-suplementos-1",
+  "corto": "Los 12 suplementos",
+  "sigue": [
+   [
+    "Los suplementos, uno a uno",
+    "suplementos.html"
+   ],
+   [
+    "Los mitos, con su estudio",
+    "mitos.html"
+   ]
+  ],
+  "cambios": [
+   "HMB: añadida la revisión de 2025 en mayores."
+  ]
+ }
+}

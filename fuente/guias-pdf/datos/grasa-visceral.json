@@ -1,0 +1,823 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "Esta guía hace lo que un escáner haría por ti, con lo que tienes en casa: una cinta métrica y la analítica del cajón. Te da la medida validada (cintura entre altura), la fórmula que usan los hepatólogos para decidir a quién le hacen una ecografía, los cinco cambios con ensayos que midieron la grasa visceral por imagen —con su tamaño y su capa—, los tres que no la mueven, y una hoja para comparar hoy con dentro de doce semanas."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Las dos grasas, y la que desagua directo en el hígado",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Por qué la báscula no vale y dos personas del mismo peso no son iguales",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "Tienes dos grasas en la tripa. Una está debajo de la piel: la que pellizcas, la que se ve, y es bastante inofensiva. La otra está dentro, envuelta alrededor del hígado y del intestino, y se llama **visceral**. Su particularidad es de fontanería: la sangre que sale de ahí no va al cuerpo, va por una vena —la porta— directa al hígado. Así que todo lo que esa grasa suelta le llega al hígado sin diluir.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "",
+     "Grasa subcutánea",
+     "Grasa visceral"
+    ],
+    [
+     "**Dónde está**",
+     "Bajo la piel: se pellizca",
+     "Dentro, alrededor de hígado e intestino: no se ve"
+    ],
+    [
+     "**A dónde va lo que suelta**",
+     "A la circulación general, diluido",
+     "Por la vena porta, directo al hígado, sin diluir"
+    ],
+    [
+     "**Qué provoca con los años**",
+     "Poco, más allá de la estética",
+     "Hígado que fabrica más grasa y suelta más azúcar; páncreas que responde con más insulina; triglicéridos que suben, glucosa que se arrastra hacia arriba, tensión que sube sin que nadie la mire"
+    ],
+    [
+     "**Cómo se ve en tu analítica**",
+     "No se ve",
+     "Triglicéridos altos con HDL bajo; GGT que sube poco a poco dentro del rango; con el tiempo, glucosa y glicosilada"
+    ],
+    [
+     "**Cómo se mide de verdad**",
+     "Pliegues, DXA",
+     "Resonancia o TAC — y por eso solo entran en la sección 02 los ensayos que la midieron así"
+    ]
+   ],
+   "an": [
+    23,
+    30,
+    47
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Por eso la báscula no vale: dos personas con el mismo peso pueden tener el doble de grasa dentro una que la otra. El fenotipo tiene nombre en la literatura —‘delgado por fuera, gordo por dentro’— y se ha descrito con imagen: dos hombres de la misma edad y el mismo índice de masa corporal, uno con 1,65 litros de grasa interna y otro con 5,86. La pregunta es cómo lo sabes tú sin escáner.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "LA MEDIDA — cintura entre altura, y el índice de los hepatólogos",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Una cinta de costura y tres números que ya están en tu hoja",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "PASO 1 · LA CINTA: tu cintura, menos de la mitad de tu altura"
+    ],
+    [
+     "p",
+     "**Cómo medir:** de pie, relajado, al final de una espiración normal, la cinta alrededor de la tripa por donde más ancha, horizontal, ajustada sin apretar. Divide los centímetros de cintura entre los de altura. **Por debajo de 0,5**, la grasa central no es tu problema; **por encima**, este vídeo va de ti, aunque la báscula diga que estás en tu peso."
+    ],
+    [
+     "p",
+     "**De dónde sale:** un metaanálisis de 31 estudios (Ashwell 2012) comparó el índice de masa corporal, la cintura sola y la cintura entre la altura como predictores de diabetes, hipertensión, dislipemia y enfermedad cardiovascular: la tercera fue la que mejor discriminaba, en hombres y mujeres y en todas las poblaciones estudiadas, y el corte que se repite es 0,5. No depende de la báscula ni de la talla de pantalón."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Tu altura",
+     "Cintura máxima para quedarte en 0,5",
+     "Tu altura",
+     "Cintura máxima para quedarte en 0,5"
+    ],
+    [
+     "155 cm",
+     "77,5 cm",
+     "175 cm",
+     "87,5 cm"
+    ],
+    [
+     "160 cm",
+     "80 cm",
+     "180 cm",
+     "90 cm"
+    ],
+    [
+     "165 cm",
+     "82,5 cm",
+     "185 cm",
+     "92,5 cm"
+    ],
+    [
+     "170 cm",
+     "85 cm",
+     "190 cm",
+     "95 cm"
+    ]
+   ],
+   "an": [
+    16,
+    34,
+    16,
+    34
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "PASO 2 · EL ÍNDICE DE LOS HEPATÓLOGOS (Fatty Liver Index, Bedogni 2006)"
+    ],
+    [
+     "p",
+     "Es el índice que se usa para decidir a quién le hacen una ecografía de hígado graso, y se calcula con cuatro cosas que ya tienes: la cintura que acabas de medir, tu peso y altura (índice de masa corporal), y dos números de tu analítica del cajón: los **triglicéridos** (en mg/dL) y la **GGT** (en U/L). En el estudio original discriminó el hígado graso con un área bajo la curva de 0,84. Los cortes: **por debajo de 30 descarta** hígado graso con bastante seguridad; **60 o más lo hace muy probable**; entre medias, zona gris que resuelve una ecografía."
+    ],
+    [
+     "p",
+     "**La fórmula:** y = 0,953 × ln(triglicéridos) + 0,139 × IMC + 0,718 × ln(GGT) + 0,053 × cintura − 15,745."
+    ],
+    [
+     "p",
+     "Después, **índice = 100 × e^{y} / (1 + e^{y})**. ‘ln’ es el logaritmo neperiano, que tiene cualquier calculadora de móvil; o busca ‘Fatty Liver Index calculator’ y mete los cuatro números."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Ejemplo",
+     "Triglicéridos",
+     "IMC",
+     "GGT",
+     "Cintura",
+     "Índice",
+     "Lectura"
+    ],
+    [
+     "A: entrena, TG bajos",
+     "92",
+     "24",
+     "25",
+     "82 cm",
+     "**19**",
+     "Descarta (<30)"
+    ],
+    [
+     "B: ‘en su peso’, GGT subiendo",
+     "130",
+     "27",
+     "40",
+     "94 cm",
+     "**57**",
+     "Zona gris: ecografía"
+    ],
+    [
+     "C: barriga y TG altos",
+     "180",
+     "29",
+     "55",
+     "100 cm",
+     "**80**",
+     "Muy probable (≥60)"
+    ],
+    [
+     "**Tú**",
+     "______",
+     "_____ _",
+     "_____ _",
+     "______",
+     "______",
+     "______"
+    ]
+   ],
+   "an": [
+    24,
+    14,
+    9,
+    9,
+    12,
+    10,
+    22
+   ]
+  },
+  {
+   "t": "nota",
+   "x": "IMC = peso en kg dividido entre la altura en metros al cuadrado (75 kg y 1,75 m: 75 / 3,06 = 24,5). Los tres números de la analítica los aprendiste a leer en la guía de la analítica (triglicéridos con el HDL al lado; GGT en tendencia). Con esto no te diagnosticas: te haces una idea bastante buena de si esta grasa te está creciendo, y sabes si toca consulta.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "LA TABLA — los cinco que la mueven, medidos con resonancia o TAC",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Solo entran ensayos que midieron la grasa visceral por imagen, no con cinta ni báscula",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "#",
+     "Qué mueve la grasa visceral",
+     "El ensayo (n, imagen)",
+     "Resultado",
+     "Capa"
+    ],
+    [
+     "1",
+     "**Perder algo de grasa, no mucha** La de dentro se va primero",
+     "Chaston y Dixon 2008: revisión de 61 estudios con TAC o resonancia",
+     "Con pérdidas de peso modestas, la grasa visceral se pierde en mayor proporción que la subcutánea; cuanto más se pierde, más se iguala. Los primeros 4-5 kilos hacen el trabajo que no se ve",
+     "1 (síntesis)"
+    ],
+    [
+     "2",
+     "**Lo que te deja sin aliento** aunque la báscula no se mueva",
+     "Johnson 2009: 19 obesos, 4 semanas de bici, sin tocar la dieta, resonancia · Ismail 2012: metaanálisis con TAC/RMN · Rao 2019 y Verheggen 2016: ensayos ≥6 meses",
+     "Johnson: peso sin cambio, grasa visceral −**12%**, grasa del hígado −**21%**. Ismail: el aeróbico la reduce incluso por debajo de las recomendaciones; la fuerza sola no alcanzó significación; combinado, no mejor que aeróbico. Rao y Verheggen: por cada kilo perdido, el ejercicio quita más grasa de dentro que la dieta o los fármacos",
+     "1"
+    ],
+    [
+     "",
+     "**La honestidad de la casa sobre la fuerza**",
+     "Lopez 2022 (Obes Rev, 114 ensayos, 4.184 personas) · Wewege 2022 (Sports Med, 58 estudios)",
+     "La fuerza sí reduce grasa visceral, con efecto pequeño-moderado (Wewege: SMD −0,49) y mayor combinada con aeróbico. Para esta grasa manda lo aeróbico; la fuerza suma, da el músculo que gasta el azúcar y la reserva del vídeo del hospital. Intervalos o continuo: con el mismo trabajo, reducción comparable (Zhang 2017, TAC; Maillard 2018)",
+     "1"
+    ],
+    [
+     "3",
+     "**La comida: menos procesado, más planta** y el 14 % contado entero",
+     "DIRECT-PLUS (Zelicha 2022): 294 adultos (51 años, 88 % hombres, IMC 31), 18 meses, resonancia, mismo programa de ejercicio en los tres grupos",
+     "Guías saludables −4,2 % · mediterránea −6,0 % · mediterránea ‘verde’ −**14,1 %**. La verde: 28 g de nueces al día, 3-4 tazas de té verde, menos carne roja y procesada, y 100 g de batido de una planta acuática (Wolffia globosa, ‘Mankai’) que no se vende en España; todas hipocalóricas. Un solo ensayo, un solo grupo, y el 14 % es del paquete entero. Lo que sí se copia: menos procesado, más planta, la bebida sin azúcar",
+     "1"
+    ],
+    [
+     "4",
+     "**Dormir** el experimento de las cuatro horas",
+     "Covassin 2022 (Mayo Clinic, JACC): 12 adultos sanos no obesos, diseño cruzado (cada uno pasó por las dos condiciones), 14 días con 4 h frente a 9 h, comida libre, TAC",
+     "Con 4 horas: **+308 kcal/día** sin gastar más, +0,5 kg, grasa visceral **+11 %** (+7,8 cm²) en dos semanas; tres días de recuperación no lo revirtieron",
+     "1"
+    ],
+    [
+     "5",
+     "**Alcohol** no es solo que engorde: es dónde lo pone",
+     "Oxford Biobank 2026 (Int J Obes): 5.761 personas con DXA",
+     "Asociación dosis-dependiente entre alcohol semanal y grasa visceral, independiente de la grasa total, en hombres y mujeres; la cintura sola la detecta peor. Coherente con la fisiología: el hígado procesa el alcohol primero y deja de quemar grasa mientras tanto. Cuánto es demasiado: guía del alcohol",
+     "3"
+    ]
+   ],
+   "an": [
+    4,
+    21,
+    26,
+    39,
+    9
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Cinco cosas, ninguna es un truco: comer algo menos, moverte hasta respirar fuerte, más planta y menos procesado, dormir, y beber menos. Es el ochenta por ciento de siempre con un escáner delante. La barriga de ‘más fuerza, mejor sueño y menos barriga’ era esta.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Los tres que te venden (y el carbohidrato de moda)",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Con su ensayo, cuando lo hay; por ausencia, cuando no",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Lo que te venden",
+     "La evidencia",
+     "Veredicto"
+    ],
+    [
+     "**Abdominales para quitar tripa**",
+     "Vispute 2011: 24 sedentarios, 7 ejercicios abdominales, 2×10, 5 días/semana, 6 semanas, misma dieta que el control. Más resistencia abdominal; grasa abdominal, pliegues y perímetro sin cambio",
+     "La grasa no sale del músculo que tiene encima: sale a la sangre y se usa donde hace falta. Abdominales para un tronco fuerte; para esto, no"
+    ],
+    [
+     "**Quemagrasas** té verde, garcinia, cetonas de frambuesa, vinagre en cápsulas",
+     "Té verde: Cochrane 2012, pérdida pequeña y no significativa; metaanálisis 2018, −0,65 kg. Garcinia: −1,3 kg en 8 ensayos con 530 personas, cortos y en su mayoría financiados por el fabricante. Nada sobre grasa visceral. **EFSA 2018**: ≥800 mg/día de EGCG en suplemento eleva las transaminasas; límite legal en la UE desde 2022",
+     "Demasiado poco para separarlo del azar. Y el extracto de té verde en cápsulas lleva aviso de hígado: un quemagrasas con aviso de hígado, para quitar grasa del hígado. Los veredictos completos, en la guía de suplementos"
+    ],
+    [
+     "**Sudar la tripa** fajas, trajes de sauna, cinturones que calientan",
+     "Sin ensayos, porque no hay nada que ensayar: lo que sale por la piel es agua y vuelve con el primer vaso; la grasa visceral está a centímetros de profundidad",
+     "No"
+    ],
+    [
+     "**‘Cortisol belly’** el estrés como causa",
+     "Mecanismo real (la grasa visceral tiene receptores de cortisol; en el síndrome de Cushing se acumula); en personas sin enfermedad, asociación débil y sin ensayos de ‘reduce estrés y pierde visceral’",
+     "Capa 2: plausible, no demostrado. Dormir (fila 4) sí tiene ensayo"
+    ],
+    [
+     "**‘El carbohidrato que quema la grasa visceral’** el almidón resistente de la patata enfriada",
+     "Sí hay ensayo: Li 2024 (Nat Metab): 37 adultos con sobrepeso, cruzado, 8 semanas con **40 g/día** de almidón resistente tipo 2 en polvo (aportado por el fabricante) frente a control: −2,8 kg, menos grasa visceral por resonancia, mejor sensibilidad a la insulina. Metaanálisis 2025 (19 ensayos): reducciones pequeñas de cintura e insulina, con alta heterogeneidad",
+     "Real, pequeño y corto. Una patata cocida y enfriada aporta una fracción de esos 40 g. El problema no es el carbohidrato: es la dosis"
+    ]
+   ],
+   "an": [
+    24,
+    44,
+    32
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "El plan de doce semanas, como referencia",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Los cinco de la tabla, convertidos en semana; sin cifras de dieta individual",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "ANTES DE EMPEZAR"
+    ],
+    [
+     "p",
+     "Esto es una referencia general construida sobre los ensayos de la sección 02 (que duraron entre cuatro semanas y dieciocho meses), no una prescripción para tu caso. Nada de dietas individuales aquí: comer algo menos y mejor se concreta con tu contexto, y si tienes una enfermedad diagnosticada (hígado graso conocido, diabetes, enfermedad cardiaca), el plan se adapta con tu médico. Con dolor en el pecho, mareo o falta de aire desproporcionada al entrenar: se para y se consulta."
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "Palanca",
+     "La pauta de referencia",
+     "De dónde sale"
+    ],
+    [
+     "**Aeróbico hasta respirar fuerte**",
+     "3-5 días/semana, 30-45 minutos de algo que te haga respirar fuerte: caminar rápido con cuestas, bici, subir escaleras, nadar. Intervalos o continuo, lo que mantengas: con el mismo trabajo, el resultado es comparable",
+     "Johnson 2009 (4 semanas de bici, −12 %); Ismail 2012; Zhang 2017"
+    ],
+    [
+     "**Fuerza como base**",
+     "2-3 días/semana, todo el cuerpo. No es la palanca principal para esta grasa, pero suma combinada, protege el músculo mientras pierdes y es la reserva para el examen sorpresa",
+     "Lopez 2022; Wewege 2022; guía del hospital"
+    ],
+    [
+     "**Comer algo menos, y mejor**",
+     "Un déficit modesto: la grasa de dentro se va con los primeros kilos. Menos carne procesada, más planta, bebidas sin azúcar; nueces y té si te gustan, sin esperar el 14 % del paquete entero",
+     "Chaston 2008; DIRECT-PLUS"
+    ],
+    [
+     "**Dormir 7-9 horas**",
+     "Todas las noches, no ‘recuperando’ el fin de semana: tres noches no revirtieron lo que dos semanas cortas habían puesto",
+     "Covassin 2022"
+    ],
+    [
+     "**Alcohol: menos**",
+     "Cuanto menos, mejor para esta grasa en concreto. Cuánto es demasiado, con sus dos informes sobre la mesa: guía del alcohol",
+     "Oxford Biobank 2026; guía del alcohol"
+    ]
+   ],
+   "an": [
+    23,
+    51,
+    26
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Doce semanas es lo que duraron la mayoría de los ensayos de esta guía. No es un plazo mágico: es el plazo en el que un cambio real se ve en la cinta y en la GGT.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Tu hoja: hoy y a las doce semanas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Dos medidas repetibles: la cinta y la GGT",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "tabla",
+   "cab": true,
+   "filas": [
+    [
+     "",
+     "Hoy (fecha: ________)",
+     "A las 12 semanas (fecha: ________)"
+    ],
+    [
+     "Cintura (cm)",
+     "__________",
+     "__________"
+    ],
+    [
+     "Altura (cm)",
+     "__________",
+     "__________"
+    ],
+    [
+     "**Cintura / altura**",
+     "__________",
+     "__________"
+    ],
+    [
+     "Peso (kg) e IMC",
+     "__________ / __________",
+     "__________ / __________"
+    ],
+    [
+     "Triglicéridos (mg/dL)",
+     "__________",
+     "__________"
+    ],
+    [
+     "HDL (mg/dL)",
+     "__________",
+     "__________"
+    ],
+    [
+     "GGT (U/L)",
+     "__________",
+     "__________"
+    ],
+    [
+     "**Fatty Liver Index** (sección 01)",
+     "__________",
+     "__________"
+    ],
+    [
+     "Horas de sueño (media)",
+     "__________",
+     "__________"
+    ],
+    [
+     "Alcohol (bebidas/semana)",
+     "__________",
+     "__________"
+    ],
+    [
+     "Días de aeróbico / fuerza por semana",
+     "______ / ______",
+     "______ / ______"
+    ]
+   ],
+   "an": [
+    36,
+    32,
+    32
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Cómo leerla:** si la cintura baja y la GGT baja, ha bajado lo que no ves. Los triglicéridos y la GGT pueden moverse antes que la cinta. Si el índice de hígado graso sale en zona gris o alta hoy, la analítica de las doce semanas se comenta con tu médico, y probablemente con una ecografía.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 06",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Para llevarte a casa",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Si solo guardas una página de esta guía, que sea esta",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "La grasa que daña es la que no ves",
+     "Desagua por la vena porta directo al hígado. Dos personas del mismo peso pueden tener el doble de grasa dentro una que la otra: la báscula no vale."
+    ],
+    [
+     "Mídela sin escáner",
+     "Cintura entre altura: por debajo de 0,5 (Ashwell, 31 estudios). Y el índice de los hepatólogos con cintura, IMC, triglicéridos y GGT: <30 descarta, ≥60 confirma."
+    ],
+    [
+     "Se va primero, y con lo aeróbico",
+     "Pérdida modesta: la de dentro se va antes (61 estudios). Bici 4 semanas sin adelgazar: −12 % visceral, −21 % hígado. La fuerza suma; lo aeróbico manda."
+    ],
+    [
+     "Dormir y beber menos tienen ensayo",
+     "4 h de sueño, 14 días: +308 kcal/día, grasa visceral +11 %, y tres noches no lo devolvieron. Alcohol: más grasa visceral, descontando la grasa total (5.761 personas)."
+    ],
+    [
+     "El 14 % era un paquete entero",
+     "Nueces, té verde, menos carne procesada y un batido que no se vende en España, en un solo ensayo de un solo grupo. Copia lo copiable; no busques el batido."
+    ],
+    [
+     "Los tres que no, y la dosis",
+     "Abdominales, quemagrasas (con aviso de hígado en el té verde) y fajas: nada. El almidón resistente tiene ensayo a 40 g/día en polvo: el problema no es el carbohidrato, es la dosis."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "El motor del vídeo, por escrito: tu número de hoy, cintura entre altura, con tu década y si estás ‘en tu peso’, en comentarios. Apuesto a que la mitad de los que estáis en vuestro peso pasáis de 0,5."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Todas las cifras de esta guía se apoyan en las fuentes siguientes, verificadas contra los textos originales. Los cinco de la sección 02 entran solo con ensayos que midieron la grasa visceral por imagen.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "ref",
+   "x": "**Ashwell M, Gunn P, Gibson S.** Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors: systematic review and meta-analysis. *Obes Rev.* 2012;13(3):275-86. doi: 10.1111/j.1467-789X.2011.00952.x",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "31 estudios: cintura entre altura discrimina mejor que IMC y que cintura sola; corte 0,5 en hombres y mujeres y en todas las poblaciones.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Bedogni G, et al.** The Fatty Liver Index: a simple and accurate predictor of hepatic steatosis in the general population. *BMC Gastroenterol.* 2006;6:33. doi: 10.1186/1471-230X-6-33",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Cintura + IMC + triglicéridos + GGT; AUC 0,84; <30 descarta, ≥60 confirma. La fórmula de la sección 01.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Chaston TB, Dixon JB.** Factors associated with percent change in visceral versus subcutaneous abdominal fat during weight loss: findings from a systematic review. *Int J Obes.* 2008;32(4):619-28. doi: 10.1038/sj.ijo.0803761",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "61 estudios con imagen: con pérdida modesta, la visceral se pierde en mayor proporción; el efecto se atenúa cuanto más se pierde.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Johnson NA, et al.** Aerobic exercise training reduces hepatic and visceral lipids in obese individuals without weight loss. *Hepatology.* 2009;50(4):1105-12. doi: 10.1002/hep.23129",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "19 obesos, 4 semanas de bici, sin cambio de peso: grasa visceral −12 %, grasa hepática −21 %.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Ismail I, Keating SE, Baker MK, Johnson NA.** A systematic review and meta-analysis of the effect of aerobic vs. resistance exercise training on visceral fat. *Obes Rev.* 2012;13(1):68-91. doi: 10.1111/j.1467-789X.2011.00931.x",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Con TAC/RMN: el aeróbico reduce la visceral incluso por debajo de las recomendaciones; la fuerza sola no alcanzó significación; combinado no mejor que aeróbico. Rao 2019 (Mayo Clin Proc) y Verheggen 2016 (Obes Rev): el ejercicio quita más visceral por kilo perdido que dieta o fármacos.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Lopez P, et al.** Resistance training effectiveness on body composition and body weight outcomes in individuals with overweight and obesity across the lifespan: a systematic review and meta-analysis. *Obes Rev.* 2022;23(5):e13428. doi: 10.1111/obr.13428 · Wewege MA, et al. The effect of resistance training in healthy adults on body fat percentage, fat mass and visceral fat. *Sports Med.* 2022;52(2):287-300. doi: 10.1007/s40279-021-01562-2",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "La honestidad sobre la fuerza: efecto pequeño-moderado sobre la visceral (Wewege: SMD −0,49; 58 estudios; Lopez: 114 ensayos, 4.184 personas), mayor combinada con aeróbico.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Zhang H, et al.** Comparable effects of high-intensity interval training and prolonged continuous exercise training on abdominal visceral fat reduction in obese young women. *J Diabetes Res.* 2017;2017:5071740. doi: 10.1155/2017/5071740 · Maillard F, et al. Effect of HIIT on total, abdominal and visceral fat mass: a meta-analysis. *Sports Med.* 2018;48(2):269-88.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Intervalos frente a continuo con el mismo trabajo (TAC): reducción comparable; el HIIT reduce la visceral en el metaanálisis.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Zelicha H, et al.** The effect of high-polyphenol Mediterranean diet on visceral adiposity: the DIRECT PLUS randomized controlled trial. *BMC Med.* 2022;20:327. doi: 10.1186/s12916-022-02525-8",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "294 adultos, 18 meses, resonancia, mismo ejercicio: −4,2 / −6,0 / −14,1 %. El paquete verde (nueces, té verde, menos carne roja y procesada, Wolffia globosa) y un solo grupo.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Covassin N, et al.** Effects of experimental sleep restriction on energy intake, energy expenditure, and visceral obesity. *J Am Coll Cardiol.* 2022;79(13):1254-65. doi: 10.1016/j.jacc.2022.01.038",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "12 adultos sanos, cruzado, 14 días con 4 h frente a 9 h: +308 kcal/día, +0,5 kg, visceral +11 % (TAC); sin cambio del gasto; 3 días de recuperación no lo revirtieron.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Oxford Biobank.** Alcohol consumption and visceral adiposity: dose-dependent association independent of total fat. *Int J Obes.* 2026.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "5.761 personas con DXA: asociación dosis-dependiente, en hombres y mujeres, descontando la grasa total; la cintura sola la detecta peor. Capa 3.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Vispute SS, et al.** The effect of abdominal exercise on abdominal fat. *J Strength Cond Res.* 2011;25(9):2559-64. doi: 10.1519/JSC.0b013e3181fb4a46",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "24 sedentarios, 6 semanas de abdominales 5 días/semana, dieta igual: más resistencia abdominal, cero cambio en grasa abdominal, pliegues o perímetro.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Quemagrasas.** Jurgens TM, et al. Green tea for weight loss and weight maintenance. *Cochrane Database Syst Rev.* 2012;(12):CD008650 · Metaanálisis 2018 (té verde, −0,65 kg) · Garcinia: 8 ensayos, 530 personas, −1,3 kg · EFSA. Scientific opinion on the safety of green tea catechins. *EFSA J.* 2018;16(4):5239 · Reglamento (UE) 2022/2340.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Pérdida pequeña y no significativa; nada sobre visceral; ≥800 mg/día de EGCG en suplemento eleva transaminasas; límite legal en la UE desde 2022. Veredictos completos en la guía de suplementos.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Li H, et al.** Resistant starch intake facilitates weight loss in humans by reshaping the gut microbiota. *Nat Metab.* 2024;6:578-97. doi: 10.1038/s42255-024-00988-y",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "37 adultos con sobrepeso, cruzado, 8 semanas, 40 g/día de almidón resistente tipo 2 (producto aportado por Ingredion): −2,8 kg, menos visceral por RMN. Metaanálisis 2025 (Front Nutr, 19 ensayos): efectos pequeños, alta heterogeneidad.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "Mídete hoy. Repite en doce semanas. Lo que no ves, también se mueve.",
+    "Una cinta, tres números del cajón y cinco cambios con resonancia detrás: comer algo menos, moverte hasta respirar fuerte, más planta y menos procesado, dormir, y beber menos. Es el ochenta por ciento de siempre. La barriga era esta.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "Mide tu grasa visceral sin escáner",
+ "cita": "“La grasa que más daño hace no es la que pellizcas: es la que no ves. Y hay gente delgada por fuera y gorda por dentro, y gente con tripa que está mejor de lo que parece. Con una cinta y tu analítica de siempre puedes saber en cuál estás.”",
+ "sub": "(la cinta, los tres números de tu analítica y el índice de los hepatólogos; los cinco que la mueven medidos con resonancia, y los tres que te venden)",
+ "meta": "Guía del vídeo · Evidencia verificada contra los ensayos originales · Con hoja para medirte hoy y repetir a las doce semanas",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**Las dos grasas, y la que desagua directo en el hígado",
+  "**01**LA MEDIDA — cintura entre altura, y el índice de los hepatólogos con tus números",
+  "**02**LA TABLA — los cinco que la mueven, medidos con resonancia o TAC",
+  "**03**Los tres que te venden (y el carbohidrato de moda, con su ensayo)",
+  "**04**El plan de doce semanas, como referencia",
+  "**05**Tu hoja: hoy y a las doce semanas",
+  "**06**Para llevarte a casa",
+  "Referencias completas"
+ ]
+}

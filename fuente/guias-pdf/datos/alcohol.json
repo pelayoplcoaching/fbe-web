@@ -1,0 +1,619 @@
+{
+ "bloques": [
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "p",
+     "En 2026 hay dos informes serios sobre alcohol y salud encima de la mesa, y no dicen lo mismo. La mayoría de los canales te enseñará solo el que le conviene. Aquí tienes los dos, con sus diseños, sus cifras, sus límites y el porqué exacto de su desacuerdo, para que la conclusión la saques tú."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 00",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Cómo leer esta guía",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Tres reglas antes de la primera cifra",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "**Uno: aquí no hay sermón.** Esta guía no viene a quitarte nada de la mano: viene a ponerte el precio delante. Beber es una decisión adulta de ocio, y las decisiones adultas se toman mejor con la etiqueta completa. Lo que ya no se sostiene es tomarla creyendo que es una decisión de salud.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "**Dos: casi toda esta evidencia es asociación**, no ensayo aleatorizado —nadie va a aleatorizar a miles de personas a beber durante veinte años—. Por eso importa tanto el sesgo que abre la sección 01 y por eso esta guía distingue siempre entre lo que la evidencia dice con fuerza y lo que solo sugiere. Quien te venda certeza absoluta en este tema, en cualquiera de las dos direcciones, te está vendiendo humo.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "p",
+   "x": "**Y tres, el 80/20 de siempre:** si bebes poco y de vez en cuando, la señal sobre tu salud es pequeña comparada con lo que de verdad mueve la aguja: entrenar, dormir y comer bien. Esta guía te da los números precisamente para que pongas cada cosa en su sitio, sin pánico y sin cuentos.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "SI LA BEBIDA TE PREOCUPA — la puerta abierta, antes de empezar"
+    ],
+    [
+     "p",
+     "Te lo digo como médico y como el que ha sido: si tu forma de beber te preocupa, aunque nadie más lo haya notado, hablarlo con tu médico de cabecera es un buen primer paso, y no hace falta tocar fondo para darlo. Preguntar a tiempo es de gente que se toma en serio su salud."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 01",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "El mito de la copita: la comparación estaba trucada",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "De dónde salió la idea de que el vino era medicina",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "Durante décadas, los estudios observacionales mostraron una y otra vez que los bebedores moderados vivían más que los abstemios: la famosa **curva en jota**. No era una conspiración de bodegas: era lo que decían los datos, y la medicina entera —me incluyo— se lo creyó. La trampa estaba en **quiénes eran los abstemios** de esos estudios.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO HISTÓRICO — Fillmore y Stockwell, 2006-2016: el sesgo del abstemio enfermo"
+    ],
+    [
+     "p",
+     "El grupo de “no bebe nada” de aquellos estudios estaba lleno de gente que no bebía **porque ya estaba enferma**, o porque había dejado el alcohol tras años de abusar de él. Comparabas bebedores moderados sanos contra un grupo que mezclaba enfermos y exbebedores, y claro: el vino parecía un elixir."
+    ],
+    [
+     "p",
+     "Cuando Stockwell y colaboradores rehicieron el metaanálisis corrigiendo ese sesgo (2016, J Stud Alcohol Drugs: 87 estudios), la protección de la copita **se encogió hasta desaparecer**. Y encontraron además el detalle que delata el truco: los bebedores ocasionales —menos de una copa a la semana, una dosis sin efecto fisiológico posible— mostraban la misma “protección” que los moderados. Si la copa de menos de una vez por semana también “protege”, lo que protege no es la copa: es estar sano de partida."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "EL ESTUDIO RECIENTE — La genética como juez: aleatorización mendeliana"
+    ],
+    [
+     "p",
+     "La forma moderna de esquivar el sesgo: usar variantes genéticas que hacen beber más o menos —repartidas al azar al nacer, como una aleatorización natural— y ver qué pasa con el corazón. El estudio de referencia (Millwood, 2019, The Lancet: **512.000 adultos** de la cohorte China Kadoorie) no encontró la protección cardiovascular de los estudios clásicos, y el riesgo de ictus subía de forma continua con la dosis genéticamente predicha."
+    ],
+    [
+     "p",
+     "Y el análisis conjunto más reciente (Carr, 2024, Nature Communications) lo resume así: los estudios observacionales clásicos ven protección coronaria; los mendelianos, diseñados para esquivar los sesgos, **no ven asociación**. La copita nunca te protegió: los estudios comparaban mal desde el principio, y con una comparación trucada cualquier cosa parece un elixir."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 02",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Informe 1 — El estudio de 2026",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "El informe que el gobierno encargó y luego no quiso en sus guías",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "**Qué es.** El *Alcohol Intake and Health Study* (George y colaboradores) es la síntesis de evidencia más completa disponible sobre alcohol y salud: un panel científico convocado en 2023 por el gobierno de Estados Unidos —con expertos filtrados por conflictos de interés— para cuantificar el riesgo del alcohol por nivel de consumo, patrón, sexo y edad, modelando el riesgo a lo largo de la vida sobre las enfermedades y lesiones con vínculo causal establecido con el alcohol. Su destino tiene un detalle de película: las guías dietéticas americanas de enero de 2026 salieron **sin sus conclusiones** —se quedaron en un genérico “consuma menos alcohol”—, y el equipo lo publicó por su cuenta en junio en la revista Journal of Studies on Alcohol and Drugs.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "LO QUE CONCLUYE — las tres cifras para enmarcar"
+    ],
+    [
+     "p",
+     "**1. Sin efecto protector a ningún nivel de consumo.** Ninguno. La copita incluida. Las asociaciones favorables sueltas que aparecen en algunos análisis no compensan, sumadas, el riesgo del resto de desenlaces."
+    ],
+    [
+     "p",
+     "**2. El riesgo sube de forma progresiva con la dosis** y es detectable ya en consumos bajos: en torno a **6,5-7 bebidas semanales** —una al día—, el riesgo de morir por una causa atribuible al alcohol a lo largo de la vida ronda ya el **1 entre 100**."
+    ],
+    [
+     "p",
+     "**3. Con 14 bebidas semanales** —el antiguo tope de las guías americanas para hombres—, ese riesgo sube a **1 entre 25**. Uno de cada veinticinco. En una cena de amigos, alguien de la mesa."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "Y EL PATRÓN: NO SOLO CUÁNTO, TAMBIÉN CÓMO"
+    ],
+    [
+     "p",
+     "El estudio midió también el consumo **por ocasión**: por encima de una bebida por sentada, cada bebida extra se asocia a un aumento progresivo del riesgo de cáncer de mama, enfermedad cardiovascular y lesiones. Concentrar el alcohol de la semana en un atracón es de los peores formatos posibles: el hígado, el corazón, el sueño y tu capacidad de decidir reciben el golpe entero de una vez. La conclusión operativa del panel: bajar la recomendación a **no más de una bebida al día**, para hombres y para mujeres."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**La objeción del abuelo, con cariño.** Sí: todos tenemos un abuelo que se bebió su vasito cada día y llegó a los noventa y tantos. La estadística no le quita el mérito a tu abuelo; te habla del resto de la mesa. Un riesgo de 1 entre 25 significa exactamente eso: 24 no les pasa, y a uno sí. Tu abuelo estaba entre los 24. El problema es que nadie sabe de antemano en qué silla se sienta.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 03",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Informe 2 — NASEM",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Y el porqué exacto de que dos informes serios no digan lo mismo",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "p",
+   "x": "Aquí está el matiz que me obliga mi bata, y que casi ningún canal te contará: meses antes, las **Academias Nacionales de Ciencias de EE. UU. (NASEM)** publicaron su propia revisión —encargada por el Congreso, con 1,3 millones de dólares de presupuesto— y llegaron a conclusiones más amables con el consumo moderado.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "LO QUE DICE NASEM (2025)"
+    ],
+    [
+     "p",
+     "Comparando consumo moderado (hasta 2 bebidas/día en hombres, 1 en mujeres) con no haber bebido nunca: un **16% menos de mortalidad total** (certeza moderada, sobre 8 estudios), un **22% menos de enfermedad cardiovascular** (sobre 2 estudios) y un **10% más de cáncer de mama** (certeza moderada). Para la mayoría del resto de cánceres, evidencia insuficiente para concluir nada."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "POR QUÉ DIVERGEN — las cuatro diferencias que lo explican"
+    ],
+    [
+     "p",
+     "**1. La comparación.** NASEM compara bebedores moderados actuales contra “nunca bebedores” en estudios observacionales: exactamente el terreno donde vive el sesgo del abstemio de la sección 01. George modela el riesgo acumulado a lo largo de la vida con la evidencia ajustada por esos sesgos."
+    ],
+    [
+     "p",
+     "**2. Cuántos estudios y cuáles.** NASEM se limitó a estudios publicados desde 2010 y acabó concluyendo sobre puñados pequeños (8 estudios para mortalidad, 2 para lo cardiovascular). George integra el cuerpo completo de evidencia por desenlace."
+    ],
+    [
+     "p",
+     "**3. Qué desenlaces cuentan.** NASEM examinó ocho preguntas de salud; George modela todas las enfermedades y lesiones con vínculo causal con el alcohol, incluidas las lesiones y los cánceres digestivos, que cargan mucho riesgo."
+    ],
+    [
+     "p",
+     "**4. El contexto, que también existe.** Al panel NASEM se le han señalado públicamente miembros con vínculos con la industria del alcohol; al estudio de George, presión política e industrial hasta dejarlo fuera de las guías. Ninguno de los dos informes nació en terreno neutral, y te lo digo porque este canal no esconde los datos que no le convienen."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Mi lectura, con los dos informes delante:** incluso NASEM, el informe amable, encuentra más cáncer de mama con consumo moderado; y su protección cardiovascular es justo el hallazgo que la genética no consigue replicar. La dirección de la evidencia apunta con claridad hacia **“menos es mejor”**. Pero la magnitud exacta en consumos bajos sigue en disputa entre gente seria, y quien te venda certeza absoluta —en cualquier dirección— te está vendiendo humo. Con eso sobre la mesa, decide tú.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 04",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Lo que le hace a tu sueño, a tu músculo y a tu dieta",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "La parte que más nos toca a los que entrenamos",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "EL SUEÑO: TE AYUDA A CAER... Y TE ROBA LA NOCHE"
+    ],
+    [
+     "p",
+     "La revisión de referencia (Ebrahim, 2013, Alcoholism: Clinical and Experimental Research) lo midió en laboratorio de sueño: el alcohol **acorta el tiempo que tardas en dormirte** —por eso engaña— y a cambio **suprime el sueño REM y fragmenta la segunda mitad de la noche**, que es donde vive buena parte de la recuperación mental. A más dosis, más destrozo. Traducción práctica: el alcohol pegado a la almohada es de las peores colocaciones posibles; aléjalo de la cama."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "EL MÚSCULO: LA FIESTA LA PAGA LA SÍNTESIS DE PROTEÍNA"
+    ],
+    [
+     "p",
+     "El experimento clave (Parr, 2014, PLoS ONE): deportistas tras una sesión dura, con su proteína bien tomada... y alcohol encima (una dosis grande, tipo salida de sábado: 1,5 g/kg, unas 12 bebidas). Resultado: la síntesis de proteína muscular de la recuperación cayó un **24% incluso tomando la proteína**, y un **37%** cuando el alcohol iba con carbohidrato en vez de proteína. La señalización de construcción (mTOR) quedó directamente atenuada."
+    ],
+    [
+     "p",
+     "El matiz honesto: n=8 y una dosis de atracón, no de una caña. Pero fíjate en qué patrón es exactamente ese: el del festival, el de la celebración. La noche del atracón no solo pierdes la noche: pierdes parte del entrenamiento que la precedió."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "LA DIETA: 7 KCAL POR GRAMO QUE NO SACIAN"
+    ],
+    [
+     "p",
+     "El alcohol aporta **7 kcal por gramo** —casi como la grasa— sin proteína, sin micronutrientes y sin saciedad, y mientras se metaboliza **frena la oxidación de grasas**. Un tercio ronda las 140 kcal; un combinado con refresco azucarado, bastante más. Si estás en definición, es de los peores tratos calóricos que existen. Los números bebida a bebida los tienes en la **Tabla calórica de bebidas alcohólicas de FBE**, el documento hermano de esta guía."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 05",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Qué hacer con todo esto, según tu perfil",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "El precio delante, y tú decides",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "SI NO BEBES"
+    ],
+    [
+     "p",
+     "No empieces. No hay ninguna razón de salud para hacerlo, y la del vino cardioprotector acaba de quedarse sin estudios que la sostengan. Esto no es opinión: es la conclusión convergente de los dos informes y de la genética."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "verde",
+   "p": [
+    [
+     "tit",
+     "SI BEBES MUY DE VEZ EN CUANDO"
+    ],
+    [
+     "p",
+     "Unas pocas veces al mes: la señal sobre tu salud es pequeña comparada con lo que de verdad mueve la aguja: entrenar, dormir, comer bien. El ochenta por ciento de siempre. Sin pánico y sin culpa."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "naranja",
+   "p": [
+    [
+     "tit",
+     "SI BEBES A DIARIO PORQUE CREÍAS QUE ERA SANO"
+    ],
+    [
+     "p",
+     "Esa razón ya no existe. Lo que estás comprando es relajación, ritual y momento social a cambio de un poco de riesgo. Puede ser un intercambio que decidas hacer con los ojos abiertos, pero llámalo por su nombre: es ocio, no es medicina."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "SI TU FORMATO ES EL ATRACÓN"
+    ],
+    [
+     "p",
+     "Es el peor formato que existe por ocasión: cáncer de mama, corazón y lesiones suben con cada bebida extra de la sentada, y tu sueño y tu músculo pagan la fiesta entera esa noche. Si vas a beber lo mismo en la semana, concentrarlo es la peor manera de hacerlo."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "morado",
+   "p": [
+    [
+     "tit",
+     "SI ENTRENAS"
+    ],
+    [
+     "p",
+     "Aléjalo de la almohada y de tus entrenamientos duros. Y si un día decides beber, que sea decisión y no inercia: pocas, lentas, con agua en medio y comida de verdad, como reducción de daños de un plan de ocio, no como plan de salud."
+    ]
+   ]
+  },
+  {
+   "t": "caja",
+   "col": "rojo",
+   "p": [
+    [
+     "tit",
+     "Y LA PUERTA ABIERTA, UNA VEZ MÁS"
+    ],
+    [
+     "p",
+     "Si al leer esta guía has sentido que tu historia se parece demasiado a la que cuento en el vídeo, o si tu forma de beber te preocupa aunque nadie más lo haya notado: tu médico de cabecera es un buen primer paso, y no hace falta tocar fondo para darlo. Preguntar a tiempo es de gente que se toma en serio su salud. Que es exactamente lo que eres si has llegado hasta aquí."
+    ]
+   ]
+  },
+  {
+   "t": "sec",
+   "x": "SECCIÓN 06",
+   "tam": 11.0,
+   "col": "7b3fb8"
+  },
+  {
+   "t": "h2",
+   "x": "Para llevarte a casa",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "sub",
+   "x": "Si solo guardas una página de esta guía, que sea esta",
+   "tam": 10.5,
+   "col": "888888"
+  },
+  {
+   "t": "llevar",
+   "cel": [
+    [
+     "La copita nunca fue medicina",
+     "La protección del bebedor moderado desaparece al corregir el sesgo del abstemio enfermo, y la genética no la encuentra. La comparación estaba trucada desde el principio."
+    ],
+    [
+     "Informe 1: el estudio de 2026",
+     "Sin efecto protector a ningún nivel. ~1 bebida/día: riesgo vital atribuible ~1 entre 100. 14 bebidas/semana: 1 entre 25."
+    ],
+    [
+     "Informe 2: NASEM, y la disputa honesta",
+     "−16% mortalidad en moderados vs nunca... sobre 8 estudios observacionales y con +10% de cáncer de mama. La magnitud en dosis bajas sigue en disputa; la dirección, no."
+    ],
+    [
+     "El atracón es el peor formato",
+     "Por encima de 1 bebida por ocasión, el riesgo de mama, corazón y lesiones sube con cada copa extra de la sentada. Mismo total semanal, mucho peor reparto."
+    ],
+    [
+     "Tu sueño y tu músculo pagan la fiesta",
+     "Menos REM y noche fragmentada; síntesis proteica −24% incluso con la proteína tomada (dosis de atracón). Lejos de la almohada y del entreno duro."
+    ],
+    [
+     "Es ocio, no es medicina",
+     "Si decides beber, que sea decisión y no inercia: pocas, lentas, con agua y comida. El 80% de tu salud sigue viviendo en entrenar, dormir y comer bien."
+    ]
+   ]
+  },
+  {
+   "t": "cita",
+   "col": "morado",
+   "p": [
+    [
+     "p",
+     "Si esta guía le quita a una sola persona la idea de que beber es cuidarse, ya ha valido la pena."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Referencias completas",
+   "tam": 18.0,
+   "col": "5b2c91"
+  },
+  {
+   "t": "p",
+   "x": "Todas las afirmaciones y cifras de esta guía se apoyan en las fuentes siguientes, verificadas una a una. Los títulos están en inglés porque así se publican; cualquiera se localiza en PubMed en segundos.",
+   "tam": 10.5,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "ref",
+   "x": "**George S, Naimi TS, Keyes K, et al.** Alcohol Intake and Health Study: no protective effect at low levels, with mortality increasing to 1 in 25 at 14 drinks per week. *J Stud Alcohol Drugs.* 2026;87(4):621-38. doi: 10.15288/jsad.25-00435",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El informe 1: encargo del gobierno de EE. UU., panel filtrado por conflictos, publicado de forma independiente tras quedar fuera de las guías dietéticas 2025-2030.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**NASEM.** Review of Evidence on Alcohol and Health. National Academies of Sciences, Engineering, and Medicine; 2025.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El informe 2: −16% mortalidad y −22% ECV en moderados frente a nunca bebedores (8 y 2 estudios), +10% cáncer de mama; encargo del Congreso; críticas publicadas por vínculos de panel y manejo del sesgo del abstemio (Stockwell, J Stud Alcohol Drugs 2025, doi: 10.15288/jsad.25-00075).",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Stockwell T, Zhao J, Panwar S, et al.** Do “moderate” drinkers have reduced mortality risk? A systematic review and meta-analysis of alcohol consumption and all-cause mortality. *J Stud Alcohol Drugs.* 2016;77(2):185-98. doi: 10.15288/jsad.2016.77.185",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El sesgo del abstemio enfermo corregido: la protección desaparece; los bebedores de menos de una copa/semana mostraban la misma “protección” — el delator del artefacto. Precedente: Fillmore 2006.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Millwood IY, et al.** Conventional and genetic evidence on alcohol and vascular disease aetiology: prospective study of 500,000 men and women in China. *Lancet.* 2019;393(10183):1831-42.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "La genética como juez: sin protección cardiovascular con el consumo genéticamente predicho; el ictus sube de forma continua con la dosis.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Carr S, et al.** A burden of proof study on alcohol consumption and ischemic heart disease. *Nat Commun.* 2024;15:4082. doi: 10.1038/s41467-024-47632-7",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El análisis conjunto: los observacionales ven protección coronaria; los mendelianos, diseñados contra el sesgo, no ven asociación.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Ebrahim IO, et al.** Alcohol and sleep I: effects on normal sleep. *Alcohol Clin Exp Res.* 2013;37(4):539-49.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El sueño: acorta el tiempo en dormirse, suprime el REM y fragmenta la segunda mitad de la noche, con efecto dosis-dependiente.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Parr EB, et al.** Alcohol ingestion impairs maximal post-exercise rates of myofibrillar protein synthesis following a single bout of concurrent training. *PLoS ONE.* 2014;9(2):e88384. doi: 10.1371/journal.pone.0088384",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "El músculo: tras entrenar, síntesis proteica −24% con alcohol pese a tomar la proteína, y −37% con carbohidrato; señalización mTOR atenuada. Dosis de atracón, n=8: el patrón exacto que el estudio de 2026 señala como el peor.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "ref",
+   "x": "**Fuerza Basada en Evidencia.** Tabla calórica de bebidas alcohólicas. Documento FBE de asesoría deportiva.",
+   "tam": 9.3,
+   "col": "3a3a3a"
+  },
+  {
+   "t": "nota",
+   "x": "Los números bebida a bebida: 7 kcal/g, comparativa por 100 ml y por ración típica, y recomendaciones prácticas.",
+   "tam": 8.8,
+   "col": "888888"
+  },
+  {
+   "t": "cierre",
+   "p": [
+    "La copita nunca fue medicina: los estudios comparaban mal desde el principio.",
+    "El mejor estudio disponible dice que menos es mejor a cualquier nivel, y que el atracón es el peor formato. Con los dos informes sobre la mesa y el precio delante, la decisión ya es tuya. Sin pánico, sin culpa, y sin cuentos.",
+    "Fuerza Basada en Evidencia · Confianza, esfuerzo y compromiso"
+   ]
+  }
+ ],
+ "titulo": "Alcohol: los dos informes sobre la mesa",
+ "cita": "“Este canal no viene a quitarte la cerveza de la mano: viene a ponerte el precio delante para que decidas con la etiqueta completa. Es ocio, no es medicina.”",
+ "sub": "(el estudio de 2026, el informe que dice lo contrario, y cómo leer los dos sin que te engañen)",
+ "meta": "Guía de evidencia del vídeo · Todos los estudios y las cifras, verificados",
+ "pie": [
+  "**Pelayo Fernández Cidón**",
+  "Médico internista · Prescriptor de fuerza · Nutricionista clínico Fuerza Basada en Evidencia",
+  "Confianza, esfuerzo y compromiso"
+ ],
+ "indice": [
+  "Índice",
+  "**00**Cómo leer esta guía (sin sermones)",
+  "**01**El mito de la copita: la comparación estaba trucada",
+  "**02**Informe 1 — El estudio de 2026 (George y colaboradores)",
+  "**03**Informe 2 — NASEM, y por qué divergen dos informes serios",
+  "**04**Lo que le hace a tu sueño, a tu músculo y a tu dieta",
+  "**05**Qué hacer con todo esto, según tu perfil",
+  "**06**Para llevarte a casa",
+  "Referencias completas"
+ ]
+}
