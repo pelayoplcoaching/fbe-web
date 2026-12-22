@@ -27,6 +27,7 @@ GG = [('medir', 'Mide tu fuerza', [
         ('analitica', '', 'Los cinco análisis que tu chequeo no incluye y los tres que ya tienes.'),
         ('grasa-visceral', '', 'Una cinta, tres números de tu analítica y lo que la mueve.'),
         ('guia-cintura', 'La cinta y el plan de la semana', 'Dónde va la cinta, los dos cortes, las cinco casillas para tu médico y el plan en una hoja.'),
+        ('guia-testosterona', 'La tabla de los botes y la hoja de la analítica', 'La tabla de ingredientes en tres columnas, lo que la sube de verdad y la hoja de la analítica para tu médico.'),
         ('hospital', '', 'Seis semanas en casa antes de un ingreso.'),
         ('miostatina', 'Lo que la FDA ha aprobado de verdad', 'La noticia, y qué hacer si estás con Ozempic o tirzepatida.')])]
 from PIL import Image as _GGI
