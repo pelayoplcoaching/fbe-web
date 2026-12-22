@@ -140,3 +140,14 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
 - La voz va solo en los vídeos para redes. En la web las animaciones siguen mudas, con su «Lo mismo, en texto». Al subirlos: marcar la casilla de contenido hecho con IA donde la pidan (TikTok, Instagram, YouTube).
 - Fondos: si existe `fuente/animaciones/fondos/anim-<escena>-v.webp` (y `-h`), el motor lo pone detrás del dibujo (`telon` en motor.js: oscurecido arriba, zoom muy lento, se apaga en el cierre); en la web sale como `img/anim-<escena>.webp`. Sin imagen, todo queda como estaba. Las 16 están puestas desde el 22/12/2026 (ver «Tanda 6» en `diseno.md`). Prompts en el doc del proyecto «claude/imagenes-tanda-6-animaciones-prompts.md» (37: 16 fondos, 10 cabeceras `web-<pagina>` y 11 `web-preg-<tema>` para las páginas de preguntas).
 
+## Enlaces a la web en las descripciones de YouTube (22/12/2026, con el OK de Pelayo)
+- Los seis vídeos más vistos llevan un bloque «🧪 … en la web, gratis» antes de «🔗 Enlaces y Redes Sociales», y el último enlace es siempre `/guias-gratis`. El resto del texto no se tocó. Cambios, por si hay que deshacerlos:
+  - O8E-sm07riQ (4 pruebas a los 40): la guía, de `4pruebasdefuerza.…` (escrito sin https://) a `/guia-cuatro-pruebas-de-fuerza`; bloque con `/silla-camara` y `/chequeo`.
+  - pGxgFQDW0zs (FDA): la guía, de `antimiostatina.…` a `/guia-lo-que-ha-aprobado-la-fda`; bloque con `/boletin-anti-miostatina-y-fuerza` y `/silla-camara`.
+  - z-YvhaX1JMs (fuerza a los 50): bloque con `/silla-camara` y `/prension`.
+  - t2rx-YiSJHE (creatina): primera línea nueva con `/guia-creatina-doce-respuestas`; bloque con `/preguntas#t-creatina` y `/suplementos`.
+  - 1ah9vpIhEic (longevidad): primera línea nueva con `/video-cinco-numeros-de-longevidad`; bloque con `/prension`, `/zonas-pulso` y `/chequeo`.
+  - R2AHdLNdaOI (2 suplementos): la guía, de `guiasuplementos1.…` a `/guia-6-suplementos`; bloque con `/suplementos` y `/guia-creatina-doce-respuestas`.
+- Se hace en YouTube Studio desde su Chrome (`/video/<id>/edit`; en segundo plano tarda en cargar: hacer una captura la despierta). En una descripción, los enlaces siempre con https://.
+- Sin tocar: otros once vídeos siguen enlazando la página vieja de su guía en MailerLite (funciona), y cuatro (z-YvhaX1JMs, EmNY6KhbAUg, xd_PT3hMMFM, HsOL8cev4d4) dicen que el número 1 de la Revisión «sale el 25 de diciembre y es gratis», que deja de valer ese día. Propuesto a Pelayo.
+
