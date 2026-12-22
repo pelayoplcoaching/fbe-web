@@ -591,6 +591,7 @@ exec(open('mapa.py', encoding='utf-8').read())  # mapa de la evidencia: los estu
 exec(open('cuerpo.py', encoding='utf-8').read())  # tu cuerpo, por partes: figura interactiva (21/12/2026)
 exec(open('ano.py', encoding='utf-8').read())  # tu año en FBE: resumen de lo guardado en el dispositivo (22/12/2026)
 exec(open('preguntas.py', encoding='utf-8').read())  # preguntas de los comentarios, una página por pregunta (22/12/2026)
+exec(open('prensa.py', encoding='utf-8').read())  # para la prensa: presentación, temas, foto y logotipo (22/12/2026)
 exec(open('cruces.py', encoding='utf-8').read())  # enlaces cruzados: glosario, herramientas, artículos y preguntas (22/12/2026)
 exec(open('ia.py', encoding='utf-8').read())  # llms.txt: la web contada a los buscadores con IA (22/12/2026)
 exec(open('comun.py', encoding='utf-8').read())  # lo común a todas las páginas, también a las que se crean al final (22/12/2026)

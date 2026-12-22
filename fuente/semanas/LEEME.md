@@ -1,0 +1,25 @@
+# Una sola fuente por semana
+
+Cada domingo hay un archivo, `semanas/<fecha>.md`. De ahí salen el correo de MailerLite y el artículo de la web: el texto se escribe (y se corrige) una vez.
+
+## Antes de enviar
+1. Copiar el de la semana anterior y cambiar la cabecera y el texto. En `video:`, solo el código del vídeo (lo que va detrás de youtu.be/).
+2. `python3 fuente/correos/semana.py <fecha>` escribe `correos/boletines/<fecha>-semana.html`, que se sube tal cual al borrador de MailerLite. Avisa si falta el vídeo o la portada de la guía.
+3. Pasar el comprobador de bandeja de MailerLite al borrador. Lo programa o lo envía Pelayo.
+
+## Cuando ya ha salido (la tarea de los lunes)
+1. Poner en `u:` la dirección de la versión web del envío.
+2. `python3 fuente/correos/semana.py <fecha> --web` escribe el artículo (`articulos/<archivo>.md`) y añade la línea de `boletin.json`.
+3. `bash fuente/generar.sh` y las pruebas de siempre.
+Si Pelayo cambió algo en MailerLite a última hora, se cambia también aquí antes del paso 2: manda lo que se envió.
+
+## La cabecera
+- Para los dos: `archivo` (nombre del .md del artículo), `slug`, `tema` (el nombre de la campaña sin «Newsletter · »), `titulo`, `corto`, `desc`, `img`, `rel`, `video`, `u`.
+- Solo el correo: `asunto`, `pre` (lo que se lee en la bandeja), `cabecera` (clara u oscura), `h1` (línea | línea en morado; ` / ` parte), `entradilla`, `foto` (dirección | descripción), `minutos`, `signo` (el del recuadro negro; si no se pone, !), `tarjetas` (3 o 4: `arriba=abajo`, con * la morada), `pie_tarjetas`, `etiquetas` (una tanda por estudio, separadas por ;), `imagen`, `pasos` (cuatro), `claves` (tres: icono=título=texto), `frase`, `tarea`, `guia` (PDF de la web | nombre | texto; el botón va siempre directo al PDF), `pie_video`, `turno`.
+- Tarjetas moradas de aviso: `promo` (tras la evidencia) y `promo_final` (tras el vídeo): etiqueta | sobretítulo | título | párrafo // párrafo | botón | enlace | pie. Nunca pasan a la web.
+
+## El texto
+Markdown sencillo, el de los artículos. Primer párrafo: la entrada. `**Etiqueta:** texto` en un párrafo suelto: recuadro negro. Tres puntos que empiezan por una cifra en negrita: las tres cifras. `> `: cita del vídeo. Tres secciones, con estos títulos: «Lo que cambia» (una frase y `1. **título** texto`), «La evidencia» (por estudio: referencia en negrita, comentario y doi) y «Qué hacer con esto».
+Un párrafo que empieza por `[correo] ` sale solo en el correo; por `[web] `, solo en la web; por `[medico] `, en el recuadro del fonendo.
+
+El 27/12/2026 y el 3/1/2027 están pasados a este formato y dan, palabra por palabra, los borradores que hay en MailerLite (comprobado el 22/12/2026).
