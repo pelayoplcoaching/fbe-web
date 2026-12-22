@@ -39,7 +39,7 @@ return {{}};
 '''
 
 IMG = {'01': '/_blob/9ea80af86c0a665d642b05dc8bbf0c11', '02': '/_blob/525769af7cdff9bb9c560a0b3e45f6dc', '03': '/_blob/ba5ca6241c185a418a0904a9572e3c6b', '04': '/_blob/5e89e4c418d0178ced19c5fe7b19799a', '05': '/_blob/12936d0ebed0fa3e8329ce060ede84bc',
-       '06': '/_blob/0a024a93f26d11849ff2dad37cb9d79e', '07': '/_blob/5f000995a6b0fe7360fa567246f48a35', '08': '/_blob/6b547ff2f61235f35064cc2cedd49bb2', '09': '/_blob/dc80f52c4f341856d005e6736e89e058', '10': '/_blob/f267744e96d0d38cfea875fa7def9a90'}
+       '06': '/_blob/0a024a93f26d11849ff2dad37cb9d79e', '07': '/_blob/5f000995a6b0fe7360fa567246f48a35', '08': '/_blob/6b547ff2f61235f35064cc2cedd49bb2', '09': '/_blob/dc80f52c4f341856d005e6736e89e058', '10': '/_blob/9254720dff7605cc6bfa4dbb469510ea'}
 FONDO = {k: v['fondo'] for k, v in json.load(open(AQUI + '/teselas/datos.json')).items()}
 RAIZ = lambda fondo, color: f'width: 1080px; height: 1350px; box-sizing: border-box; padding: 64px 64px 54px; display: flex; flex-direction: column; background: {fondo}; color: {color}; font-family: Archivo, Arial, sans-serif; white-space: nowrap; position: relative; overflow: hidden'
 ANILLO = '<div aria-hidden="true" style="position: absolute; right: -230px; top: -230px; width: 720px; height: 720px; border-radius: 50%; border: 90px solid rgba(255,255,255,0.06)"></div>'
@@ -94,20 +94,20 @@ S['06-paso'] = ('Casilla 4: el paso', clara(6, 'CASILLA 4 DE 5', 'Diez minutos<b
 S['07-mano'] = ('Casilla 5: la mano', clara(7, 'CASILLA 5 DE 5', 'La fuerza<br>de la mano', 'Se mide con un dinamómetro: lo aprietas y te da<br>los kilos. Sin aparato, la casilla en blanco.', 'SEÑAL DE ALARMA', 'Menos de 27 kg en hombres<br>y de 16 kg en mujeres.', 'Corte del consenso europeo, pensado también para mayores.<br>No vale marcarla porque abres bien los botes de garbanzos.', 'Leong y cols. · Lancet · 2015 · Cruz-Jentoft y cols. · 2019', icono='!'))
 S['08-plan'] = ('Si te falta alguna: no vas tarde', clara(8, 'SI TE FALTA ALGUNA', 'No vas<br>tarde', 'La silla mejora entrenando fuerza.<br>El equilibrio se entrena.<br>Levantarse del suelo se aprende practicándolo.', 'CON MIS ATLETAS DE CINCUENTA Y TANTOS', 'Dos días de fuerza<br>a la semana.', 'A las doce semanas repetimos las pruebas. Casi todos los ensayos<br>son en mayores de sesenta: el dato para los cincuenta no lo tengo.', 'Liu y Latham 2009 · Lesinski 2015 · Seeley 2026', icono='2'))
 S['09-medico'] = ('Ojo al verbo: se asocia', clara(9, 'OJO AL VERBO', 'Se asocia', 'Nadie ha demostrado que marcar una casilla que hoy<br>no marcas te alargue la vida. Garantía no hay,<br>y no te la voy a prometer.', 'LA PARTE DE MÉDICO', 'No se hacen con mareo, con dolor<br>ni después de una caída reciente.', 'Y se consulta antes de entrenar por tu cuenta si pierdes fuerza<br>en pocas semanas, te caes sin un motivo claro o dejas de poder<br>hacer algo que hace seis meses hacías sin pensar.', 'Información general, no una valoración individual', icono='+'))
-S['10-guia'] = ('La guía: la hoja de las cinco casillas', f"""<div style="{RAIZ(FONDO['10'], '#FFFFFF')}">
+S['10-guia'] = ('El vídeo completo, el domingo a las 17:00 en YouTube', f"""<div style="{RAIZ(FONDO['10'], '#FFFFFF')}">
 {ANILLO}
 {cabecera(10, True)}
-<div style="margin-top: 44px; align-self: flex-start; font-size: 24px; font-weight: 800; letter-spacing: 0.14em; color: {V2}; background: {LILA}; border-radius: 999px; padding: 10px 24px; position: relative">GUÍA GRATUITA · PDF</div>
-<h1 style="margin: 26px 0 0; font-size: 96px; line-height: 1.0; font-weight: 900; letter-spacing: -0.03em; position: relative">La hoja de las<br>cinco casillas</h1>
-<p style="margin: 26px 0 0; font-size: 36px; line-height: 1.3; font-weight: 500; color: #F1E8FC; position: relative">Con un hueco para hoy y otro para dentro de doce<br>semanas, y la tabla para puntuar el suelo.</p>
+<div style="margin-top: 44px; align-self: flex-start; font-size: 24px; font-weight: 800; letter-spacing: 0.14em; color: {V2}; background: {LILA}; border-radius: 999px; padding: 10px 24px; position: relative">NUEVO VÍDEO · YOUTUBE</div>
+<h1 style="margin: 26px 0 0; font-size: 88px; line-height: 1.0; font-weight: 900; letter-spacing: -0.03em; position: relative">El domingo<br>a las 17:00,<br>el vídeo completo</h1>
+<p style="margin: 26px 0 0; font-size: 34px; line-height: 1.3; font-weight: 500; color: #F1E8FC; position: relative">«Si a los 50 puedes hacer estas 5 cosas,<br>envejeces bien».<br>Domingo 10 de enero, en YouTube.</p>
 {objeto('10', 6, -10)}
 <div style="background: #FFFFFF; color: {TINTA}; border-radius: 36px; padding: 30px 34px 28px; display: flex; flex-direction: column; box-shadow: 10px 12px 0 {V2}; position: relative">
-<div style="display: flex; align-items: center; gap: 24px"><div aria-hidden="true" style="flex: none; width: 68px; height: 68px; border-radius: 18px; background: {V}; display: flex; align-items: center; justify-content: center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6.5 11l5.5 5.5 5.5-5.5M5 20h14"/></svg></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 21px; font-weight: 800; letter-spacing: 0.14em; color: {V}">PARA DESCARGARLA</div><div style="font-size: 50px; line-height: 1.08; font-weight: 800; letter-spacing: -0.015em">El enlace está en mi perfil.</div></div>
+<div style="display: flex; align-items: center; gap: 24px"><div aria-hidden="true" style="flex: none; width: 68px; height: 68px; border-radius: 18px; background: {V}; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.4-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 21px; font-weight: 800; letter-spacing: 0.14em; color: {V}">PARA VERLO</div><div style="font-size: 50px; line-height: 1.08; font-weight: 800; letter-spacing: -0.015em">El enlace está en mi perfil.</div></div>
 </div>
-<p style="margin: 16px 0 0; font-size: 28px; line-height: 1.32; font-weight: 500; color: #3A3550">Una casilla en blanco es lo primero que te toca entrenar.</p>
+<p style="margin: 16px 0 0; font-size: 28px; line-height: 1.32; font-weight: 500; color: #3A3550">La guía gratuita está en la descripción del vídeo.</p>
 </div>
-<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 30px; font-size: 26px; font-weight: 700; color: {LILA}; position: relative"><span>#FuerzaBasadaEnEvidencia</span><span>El vídeo completo, en YouTube</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 30px; font-size: 26px; font-weight: 700; color: {LILA}; position: relative"><span>#FuerzaBasadaEnEvidencia</span><span>YouTube · @FuerzaBasadaEnEvidencia</span></div>
 </div>""")
 
 def escribe():

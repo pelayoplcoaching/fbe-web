@@ -10,6 +10,7 @@ GG = [('medir', 'Mide tu fuerza', [
       ('empezar', 'Empieza o vuelve', [
         ('guia-primeras-semanas', 'Cómo empezar: las primeras 4 semanas', 'Lo que importa al empezar y tus cuatro semanas, sesión a sesión.'),
         ('guia-dos-dias', 'Dos días de gimnasio a la semana', 'Las dos sesiones, una alternativa por ejercicio y la hoja de registro.'),
+        ('guia-ultima-serie', 'La última serie y la hoja de doce semanas', 'La prueba de la última serie, la tabla de proteína y una hoja para apuntar pesos y repeticiones.'),
         ('volver', 'Volver al gimnasio a los 40', 'Doce semanas, con qué peso empezar y cuándo subirlo.'),
         ('guia-mes-a-mes', 'Un año de fuerza, mes a mes', 'Qué notas en cada tramo, qué es en realidad y tu hoja de marcas.'),
         ('guia-plan-navidad', 'El plan mínimo para no perder músculo en Navidad', 'Una sesión de cinco ejercicios y tres semanas en una hoja.')]),
@@ -25,6 +26,7 @@ GG = [('medir', 'Mide tu fuerza', [
         ('rodilla', '', 'Dos preguntas para saber si sigues o paras.'),
         ('analitica', '', 'Los cinco análisis que tu chequeo no incluye y los tres que ya tienes.'),
         ('grasa-visceral', '', 'Una cinta, tres números de tu analítica y lo que la mueve.'),
+        ('guia-cintura', 'La cinta y el plan de la semana', 'Dónde va la cinta, los dos cortes, las cinco casillas para tu médico y el plan en una hoja.'),
         ('hospital', '', 'Seis semanas en casa antes de un ingreso.'),
         ('miostatina', 'Lo que la FDA ha aprobado de verdad', 'La noticia, y qué hacer si estás con Ozempic o tirzepatida.')])]
 from PIL import Image as _GGI
