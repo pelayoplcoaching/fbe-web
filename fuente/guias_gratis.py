@@ -5,6 +5,7 @@ GG = [('medir', 'Mide tu fuerza', [
         ('pruebas', '', 'Silla, flexiones, escaleras y barra: tu nota y qué mejorar primero.'),
         ('guia-fuerza-segun-nivel', '¿Cuánta fuerza deberías tener a los 40, 50 y 60?', 'Mano, silla y flexiones, con números por edad y una hoja para un año.'),
         ('guia-fuerza-padres', 'La fuerza de tus padres', 'La prueba de la silla, cuatro ejercicios en casa y la hoja para la nevera.'),
+        ('guia-cinco-casillas', 'Las cinco casillas a los 50', 'Cinco pruebas, tu hoja para hoy y para dentro de doce semanas y la tabla del suelo.'),
         ('sarcopenia', '', 'Las 37 recomendaciones de los internistas europeos, en cristiano.')]),
       ('empezar', 'Empieza o vuelve', [
         ('guia-primeras-semanas', 'Cómo empezar: las primeras 4 semanas', 'Lo que importa al empezar y tus cuatro semanas, sesión a sesión.'),
