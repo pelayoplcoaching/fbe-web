@@ -24,6 +24,8 @@ En el vídeo desarrollo el caso completo, pero te dejo las tres cosas que cambia
 2. **Midió la fuerza y no encontró diferencias.** Dinamómetro de mano y levantarse de una silla, a las 24 y a las 32 semanas: iguales con fármaco y con placebo. Eso no sale en ningún titular.
 3. **Lo que te afecta está en el grupo placebo.** Con tirzepatida sola, el 30 % de lo perdido era músculo; con semaglutida, en su ensayo grande, cerca del 40 %. De cada diez kilos que pierdes con estos fármacos, tres o cuatro no son grasa. Y a partir de los 45, ese músculo no vuelve solo.
 
+{{graf miostatina}}
+
 ## La evidencia
 
 **Pratley RE y cols. (2026). Apitegromab for lean mass preservation during tirzepatide-induced weight loss (EMBRAZE). Nature Medicine, 32(7):2673-2678.**

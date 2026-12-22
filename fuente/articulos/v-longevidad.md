@@ -21,6 +21,8 @@ Y empiezan a contar a los treinta, no a los setenta. {1:15}
 4. **Pulso en reposo.** Un corazón que late despacio suele ser un corazón eficiente. Mídelo por la mañana, antes de levantarte. El mío ronda los 45, después de muchos años. {5:09}
 5. **Masa muscular.** Tu reserva cuando caes enfermo, tu airbag cuando tropiezas. Sin escáner: la fuerza de agarre, la silla o el grosor de tu pantorrilla ya te dan pistas. {6:07}
 
+{{graf forma}}
+
 ## ¿Y si solo pudieras ocuparte de uno? {7:22}
 
 La respuesta tiene trampa: no tienes que elegir. Los cinco están conectados y casi todos mejoran con lo mismo, fuerza y trabajo aeróbico. Si me aprietas, el VO2 max es el más potente y, al entrenarlo, te llevas de regalo varios de los otros.

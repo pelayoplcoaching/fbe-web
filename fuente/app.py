@@ -16,8 +16,8 @@ _T_APR = {u for u, *_ in APRENDE} | {u for u, _ in TEMAS_MENU} | {'aprende.html'
 def _tab_de(arch):
     if arch == 'index.html': return 'inicio'
     if arch in _T_HERR: return 'herr'
-    if arch in _T_APR: return 'aprende'
-    if arch in ('mi-panel.html', 'ayuda.html', 'sin-conexion.html'): return 'panel'
+    if arch in _T_APR or arch.startswith(('boletin-', 'video-', 'pregunta-')): return 'aprende'
+    if arch in ('mi-panel.html', 'tu-ano.html', 'ayuda.html', 'sin-conexion.html'): return 'panel'
     if arch in ('pedir-plaza.html', 'programas.html', 'puesta-a-punto.html'): return 'plaza'
     return ''
 _TABS = [('inicio', 'index.html', 'casa', 'Inicio'), ('herr', 'herramientas.html', 'cajas', 'Herramientas'), ('aprende', 'aprende.html', 'birrete', 'Aprende'), ('panel', 'mi-panel.html', 'panel', 'Mi panel'), ('plaza', FORM, 'mas', 'Pedir plaza')]

@@ -23,6 +23,8 @@ En el vídeo desarrollo el caso completo, pero te dejo las tres cosas que cambia
 2. **Tu edad mueve tu número.** Con los años el músculo se vuelve duro de oído: a los 25 bastan ~0,24 g/kg por comida para saturar la respuesta; desde mediana edad hacen falta ~0,40. La misma tostada con café que a los 25 era un mensaje flojo, a los 50 no se oye.
 3. **El coste real no es el riñón.** 28 ensayos y 1.358 personas (Devries 2018): en riñones sanos, la proteína alta no cambia el filtrado. Los costes de verdad son otros: sacia, ocupa sitio en el plato y cuesta más. Por eso tu número no es «cuanto más mejor»: es el más alto que sostengas con comida de verdad.
 
+{{graf proteina}}
+
 ## La evidencia
 
 **Morton RW, et al. (2018). A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. Br J Sports Med, 52(6), 376-384.**

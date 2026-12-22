@@ -86,6 +86,7 @@ def _art_html(md, indice=None):
             cf = _art_cifras(items)
             if cf: out.append('<ul class="art-cifras">' + ''.join(f'<li><b>{_art_inl(c)}</b><span>{_art_inl(r)}</span></li>' for c, r in cf) + '</ul>')
             else: out.append('<ul class="art-puntos">' + ''.join(f'<li>{_art_inl(x)}</li>' for x in items) + '</ul>')
+        elif re.fullmatch(r'\{\{graf [a-z]+\}\}', b): out.append(GRAF[b[7:-2]])
         elif b.startswith('### '): out.append(f'<h3>{_art_inl(b[4:])}</h3>')
         elif b.startswith('## '):
             # (mejoras 9-11) id para el índice y ancla «#» al pasar el ratón
@@ -190,6 +191,7 @@ for _k, a in enumerate(ART):
 <p class="art-mas"><a class="enl" href="{'videos.html#todos' if ev else 'boletin.html'}">{'Todos los vídeos' if ev else 'Todos los envíos del boletín'}</a></p></div>
 </div></section>{ART_IND_JS if ind_h else ''}
 {_bc_bloque(tema)}'''
+    if 'class="gf"' in cuerpo: cuerpo += GRAF_JS
     pagina(arch, corto, a['desc'], _ah.escape(a['titulo']), f'Del {"vídeo" if ev else "boletín"} del {fecha_es(f)} · lectura de {_art_min(a["cuerpo"])} minutos', cuerpo,
            padre=('videos.html', 'Vídeos') if ev else ('newsletter.html', 'Boletín'))
     p = f'{SAL}/{arch}'; h = open(p, encoding='utf-8').read()

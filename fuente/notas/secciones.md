@@ -114,3 +114,8 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
 - `cruces.py`: la primera vez que un texto usa una palabra del glosario, enlaza a su definición (patrones en `_CR_G`, tope de cinco por texto); debajo de cada artículo, «Me lo habéis preguntado»; en cada herramienta, «Lo explico en»; en el glosario, «Sale en».
 - `ia.py`: `llms.txt` (índice) y `llms-full.txt` (texto) para ChatGPT, Claude, Perplexity y similares. Solo lo ya publicado. FBE Esencial no entra hasta el 3/1/2027: ese día, quitar el aviso de `ia.py` y añadirla.
 - Prueba: `preguntas.mjs`.
+
+## Tu año en FBE, gráficas de los estudios y pasada final común (22/12/2026)
+- `ano.py` -> `tu-ano.html` (noindex): el resumen del año de cada persona con lo que guarda su propio móvil (nada sale de ahí), y su imagen para compartir. Se llega desde Mi panel. Prueba: `ano.mjs`. Estilos `.ta-*`.
+- `graficas.py`: diez gráficas de estudios. En el artículo se escribe un bloque `{{graf nombre}}` (tension, proteina, comer, cama, agarre, pulso, forma, miostatina, alcohol, pasos) y sale la figura con su fuente y una tabla con los números. Cada cifra está comprobada en el resumen de PubMed: para una nueva, igual. Clases propias `gf-*` (nada de `m`, `v`, `s`: chocan con las globales). Prueba: `graficas.mjs`. Estilos `.gf-*` en `dic.css`.
+- `comun.py`: última pasada a las páginas que se crean tarde (artículos, preguntas, mapa, cuerpo): les pone pestañas de abajo, RSS, manifiesto, ajustes de lectura, imagen y migas de pan para buscadores. Si se crea un generador nuevo de páginas, que se ejecute antes de este. Lo vigila `datos.mjs`.

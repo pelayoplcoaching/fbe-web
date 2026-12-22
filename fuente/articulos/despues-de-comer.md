@@ -23,6 +23,8 @@ En el vídeo desarrollo las cuatro con su estudio y su letra pequeña, pero te d
 2. **El 52 % es verdad, y es lo que es.** El estudio de Houston con 25 personas existe: mover el talón sentado, trabajando el sóleo, redujo la subida de azúcar tras una bebida de glucosa un 52 % y la insulina un 60 %. La letra pequeña que nadie lee: horas seguidas de contracción, en un laboratorio, con electrodos comprobando que lo hacían bien. No veinte elevaciones de talón después del café. Un piloto de 2025 con diez personas con prediabetes, en condiciones reales: un 32 %. Mi veredicto como médico: sirve para una reunión de dos horas, un avión, el coche. Te salva una reunión; no te salva el día. El día lo salvan las piernas enteras.
 3. **El orden de los platos modifica el pico, no anula el plato.** Once personas con diabetes tipo 2 comieron el mismo plato dos veces en distinto orden: con el pan y el zumo al final, el azúcar a la hora fue un 37 % más bajo. En quince con prediabetes, el pico bajó más del 40 %. La fibra y la proteína hacen de embudo. Pero cuando el mismo grupo dio este consejo durante 16 semanas a 45 personas con prediabetes, la tolerancia a la glucosa no cambió. Baja el pico de hoy; lo que haga con tu analítica a tres meses depende de que lo sumes a lo demás. Si la cena es pizza entera, el orden te ahorra poco.
 
+{{graf comer}}
+
 ## La evidencia
 
 **Gao y cols. (2024). Enhanced muscle activity during interrupted sitting improves glycemic control in overweight and obese men. Scandinavian Journal of Medicine & Science in Sports, 34(4):e14628.**

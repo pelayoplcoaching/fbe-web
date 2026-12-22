@@ -23,6 +23,8 @@ En el vídeo desarrollo el caso completo, pero te dejo las tres cosas que cambia
 2. **No mide tu mano. Mide tu sistema.** La fuerza de prensión correlaciona con tu masa muscular total, la capacidad de tu sistema nervioso de activar fibras a la vez, tu salud cardiovascular y tu calidad metabólica. Es un biomarcador integrador, no un test de antebrazo.
 3. **No se sube entrenando la mano.** Si tu cifra está baja, no compres una pinza de mano. Entrena el cuerpo entero — sentadilla, peso muerto, press, dominadas, remo — dos o tres veces por semana, con cargas progresivas, durante meses. La fuerza de prensión sube como consecuencia. Y, con ella, todo lo demás.
 
+{{graf agarre}}
+
 ## La evidencia
 
 **Leong DP et al. (2015). Prognostic value of grip strength: findings from the Prospective Urban Rural Epidemiology (PURE) study. The Lancet, 386(9990), 266–273.**

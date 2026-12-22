@@ -23,6 +23,8 @@ En el vídeo desarrollo el caso completo, pero te dejo las tres cosas que cambia
 2. **El estudio de 2026 no encuentra efecto protector neto a ningún nivel.** Y dibuja una escalera: en torno a 1 bebida al día, el riesgo vital de morir por causa atribuible al alcohol ya supera 1 entre 1.000; con más de 8,5 a la semana supera 1 entre 100 (el techo que países como Australia o Reino Unido usan para fijar sus guías); con 14 a la semana, 1 entre 25.
 3. **No solo cuánto: también cómo.** Por encima de una bebida por sentada, cada bebida extra se asocia a más riesgo de cáncer de mama, enfermedad cardiovascular y lesiones. Y esa noche también pagan tu sueño (menos REM, segunda mitad fragmentada) y tu músculo (−24% de síntesis proteica tras entrenar, con dosis de atracón, incluso tomando la proteína).
 
+{{graf alcohol}}
+
 ## La evidencia
 
 **George S, Naimi TS, Keyes K, et al. (2026). Alcohol Intake and Health Study: No Protective Effect at Low Levels, With Mortality Increasing to 1 in 25 at 14 Drinks Per Week. Journal of Studies on Alcohol and Drugs, 87(4), 621–638.**

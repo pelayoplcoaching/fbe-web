@@ -136,10 +136,10 @@ await p.click(`#vid-rej a[data-v="${V[7].id}"]`); await p.waitForTimeout(150);
 const seg_ = t => t.split(':').reduce((a, n) => a * 60 + +n, 0);
 const caps7 = (X[V[7].id].c || []).filter(c => seg_(c.split(' ')[0]) < seg_(V[7].d)).length; // se descartan los que pasan de la duración
 ok((await p.getAttribute('#vid-ficha', 'data-v')) === V[7].id && await p.locator('#vid-ficha .vf-caps button').count() === caps7, 'al cambiar de vídeo cambia la ficha');
-const sinCap = V.find(v => !(X[v.id].c || []).length && !(X[v.id].g)); await p.click(`#vid-rej a[data-v="${sinCap.id}"]`); await p.waitForTimeout(150);
-ok(await p.locator('#vid-ficha .vf-caps').count() === 0, 'un vídeo sin capítulos no enseña la lista');
+const sinCap = V.find(v => !(X[v.id].c || []).length && !(X[v.id].g));  // desde el 22/12/2026 todos tienen; si algún día entra uno sin momentos, se comprueba
+if (sinCap) { await p.click(`#vid-rej a[data-v="${sinCap.id}"]`); await p.waitForTimeout(150); ok(await p.locator('#vid-ficha .vf-caps').count() === 0, 'un vídeo sin capítulos no enseña la lista'); } else ok(V.every(v => X[v.id].c.length >= 3), 'todos los vídeos tienen sus momentos');
 const mal2 = V.find(v => v.id === 'JCMV2c1fI_Y'); await p.click(`#vid-rej a[data-v="${mal2.id}"]`); await p.waitForTimeout(150);
-ok(await p.locator('#vid-ficha .vf-caps button').count() === X[mal2.id].c.length - 2, 'los capítulos que pasan de la duración del vídeo no salen');
+const segs = x => x.split(':').reduce((a, n) => a * 60 + +n, 0); ok(await p.locator('#vid-ficha .vf-caps button').count() === X[mal2.id].c.length && V.every(v => X[v.id].c.every(c => segs(c.split(' ')[0]) <= segs(v.d) + 1)), 'ningún momento pasa de la duración de su vídeo');
 await p.goto(U + 'tension.html'); ok((await p.getAttribute('#en-video .vc a', 'href')) === 'videos.html#v-9Dy_ncFGwK8', 'Tensión en casa: «Te lo explico en vídeo» con el de la tensión');
 await p.goto(U + 'zonas-pulso.html'); ok(await p.locator('#en-video .vc').count() === 2, 'Zonas de pulso: dos vídeos');
 await p.goto(U + 'volumen-semanal.html'); ok(await p.locator('#en-video .vc').count() === 2 && await p.evaluate(() => { const a = document.getElementById('en-video'), b = document.querySelector('.bol-cta-s'); return !!(a.compareDocumentPosition(b) & 4); }), 'el bloque va antes de la invitación al boletín');

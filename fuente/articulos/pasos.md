@@ -28,6 +28,8 @@ En el vídeo desarrollo la historia completa, pero te dejo las tres cosas que a 
 2. **La ciencia real sitúa el punto de inflexión para los mayores beneficios alrededor de los 7.000 pasos al día.** Y el salto grande no está arriba — está en pasar de moverte poco a moverte algo.
 3. **No solo importa cuánto caminas, sino cómo.** A partir de unos 100 pasos por minuto, caminar ya cuenta como ejercicio moderado ([Tudor-Locke, 2018](https://doi.org/10.1136/bjsports-2017-097628)). Apretar el paso en tramos cortos es la forma más fácil de sumarlo. Aun así, lo que más pesa es cuánto te mueves en total.
 
+{{graf pasos}}
+
 ## La evidencia
 
 **Ding D. et al. (2025). Daily steps and health outcomes in adults: a systematic review and dose-response meta-analysis.**

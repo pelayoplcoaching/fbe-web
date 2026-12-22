@@ -150,7 +150,8 @@ pagina('mi-panel.html', 'Mi panel', 'Tu inicio personal en Fuerza Basada en Evid
 
 # ---------------------------------------------------------------------------------------------
 # novedades.html y feed.xml
-NOV_WEB = [('2026-12-22', '49 preguntas de los comentarios, cada una con su respuesta y su estudio', 'preguntas.html'),
+NOV_WEB = [('2026-12-22', 'Tu año en FBE: lo que has apuntado, en una tarjeta para compartir', 'tu-ano.html'),
+           ('2026-12-22', '49 preguntas de los comentarios, cada una con su respuesta y su estudio', 'preguntas.html'),
            ('2026-12-21', 'Tu cuerpo, por partes: toca una zona y mira qué le hace el ejercicio', 'cuerpo.html'),
            ('2026-12-21', 'La silla, con la cámara: cinco levantadas contadas por tu móvil', 'silla-camara.html'),
            ('2026-12-21', 'Hoja para la nevera: cuatro ejercicios en casa, para imprimir', 'hoja-nevera.html'),

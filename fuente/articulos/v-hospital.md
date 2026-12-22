@@ -25,6 +25,8 @@ A un grupo de personas mayores **sanas** les pidieron una cosa: diez días en la
 
 Ahora súmale la enfermedad y el no comer. De más de dos mil personas de setenta años o más ingresadas por una enfermedad médica, **una de cada tres salió peor que antes de ponerse enferma** en lo más básico: bañarse, vestirse, levantarse de la silla. {1:44}
 
+{{graf cama}}
+
 ## Tu músculo es antifrágil, pero solo con golpes pequeños {2:50}
 
 Lo frágil se rompe con un golpe, como una copa. Lo robusto aguanta, como una piedra. Y luego está lo que con el golpe se hace más fuerte. Tu músculo es eso: le das un golpe pequeño, una sesión de fuerza, y responde haciéndose más fuerte de lo que era.

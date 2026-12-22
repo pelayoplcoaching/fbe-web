@@ -27,6 +27,8 @@ La sorpresa es la última, el ejercicio isométrico: apretar y aguantar sin move
 
 **Esto no sustituye a la pastilla.** Los efectos se suman, y quien decide la dosis es tu médico con tu tensiómetro delante. No un vídeo, ni un artículo.
 
+{{graf tension}}
+
 ## Tu semáforo, con el tensiómetro {4:19}
 
 1. **Verde.** Tienes hipertensión, pero controlada: por debajo de 140/90 de forma habitual, o de 135/85 si te la tomas en casa. Puedes entrenar fuerza como cualquiera, con una regla innegociable: nunca aguantes la respiración en una serie. Eso, y no el peso, es lo que disparaba la tensión de los culturistas.
