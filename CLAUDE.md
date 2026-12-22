@@ -55,6 +55,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 ## Ojo: nombres que ya tienen dueño
 - `.tema` (botón claro/oscuro), `.sube` (aparición al hacer scroll), `.fin`, `.m`, `.v`, `.linea`, `.an`, `.ans` (globales de la portada; las animaciones usan `.anim`), `.late` (estrella), `.aviso-app`/`.aviso-t` (avisos): no reutilizarlos. En el semáforo se usan `l-r/l-a/l-v` y `k-*`; los puntos de tipo, `km`, `kv`, `kf`.
 - `.btn::after` es la flecha de los botones y `.btn::before` su brillo (estilo4.css).
+- `.rubrica` y el id `rub` son la rúbrica de Pelayo (una marca dibujada, no su firma legal): el trazo va una sola vez por página, en el pie común, y el resto lo repite con `<use>` (ver «La rúbrica» en `fuente/notas/diseno.md`).
 - `data-n` lo usa el contador de cifras de la portada (guion3.js) y machaca el contenido: no ponerlo en nada que pueda salir en la portada.
 - `.empieza .fases.claras button` pisa el estado pulsado: se repone con `[aria-pressed="true"]`.
 - En `content:` de CSS, tras un escape va un espacio («\DA ltimo»). Los degradados SVG, con `style="stroke:url(#id)"` en el propio SVG. El formulario de las herramientas es una rejilla: `float` no hace nada dentro.

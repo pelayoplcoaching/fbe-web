@@ -96,3 +96,13 @@
   .prosa-priv { grid-template-columns: minmax(0, 1fr); }
   .prosa-priv > * { min-width: 0; }
 }
+
+/* ---------- P. LA RUBRICA (66, 71 y 137): al pie de la receta, al final de los articulos, en el lema de Quien soy y en el pie ---------- */
+/* El trazo va una vez por pagina, en el pie (id="rub"); el resto lo repite con <use>. Color: el del texto (currentColor). */
+.rubrica { display: block; width: 7.6rem; height: auto; color: var(--acento); overflow: visible; }
+.receta-q .rubrica { width: 7.8rem; margin: 0 0 .4rem -.15rem; }
+.art .art-firma { display: flex; justify-content: flex-end; margin: 1.6rem 0 .4rem; }
+.art-firma .rubrica { width: 8.6rem; }
+footer .rubrica { width: 6.4rem; margin: .1rem 0 1.1rem; color: var(--oro); opacity: .92; }
+.lema-banda .rubrica { width: 9rem; margin: 1.3rem auto .5rem; color: var(--oro); }
+@media print { .rubrica { color: #000; } }

@@ -53,7 +53,7 @@ _ART_FUENTE = re.compile(r'doi\.org|doi:|pubmed|\(\d{4}\)|^\[[^\]]+\]\(https?://
 # con forma de receta. No cambia ninguna cifra; añade el título, la firma y el aviso. Estilos .receta en equi.css.
 _RX = '<svg class="rx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3h6a4.5 4.5 0 0 1 0 9H6m5 0 8 9m0-7-6 7"/></svg>'
 _RECETA_A = f'<div class="receta"><p class="receta-t">{_RX}<span>La receta</span></p>'
-_RECETA_Z = ('<p class="receta-f"><span class="receta-q"><b>Pelayo Fernández Cidón</b>, médico internista<small>Col. n.º ' + str(globals().get('COLEGIADO', ''))
+_RECETA_Z = ('<p class="receta-f"><span class="receta-q">' + globals().get('RUBRICA', '') + '<b>Pelayo Fernández Cidón</b>, médico internista<small>Col. n.º ' + str(globals().get('COLEGIADO', ''))
              + '</small></span><small class="receta-a">Pauta general de ejercicio. No sustituye a tu médico.</small></p></div>')
 _RECETA_SEC = re.compile(r'qu[eé] hac(?:er|es) con esto', re.I)
 # Solo si TODAS las cifras son de ejercicio (series, repeticiones, dias, minutos...): el aviso aprobado dice «de ejercicio»,
@@ -193,6 +193,8 @@ for _k, a in enumerate(ART):
         tema = _bc_tema(u.split('#')[0])
         if tema: break
     ind = []; art_h = _art_html(a['cuerpo'], ind)
+    # (66) la rubrica cierra el texto, como en una carta; si el articulo ya lleva receta (que va firmada), no se repite
+    if 'class="receta"' not in art_h: art_h += '\n<p class="art-firma">' + RUBRICA + '</p>'
     ind_h = (f'<nav class="art-indice sube" aria-label="En este artículo"><p class="art-rel-t">En este artículo</p><ol>'
              + ''.join(f'<li><a href="#{i_}">{_ah.escape(t, quote=False)}</a></li>' for i_, t in ind) + '</ol></nav>') if len(ind) >= 2 else ''
     cuerpo = f'''<section class="art-s"><div class="in art-in">

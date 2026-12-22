@@ -8,6 +8,14 @@ FORMACION = ['Especialista en Medicina Interna', 'Experto universitario en entre
              'Experto universitario en nutrición clínica', 'Más de 15 años entrenando fuerza']
 FORM_LI = ''.join(f'<li>{x}</li>' for x in FORMACION)
 COLEG_T = f'Médico colegiado n.º {COLEGIADO} ({COLEGIO})'
+# La rubrica de Pelayo (22/12/2026; puntos 66, 71 y 137 de las 150 mejoras): una marca dibujada que mando el, NO su firma legal.
+# El trazo sale de ext/rubrica-pelayo.svg (hay otras dos guardadas: -pelayo-f-cidon y -pfc; se hicieron con ext/rubrica-traza.py).
+# RUBRICA_DEF lleva el trazo y va una sola vez por pagina, en el pie (PIE); RUBRICA lo repite con <use> donde haga falta.
+# Ojo: RUBRICA solo se ve en paginas que llevan PIE (lo vigila pruebas/piezas.mjs).
+_rub = open('ext/rubrica-pelayo.svg', encoding='utf-8').read()
+_rub_vb = re.search(r'viewBox="([^"]+)"', _rub).group(1); _rub_d = re.search(r' d="([^"]+)"', _rub).group(1)
+RUBRICA_DEF = f'<svg class="rubrica" viewBox="{_rub_vb}" aria-hidden="true" focusable="false"><path id="rub" fill="currentColor" fill-rule="evenodd" d="{_rub_d}"/></svg>'
+RUBRICA = f'<svg class="rubrica" viewBox="{_rub_vb}" aria-hidden="true" focusable="false"><use href="#rub"/></svg>'
 src = open('landing5.py', encoding='utf-8').read()
 src = src[:src.rindex("open('web-fbe-equipo.html'")]
 exec(src)
@@ -80,7 +88,7 @@ def cabecera(act=''):
 </div></div>'''
 ESCRIBE = ('mailto:' + _ent(os.environ['FBE_CORREO'])) if os.environ.get('FBE_CORREO') else FORM
 PIE = f'''<footer><div class="in">
-  <div><div class="marca"><i>{LOBO}</i>Fuerza Basada en Evidencia</div><p>Asesoría online de fuerza y nutrición, por Pelayo Fernández Cidón, médico colegiado n.º {COLEGIADO} en Madrid. La asesoría no sustituye a tu médico ni a un tratamiento.</p><div class="redes">{''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t, u in REDES)}</div></div>
+  <div><div class="marca"><i>{LOBO}</i>Fuerza Basada en Evidencia</div><p>Asesoría online de fuerza y nutrición, por Pelayo Fernández Cidón, médico colegiado n.º {COLEGIADO} en Madrid. La asesoría no sustituye a tu médico ni a un tratamiento.</p>{RUBRICA_DEF}<div class="redes">{''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t, u in REDES)}</div></div>
   <div><b>El sitio</b><a href="index.html">Inicio</a><a href="empieza-aqui.html">Empieza aquí</a><a href="aprende.html">Aprende</a>{''.join(f'<a href="{u}">{t}</a>' for u, t in PAGS[:3])}<a href="profesionales.html">Profesionales sanitarios</a><a href="medios.html">En los medios</a><a href="evidencia.html">Cómo trabajo la evidencia</a></div>
   <div><b>Recursos</b><a href="guias.html">Guías</a><a href="guias-gratis.html">Guías gratuitas</a><a href="newsletter.html">Boletín</a><a href="herramientas.html">Herramientas</a><a href="videos.html">Vídeos</a><a href="mitos.html">Mitos y evidencia</a><a href="fuentes.html">Fuentes</a><a href="glosario.html">Glosario</a><a href="recetas.html">Recetas</a><a href="mis-resultados.html">Mis resultados</a><a href="mi-panel.html">Mi panel</a><a href="novedades.html">Novedades</a><a href="ayuda.html">Cómo usar la app</a><a href="dudas.html">Dudas</a></div>
   <div><b>¿Ya eres atleta?</b><a href="{APP}">Entrar en la app</a><a href="{FORM}">Pedir plaza</a><a href="{ESCRIBE}">Escribirme</a></div>
