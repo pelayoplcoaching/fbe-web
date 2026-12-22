@@ -312,3 +312,6 @@ main :is(p, li, dd) > a[href^="http"][href$=".pdf"]:not([class]):not([href*="fue
 .vb-b:focus-visible { outline: 3px solid var(--marca-clara); outline-offset: 2px; }
 @media (max-width: 760px) { .vb { justify-self: center; width: 11rem; margin: var(--e-2) 0 0; } }
 @media print { .vb { display: none; } }
+/* El mismo video dentro del marco de las capturas de FBE Esencial (.pa-tel): el boton va por la izquierda, para no pisar el segundo movil */
+.vb-tel .vb-v { border-radius: var(--r-5); }
+.vb-tel .vb-b { z-index: 2; right: auto; left: -1rem; bottom: 2.2rem; }

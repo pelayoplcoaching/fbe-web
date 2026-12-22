@@ -47,6 +47,34 @@ def PF(nombre, alt, pie='', clase=''):
     im = im.replace('alt=""', f'alt="{alt}{" (imagen generada con IA)" if ia else ""}"', 1)
     et = '<small class="pf-ia"><span>Imagen </span>generada con IA</small>' if ia else ''
     return f'<figure class="pf{" " + clase if clase else ""} sube"><span class="pf-m">{im}{et}</span>{f"<figcaption>{pie}</figcaption>" if pie else ""}</figure>'
+# Video en bucle de la app (23/12/2026; pedido de Pelayo: «Coloca el video en bucle de la app»). Un video por pagina como mucho (id="vb").
+#  - web-vid/<nombre>.mp4 y .jpg (su primera imagen, para el poster) -> vid/. Si falta alguno de los dos, devuelve '' y la pagina sale sin video.
+#  - No arranca solo al cargar: el guion lo pone en marcha cuando se ve y lo para cuando deja de verse o se cambia de pestana. Con «reducir movimiento»
+#    o «sin animaciones» (html.quieto) se queda en el poster, y ni se descarga, hasta que la persona pulsa. El boton esta siempre: es la forma de pararlo.
+#  - No lleva ninguna frase a la vista; `etiqueta` es lo que oyen los lectores de pantalla y tiene que decir lo que de verdad se ve en ese video.
+#  - marco 'm': el de las capturas de la portada (.m), para la cabecera de «La app por dentro». marco 'tel': el de las capturas de FBE Esencial (.pa-tel).
+# Ojo: cada video ensena UNA app. app-bucle es FBE Equipo (se ve «Tu coach» y la pestana Mensajes): no va en FBE Esencial, que no lleva ninguna de las dos.
+_VB_JS = ("<script>(function(){var C=document.getElementById('vb');if(!C)return;var v=C.querySelector('video'),b=C.querySelector('button'),R=document.documentElement,"
+          "mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null,quiere=null,ve=false;"
+          "function quieto(){return R.classList.contains('quieto')||!!(mq&&mq.matches)}"
+          "function pinta(){var p=!v.paused;C.classList.toggle('vb-on',p);b.setAttribute('aria-label',p?'Pausar el vídeo de la app':'Reproducir el vídeo de la app')}"
+          "function decide(){var si=ve&&!document.hidden&&(quiere===null?!quieto():quiere);if(si){var r=v.play();if(r&&r.catch)r.catch(function(){})}else v.pause()}"
+          "b.addEventListener('click',function(){quiere=v.paused;if(quiere)ve=true;decide()});v.addEventListener('play',pinta);v.addEventListener('pause',pinta);"
+          "if('IntersectionObserver' in window)new IntersectionObserver(function(es){ve=es[es.length-1].isIntersecting;decide()},{threshold:.35}).observe(v);"
+          "document.addEventListener('visibilitychange',decide);if(mq&&mq.addEventListener)mq.addEventListener('change',decide);"
+          "if(window.MutationObserver)new MutationObserver(decide).observe(R,{attributes:true,attributeFilter:['class']});pinta()})();</script>")
+def VIDEO_BUCLE(nombre, etiqueta, marco='m'):
+    if not (os.path.exists(f'web-vid/{nombre}.mp4') and os.path.exists(f'web-vid/{nombre}.jpg')): return ''
+    os.makedirs(f'{SAL}/vid', exist_ok=True)
+    for _e in ('mp4', 'jpg'): shutil.copy(f'web-vid/{nombre}.{_e}', f'{SAL}/vid/{nombre}.{_e}')
+    from PIL import Image as _VbI
+    _w, _h = _VbI.open(f'web-vid/{nombre}.jpg').size
+    vid = (f'<video class="vb-v{" pa-cap" if marco == "tel" else ""}" width="{_w}" height="{_h}" muted loop playsinline preload="none" poster="vid/{nombre}.jpg" disablepictureinpicture disableremoteplayback '
+           f'aria-label="{etiqueta}"><source src="vid/{nombre}.mp4" type="video/mp4"></video>')
+    bot = ('<button type="button" class="vb-b" aria-label="Reproducir el vídeo de la app"><svg class="vb-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+           '<svg class="vb-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>')
+    if marco == 'tel': return f'<figure class="pa-tel vb-tel" id="vb">{vid}{bot}{_VB_JS}</figure>'   # el guion va dentro: fuera, el segundo movil dejaria de ser el segundo hijo y perderia su escalon
+    return f'<div class="vb" id="vb"><div class="m vb-m">{vid}</div>{bot}</div>' + _VB_JS
 # Quien soy: su foto grande y las dos de manos. Los pies repiten cosas que la web ya dice (subtitulo de la pagina, mas de 15 anos, revision semanal).
 PF_QS = ''
 if _todas('foto-pelayo-consulta', 'foto-ia-barra', 'foto-ia-teclado'):

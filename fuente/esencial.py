@@ -70,6 +70,11 @@ def _es_cap(slot, w3, alt):
     return f'<figure class="pa-tel"><img class="pa-cap" src="img/{slot}.webp" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></figure>'
 _ES_HOY = _es_cap('esencial-hoy', 'portada', 'La app en el móvil: Hoy, con la sesión que toca y el plan de esta semana')
 _ES_PROG = _es_cap('esencial-progreso', 'fuerza', 'La app en el móvil: tu progreso, con lo que ha subido tu fuerza y tus récords')
+# Hueco para el video en bucle de FBE Esencial (23/12/2026; Pelayo: «puedes dejarlo anadido para cuando publiquemos el 3 del 1 la pagina»).
+# Sale solo si existen web-vid/esencial-bucle.mp4 y .jpg, en el sitio de la primera captura y con su mismo marco; si no, la pagina queda como estaba.
+# Tiene que ser el video de FBE Esencial (la cuenta de demostracion de las capturas). El de FBE Equipo (app-bucle) NO vale aqui: ensena «Tu coach» y la
+# pestana Mensajes, y esta pagina dice que Esencial no lleva chat ni ajustes a medida. Al llegar el archivo, comprobar que la etiqueta dice lo que se ve.
+_ES_VID = VIDEO_BUCLE('esencial-bucle', 'FBE Esencial en marcha: el día, la sesión, apuntar una serie y el progreso', 'tel')
 
 def _es_plan(n):
     k, nom, para, fm, fa, nm, na, items = n
@@ -129,7 +134,7 @@ _es_cuerpo = f'''
 <section class="hoja pa-movil-s es-app"><div class="in">
   <div class="sube"><div class="entrada" style="text-align:left;margin-inline:0"><h2>Lo que ves en la app</h2><p>Qué toca hoy, con cada ejercicio, y al acabar, tu progreso: sale solo de lo que apuntas en cada sesión, sin rellenar nada aparte.</p></div>
     <p class="es-nota">Capturas de FBE Esencial, de una cuenta de demostración.</p>{_ES_TIENDA}</div>
-  <div class="pa-moviles sube">{_ES_HOY}{_ES_PROG}</div>
+  <div class="pa-moviles sube">{_ES_VID or _ES_HOY}{_ES_PROG}</div>
 </div></section>
 <section id="frenos"><div class="in"><div class="entrada sube"><h2>Como no reviso yo tu semana, la app lleva cuatro frenos</h2><p>Son reglas solo para FBE Esencial, para que la progresión sea prudente cuando nadie la mira.</p></div>
   <ol class="es-frenos sube{_ES_FRENO_C}"><li>{_ES_IMG("es-freno-1")}<b>Parte de lo que hiciste</b><span>Si un día mueves menos peso del previsto, la semana siguiente parte de lo que hiciste, no de lo previsto.</span></li><li>{_ES_IMG("es-freno-2")}<b>Pregunta si ve una errata</b><span>Si un dato parece mal apuntado, te pregunta antes de preparar la semana. Si lo confirmas, se usa.</span></li><li>{_ES_IMG("es-freno-3")}<b>No sube a costa de repeticiones</b><span>Si al subir el peso fueras a quedarte por debajo de tu mínimo de repeticiones, no lo sube: antes suma repeticiones.</span></li><li>{_ES_IMG("es-freno-4")}<b>Baja si te atascas</b><span>Si dos semanas seguidas te quedas por debajo de tu rango, baja un escalón el peso para volver a él.</span></li></ol>

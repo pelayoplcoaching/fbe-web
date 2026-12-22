@@ -74,29 +74,8 @@ def _pc_capturas(doc, entero):
 _pc_ih = _pc_cab.index('<div role="region" aria-labelledby="titulo" class="hero" id="inicio">'); _pc_im = _pc_cab.index('<main', _pc_ih)
 _pc_an = _rp.search(r'<svg class="anillos".*?</svg>', _pc_cab[_pc_ih:_pc_im], _rp.S)
 # el parrafo lleva id="sub": el guion de la portada (los botones «¿Que buscas?») lo lee al arrancar y, si falta, se para y deja sin funcionar lo demas
-# El video en bucle de la app (22/12/2026, pedido de Pelayo: «Coloca el video en bucle de la app»). Viene de la sesion de la app: la cuenta de muestra
-# («Ana Lopez»), sin datos reales, 480 x 1040, 16,7 s, sin sonido. Va en la cabecera, en el mismo marco de movil que las capturas (.m).
-# No arranca solo al cargar: el guion lo pone en marcha cuando se ve y lo para cuando deja de verse o se cambia de pestana. Con «reducir movimiento»
-# o «sin animaciones» (html.quieto) se queda en el poster hasta que la persona pulsa el boton. El boton esta siempre: es la forma de pararlo.
-# No lleva ninguna frase a la vista; lo que dice es para lectores de pantalla (aria-label). Fuente: web-vid/app-bucle.mp4 y .jpg -> vid/.
-_PC_VID = ''
-if os.path.exists('web-vid/app-bucle.mp4') and os.path.exists('web-vid/app-bucle.jpg'):
-    import shutil as _pc_sh
-    os.makedirs(f'{SAL}/vid', exist_ok=True)
-    for _pc_f in ('app-bucle.mp4', 'app-bucle.jpg'): _pc_sh.copy(f'web-vid/{_pc_f}', f'{SAL}/vid/{_pc_f}')
-    _PC_VID = ('<div class="vb" id="vb"><div class="m vb-m"><video class="vb-v" width="480" height="1040" muted loop playsinline preload="none" poster="vid/app-bucle.jpg" disablepictureinpicture disableremoteplayback '
-               'aria-label="La app en marcha: el día, la sesión, apuntar una serie, el progreso y las comidas"><source src="vid/app-bucle.mp4" type="video/mp4"></video></div>'
-               '<button type="button" class="vb-b" aria-label="Reproducir el vídeo de la app"><svg class="vb-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
-               '<svg class="vb-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div>'
-               "<script>(function(){var C=document.getElementById('vb');if(!C)return;var v=C.querySelector('video'),b=C.querySelector('button'),R=document.documentElement,"
-               "mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null,quiere=null,ve=false;"
-               "function quieto(){return R.classList.contains('quieto')||!!(mq&&mq.matches)}"
-               "function pinta(){var p=!v.paused;C.classList.toggle('vb-on',p);b.setAttribute('aria-label',p?'Pausar el vídeo de la app':'Reproducir el vídeo de la app')}"
-               "function decide(){var si=ve&&!document.hidden&&(quiere===null?!quieto():quiere);if(si){var r=v.play();if(r&&r.catch)r.catch(function(){})}else v.pause()}"
-               "b.addEventListener('click',function(){quiere=v.paused;if(quiere)ve=true;decide()});v.addEventListener('play',pinta);v.addEventListener('pause',pinta);"
-               "if('IntersectionObserver' in window)new IntersectionObserver(function(es){ve=es[es.length-1].isIntersecting;decide()},{threshold:.35}).observe(v);"
-               "document.addEventListener('visibilitychange',decide);if(mq&&mq.addEventListener)mq.addEventListener('change',decide);"
-               "if(window.MutationObserver)new MutationObserver(decide).observe(R,{attributes:true,attributeFilter:['class']});pinta()})();</script>")
+# El video en bucle de la app (23/12/2026): lo arma VIDEO_BUCLE (interior.py) con web-vid/app-bucle.mp4 y .jpg. Si faltan, la pagina sale sin video.
+_PC_VID = VIDEO_BUCLE('app-bucle', 'La app en marcha: el día, la sesión, apuntar una serie, el progreso y las comidas')
 _PC_HERO = ('<div role="region" aria-labelledby="titulo" class="hero mini t-app' + (' foto' if _PC_VID else '') + '" id="inicio">' + (_pc_an.group(0) if _pc_an else '') + '<div class="in"><div class="txt"><span class="miga"><a href="./">Inicio</a> / '
             + 'La app por dentro</span><h1 id="titulo">' + _PC_TIT + '.</h1><p class="sub" id="sub">' + _PC_SUB + '</p><div class="cta"><a class="btn claro" href="pedir-plaza.html">Pedir plaza</a></div></div>' + _PC_VID + '</div></div>\n')
 _pc_doc = _pc_cab[:_pc_ih] + _PC_HERO + _pc_cab[_pc_im:] + ' '.join(_pc_mov + [_pc_cierre]) + _pc_pie
