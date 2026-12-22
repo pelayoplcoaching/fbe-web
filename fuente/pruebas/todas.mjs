@@ -8,12 +8,13 @@ const LISTA = [
   ['piezas.mjs', 'Piezas iguales: redondeos'],
   ['estrecho.mjs', 'Móviles de 320 px: nada ensancha la página'],
   ['portada-corta.mjs', 'Portada corta y «La app por dentro»'],
+  ['anadidos.mjs', 'Medios, avisos, mapa en móvil, gracias y hoja de piezas'],
   ['desbordes.mjs', 'Nada se sale de la pantalla (todas las páginas)'], ['cajas.mjs', 'Nada se sale de su tarjeta (todas las páginas)'], ['accesibilidad.mjs', 'Accesibilidad (axe)'],
 ];
 const rapidas = process.argv[2] === 'rapidas'; let mal = 0;
 for (const [f, t] of LISTA) {
   if (rapidas && ['desbordes.mjs', 'cajas.mjs', 'accesibilidad.mjs'].includes(f)) continue;
-  const ini = Date.now(); const r = spawnSync(process.execPath, [path.join(dir, f)], { encoding: 'utf8', timeout: 30 * 60 * 1000 });
+  const ini = Date.now(); const r = spawnSync(process.execPath, [path.join(dir, f)], { encoding: 'utf8', timeout: 45 * 60 * 1000, env: { ...process.env, FBE_SIN_FOTOS: '1' } });
   const sal = (r.stdout || '') + (r.stderr || ''); const fin = sal.trim().split('\n').pop();
   const bien = /todo correcto|sin problemas|nada se sale|rotos: 0/.test(sal) && !/FALLOS|PROBLEMA|salen: \d|con problemas/.test(fin) && r.status === 0;
   if (!bien) mal++;

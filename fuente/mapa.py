@@ -58,6 +58,15 @@ F.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');
  [].forEach.call(document.querySelectorAll('.me-b,.me-f'),function(x){var ok=!k||x.dataset.k===k;if(x.classList.contains('me-b'))x.classList.toggle('me-no',!ok);else if(!x.classList.contains('me-aqui'))x.hidden=!ok});
  [].forEach.call(document.querySelectorAll('.me-g'),function(g){g.hidden=!g.querySelector('.me-f:not([hidden])')})});
 var h=location.hash.slice(1),b0=h&&M.querySelector('.me-b[data-e="'+h.replace(/[^\w-]/g,'')+'"]');if(b0)abre(b0)})();"""
+# (110, 22/12/2026) En movil, al pasar de largo los filtros, una copia en una sola fila se queda arriba mientras dure el mapa y la lista.
+# Cada boton de la copia pulsa el suyo de arriba, asi que el filtro sigue siendo uno solo.
+MAPA_JS += r"""(function(){var F=document.getElementById('me-f');if(!F||!window.IntersectionObserver||!window.matchMedia)return;var B=document.createElement('div'),mq=matchMedia('(max-width: 700px)'),fuera=false,pie=false;B.className='me-ley me-fija';B.setAttribute('role','group');B.setAttribute('aria-label','Tipo de estudio, a mano');B.hidden=true;
+function copia(){B.innerHTML='';[].forEach.call(F.querySelectorAll('button'),function(o){var c=o.cloneNode(true);c.addEventListener('click',function(){o.click();copia()});B.appendChild(c)})}
+function pinta(){B.hidden=!(fuera&&!pie&&mq.matches)}
+F.addEventListener('click',function(){setTimeout(copia,0)});copia();F.parentNode.insertBefore(B,F.nextSibling);
+new IntersectionObserver(function(es){var e=es[es.length-1];fuera=!e.isIntersecting&&e.boundingClientRect.top<60;pinta()},{rootMargin:'-60px 0px 0px 0px'}).observe(F);
+function elpie(){var p=document.querySelector('body > footer');if(p)new IntersectionObserver(function(es){pie=es[es.length-1].isIntersecting;pinta()}).observe(p)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',elpie);else elpie();if(mq.addEventListener)mq.addEventListener('change',pinta)})();"""
 SEC_SIG['mapa-evidencia.html'] = (('evidencia.html', 'Cómo trabajo la evidencia'), ('fuentes.html', 'Fuentes'))
 pagina('mapa-evidencia.html', 'Mapa de la evidencia', f'Los {len(MAPA)} estudios que hay detrás de los vídeos y los artículos de Fuerza Basada en Evidencia, en un mapa: qué preguntaron, a cuánta gente y qué salió.',
        'Los estudios que hay detrás, de un vistazo.', f'{len(MAPA)} estudios, por temas. Pulsa uno y te cuento qué preguntaron, qué salió y dónde hay que tener cuidado.', f'''

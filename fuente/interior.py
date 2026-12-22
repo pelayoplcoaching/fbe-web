@@ -468,7 +468,7 @@ open(f'{SAL}/gracias-plaza.html', 'w', encoding='utf-8').write(f"""{cabeza('grac
 {cabecera()}
 <header class="hero mini t-pedir-plaza" id="inicio">{ANILLOS}{ilus("web-recibido") or AGUA}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / Pedir plaza / Recibido</span>{SELLO}<h1>Recibido.</h1><p class="sub">Gracias por contarme tu caso. Te respondo yo.</p></div></div></header>
 <main id="contenido">
-<section><div class="in"><div class="entrada sube"><h2>Cómo sigue</h2></div><div class="caja-s sube">{PASITOS_G.format(x=" hecho1")}</div></div></section>
+<section><div class="in"><div class="entrada sube"><h2>Cómo sigue</h2></div><div class="caja-s sube"><p class="gr-yo">{ilus("foto-pelayo", "gr-foto")}<span><b>Pelayo Fernández Cidón</b>Médico internista</span></p>{PASITOS_G.format(x=" hecho1")}</div></div></section>
 <section class="hoja"><div class="in"><div class="entrada sube"><h2>Mientras tanto</h2></div>
   <div class="tarj-g sube">{tarj_sigue("programas.html", "web-programas", "Ver los programas")}{tarj_sigue("guias.html", "web-guias", "Guías")}{tarj_sigue(CALC, "web-calculadora", "Calculadora de proteína")}</div>
 </div></section>
@@ -617,6 +617,7 @@ exec(open('revista.py', encoding='utf-8').read())  # archivo de la Revisión de 
 exec(open('animaciones_pag.py', encoding='utf-8').read())  # página de las animaciones (22/12/2026)
 exec(open('guias_web.py', encoding='utf-8').read())  # guías gratuitas de los vídeos anteriores, con su formulario (22/12/2026)
 exec(open('guias_gratis.py', encoding='utf-8').read())  # guias-gratis.html: todas las guías gratuitas juntas (22/12/2026)
+exec(open('piezas_pag.py', encoding='utf-8').read())  # piezas.html: hoja interna con todas las piezas juntas; sin enlazar, noindex y fuera del sitemap y del buscador (22/12/2026)
 exec(open('cruces.py', encoding='utf-8').read())  # enlaces cruzados: glosario, herramientas, artículos y preguntas (22/12/2026)
 exec(open('ia.py', encoding='utf-8').read())  # llms.txt: la web contada a los buscadores con IA (22/12/2026)
 exec(open('comun.py', encoding='utf-8').read())  # lo común a todas las páginas, también a las que se crean al final (22/12/2026)
@@ -643,6 +644,11 @@ if os.path.exists('web-img/foto-ia-teclado.webp'):
     assert p.count('<section class="sigo">') == 1, 'portada: no encuentro la seccion «alguien mirando»'
     _i = p.index('<section class="sigo">'); _j = p.index('<div class="mesa sube">', _i); assert _j - _i < 1500, 'portada: la mesa de «alguien mirando» no esta donde estaba'
     p = p[:_j] + PF('foto-ia-teclado', 'Manos de un médico con pijama verde y fonendo, escribiendo en un portátil', clase='sigo-foto') + '\n  ' + p[_j:]
+# (67) Bajo las credenciales de la portada, los medios en los que ha salido: solo nombres (EN_MEDIOS, prensa.py)
+if EN_MEDIOS:
+    assert p.count('<div class="franja"><div class="in"><ul>') == 1, 'portada: no encuentro la franja de credenciales'
+    _i = p.index('<div class="franja"><div class="in"><ul>'); _j = p.index('</ul>', _i) + 5
+    p = p[:_j] + EN_MEDIOS + p[_j:]
 # (151) En la cabecera de la portada, Pelayo: retoques de una foto real suya, aprobados por el el 22/12/2026 (no llevan etiqueta de IA: no son generadas).
 # En ordenador (>= 1220 px) va al fondo, a la derecha, con el movil delante; en el movil (<= 700 px), cabeza y hombros entre el texto y el movil.
 # Entre medias la cabecera queda como estaba. Van como fondo (variable --foto en el propio HTML) para que cada pantalla baje solo la suya.
@@ -775,7 +781,7 @@ _TAM = {'tool-tira-img': (100, 280), 'ilus': (360, 600), 'herr-mini-img': (320, 
         'herr-cap': (360, 600), 'pa-logo': (28, 28), 'foto-p': (360, 450), 'foto-c': (300, 230), 'pa-autor-foto': (110, 150), 'pro-logo': (66, 66),
         'pro-guia': (90, 115), 'pro-img': (360, 460), 'banner': (360, 1120), 'lema-fondo': (440, 1440), 'vid-fondo': (360, 1120), 'pase': (300, 330),
         'mr-vacio-img': (360, 420), 'instala-img': (150, 180), 'herr-img': (360, 620), 'ap-tema-img': (240, 240), 'ap-ruta-img': (96, 96), 'pn-cielo-img': (480, 960), 'ap-t-img': (240, 480), 'ap-t-foto': (190, 300), 'sec-ilus': (96, 144), 'du-img': (360, 760), 'qs-img': (360, 520), 'elige-img': (90, 104), 'medio-img': (360, 400), 'tray-img': (48, 48), 'encaje-img': (80, 80), 'glos-img': (72, 72), 'qz-ilus': (340, 480), 'rec-img': (360, 400),
-        'es-img': (340, 280), 'es-mini': (96, 96)}
+        'es-img': (340, 280), 'es-mini': (96, 96), 'gr-foto': (96, 96)}
 _TAM_P = {'retrato xl': (200, 370), 'retrato': (120, 180), 'tel atras': (310, 310), 'tel plano': (310, 310), 'tel': (310, 310), 'm dos': (80, 80), 'm': (240, 240), 'pos': (360, 900)}
 _PORTADA_HTML = [False]
 _VAR = {}

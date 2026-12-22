@@ -633,7 +633,7 @@ tool_pagina('semaforo-dolor.html', 'Semáforo del dolor al entrenar',
     DOL_FORM, DOL_RES,
     '''<p>El semáforo sigue el <b>modelo de control del dolor</b> de Thomeé y Silbernagel: se puede seguir entrenando con dolor de hasta 5 sobre 10 durante y después del ejercicio, siempre que a la mañana siguiente se haya ido y que el dolor y la rigidez no vayan a más de una semana a otra.</p>
 <p>En un ensayo con tendinopatía de Aquiles, seguir corriendo y saltando con este modelo no tuvo efectos negativos frente al reposo activo. Y en estos cuadros, el reposo completo puede ser contraproducente: el dolor guía cuánto cargar, no si parar.</p>
-<p>No sirve para golpes, lesiones recientes ni dolores con señales de alarma. Si marcas alguna, consulta antes de seguir.</p>
+<p class="tool-aviso">No sirve para golpes, lesiones recientes ni dolores con señales de alarma. Si marcas alguna, consulta antes de seguir.</p>
 <p>Tampoco para el hueso: el modelo viene de la rodilla y del tendón de Aquiles. Si duele en un punto del hueso, al saltar a la pata coja, cada vez antes, de noche o en reposo, o en la cadera o la ingle al correr, puede ser una lesión por estrés del hueso, y ahí la carga no debe doler. Las del cuello del fémur, la cara anterior de la tibia y el escafoides del pie son las que más se complican.</p>''',
     ['Silbernagel KG, Thomeé R, Eriksson BI, Karlsson J. Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. Am J Sports Med. 2007;35(6):897-906.',
      'Thomeé R. A comprehensive treatment approach for patellofemoral pain syndrome in young women. Phys Ther. 1997;77(12):1690-703 (origen del modelo).',
@@ -897,7 +897,7 @@ tool_pagina('suplementos.html', 'Suplementos con evidencia',
     '''<p>La clasificación es la del <b>Instituto Australiano del Deporte (AIS)</b>, que ordena los suplementos en cuatro grupos: A, evidencia sólida para usos concretos; B, evidencia emergente; C, sin beneficio demostrado o sin estudios suficientes; y D, prohibidos o con alto riesgo de contaminación.</p>
 <p>Las dosis son las del <b>consenso del Comité Olímpico Internacional (2018)</b> y están pensadas para deportistas. Como recuerda el propio consenso, un suplemento solo aporta una contribución pequeña al lado de la alimentación y el entrenamiento.</p>
 <p>Ningún producto está garantizado al 100 %: algunos suplementos llevan sustancias no declaradas. Los programas que analizan cada lote reducen el riesgo, pero no lo eliminan.</p>
-<p>Si tomas medicación o tienes una enfermedad, consúltalo antes con tu médico. En <a href="pauta-activa.html">Pauta Activa</a> puedes añadir tus suplementos y plantas junto a tus fármacos y ver sus interacciones.</p>''',
+<p class="tool-aviso">Si tomas medicación o tienes una enfermedad, consúltalo antes con tu médico. En <a href="pauta-activa.html">Pauta Activa</a> puedes añadir tus suplementos y plantas junto a tus fármacos y ver sus interacciones.</p>''',
     ['Australian Institute of Sport. AIS Sports Supplement Framework: clasificación ABCD (versión vigente, consultada en noviembre de 2026).',
      'Maughan RJ y cols. IOC consensus statement: dietary supplements and the high-performance athlete. Br J Sports Med. 2018;52(7):439-55 (dosis y efectos secundarios).',
      'EFSA NDA Panel. Scientific opinion on the safety of caffeine. EFSA Journal. 2015;13(5):4102 (200 mg por toma y 400 mg al día).'],

@@ -21,9 +21,16 @@ def _prn_kb(f): return f'{os.path.getsize("prensa/" + f) / 1024:.0f} KB'
 def _prn_logo(f, t, osc=''): return f'<li class="prn-d{osc}"><a href="prensa/{f}" download><span class="prn-m"><img src="prensa/{f}" alt="Logotipo de Fuerza Basada en Evidencia, en {t}" width="120" height="120" loading="lazy"></span><b>En {t}</b><small>PNG sin fondo · {_prn_kb(f)}</small></a></li>'
 PRN_JS = r"""(function(){[].forEach.call(document.querySelectorAll('.prn-c'),function(b){b.addEventListener('click',function(){var t=b.closest('.prn-b').querySelector('p').textContent,s=b.querySelector('span'),o=s.textContent;function ya(x){s.textContent=x;setTimeout(function(){s.textContent=o},2200)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){ya('Copiado')},function(){ya('Selecciónalo y cópialo')});else ya('Selecciónalo y cópialo')})})})();"""
+# (67, 22/12/2026) Los medios en los que ha salido, en una fila de nombres y sin logotipos: salen de MEDIOS (secciones.py), solo los de prensa,
+# con el nombre corto que ya usa la descripcion de «En los medios». Va aqui y bajo las credenciales de la portada (interior.py).
+_prn_nom = []
+for _m in MEDIOS:
+    _n = _m[0].split(' · ')[0].split(' (')[0]
+    if _m[1] == 'Prensa' and _n not in _prn_nom: _prn_nom.append(_n)
+EN_MEDIOS = ('<a class="en-medios" href="medios.html"><span>En los medios</span>' + ''.join(f'<b>{n}</b>' for n in _prn_nom) + '</a>') if len(MEDIOS) >= 2 and len(_prn_nom) >= 2 else ''
 pagina('prensa.html', 'Para la prensa', 'Presentación de Pelayo Fernández Cidón en tres largos, temas de los que habla, foto y logotipo para descargar, y contacto directo.',
        'Para la prensa.', 'Mi presentación lista para copiar, de qué puedo hablar, foto y logotipo, y cómo localizarme.', f'''
-<section><div class="in"><div class="entrada sube"><h2>Cómo presentarme</h2></div>
+<section><div class="in">{EN_MEDIOS}<div class="entrada sube"><h2>Cómo presentarme</h2></div>
 <div class="prn-bs">{"".join(f'<div class="prn-b sube"><h3>{t}</h3><p>{x}</p><button type="button" class="btn hueco prn-c"><span aria-live="polite">Copiar</span></button></div>' for t, x in PRN_BIO)}</div></div></section>
 <section class="hoja" id="temas"><div class="in"><div class="entrada sube"><h2>De qué puedo hablar</h2><p>Cada tema lleva a un artículo con sus estudios, por si te sirve para preparar la entrevista.</p></div>
 <ul class="prn-t sube">{"".join(f'<li><a href="{u}">{t}</a></li>' for t, u in PRN_T)}</ul>

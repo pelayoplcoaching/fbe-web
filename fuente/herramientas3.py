@@ -148,7 +148,7 @@ CAL_FORM = (seg('k-sexo', 'Sexo', [('h', 'Hombre'), ('m', 'Mujer')], 'h')
     + f'''<div class="tool-fila">{campo_num("k-edad", "Edad", 40, 18, 100, 1, ud="años")}{campo_num("k-peso", "Peso", 75, 35, 250, 0.5, ud="kg")}</div>
 {campo_num("k-alt", "Altura", 175, 130, 220, 1, ud="cm")}'''
     + seg('k-act', 'Tu día a día', [('1', 'Poco activo'), ('2', 'Activo'), ('3', 'Muy activo')], '1')
-    + '<p class="tool-nota k-ayuda" id="k-ayuda"></p><p class="tool-nota">Si tienes o has tenido un trastorno de la conducta alimentaria, mejor no te guíes por calorías: háblalo con tu médico.</p>')
+    + '<p class="tool-nota k-ayuda" id="k-ayuda"></p><p class="tool-aviso">Si tienes o has tenido un trastorno de la conducta alimentaria, mejor no te guíes por calorías: háblalo con tu médico.</p>')
 CAL_RES = f'''<p class="tool-et">Para mantener tu peso, al día</p>
 <div class="res-grande"><b id="k-rango">–</b><span>kcal</span></div>
 <p class="res-chip" id="k-bmr" hidden></p>
