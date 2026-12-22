@@ -31,7 +31,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 - CSS nuevo: solo ASCII, colores por tokens (`--noche`, `--marca`, `--marca-clara`, `--oro`, `--sup`, `--fondo`, `--tinta`, `--lila`...) con versión oscura, movimiento respetando `prefers-reduced-motion`.
 - Redondeos de esquina: solo las seis fichas `--r-1`…`--r-6` de `fuente/equi.css` (.2, .4, .7, 1, 1.4 y 2 rem), la píldora (99px) y el círculo; lo vigila `pruebas/piezas.mjs`. Lo futurista no se quita (pedido de Pelayo, 22/12/2026): ver «150 mejoras «equilibrio»» en `fuente/notas/diseno.md`.
 - La clase `.tema` es el botón claro/oscuro: no reutilizarla. Fuera de un artifact hace falta `[hidden]{display:none!important}` e `img{height:auto}`.
-- Las fotos de personas reales (retrato, testimonios) deben ser fotos reales, nunca generadas.
+- Las fotos de personas reales (retrato, testimonios) deben ser fotos reales, nunca generadas. De Pelayo valen también los retoques de fotos suyas (luz, fondo, nitidez) que él apruebe. Única excepción generada, decidida por él el 22/12/2026: las dos escenas de manos, sin cara ni cuerpo (`foto-ia-teclado` y `foto-ia-barra`), siempre con la etiqueta «Imagen generada con IA». Las escenas generadas con su cara o su cuerpo las descartó y no se publican (ver «Fotos de Pelayo» en `fuente/notas/diseno.md`).
 
 ## Otras reglas de Pelayo (valen siempre)
 - No cambiar nada en IONOS, MailerLite, Stripe ni el dominio sin su OK expreso. En MailerLite, nunca pulsar «Enviar» ni cambiar ajustes de la cuenta.

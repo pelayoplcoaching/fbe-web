@@ -37,6 +37,25 @@ def PROG_IMG(n, i): return ilus(n, 'tres-img') if PROG_OK else f'<i>{ico(i)}</i>
 _PA_P = ['pa-pacientes', 'pa-profesionales', 'pa-entrenadores']
 def PA_PARA_IMG(i, l): return f'<div class="pa-para-img">{ilus(_PA_P[i], "pa-para-ilus")}</div>' if _todas(*_PA_P) else f'<span class="n" aria-hidden="true">{l}</span>'
 
+# Fotos de Pelayo (22/12/2026; puntos 61, 63 y 64 de las 150 mejoras). Solo las que el aprobo ese dia (ver «Fotos de Pelayo» en notas/diseno.md):
+#  - web-img/foto-pelayo-*.webp: retoques de fotos suyas reales (luz, fondo, nitidez). Sin etiqueta.
+#  - web-img/foto-ia-*.webp: las dos escenas de manos generadas con IA, sin cara ni cuerpo. SIEMPRE con la etiqueta visible y dicho en el alt.
+# Ojo con los nombres: .escena ya es de la portada; estas piezas son .pf, .pf-m, .pf-img, .pf-ia y .pf-tres.
+def PF(nombre, alt, pie='', clase=''):
+    ia = nombre.startswith('foto-ia-'); im = ilus(nombre, 'pf-img')
+    if not im: return ''
+    im = im.replace('alt=""', f'alt="{alt}{" (imagen generada con IA)" if ia else ""}"', 1)
+    et = '<small class="pf-ia"><span>Imagen </span>generada con IA</small>' if ia else ''
+    return f'<figure class="pf{" " + clase if clase else ""} sube"><span class="pf-m">{im}{et}</span>{f"<figcaption>{pie}</figcaption>" if pie else ""}</figure>'
+# Quien soy: su foto grande y las dos de manos. Los pies repiten cosas que la web ya dice (subtitulo de la pagina, mas de 15 anos, revision semanal).
+PF_QS = ''
+if _todas('foto-pelayo-consulta', 'foto-ia-barra', 'foto-ia-teclado'):
+    PF_QS = ('<section class="hoja"><div class="in"><div class="entrada sube"><h2>Consulta, gimnasio y app</h2></div><div class="pf-tres">'
+        + PF('foto-pelayo-consulta', 'Pelayo Fernández Cidón con pijama sanitario negro y fonendo, sonriendo con los brazos cruzados; al fondo, una camilla, un ordenador y un rack de pesas', '<b>Pelayo Fernández Cidón</b>Médico internista. Prescriptor de ejercicio físico.', 'pf-g')
+        + PF('foto-ia-barra', 'Dos manos agarrando una barra de pesas', '<b>En el gimnasio</b>Más de 15 años entrenando fuerza.')
+        + PF('foto-ia-teclado', 'Manos de un médico con pijama verde y fonendo, escribiendo en un portátil', '<b>Al otro lado de la app</b>Cada semana reviso el plan de cada atleta.')
+        + '</div></div></section>')
+
 def datos(*xs): return '<ul class="datos">' + ''.join(f'<li><b>{a}</b>{b}</li>' for a, b in xs) + '</ul>'
 def sigue(arch, padre=None):
     L = [u for u, _ in PAGS]; i = L.index(padre[0] if padre else arch)
@@ -77,6 +96,7 @@ pagina('quien-soy.html', 'Quién soy', 'Pelayo Fernández Cidón, médico intern
     </ol></div>
   <aside class="pegada sube"><h3>Formación</h3><ul class="marcas">{FORM_LI}</ul><p class="coleg">{ico("medalla")}<span>Médico colegiado n.º <b>{COLEGIADO}</b><small>{COLEGIO}</small></span></p><p class="tr-ver"><a href="#formacion">Toda mi trayectoria</a></p><a class="btn" href="{FORM}">Pedir plaza</a><div class="redes claras">{''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t, u in REDES)}</div></aside>
 </div></section>
+{PF_QS}
 <section class="lema-banda">{ilus("web-frase", "lema-fondo")}<div class="in sube"><blockquote>Lo que no puedes sostener en tu día a día no sirve.</blockquote>{RUBRICA}<p>Pelayo Fernández Cidón</p></div></section>
 <section class="hoja"><div class="in"><div class="entrada sube"><h2>Cómo trabajo</h2></div>
   <div class="ciencia"><div class="rej">
@@ -618,6 +638,11 @@ def perezosa(m):
 p = re.sub(r'<img [^>]*>', perezosa, p)
 print('imagenes fuera:', len(vistos))
 p = p.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><link rel="canonical" href="{WEB}"><meta name="theme-color" content="#140B3A"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png"><meta property="og:image" content="{WEB}og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="{WEB}"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES">', 1)
+# (64) En «Y al otro lado, alguien mirando», las manos en el teclado (escena generada con IA: lleva su etiqueta)
+if os.path.exists('web-img/foto-ia-teclado.webp'):
+    assert p.count('<section class="sigo">') == 1, 'portada: no encuentro la seccion «alguien mirando»'
+    _i = p.index('<section class="sigo">'); _j = p.index('<div class="mesa sube">', _i); assert _j - _i < 1500, 'portada: la mesa de «alguien mirando» no esta donde estaba'
+    p = p[:_j] + PF('foto-ia-teclado', 'Manos de un médico con pijama verde y fonendo, escribiendo en un portátil', clase='sigo-foto') + '\n  ' + p[_j:]
 open(f'{SAL}/index.html', 'w', encoding='utf-8').write(p)
 print({f: os.path.getsize(f'{SAL}/{f}') // 1024 for f in sorted(os.listdir(SAL))})
 

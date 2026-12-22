@@ -106,3 +106,35 @@
 footer .rubrica { width: 6.4rem; margin: .1rem 0 1.1rem; color: var(--oro); opacity: .92; }
 .lema-banda .rubrica { width: 9rem; margin: 1.3rem auto .5rem; color: var(--oro); }
 @media print { .rubrica { color: #000; } }
+
+/* ---------- Q. FOTOS DE PELAYO (61, 63 y 64): las que el aprobo el 22/12/2026 ---------- */
+/* .pf-ia es la etiqueta de las generadas con IA (las dos de manos): no quitarla. Ojo: .escena ya es de la portada. */
+.pf { display: grid; align-content: start; gap: .8rem; margin: 0; min-width: 0; }
+.pf-m { position: relative; display: block; }
+.pf-img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--r-5); background: var(--noche); outline: 1px solid color-mix(in srgb, var(--marca-clara) 28%, transparent); outline-offset: -1px; }
+.pf-ia { position: absolute; left: .7rem; bottom: .7rem; box-sizing: border-box; max-width: calc(100% - 1.4rem); padding: .32rem .6rem; border-radius: var(--r-3); background: rgba(20, 11, 58, .76); color: #fff; font: 600 .58rem/1.25 var(--mono); letter-spacing: .1em; text-transform: uppercase; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pf figcaption { font-size: .98rem; line-height: 1.45; color: var(--tinta-2); }
+.pf figcaption b { display: block; margin-bottom: .15rem; font-size: 1.12rem; line-height: 1.2; font-stretch: 112%; color: var(--tinta); }
+.pf-tres { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.6rem 1.75rem; align-items: start; }
+.pf-tres > .pf-g { grid-row: 1 / span 2; }
+.pf-tres > .pf-g .pf-img { aspect-ratio: 4 / 5; }
+.pf-tres > .pf:not(.pf-g) .pf-img { aspect-ratio: 3 / 2; }
+.pf-img[src*="teclado"] { object-position: 32% 62%; }
+@media (max-width: 760px) {
+  .pf-tres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem .9rem; }
+  .pf-tres > .pf-g { grid-column: 1 / -1; grid-row: auto; }
+  .pf-tres > .pf:not(.pf-g) .pf-img { aspect-ratio: 1 / 1; }
+  .pf-tres > .pf:not(.pf-g) figcaption { font-size: .9rem; }
+  .pf-tres > .pf:not(.pf-g) figcaption b { font-size: 1rem; }
+  .pf-tres > .pf:not(.pf-g) .pf-ia > span { display: none; }
+}
+/* portada, seccion "Y al otro lado, alguien mirando": en ordenador, a la derecha del titulo; en movil, entre el texto y el panel */
+.sigo-foto { margin-bottom: 1.6rem; }
+.sigo-foto .pf-img { aspect-ratio: 16 / 10; }
+@media (min-width: 1000px) {
+  .sigo > .in { position: relative; }
+  .sigo > .in > .entrada { max-width: 62%; }
+  .sigo-foto { position: absolute; right: 1.25rem; top: .4rem; width: min(23rem, 32%); margin: 0; }
+  .sigo-foto .pf-img { aspect-ratio: 4 / 3; }
+}
+@media print { .pf-ia { background: none; color: #000; border: 1px solid #999; } }
