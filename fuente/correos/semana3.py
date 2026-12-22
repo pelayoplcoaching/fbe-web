@@ -127,7 +127,8 @@ REGLAS = dict(
            ('box-shadow:0 8px 18px rgba(107,33,168,.28);', f'box-shadow:3px 3px 0 {ORO};', 'Pasos con sombra dura'),
            ('">›</td>', '"><span style="display:inline-block;width:18px;height:18px;line-height:16px;border-radius:50%;background:#FFF1DC;color:#D98A1F;font-size:15px;">›</span></td>', 'Flechas de los pasos en círculo'),
            ('border:1px solid #E9DFF6;border-bottom:3px solid #CDB5EE;', 'border:1px solid #E9DFF6;border-top:3px solid #6B21A8;border-bottom:3px solid #CDB5EE;box-shadow:3px 3px 0 #F0EAF8;', 'Claves con filo superior morado y sombra dura', False)],
-    medico=[('border-left:0;border-radius:0 18px 18px 0;', 'border-left:0;border-radius:0 18px 18px 0;box-shadow:4px 4px 0 #F6DDB8;', 'Recuadro del médico con sombra dura')],
+    medico=[(' style="margin-top:16px;">', ' style="margin-top:16px;border-radius:18px;box-shadow:4px 4px 0 #F6DDB8;">', 'Recuadro del médico con sombra dura'),  # en la tabla, para que corra bajo las dos celdas
+            ('<td width="58" valign="top"', '<td width="40" valign="top"', 'Recuadro del médico con sombra dura'), ('padding:15px 0 15px 12px;', 'padding:15px 0 15px 14px;', 'Recuadro del médico con sombra dura')],  # columna a la medida del emoji (la de 58 era para la foto)
     promo=[('box-shadow:0 14px 30px rgba(78,21,128,.26);', f'box-shadow:6px 6px 0 {ORO};', 'Tarjeta morada con sombra dura de oro'),
            ('style="padding:24px 26px 26px 26px;"', 'style="border:1px solid #8A4BC9;border-radius:24px;padding:24px 26px 26px 26px;"', 'Tarjeta morada con filo violeta'),
            ('color:#17120F;padding:4px 10px;border-radius:999px;">', 'color:#17120F;padding:4px 10px;border-radius:999px;box-shadow:0 0 0 3px #8A4BC9;">', 'Etiqueta de la tarjeta con aro'),
