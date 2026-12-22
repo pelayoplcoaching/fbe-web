@@ -297,3 +297,18 @@ main :is(p, li, dd) > a[href^="http"][href$=".pdf"]:not([class]):not([href*="fue
 /* 150. Repaso final de todas las paginas (22/12/2026): en "En los medios", el numero del filtro marcado tenia poco contraste (4,2:1 en letra de 11,5 px).
    Su fondo aclara menos el morado y pasa a 5,2:1; el resto del boton no cambia. */
 #medios-f button[aria-pressed="true"] em { background: color-mix(in srgb, #fff 12%, transparent); }
+
+/* ===== Video en bucle de la app, en la cabecera de "La app por dentro" (22/12/2026) =====
+   Mismo marco de movil que las capturas (.m). El boton de reproducir / pausar esta siempre (es la forma de pararlo) y va fuera del marco, en su esquina, para no tapar la app.
+   El movimiento lo decide el guion (portada_corta.py): solo cuando se ve, y nunca solo con "reducir movimiento" ni con .quieto. */
+.vb { position: relative; z-index: 1; justify-self: end; width: min(100%, 14rem); margin-right: 1.2rem; }
+.vb-m { position: relative; box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-clara) 45%, transparent), var(--sombra); }
+.vb-v { display: block; width: 100%; height: auto; aspect-ratio: 480 / 1040; object-fit: cover; background: var(--noche); }
+.vb-b { position: absolute; right: -1.2rem; bottom: 1.6rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid color-mix(in srgb, #fff 35%, transparent); border-radius: 50%; background: var(--noche-2); color: #fff; cursor: pointer; box-shadow: var(--sombra-s); }
+.vb-b svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.vb-b .vb-p, .vb-on .vb-b .vb-r { display: none; }
+.vb-on .vb-b .vb-p { display: block; }
+.vb-b:hover { background: var(--marca); }
+.vb-b:focus-visible { outline: 3px solid var(--marca-clara); outline-offset: 2px; }
+@media (max-width: 760px) { .vb { justify-self: center; width: 11rem; margin: var(--e-2) 0 0; } }
+@media print { .vb { display: none; } }

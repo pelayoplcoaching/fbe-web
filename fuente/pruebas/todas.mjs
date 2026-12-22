@@ -9,6 +9,7 @@ const LISTA = [
   ['estrecho.mjs', 'Móviles de 320 px: nada ensancha la página'],
   ['portada-corta.mjs', 'Portada corta y «La app por dentro»'],
   ['anadidos.mjs', 'Medios, avisos, mapa en móvil, gracias y hoja de piezas'],
+  ['video-bucle.mjs', 'Vídeo en bucle de la app en «La app por dentro»'],
   ['desbordes.mjs', 'Nada se sale de la pantalla (todas las páginas)'], ['cajas.mjs', 'Nada se sale de su tarjeta (todas las páginas)'], ['accesibilidad.mjs', 'Accesibilidad (axe)'],
 ];
 const rapidas = process.argv[2] === 'rapidas'; let mal = 0;

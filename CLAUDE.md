@@ -18,7 +18,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 
 - `sitio-cab.py`: portada. Encadena `landing5.py` -> `landing4.py` -> `landing3.py` -> `landing2.py` (cada uno parchea al anterior) con `estilo3/4/5.css` y `guion3/4/5.js`. Capturas de la app en `w3/`.
 - `interior.py`: Quién soy, Programas, Puesta a punto, Guías, Newsletter, Dudas, 404, favicon, sitemap, robots.
-- `portada_corta.py` (22/12/2026): al final, saca siete bloques de la portada, enteros, a `la-app-por-dentro.html`. Si cambias un bloque de la portada, mira ahí (detalle: «Tanda 4» en `fuente/notas/diseno.md`).
+- `portada_corta.py` (22/12/2026): al final, saca siete bloques de la portada, enteros, a `la-app-por-dentro.html`. Si cambias un bloque de la portada, mira ahí (detalle: «Tanda 4» en `fuente/notas/diseno.md`). Desde el 23/12/2026 pone también en su cabecera el vídeo en bucle de la app (`fuente/web-vid/` → `vid/`; detalle: «Vídeo en bucle de la app» en la misma nota).
 - `orto.py` (22/12/2026): lo último; une cada cifra con su unidad (`<x-nb>`) sin cambiar el texto.
 - `piezas_pag.py` (22/12/2026): `piezas.html`, hoja interna con todas las piezas juntas (sin enlazar, noindex). Si creas una pieza nueva, añádela ahí (detalle: «Balance de las 150 y los once añadidos» en `fuente/notas/diseno.md`).
 - `sitio.css` y `mini.js`: estilos y guion comunes de las interiores (se añaden por tandas al final).
@@ -59,6 +59,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 ## Ojo: nombres que ya tienen dueño
 - `.tema` (botón claro/oscuro), `.sube` (aparición al hacer scroll), `.fin`, `.m`, `.v`, `.linea`, `.an`, `.ans` (globales de la portada; las animaciones usan `.anim`), `.late` (estrella), `.aviso-app`/`.aviso-t` (avisos), `.escena` (el móvil de la cabecera de la portada), `.hero-yo`/`.hero-yo-m` (su foto en la cabecera de la portada): no reutilizarlos. En el semáforo se usan `l-r/l-a/l-v` y `k-*`; los puntos de tipo, `km`, `kv`, `kf`.
 - `.btn::after` es la flecha de los botones y `.btn::before` su brillo (estilo4.css).
+- `.vb`, `.vb-m`, `.vb-v`, `.vb-b`, `.vb-on` y el id `vb` son el vídeo en bucle de la app (cabecera de «La app por dentro»).
 - `.rubrica` y el id `rub` son la rúbrica de Pelayo (una marca dibujada, no su firma legal): el trazo va una sola vez por página, en el pie común, y el resto lo repite con `<use>` (ver «La rúbrica» en `fuente/notas/diseno.md`).
 - `data-n` lo usa el contador de cifras de la portada (guion3.js) y machaca el contenido: no ponerlo en nada que pueda salir en la portada.
 - `.empieza .fases.claras button` pisa el estado pulsado: se repone con `[aria-pressed="true"]`.
