@@ -643,6 +643,17 @@ if os.path.exists('web-img/foto-ia-teclado.webp'):
     assert p.count('<section class="sigo">') == 1, 'portada: no encuentro la seccion «alguien mirando»'
     _i = p.index('<section class="sigo">'); _j = p.index('<div class="mesa sube">', _i); assert _j - _i < 1500, 'portada: la mesa de «alguien mirando» no esta donde estaba'
     p = p[:_j] + PF('foto-ia-teclado', 'Manos de un médico con pijama verde y fonendo, escribiendo en un portátil', clase='sigo-foto') + '\n  ' + p[_j:]
+# (151) En la cabecera de la portada, Pelayo: retoques de una foto real suya, aprobados por el el 22/12/2026 (no llevan etiqueta de IA: no son generadas).
+# En ordenador (>= 1220 px) va al fondo, a la derecha, con el movil delante; en el movil (<= 700 px), cabeza y hombros entre el texto y el movil.
+# Entre medias la cabecera queda como estaba. Van como fondo (variable --foto en el propio HTML) para que cada pantalla baje solo la suya.
+# La direccion va desde la raiz (/img/...): Chrome resuelve las url() de una variable desde la hoja de estilos (css/), no desde la pagina, y con una relativa no la encontraba.
+if _todas('foto-pelayo-ancha', 'foto-pelayo-busto'):
+    for _n in ('foto-pelayo-ancha', 'foto-pelayo-busto'): shutil.copy(f'web-img/{_n}.webp', f'{SAL}/img/{_n}.webp')
+    _YO = 'Pelayo Fernández Cidón, médico internista y entrenador'
+    assert p.count('class="hero" id="inicio">') == 1 and p.count('<div class="escena" id="escena">') == 1 and p.count('</head>') == 1, 'portada: no encuentro la cabecera'
+    p = p.replace('class="hero" id="inicio">', f'class="hero" id="inicio"><div class="hero-yo" role="img" aria-label="{_YO}" style="--foto:url(/img/foto-pelayo-ancha.webp)"></div>', 1)
+    p = p.replace('<div class="escena" id="escena">', f'<div class="hero-yo-m" role="img" aria-label="{_YO}" style="--foto:url(/img/foto-pelayo-busto.webp)"></div>\n  <div class="escena" id="escena">', 1)
+    p = p.replace('</head>', '<link rel="preload" as="image" href="img/foto-pelayo-ancha.webp" media="(min-width: 1220px)" fetchpriority="high"></head>', 1)
 open(f'{SAL}/index.html', 'w', encoding='utf-8').write(p)
 print({f: os.path.getsize(f'{SAL}/{f}') // 1024 for f in sorted(os.listdir(SAL))})
 

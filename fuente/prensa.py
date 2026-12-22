@@ -14,6 +14,9 @@ _prn_mal = [u for _, u in PRN_T if not os.path.exists(f'{SAL}/{u}')]
 if _prn_mal: print('AVISO prensa: no existe', _prn_mal)
 PRN_T = [x for x in PRN_T if x[1] not in _prn_mal]
 _prn_mail = (MAILTO + '?subject=' + _up.quote('Prensa: ')) if MAILTO else FORM
+# (22/12/2026) El retrato principal de la web paso a ser el de pijama negro (web-img/foto-pelayo.webp). La foto de prensa no cambia:
+# sigue siendo la de pijama verde, que es la que se descarga (prensa/pelayo-fernandez-cidon.jpg); su miniatura es foto-pelayo-verde.webp.
+if os.path.exists('web-img/foto-pelayo-verde.webp'): os.makedirs(f'{SAL}/img', exist_ok=True); shutil.copy('web-img/foto-pelayo-verde.webp', f'{SAL}/img/foto-pelayo-verde.webp')
 def _prn_kb(f): return f'{os.path.getsize("prensa/" + f) / 1024:.0f} KB'
 def _prn_logo(f, t, osc=''): return f'<li class="prn-d{osc}"><a href="prensa/{f}" download><span class="prn-m"><img src="prensa/{f}" alt="Logotipo de Fuerza Basada en Evidencia, en {t}" width="120" height="120" loading="lazy"></span><b>En {t}</b><small>PNG sin fondo · {_prn_kb(f)}</small></a></li>'
 PRN_JS = r"""(function(){[].forEach.call(document.querySelectorAll('.prn-c'),function(b){b.addEventListener('click',function(){var t=b.closest('.prn-b').querySelector('p').textContent,s=b.querySelector('span'),o=s.textContent;function ya(x){s.textContent=x;setTimeout(function(){s.textContent=o},2200)}
@@ -26,7 +29,7 @@ pagina('prensa.html', 'Para la prensa', 'Presentación de Pelayo Fernández Cid�
 <ul class="prn-t sube">{"".join(f'<li><a href="{u}">{t}</a></li>' for t, u in PRN_T)}</ul>
 <p class="sec-enl sube"><b>Para comprobar una cifra</b><a href="mapa-evidencia.html">Mapa de la evidencia</a><a href="fuentes.html">Fuentes</a><a href="evidencia.html">Cómo trabajo la evidencia</a></p></div></section>
 <section id="descargas"><div class="in"><div class="entrada sube"><h2>Foto y logotipo</h2><p>Para ilustrar la entrevista o la noticia. Si necesitas la foto en más tamaño, pídemela.</p></div>
-<ul class="prn-ds sube"><li class="prn-d prn-f"><a href="prensa/pelayo-fernandez-cidon.jpg" download><span class="prn-m"><img src="img/foto-pelayo.webp" alt="Pelayo Fernández Cidón, con pijama de hospital y fonendoscopio" width="240" height="300" loading="lazy"></span><b>Retrato</b><small>JPG, 720 × 900 · {_prn_kb("pelayo-fernandez-cidon.jpg")}</small></a></li>
+<ul class="prn-ds sube"><li class="prn-d prn-f"><a href="prensa/pelayo-fernandez-cidon.jpg" download><span class="prn-m"><img src="img/foto-pelayo-verde.webp" alt="Pelayo Fernández Cidón, con pijama de hospital y fonendoscopio" width="240" height="300" loading="lazy"></span><b>Retrato</b><small>JPG, 720 × 900 · {_prn_kb("pelayo-fernandez-cidon.jpg")}</small></a></li>
 {_prn_logo("logotipo-fbe-morado.png", "morado")}{_prn_logo("logotipo-fbe-negro.png", "negro")}{_prn_logo("logotipo-fbe-blanco.png", "blanco", " prn-osc")}</ul></div></section>
 <section class="hoja"><div class="in"><div class="calc sube medios-calc">{sec_ic("micro")}<div><h3>¿Me escribes?</h3><p>Dime el medio, el tema, el formato y para cuándo lo necesitas.</p></div><div><a class="btn claro" href="{_prn_mail}">Escribirme</a></div></div>
 <p class="sec-enl sube"><b>Sigue por aquí</b><a href="medios.html">En los medios</a><a href="quien-soy.html#formacion">Trayectoria y formación</a><a href="profesionales.html#charlas">Charlas y formación</a></p></div></section>

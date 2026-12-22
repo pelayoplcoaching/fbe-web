@@ -138,3 +138,26 @@ footer .rubrica { width: 6.4rem; margin: .1rem 0 1.1rem; color: var(--oro); opac
   .sigo-foto .pf-img { aspect-ratio: 4 / 3; }
 }
 @media print { .pf-ia { background: none; color: #000; border: 1px solid #999; } }
+
+/* R. Cabecera de la portada con Pelayo (retoques de una foto real suya, aprobados el 22/12/2026).
+   Ordenador (>= 1220 px): la foto ancha al fondo, a la derecha, fundida hacia el texto; el movil, algo mas pequeno, delante; los anillos siguen encima.
+   El movil de atras se esconde solo ahi (taparia el pecho). Movil (<= 700 px): cabeza y hombros entre el texto y el movil.
+   Entre 701 y 1219 px la cabecera no cambia. La foto llega en --foto (HTML), asi cada pantalla baja solo la suya. */
+.hero-yo, .hero-yo-m { display: none; }
+@media (min-width: 1220px) { @supports (scale: .8) {
+  .hero-yo { display: block; position: absolute; top: 4rem; right: 0; bottom: 0; width: min(58vw, 61rem); pointer-events: none;
+    background: var(--foto) right bottom / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.8) 42%, #000 60%); mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.8) 42%, #000 60%); }
+  .hero .escena { translate: -7.5rem 0; scale: .8; transform-origin: left bottom; }
+  .hero .tel.atras { display: none; }
+} }
+@media (max-width: 700px) {
+  .hero-yo-m { display: block; width: 100vw; height: clamp(14rem, 58vw, 22rem); margin: 1rem calc(50% - 50vw) -2.2rem; pointer-events: none;
+    background: var(--foto) center top / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 70%, transparent 100%), linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 70%, transparent 100%), linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent 100%);
+    mask-composite: intersect; }
+  .hero .escena { margin-top: 0; }
+}
+@media print { .hero-yo, .hero-yo-m { display: none !important; } }
