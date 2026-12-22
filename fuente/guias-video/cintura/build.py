@@ -3,7 +3,7 @@
 python3 build.py -> salida/guia-la-cinta-y-el-plan-de-la-semana.html y .pdf
 Mismas piezas y estilos que la guía de las cinco casillas (../guia/guia.css). Las imágenes son opcionales:
 si existe img/<nombre>.(png|jpg|webp) se coloca; si no, el hueco se cierra solo."""
-import asyncio, base64, io, os, re
+import asyncio, base64, io, os, re, sys
 from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.join(os.path.dirname(AQUI), 'guia')
 RAIZ = '/home/claude/fbe-web/'
@@ -268,5 +268,7 @@ async def pdf(ent, sal):
 
 if __name__ == '__main__':
     os.makedirs(SAL, exist_ok=True); os.makedirs(AQUI + '/img', exist_ok=True); r = f'{SAL}/{NOMBRE}'
-    open(r + '.html', 'w', encoding='utf-8').write(html())
+    # capa «futuro» (22/12/2026): 50 mejoras de aspecto por página, sin tocar el texto. futuro.py y futuro.css están junto a guia.css
+    sys.path.insert(0, BASE); import futuro
+    open(r + '.html', 'w', encoding='utf-8').write(futuro.aplica(html()))
     asyncio.run(pdf(r + '.html', r + '.pdf')); print(r + '.pdf', os.path.getsize(r + '.pdf') // 1024, 'KB')

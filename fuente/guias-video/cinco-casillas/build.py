@@ -249,5 +249,7 @@ async def pdf(ent, sal):
 
 if __name__ == '__main__':
     os.makedirs(SAL, exist_ok=True); r = f'{SAL}/{NOMBRE}'
-    open(r + '.html', 'w', encoding='utf-8').write(html())
+    # capa «futuro» (22/12/2026): 50 mejoras de aspecto por página, sin tocar el texto. futuro.py y futuro.css están junto a guia.css
+    sys.path.insert(0, AQUI); import futuro
+    open(r + '.html', 'w', encoding='utf-8').write(futuro.aplica(html()))
     asyncio.run(pdf(r + '.html', r + '.pdf')); print(r + '.pdf', os.path.getsize(r + '.pdf') // 1024, 'KB')

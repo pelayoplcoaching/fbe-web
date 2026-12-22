@@ -4,7 +4,7 @@ Parte de la landing de las primeras semanas (misma cabecera, estilos y guion) y 
 El formulario es el común de las guías de la web («Guías (web) · todas»): no hay que tocar MailerLite.
 Las imágenes son opcionales: si no está la de un hueco, el hueco se cierra.
 python3 landing.py -> escribe guia-testosterona/ y pdf/ en el repositorio fbe-web."""
-import os, re, shutil, subprocess
+import os, re, shutil, subprocess, sys
 import numpy as np
 from PIL import Image
 R = '/home/claude/fbe-web/'; BASE = R + 'guia-primeras-semanas/'; SAL = R + 'guia-testosterona/'
@@ -264,6 +264,8 @@ def main():
     for nombre in ('ico-goteo', 'ico-gimnasio', 'ico-bote', 'ico-peso', 'ico-sueno', 'ico-analitica'):
         if orig(nombre): Image.open(orig(nombre)).convert('RGB').resize((192, 192), Image.LANCZOS).save(SAL + f'img/{nombre}.webp', quality=82, method=6)
     if orig('portada-testosterona'): cuadrado_centrado(orig('portada-testosterona'), 720).save(SAL + 'img/portada-testosterona.webp', quality=82, method=6)
+    # capa «vanguardia» (22/12/2026): 100 mejoras de aspecto, sin tocar el texto. Ver ../vanguardia/
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vanguardia')); import vanguardia; vanguardia.pon(SAL)
     print('landing:', os.path.getsize(SAL + 'index.html'), 'bytes ·', sorted(os.listdir(SAL + 'img')))
 
 if __name__ == '__main__': main()

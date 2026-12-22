@@ -3,10 +3,10 @@
 Parte de la landing de las primeras semanas (misma cabecera, estilos y guion) y cambia el contenido.
 El formulario es el común de las guías de la web («Guías (web) · todas»): no hay que tocar MailerLite.
 python3 landing.py -> escribe guia-cinco-casillas/ y pdf/ en el repositorio fbe-web."""
-import os, re, shutil, subprocess
+import os, re, shutil, subprocess, sys
 import numpy as np
 from PIL import Image
-R = '/home/claude/pelayoplcoaching/fbe-web/'; BASE = R + 'guia-primeras-semanas/'; SAL = R + 'guia-cinco-casillas/'
+R = '/home/claude/fbe-web/'; BASE = R + 'guia-primeras-semanas/'; SAL = R + 'guia-cinco-casillas/'
 PDF = '/home/claude/trabajo/salida/guia-las-cinco-casillas-a-los-50.pdf'; ARCH = 'guia-las-cinco-casillas-a-los-50'
 TIT = 'Las cinco casillas a los 50'; NPAG = 11
 DESC = 'Guía gratuita en PDF: la hoja de las cinco casillas para hoy y para dentro de doce semanas, la tabla para puntuar la prueba del suelo y cuándo consultar.'
@@ -222,7 +222,7 @@ def main():
     assert cabeza.count(TIT) == 2 and cabeza.count(DESC) == 2
     cabeza = cabeza.replace('</style>\n<link rel="stylesheet" href="extra.css">', CSS + '</style>\n<link rel="stylesheet" href="extra.css">'); assert CSS in cabeza
     open(SAL + 'index.html', 'w', encoding='utf-8').write(cabeza + CUERPO)
-    shutil.copy(PDF, R + f'pdf/{ARCH}.pdf')
+    shutil.copy(PDF, R + f'pdf/{ARCH}.pdf'); shutil.copy(PDF, SAL + f'{ARCH}.pdf')
     subprocess.run(['pdftoppm', '-r', '110', '-png', PDF, '/tmp/ver/lp'], check=True)
     for pag, nombre in ((1, 'portada-guia'), (3, 'hoja-casillas'), (6, 'tabla-suelo')):
         im = Image.open(f'/tmp/ver/lp-{pag:02d}.png').convert('RGB').resize((640, 905), Image.LANCZOS); im.save(SAL + f'img/{nombre}.webp', quality=82, method=6)
@@ -237,6 +237,8 @@ def main():
     lienzo = Image.new('RGB', (L, L), tuple(int(round(v)) for v in bg)); lienzo.paste(peq, ((L - k) // 2, (L - k) // 2 + 30), Image.fromarray((m * 255).astype(np.uint8), 'L'))
     lienzo.resize((720, 720), Image.LANCZOS).save(SAL + 'img/portada-cinco.webp', quality=82, method=6)
     im = Image.open(O + 'itv.png').convert('RGB'); w, h = im.size; im.crop(((w - h) // 2 + 20, 0, (w - h) // 2 + 20 + h, h)).resize((176, 176), Image.LANCZOS).save(SAL + 'img/itv.webp', quality=84, method=6)
+    # capa «vanguardia» (22/12/2026): 100 mejoras de aspecto, sin tocar el texto. Ver ../vanguardia/
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vanguardia')); import vanguardia; vanguardia.pon(SAL)
     print('landing:', os.path.getsize(SAL + 'index.html'), 'bytes ·', sorted(os.listdir(SAL + 'img')))
 
 if __name__ == '__main__': main()

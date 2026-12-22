@@ -4,7 +4,7 @@ Parte de la landing de las primeras semanas (misma cabecera, estilos y guion) y 
 El formulario es el común de las guías de la web («Guías (web) · todas»): no hay que tocar MailerLite.
 Las imágenes son opcionales: si no está la de un hueco, el hueco se cierra.
 python3 landing.py -> escribe guia-cintura/ y pdf/ en el repositorio fbe-web."""
-import os, re, shutil, subprocess
+import os, re, shutil, subprocess, sys
 import numpy as np
 from PIL import Image
 R = '/home/claude/fbe-web/'; BASE = R + 'guia-primeras-semanas/'; SAL = R + 'guia-cintura/'
@@ -283,6 +283,8 @@ def main():
         ex = np.minimum(np.arange(W), np.arange(W)[::-1]).clip(0, F) / F; ey = np.minimum(np.arange(H), np.arange(H)[::-1]).clip(0, F) / F; mk = np.outer(ey, ex) ** 0.5; mk = mk * mk * (3 - 2 * mk)
         lienzo = Image.new('RGB', (S, S), tuple(int(round(v)) for v in bg)); lienzo.paste(im, (S // 2 - cx, S // 2 - cy), Image.fromarray((mk * 255).astype(np.uint8), 'L'))
         lienzo.resize((720, 720), Image.LANCZOS).save(SAL + 'img/portada-cinta.webp', quality=82, method=6)
+    # capa «vanguardia» (22/12/2026): 100 mejoras de aspecto, sin tocar el texto. Ver ../vanguardia/
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vanguardia')); import vanguardia; vanguardia.pon(SAL)
     print('landing:', os.path.getsize(SAL + 'index.html'), 'bytes ·', sorted(os.listdir(SAL + 'img')))
 
 if __name__ == '__main__': main()
