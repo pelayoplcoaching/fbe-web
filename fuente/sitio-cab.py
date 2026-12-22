@@ -44,7 +44,7 @@ REDES = [('Instagram', 'https://www.instagram.com/fuerzabasadaenevidencia/'), ('
 PAGS = [('quien-soy.html', 'Quién soy'), ('programas.html', 'Programas'), ('puesta-a-punto.html', 'Puesta a punto'), ('guias.html', 'Guías'), ('newsletter.html', 'Boletín'), ('herramientas.html', 'Herramientas'), ('dudas.html', 'Dudas')]
 def nav_simple(act=''): return ''.join(f'<a href="{u}"{" class=\"aqui\" aria-current=\"page\"" if u == act else ""}>{t}</a>' for u, t in PAGS)
 # Menu (21/11/2026, noche): Aprende y Herramientas como desplegables; antes media web solo se encontraba en el pie.
-APRENDE = [('empieza-aqui.html', 'Empieza aquí', 'Tu ruta según tu caso'), ('guias.html', 'Guías', 'Para descargar y aplicar'),
+APRENDE = [('empieza-aqui.html', 'Empieza aquí', 'Tu ruta según tu caso'), ('guias.html', 'Guías', 'Para descargar y aplicar'), ('guias-gratis.html', 'Guías gratuitas', 'Una por vídeo, en PDF'),
            ('newsletter.html', 'Boletín', 'Un correo a la semana'), ('boletin.html', 'Archivo del boletín', 'Todos los envíos'),
            ('mitos.html', 'Mitos y evidencia', 'Qué dicen los estudios'), ('glosario.html', 'Glosario', 'Cada término en dos líneas'),
            ('recetas.html', 'Recetas con proteína', 'Diez del recetario de la app'),
@@ -82,7 +82,7 @@ ESCRIBE = ('mailto:' + _ent(os.environ['FBE_CORREO'])) if os.environ.get('FBE_CO
 PIE = f'''<footer><div class="in">
   <div><div class="marca"><i>{LOBO}</i>Fuerza Basada en Evidencia</div><p>Asesoría online de fuerza y nutrición, por Pelayo Fernández Cidón, médico colegiado n.º {COLEGIADO} en Madrid. La asesoría no sustituye a tu médico ni a un tratamiento.</p><div class="redes">{''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t, u in REDES)}</div></div>
   <div><b>El sitio</b><a href="index.html">Inicio</a><a href="empieza-aqui.html">Empieza aquí</a><a href="aprende.html">Aprende</a>{''.join(f'<a href="{u}">{t}</a>' for u, t in PAGS[:3])}<a href="profesionales.html">Profesionales sanitarios</a><a href="medios.html">En los medios</a><a href="evidencia.html">Cómo trabajo la evidencia</a></div>
-  <div><b>Recursos</b><a href="guias.html">Guías</a><a href="newsletter.html">Boletín</a><a href="herramientas.html">Herramientas</a><a href="videos.html">Vídeos</a><a href="mitos.html">Mitos y evidencia</a><a href="fuentes.html">Fuentes</a><a href="glosario.html">Glosario</a><a href="recetas.html">Recetas</a><a href="mis-resultados.html">Mis resultados</a><a href="mi-panel.html">Mi panel</a><a href="novedades.html">Novedades</a><a href="ayuda.html">Cómo usar la app</a><a href="dudas.html">Dudas</a></div>
+  <div><b>Recursos</b><a href="guias.html">Guías</a><a href="guias-gratis.html">Guías gratuitas</a><a href="newsletter.html">Boletín</a><a href="herramientas.html">Herramientas</a><a href="videos.html">Vídeos</a><a href="mitos.html">Mitos y evidencia</a><a href="fuentes.html">Fuentes</a><a href="glosario.html">Glosario</a><a href="recetas.html">Recetas</a><a href="mis-resultados.html">Mis resultados</a><a href="mi-panel.html">Mi panel</a><a href="novedades.html">Novedades</a><a href="ayuda.html">Cómo usar la app</a><a href="dudas.html">Dudas</a></div>
   <div><b>¿Ya eres atleta?</b><a href="{APP}">Entrar en la app</a><a href="{FORM}">Pedir plaza</a><a href="{ESCRIBE}">Escribirme</a></div>
   <div class="legal"><span>© 2026 Fuerza Basada en Evidencia, por Pelayo Fernández Cidón</span><span><a href="{PRIV}" style="display:inline">Privacidad</a>{TERM_PIE}</span></div>
 </div></footer>'''

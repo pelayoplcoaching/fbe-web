@@ -14,6 +14,7 @@ for _i, _t, _l in _PR_G:
     if _l: _ia += [f'## Preguntas: {_t}'] + [_ia_l(p['arch'], p['p'], p['c']) for p in _l] + ['']
 _ia += ['## Mitos, con su veredicto'] + [_ia_l(f'mitos.html#{m[0]}', m[2], f'{m[4] or MITO_VER[m[3]]}. {_ia_t(m[6])}') for m in MITOS] + ['']
 _ia += ['## Artículos'] + [_ia_l(a['arch'], a.get('corto') or a['titulo'], a['desc']) for a in sorted(ART, key=lambda x: x['fecha'], reverse=True)] + ['']
+_ia += ['## Guías gratuitas en PDF', _ia_l('guias-gratis.html', 'Guías gratuitas', f'las {GG_N}, por temas, para pedirlas por correo.'), '']
 _ia += ['## Asesoría', _ia_l('programas.html', 'Programas', 'los programas de asesoría y qué incluye cada uno.'), _ia_l('puesta-a-punto.html', 'Puesta a punto', 'una consulta única con plan.'), _ia_l('dudas.html', 'Dudas', 'cómo funciona la asesoría.'), '']
 open(f'{SAL}/llms.txt', 'w', encoding='utf-8').write('\n'.join(_ia))
 _if = list(_IA_CAB) + ['# Preguntas y respuestas', '']

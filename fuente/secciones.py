@@ -313,7 +313,7 @@ def _parchea(arch, a, b):
     open(f'{SAL}/{arch}', 'w', encoding='utf-8').write(p.replace(a, b, 1))
 _parchea('index.html', '<li>Mitos del fitness</li></ul>', '<li>Mitos del fitness</li></ul>\n  <p class="sec-enl sube"><b>¿Aún no eres atleta?</b><a href="empieza-aqui.html">Empieza aquí</a><a href="mitos.html">Mitos y evidencia</a><a href="videos.html">Vídeos</a></p>')
 _parchea('herramientas.html', '<p class="herr-nota sube">', '<p class="sec-enl sube"><b>¿No sabes cuál usar?</b><a href="empieza-aqui.html">Empieza aquí</a><b>¿Eres sanitario?</b><a href="profesionales.html">Para profesionales</a></p>\n  <p class="herr-nota sube">')
-_parchea('guias.html', '<div class="calc sube" style="margin-top:3rem">', '<p class="sec-enl sube" style="margin-top:2.5rem"><b>Gratis para aprender</b><a href="mitos.html">Mitos y evidencia</a><a href="videos.html">Vídeos</a><a href="newsletter.html">Boletín</a></p><div class="calc sube" style="margin-top:3rem">')
+_parchea('guias.html', '<div class="calc sube" style="margin-top:3rem">', '<p class="sec-enl sube" style="margin-top:2.5rem"><b>Gratis para aprender</b><a href="guias-gratis.html">Guías gratuitas</a><a href="mitos.html">Mitos y evidencia</a><a href="videos.html">Vídeos</a><a href="newsletter.html">Boletín</a></p><div class="calc sube" style="margin-top:3rem">')
 _parchea('quien-soy.html', f'<a class="caja sube" href="{YT}" target="_blank" rel="noopener">', '<a class="caja sube" href="videos.html">')
 _parchea('pauta-activa.html', f'{_PM[2]}</p>', f'{_PM[2]} <a href="profesionales.html">Más para profesionales</a></p>')
 if len(MEDIOS) >= 2:

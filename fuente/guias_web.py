@@ -2,7 +2,7 @@
 # Datos: guias-pdf/guias.json (ficha), guias-pdf/datos/<id>.json (texto) y guias-pdf/paginas.json (páginas y peso, de publica.py). Los PDF y sus
 # muestras (pdf/<archivo>.pdf y -0, -1, -2.webp) no salen de aquí: los deja guias-pdf/publica.py. Lo ejecuta interior.py antes de cruces.py.
 # Formulario propio que envía a MailerLite («Guías (web) · todas», doble confirmación), con la guía pedida en dos campos ocultos; una sola
-# automatización manda el correo con su enlace. Fuera del sitemap y sin enlazar desde Guías: se llega desde la ficha de cada vídeo y su artículo.
+# automatización manda el correo con su enlace. Fuera del sitemap. Se llega desde guias-gratis.html (guias_gratis.py), la ficha de cada vídeo y su artículo.
 GW_FORM = '207540036333209439'
 _GW = json.load(open('guias-pdf/guias.json', encoding='utf-8')); _GWP = json.load(open('guias-pdf/paginas.json', encoding='utf-8'))
 import re, html
@@ -62,10 +62,10 @@ for _i, _f in _GW.items():
 </div></section>
 <section class="hoja"><div class="in"><div class="entrada sube"><h2>Dos páginas de muestra</h2></div>
 <div class="gw-m sube" role="group" aria-label="Páginas de muestra">{"".join(f'<img src="pdf/{_a}-{k}.webp" alt="Una página de la guía" width="640" height="{_p["alto"]}" loading="lazy">' for k in (1, 2))}</div></div></section>
-<section><div class="in"><div class="entrada sube"><h2>Del mismo tema</h2></div><ul class="gw-v sube">{_ver}</ul>
+<section><div class="in"><div class="entrada sube"><h2>Del mismo tema</h2></div><ul class="gw-v sube">{_ver}<li><a href="guias-gratis.html"><b>Todas las guías gratuitas</b><span>Una por vídeo, juntas en una página</span></a></li></ul>
 <p class="gw-n sube">Es información general, no una prescripción para tu caso. Si tienes una enfermedad o tomas medicación, coméntalo con tu médico.</p></div></section>
 <script>{GW_JS}</script>''', cta='<div class="cta"><a class="btn claro" href="#guia">Quiero la guía</a></div>', cierre_t=('¿Y si lo aplicamos a tu caso?', 'Cuéntame tu caso en el formulario. Te respondo yo.'),
-      lado=f'<div class="gw-p"><img src="pdf/{_a}-0.webp" alt="Portada de la guía «{_html.escape(_t)}»" width="640" height="{_p["alto"]}" fetchpriority="high"></div>', padre=('videos.html', 'Vídeos'))
+      lado=f'<div class="gw-p"><img src="pdf/{_a}-0.webp" alt="Portada de la guía «{_html.escape(_t)}»" width="640" height="{_p["alto"]}" fetchpriority="high"></div>', padre=('guias-gratis.html', 'Guías gratuitas'))
     _h = open(f'{SAL}/{_arch}', encoding='utf-8').read(); _m = f'<meta property="og:image" content="{WEB}og.png">'; assert _h.count(_m) == 1
     open(f'{SAL}/{_arch}', 'w', encoding='utf-8').write(_h.replace(_m, f'<meta property="og:image" content="{WEB}og/{_a}.jpg">'))
     GW_OG.append({'f': f'og/{_a}.jpg', 't': _t if len(_t) < 47 else _f['corto'], 's': f'Guía gratuita en PDF, {_p["n"]} páginas.', 'e': 'Guía gratuita', 'i': _f['img']}); GW_PAGS.append(_arch)
