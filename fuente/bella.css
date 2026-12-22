@@ -873,7 +873,7 @@ html.cv-todo section.lenta { content-visibility: visible; }
 .art > p:first-child { font-size: clamp(1.15rem, 1.6vw, 1.28rem); line-height: 1.6; color: var(--tinta); }
 /* 5. Letra capital en el primer parrafo (pantallas anchas) */
 @media (min-width: 760px) {
-  .art > p:first-child::first-letter { float: left; margin: .62rem .55rem 0 -.04em; font-size: 3.3em; line-height: .7; font-weight: 800; font-stretch: 112%; color: var(--marca); }
+  .art:not(.pr) > p:first-child::first-letter { float: left; margin: .62rem .55rem 0 -.04em; font-size: 3.3em; line-height: .7; font-weight: 800; font-stretch: 112%; color: var(--marca); }
 }
 /* 6. Una sola columna: texto, listas, citas y recuadros con el mismo ancho (antes cada cosa acababa en un sitio) */
 .art > *, .art p, .art li { max-width: none; }
@@ -960,7 +960,7 @@ html.cv-todo section.lenta { content-visibility: visible; }
   .art-ancla, .art-indice { display: none !important; }
 }
 /* 25. Modo oscuro */
-[data-theme="dark"] .art > p:first-child::first-letter { color: var(--marca-clara); }
+[data-theme="dark"] .art:not(.pr) > p:first-child::first-letter { color: var(--marca-clara); }
 [data-theme="dark"] .art-evid { border-color: color-mix(in srgb, var(--marca-clara) 22%, var(--linea)); background: linear-gradient(180deg, color-mix(in srgb, var(--marca-clara) 8%, var(--sup)), var(--sup) 7rem); }
 [data-theme="dark"] .art-evid a[href^="http"] { border-color: color-mix(in srgb, var(--marca-clara) 30%, var(--linea)); }
 [data-theme="dark"] .art-cifras li::before { background: linear-gradient(90deg, var(--marca-clara), var(--marca)); }

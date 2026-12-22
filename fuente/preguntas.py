@@ -65,7 +65,7 @@ for _p in PREG:
     fi = (f'<p class="firma">{FIRMA_FOTO}<span class="firma-t"><span class="firma-q">Por <a href="quien-soy.html">Pelayo Fernández Cidón</a>, médico internista</span>'
           f'<span class="firma-m"><span class="firma-f">Publicado el <time datetime="{PR_PUB}" title="{fecha_es(PR_PUB)}">{_dmy(PR_PUB)}</time></span><a class="firma-e" href="evidencia.html">Cómo trabajo la evidencia</a></span></span></p>')
     h = re.sub(r'(<header class="hero mini[^>]*>.*?<p class="sub">.*?</p>)', lambda m: m.group(1) + fi, h, count=1, flags=re.S)
-    h = h.replace(f'<meta property="og:image" content="{WEB}og.png">', f'<meta property="og:image" content="{WEB}og/preguntas.jpg">', 1)
+    h = h.replace(f'<meta property="og:image" content="{WEB}og.png">', f'<meta property="og:image" content="{WEB}og/{_p["arch"][:-5]}.jpg">', 1); _pr_og.append({'f': f'og/{_p["arch"][:-5]}.jpg', 't': _p['p'], 's': _p['c'] if len(_p['c']) <= 150 else _p['c'][:147].rsplit(' ', 1)[0] + '…', 'e': dict(PR_T)[_p['t']], 'i': f'web-preg-{_p["t"]}'})
     h = h.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'url': WEB + _p['arch'], 'inLanguage': 'es', 'datePublished': PR_PUB, 'dateModified': PR_PUB, 'author': PERSONA}, ensure_ascii=False) + '</script></head>', 1)
     open(f_, 'w', encoding='utf-8').write(h)
 PR_JS = r"""(function(){var q=document.getElementById('pr-q');if(!q)return;var L=[].slice.call(document.querySelectorAll('.pr-g li')),G=[].slice.call(document.querySelectorAll('.pr-g')),n=document.getElementById('pr-n');
@@ -75,17 +75,22 @@ L.forEach(function(l){var ok=w.every(function(x){return l._t.indexOf(x.length>4?
 n.textContent=k===L.length?'':(k===1?'1 pregunta':k+' preguntas');document.getElementById('pr-no').hidden=!!k}
 document.querySelector('[data-busca]').addEventListener('click',function(){var b=document.querySelector('.cab .busca-b');if(b)b.click()});q.addEventListener('input',pinta);q.closest('form').addEventListener('submit',function(e){e.preventDefault()})})();"""
 _PR_G = [(i, t, [p for p in PREG if p['t'] == i]) for i, t in PR_T]
+def _pr_mini(i):  # miniatura del tema junto a su título: el cuadrado derecho de la cabecera
+    f = f'web-img/web-preg-{i}.webp'
+    if not os.path.exists(f): return ''
+    from PIL import Image as _PI
+    _PI.open(f).convert('RGB').crop((104, 0, 864, 760)).resize((176, 176), _PI.LANCZOS).save(f'{SAL}/img/preg-{i}.webp', quality=80, method=6); return f'<img src="img/preg-{i}.webp" alt="" width="176" height="176" loading="lazy" decoding="async">'
 pagina('preguntas.html', 'Preguntas que me hacéis', f'{len(PREG)} preguntas de los comentarios del canal, con respuesta corta, el porqué, el estudio y el minuto del vídeo.',
        'Preguntas que me hacéis.', f'{len(PREG)} preguntas sacadas de los comentarios de YouTube. Primero la respuesta corta; debajo, el porqué y los estudios.', f'''
 <section><div class="in"><form class="pr-b sube" role="search"><label for="pr-q">Busca tu pregunta</label><input id="pr-q" type="search" placeholder="café, rodilla, analítica…" autocomplete="off"><p id="pr-n" role="status"></p></form>
 <nav class="pr-i" aria-label="Temas">{"".join(f'<a href="#t-{i}">{t}</a>' for i, t, l in _PR_G if l)}</nav>
 <p id="pr-no" class="pr-no" hidden>Con esas palabras no hay ninguna. Prueba con el <button type="button" class="enl" data-busca>buscador de la web</button> o déjamela en los comentarios del último vídeo.</p>
-<div class="pr-gs">{"".join(f'<div class="pr-g" id="t-{i}"><h2>{t}</h2><ul>{"".join(f"<li><a href={chr(34)}{p['arch']}{chr(34)}><b>{_pre(p['p'])}</b><span>{_pre(p['c'])}</span></a></li>" for p in l)}</ul></div>' for i, t, l in _PR_G if l)}</div>
+<div class="pr-gs">{"".join(f'<div class="pr-g" id="t-{i}"><h2>{_pr_mini(i)}{t}</h2><ul>{"".join(f"<li><a href={chr(34)}{p['arch']}{chr(34)}><b>{_pre(p['p'])}</b><span>{_pre(p['c'])}</span></a></li>" for p in l)}</ul></div>' for i, t, l in _PR_G if l)}</div>
 <p class="sec-enl sube"><b>¿Tienes otra?</b><a href="https://www.youtube.com/@FuerzaBasadaEnEvidencia/videos" rel="noopener">Déjamela en el último vídeo</a><a href="dudas.html">Dudas sobre la asesoría</a><a href="mitos.html">Mitos y evidencia</a></p>
 </div></section><script>{PR_JS}</script>''', extra='<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Preguntas que me hacéis', 'url': WEB + 'preguntas.html', 'inLanguage': 'es', 'author': PERSONA,
        'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(PREG), 'itemListElement': [{'@type': 'ListItem', 'position': n, 'name': p['p'], 'url': WEB + p['arch']} for n, p in enumerate(PREG, 1)]}}, ensure_ascii=False) + '</script>')
 _h = open(f'{SAL}/preguntas.html', encoding='utf-8').read(); _h = _h.replace(f'<meta property="og:image" content="{WEB}og.png">', f'<meta property="og:image" content="{WEB}og/preguntas.jpg">', 1); open(f'{SAL}/preguntas.html', 'w', encoding='utf-8').write(_h)
-_ol = json.load(open(_olf, encoding='utf-8')); _ol = [x for x in _ol if x['f'] != 'og/preguntas.jpg'] + [{'f': 'og/preguntas.jpg', 't': 'Preguntas que me hacéis', 's': 'Respuesta corta, el porqué, el estudio y el minuto del vídeo.', 'e': 'Preguntas'}]; open(_olf, 'w', encoding='utf-8').write(json.dumps(_ol, ensure_ascii=False))
+_ol = json.load(open(_olf, encoding='utf-8')); _ol = [x for x in _ol if not x['f'].startswith(('og/preguntas.', 'og/pregunta-'))] + _pr_og + [{'f': 'og/preguntas.jpg', 't': 'Preguntas que me hacéis', 's': 'Respuesta corta, el porqué, el estudio y el minuto del vídeo.', 'e': 'Preguntas'}]; open(_olf, 'w', encoding='utf-8').write(json.dumps(_ol, ensure_ascii=False))
 _ix = json.load(open(f'{SAL}/buscar.json', encoding='utf-8'))
 _ix.append({'t': 'Preguntas que me hacéis', 'u': 'preguntas.html', 'd': f'{len(PREG)} preguntas de los comentarios, con su respuesta.', 'k': 'preguntas dudas comentarios respuestas', 'y': 'Página'})
 for _p in PREG: _ix.append({'t': _p['p'], 'u': _p['arch'], 'd': _p['c'], 'k': dict(PR_T)[_p['t']], 'y': 'Pregunta'})

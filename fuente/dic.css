@@ -305,6 +305,8 @@ button.me-b:hover { transform: scale(1.08); }
 #contenido .pr-i a { flex: none; display: inline-flex; align-items: center; min-height: 2.6rem; padding: .3rem 1rem; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--marca) 30%, var(--linea)); background: var(--sup); color: var(--acento); font-weight: 650; font-size: .95rem; text-decoration: none; white-space: nowrap; }
 #contenido .pr-i a:hover { background: var(--marca); color: var(--sobre); }
 .pr-g { scroll-margin-top: 5rem; }
+.pr-g h2:has(img) { display: flex; align-items: center; gap: .9rem; } .pr-g h2 img { width: 4.4rem; height: 4.4rem; border-radius: 1.1rem; flex: none; background: #140B3A; }
+.contraste .pr-g h2 img { outline: 1px solid var(--tinta); }
 @media (min-width: 760px) { .pr-i { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; } }
 /* 24. Tu ano en FBE */
 .ta { max-width: 44rem; margin: 0 auto; }
