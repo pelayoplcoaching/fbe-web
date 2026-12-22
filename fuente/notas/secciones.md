@@ -126,5 +126,11 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
 ## Animaciones y vídeos cortos (22/12/2026)
 - `animaciones.html` («Explicado en medio minuto»): ocho animaciones, un dato cada una y su estudio al lado (silla, músculo, comer, cama, pasos, pared, proteína, forma). Se mueven solo al pulsar o al entrar en pantalla, y con «reducir movimiento» sale la escena final quieta. Página en `animaciones_pag.py`; datos y figura en `animaciones.py`; motor y dibujo en `fuente/animaciones/motor.js` y `escenas.js` (canvas, sin librerías). En un artículo se pone `{{anim nombre}}`.
 - Las cifras son las mismas de `graficas.py` y `en-un-minuto.txt`, comprobadas en PubMed. Para una nueva, igual.
-- Vídeos sin voz para Shorts, Reels o montaje: `node fuente/animaciones/grabar.mjs <nombre> vertical|horizontal <salida.mp4>` (43 a 52 s, 1080 × 1920 o 1920 × 1080). `fotos.mjs` saca fotogramas sueltos para mirar antes de grabar. Los mp4 no van al repositorio.
+- Vídeos sin voz para Shorts, Reels o montaje: `node fuente/animaciones/grabar.mjs <nombre> vertical|horizontal <salida.mp4>` (25 a 27 s, 1080 × 1920 o 1920 × 1080). `fotos.mjs` saca fotogramas sueltos para mirar antes de grabar. Los mp4 no van al repositorio.
 - Clase de la figura: `.anim` (no `.an`: es de los anillos de la portada). Prueba: `animaciones.mjs`.
+
+## La página en inglés y el 112 fuera de Europa (22/12/2026)
+- `english.html` la hace `fuente/ingles.py` (se llama desde `interior.py`, después de `comun.py`). Es UNA página, no la web traducida: del 22/9 al 22/12/2026 los países de habla inglesa fueron cerca del 3 % de las visualizaciones del canal y Latinoamérica cerca del 28 %. Lleva el cronómetro de la silla, seis hallazgos con su DOI, la regla de la rodilla y quién escribe. Cabecera y pie propios (sin pestañas ni ajustes: por eso `pruebas/datos.mjs` la salta), `hreflang` en los dos sentidos con la portada, enlace «In English» en todos los pies y en el sitemap. Estilos `.en-*` en `dic.css`. Prueba: `pruebas/ingles.mjs`.
+- No nombra FBE Esencial (sigue oculta hasta el 3/1/2027).
+- Donde la web dice «llama al 112» para una urgencia, añade «(fuera de Europa, al número de emergencias de tu país)»: `herramientas.py`, `herramientas4.py` y `articulos/v-calor.md`. En textos nuevos, igual: casi tres de cada diez visitas del canal vienen de Latinoamérica.
+

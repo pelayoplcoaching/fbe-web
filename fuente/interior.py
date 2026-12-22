@@ -599,6 +599,7 @@ exec(open('guias_web.py', encoding='utf-8').read())  # guías gratuitas de los v
 exec(open('cruces.py', encoding='utf-8').read())  # enlaces cruzados: glosario, herramientas, artículos y preguntas (22/12/2026)
 exec(open('ia.py', encoding='utf-8').read())  # llms.txt: la web contada a los buscadores con IA (22/12/2026)
 exec(open('comun.py', encoding='utf-8').read())  # lo común a todas las páginas, también a las que se crean al final (22/12/2026)
+exec(open('ingles.py', encoding='utf-8').read())  # english.html: lo esencial, en inglés (22/12/2026)
 open(f'{SAL}/sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{WEB}{u}</loc></url>\n' for u in [''] + [u for u, _ in PAGS] + ['pauta-activa.html', 'test-silla.html', 'calculadora-1rm.html', 'volumen-semanal.html', 'cafeina.html', 'revision-medica.html', 'zonas-pulso.html', 'semaforo-dolor.html', 'test-sppb.html', 'paron.html', 'suplementos.html'] + SEC_PAGS + (['privacidad.html'] if os.environ.get('FBE_CORREO') else [])) + '</urlset>\n')
 open(f'{SAL}/robots.txt', 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {WEB}sitemap.xml\n')
 p = open(f'{SAL}/index.html', encoding='utf-8').read()

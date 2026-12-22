@@ -281,7 +281,7 @@ function pinta(){
   if(nd>=3&&nd<7&&((s>=130&&s<140)||(d>=80&&d<90)))txt+=' Tu media queda cerca del umbral: la guía recomienda completar los 7 días.';
   $('x-cat').hidden=false;$('x-cat').textContent=cat;$('x-tit').textContent=tit;$('x-txt').textContent=txt;
   var alta=T.some(function(x){return x.s>=180||x.d>=110});$('x-alerta').hidden=!alta;
-  if(alta)$('x-alerta').textContent='Tienes alguna toma de 180/110 o más. Repítela tras 5 minutos sentado. Si se mantiene, consulta hoy con un médico. Y si además hay dolor en el pecho, falta de aire, dolor de cabeza intenso, visión borrosa, debilidad o dificultad para hablar, llama al 112.';
+  if(alta)$('x-alerta').textContent='Tienes alguna toma de 180/110 o más. Repítela tras 5 minutos sentado. Si se mantiene, consulta hoy con un médico. Y si además hay dolor en el pecho, falta de aire, dolor de cabeza intenso, visión borrosa, debilidad o dificultad para hablar, llama al 112 (fuera de Europa, al número de emergencias de tu país).';
   copia='Tensión en casa (FBE). Media de '+T.length+' tomas en '+nd+(nd===1?' día':' días')+': '+s+'/'+d+' mmHg'+(nd>=3?' · '+tit:' (provisional)')+'\n'+ks.map(function(k){return fecha(k)+': '+dias[k].map(function(x){return (x.m==='m'?'mañana ':'tarde ')+x.s+'/'+x.d}).join(', ')}).join('\n')+'\nUmbrales en casa de la guía ESC 2024: menos de 120/70, no elevada; de 120/70 a 134/84, elevada; 135/85 o más, hipertensión.';
 }
 function val(id){var x=parseInt($(id).value,10);return isNaN(x)?null:x}

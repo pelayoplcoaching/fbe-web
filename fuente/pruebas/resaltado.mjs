@@ -12,6 +12,6 @@ ok(await p.locator('#cafeina h3 mark.res').textContent() === 'Cafeína', 'resalt
 await p.goto(U + 'boletin.html?q=creatina'); await p.waitForTimeout(300);
 ok(await p.locator('.bol-it:not([hidden]) mark.res').count() >= 5, 'boletin resalta desde ?q=');
 ok((await p.locator('.bol-mes:not([hidden]) .bol-c').first().textContent()) === '1', 'contador por mes');
-const errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto(U + 'glosario.html#sarcopenia'); await p.waitForTimeout(800);
+const errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto(U + 'glosario.html#sarcopenia'); await p.waitForSelector('.glos-letras a.aqui', { timeout: 8000 }).catch(() => {});
 ok(await p.locator('.glos-letras a.aqui').count() === 1, 'letra activa'); ok(errs.length === 0, 'sin errores ' + errs.join());
 console.log(mal ? 'FALLOS ' + mal : 'todo correcto'); await b.close(); process.exit(0);

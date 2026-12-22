@@ -20,7 +20,7 @@ Por eso los científicos no miran solo los grados: miran la temperatura de **bul
 ## Los dos niveles: esto apréndetelo {5:20}
 
 1. **Agotamiento por calor.** Sudor abundante, dolor de cabeza, mareo, náuseas, pulso acelerado o calambres. Sigues consciente. Hay que parar, ir a un sitio fresco, refrescarse e hidratarse.
-2. **Golpe de calor. Es una emergencia.** Lo que lo distingue es la cabeza: confusión, desorientación o pérdida del conocimiento, con la temperatura por encima de 40 grados. Aquí no se experimenta: **se llama al 112 y se enfría el cuerpo de forma agresiva** mientras llega la ayuda.
+2. **Golpe de calor. Es una emergencia.** Lo que lo distingue es la cabeza: confusión, desorientación o pérdida del conocimiento, con la temperatura por encima de 40 grados. Aquí no se experimenta: **se llama al 112 y se enfría el cuerpo de forma agresiva** mientras llega la ayuda. Fuera de Europa, el número es el de emergencias de tu país.
 
 > La diferencia entre uno y otro puede ser la diferencia entre un susto y la muerte.
 
