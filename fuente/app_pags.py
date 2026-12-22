@@ -32,6 +32,7 @@ AP_SEC = [('empieza-aqui.html', 'brujula', 'Empieza aquí', 'Seis rutas según t
           ('videos.html', 'play', 'Vídeos', f'Los {len(VIDS)} vídeos del canal, por temas y con capítulos.'),
           ('preguntas.html', 'chat', 'Preguntas que me hacéis', 'Las de los comentarios, con respuesta corta y el porqué.'),
           ('cuerpo.html', 'pulso', 'Tu cuerpo, por partes', 'Toca una zona y mira qué le hace el ejercicio.'),
+          ('animaciones.html', 'crono', 'Animaciones', 'Un dato en medio minuto, con su estudio.'),
           ('mitos.html', 'bombilla', 'Mitos y evidencia', f'{len(MITOS)} mitos, cada uno con su estudio y su veredicto.'),
           ('glosario.html', 'libro', 'Glosario', 'Cada término, explicado en dos líneas.'),
           ('recetas.html', 'plato', 'Recetas con proteína', f'{_RECN} recetas del recetario de la app.'),
@@ -43,7 +44,7 @@ AP_SEC = [('empieza-aqui.html', 'brujula', 'Empieza aquí', 'Seis rutas según t
           ('evidencia.html', 'fonendo', 'Cómo trabajo la evidencia', 'Cómo elijo y compruebo los estudios.'),
           ('novedades.html', 'rayo', 'Novedades', 'Lo último: vídeos, envíos y herramientas.')] + ([('medios.html', 'micro', 'En los medios', 'Entrevistas y pódcast.')] if len(MEDIOS) >= 2 else [])
 # Ilustracion de cada tecla (tanda 3 de imagenes, 11/12/2026): solo si estan todas; si falta una, siguen los iconos solos
-_AP_IMG = {'videos.html': 'ap-videos', 'mitos.html': 'ap-mitos', 'glosario.html': 'ap-glosario', 'recetas.html': 'ap-recetas', 'guias.html': 'ap-guias',
+_AP_IMG = {'animaciones.html': 'web-temporizador', 'videos.html': 'ap-videos', 'mitos.html': 'ap-mitos', 'glosario.html': 'ap-glosario', 'recetas.html': 'ap-recetas', 'guias.html': 'ap-guias',
            'newsletter.html': 'ap-boletin', 'boletin.html': 'ap-archivo', 'fuentes.html': 'ap-fuentes', 'evidencia.html': 'ap-evidencia', 'mapa-evidencia.html': 'web-evidencia', 'preguntas.html': 'web-dudas', 'cuerpo.html': 'art-banco-longevidad',
            'novedades.html': 'ap-novedades', 'medios.html': 'ap-medios'}
 _AP_IMG_OK = _todas(*[_AP_IMG[u] for u, *_ in AP_SEC if u in _AP_IMG])

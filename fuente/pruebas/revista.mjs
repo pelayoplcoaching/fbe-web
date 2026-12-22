@@ -1,0 +1,38 @@
+// Archivo de la Revisión: número 0 entero, buscador, y los números cerrados (con un número de prueba cifrado al vuelo)
+import { chromium, servir, RAIZ } from './comun.mjs';
+import fs from 'fs'; import { webcrypto as wc } from 'crypto';
+let mal = 0; const ok = (c, t) => { console.log((c ? '✔ ' : '✘ ') + t); if (!c) mal++; };
+const s = await servir(RAIZ, 8152), b = await chromium.launch(), U = 'http://localhost:8152/';
+const ctx = await b.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = [];
+p.on('pageerror', e => errs.push(e.message));
+await p.goto(U + 'revision-numero-0.html');
+const d = JSON.parse(fs.readFileSync(`${RAIZ}/fuente/revision-numeros/0.json`, 'utf8')), txt = (await p.locator('main').innerText()).replace(/\s+/g, ' ');
+ok(await p.locator('.rv-f').count() === 6 && d.fichas.every(f => txt.includes(f.hicieron.replace(/\s+/g, ' ')) && txt.includes(f.titulo)), 'las seis fichas, con su texto entero');
+ok((await p.$$eval('.rv-do a', l => l.map(a => a.href))).every((u, i) => decodeURIComponent(u) === 'https://doi.org/' + d.fichas[i].doi), 'cada ficha lleva a su estudio');
+ok(await p.$$eval('.rv-im', l => l.length === 6 && l.every(i => i.alt)), 'ilustraciones con su descripción');
+await p.goto(U + 'revision-archivo.html');
+const ver = () => p.locator('#rv-lista > li:not([hidden])').count();
+const n0 = await ver(); ok(n0 === 6, 'el buscador empieza con los seis estudios del número 0');
+await p.fill('#rv-q', 'tensión'); ok(await ver() >= 1 && await ver() < n0 && (await p.locator('#rv-lista > li:not([hidden])').allInnerTexts()).some(t => /Tensión arterial/.test(t)), 'busca con acentos o sin ellos');
+await p.fill('#rv-q', 'zzz'); ok(await ver() === 0 && /Nada con esas palabras/.test(await p.innerText('#rv-r')), 'si no hay nada, lo dice'); await p.fill('#rv-q', '');
+await p.locator('.rv-op button', { hasText: 'Baja' }).click(); ok(await ver() === d.fichas.filter(f => f.nivel === 'BAJA').length, 'filtra por cuánto fiarse');
+// numeros cerrados: solo si la pagina los tiene
+const pub = fs.readdirSync(`${RAIZ}/fuente/revision-numeros`).filter(f => f.endsWith('.pub.json'));
+const html = fs.readFileSync(`${RAIZ}/revision-archivo.html`, 'utf8');
+ok(pub.every(f => { const n = parseInt(f); return fs.existsSync(`${RAIZ}/revision-numeros/${n}.cif`) }), `${pub.length} números cerrados, cada uno con su archivo cifrado`);
+ok(!/"(hicieron|fiarse|cambia)"/.test(html) && !fs.readdirSync(`${RAIZ}/fuente/revision-numeros`).some(f => /^[1-9]\d*\.json$|clave/.test(f)), 'ni el texto de los números de pago ni sus claves están en el repositorio');
+const abre = async (n, prev) => { const k = wc.getRandomValues(new Uint8Array(16)), iv = wc.getRandomValues(new Uint8Array(12)), c = await wc.subtle.importKey('raw', k, 'AES-GCM', false, ['encrypt']);
+  const carga = { n, mes: 'Mes ' + n, k: prev || null, fichas: `<article class="rv-f" id="n${n}-f1"><h2>Secreto ${n}</h2></article>`, tarjetas: `<li class="rv-ta" data-c="alta" data-b="secreto${n}"><a href="#n${n}-f1"><b>Secreto ${n}</b></a></li>` };
+  const x = Buffer.concat([iv, Buffer.from(await wc.subtle.encrypt({ name: 'AES-GCM', iv }, c, new TextEncoder().encode(JSON.stringify(carga))))]); return { k: Buffer.from(k).toString('base64url'), x } };
+const u1 = await abre(1), u2 = await abre(2, u1.k), ctx2 = await b.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: 'reduce', serviceWorkers: 'block' }), q = await ctx2.newPage(); q.on('pageerror', e => errs.push(e.message));
+const forma = '<section class="hoja" id="numeros"><div class="in"><form class="rv-abre" id="rv-abre"><label for="rv-k">Pega</label><div><input id="rv-k"><button>Abrir</button></div><p id="rv-est"></p></form><div class="rv-ces"><div class="rv-ce1" data-n="2"></div><div class="rv-ce1" data-n="1"></div></div></div></section>';
+await q.route('**/revision-archivo.html*', r => r.fulfill({ contentType: 'text/html', body: html.replace(/<section class="hoja" id="numeros">[\s\S]*?<\/section>/, '').replace('<div id="rv-num"></div></div></section>', m => m + forma) }));
+await q.route('**/revision-numeros/*.cif', r => r.fulfill({ body: /\/2\.cif/.test(r.request().url()) ? u2.x : u1.x }));
+await q.goto(U + 'revision-archivo.html#clave=2.' + u1.k); await q.waitForTimeout(500); ok(/no ha abierto nada/.test(await q.innerText('#rv-est')), 'con una clave que no es, lo dice y no abre');
+await q.goto('about:blank'); await q.goto(U + 'revision-archivo.html#clave=2.' + u2.k); await q.waitForSelector('#n1', { state: 'attached' }); await q.waitForTimeout(200);
+ok(!/clave/.test(q.url()), 'la clave desaparece de la dirección'); const t = await q.locator('#rv-lista > li b').allInnerTexts();
+ok(t[0] === 'Secreto 2' && t[1] === 'Secreto 1' && t.length === 8, 'el enlace del número 2 abre también el 1, del más nuevo al más viejo');
+await q.locator('#rv-lista a', { hasText: 'Secreto 1' }).click(); await q.waitForTimeout(150); ok(await q.locator('#n1-f1').isVisible() && !(await q.locator('#n2-f1').isVisible()), 'al pulsar un estudio se ve su ficha');
+await q.goto('about:blank'); await q.goto(U + 'revision-archivo.html'); await q.waitForSelector('#n2', { state: 'attached' }); ok(true, 'el dispositivo se acuerda: la siguiente vez ya está abierto');
+ok(!errs.length, 'sin errores de JavaScript ' + errs.join(' | '));
+console.log(mal ? `FALLOS: ${mal}` : 'todo correcto'); await b.close(); s.close(); process.exit(mal ? 1 : 0);

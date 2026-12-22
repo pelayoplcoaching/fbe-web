@@ -1,0 +1,575 @@
+{
+ "n": 0,
+ "mes": "Noviembre de 2026",
+ "fecha": "2026-11-27",
+ "fichas": [
+  {
+   "nivel": "MODERADA",
+   "tipo": "Ensayo aleatorizado",
+   "tema": "Fármacos y ejercicio",
+   "titulo": "Tirzepatida y fuerza: entrenar frena la pérdida de masa magra y hace ganar fuerza",
+   "fuente": "Nature Medicine · nov 2026 · Green DJ et al. · Perth (Australia)",
+   "tecnica": [
+    [
+     "Diseño",
+     "Ensayo aleatorizado"
+    ],
+    [
+     "Personas",
+     "120 adultos de 50 a 70 años"
+    ],
+    [
+     "Duración",
+     "40 semanas"
+    ],
+    [
+     "Mide",
+     "Masa magra (DXA) y fuerza"
+    ]
+   ],
+   "cifra": "1,1 kg",
+   "cifra_txt": "menos de masa magra perdida al entrenar fuerza tres días por semana",
+   "hicieron": "120 adultos de 50 a 70 años con sobrepeso u obesidad y sin diabetes, todos con tirzepatida (dos tercios llegaron a 15 mg semanales). Al azar, la mitad hizo fuerza supervisada, en grupo y periodizada, tres veces por semana durante 40 semanas, y la otra mitad siguió con su actividad habitual. La adherencia al entrenamiento fue del 91 %.",
+   "encontraron": "Los dos grupos perdieron lo mismo de peso (unos 22 kg) y de grasa (unos 17-18 kg). Con fuerza perdieron menos masa magra medida por DXA: 3,6 frente a 4,7 kg (diferencia 1,1 kg; IC 97,5 % 0,4 a 1,8). Es masa magra, no músculo: según los autores, el músculo es más o menos la mitad. En el grupo solo con fármaco, la fuerza bajó (press de banca −4,1 kg, extensión de rodilla −4,4 kg); con el entrenamiento, subió (+4,7 y +5,9 kg).",
+   "fiarse": "Un solo centro, 120 personas y resultados intermedios (DXA y fuerza máxima), sin datos de función, caídas ni de qué pasa al dejar el fármaco. La fuerza la midieron sin cegar quienes supervisaban el entrenamiento. Lilly aportó el fármaco y tres autores declaran honorarios de Lilly.",
+   "cambia": "A quien empieza tirzepatida, pautarle a la vez fuerza progresiva y supervisada unos tres días por semana: no frena la pérdida de grasa, reduce algo la de masa magra y cambia perder fuerza por ganarla. Con semaglutida es razonable, aunque no se ha probado.",
+   "doi": "10.1038/s41591-026-04752-5",
+   "frase": [
+    "Tirzepatida",
+    "entrenar fuerza supervisada tres días por semana conserva 1,1 kg más de masa magra y cambia perder fuerza por ganarla."
+   ],
+   "img": [
+    "correo/revision/revision-n0-ficha-1.jpg",
+    "Ilustración: un bolígrafo de inyección junto a dos mancuernas"
+   ],
+   "barras": {
+    "t": "Masa magra perdida en 40 semanas (DXA)",
+    "f": [
+     [
+      "Solo tirzepatida",
+      4.7,
+      "4,7 kg",
+      "ref"
+     ],
+     [
+      "Tirzepatida + fuerza",
+      3.6,
+      "3,6 kg",
+      "dest"
+     ]
+    ]
+   },
+   "flechas": [
+    [
+     "Press de banca, solo tirzepatida",
+     "▼ 4,1 kg",
+     "mal"
+    ],
+    [
+     "Press de banca, con fuerza",
+     "▲ 4,7 kg",
+     "bien"
+    ]
+   ],
+   "efecto": {
+    "t": "La diferencia, con su intervalo de confianza",
+    "min": -0.5,
+    "max": 2.5,
+    "f": [
+     [
+      "Masa magra conservada con fuerza",
+      1.1,
+      0.4,
+      1.8,
+      "1,1 kg (0,4 a 1,8)"
+     ]
+    ],
+    "m": [
+     [
+      0,
+      "nulo",
+      "0 = sin diferencia"
+     ]
+    ],
+    "x": [
+     "−0,5 kg",
+     "2,5 kg"
+    ],
+    "nota": "Intervalo del 97,5 %, el que usa el ensayo. No cruza el cero, pero el efecto podría ser de solo 0,4 kg."
+   }
+  },
+  {
+   "nivel": "MODERADA",
+   "tipo": "Metaanálisis",
+   "tema": "Salud mental",
+   "titulo": "Antipsicóticos y ejercicio supervisado: mejor para los síntomas negativos que para el metabolismo",
+   "fuente": "Journal of Affective Disorders · ene 2027 (en línea desde oct 2026) · Etayo-Urtasun P et al. · Navarrabiomed, Pamplona",
+   "tecnica": [
+    [
+     "Diseño",
+     "Metaanálisis de 28 ensayos"
+    ],
+    [
+     "Personas",
+     "1.119 adultos con antipsicóticos"
+    ],
+    [
+     "Intervención",
+     "Ejercicio supervisado"
+    ],
+    [
+     "Mide",
+     "Síntomas (PANSS) y metabolismo"
+    ]
+   ],
+   "cifra": "−3,1",
+   "cifra_txt": "puntos en síntomas negativos (PANSS), justo por encima del umbral clínico que usan los autores",
+   "hicieron": "Reunieron 28 ensayos aleatorizados (1.119 personas) de ejercicio supervisado en adultos con antipsicóticos. Midieron síntomas psicóticos y efectos metabólicos, y valoraron la certeza con GRADE.",
+   "encontraron": "El ejercicio mejoró los síntomas negativos (−3,1 puntos en la subescala negativa de la PANSS, en 12 ensayos), la psicopatología general (−2,2 puntos) y la PANSS total (−7,1 puntos), pero no los síntomas positivos. Bajó algo el peso (−1,6 kg), la grasa corporal (−1,3 puntos porcentuales) y la cintura (−1,4 cm), sin cambios en el IMC, la tensión ni la glucosa. En los lípidos no hubo un efecto claro (incluso un pequeño aumento del colesterol total, con solo 3 ensayos y en el límite de la significación).",
+   "fiarse": "MODERADA para síntomas negativos, psicopatología general, peso, grasa y cintura; BAJA o muy baja para el resto, también para la PANSS total. La mejora de los síntomas negativos roza el umbral de relevancia clínica que usan los autores (3 puntos); la de peso, grasa y cintura es, según ellos, despreciable en la práctica. De los 28 ensayos, 19 tienen alto riesgo de sesgo; son pequeños (unas 40 personas de media) y el protocolo registrado era poco concreto.",
+   "cambia": "El ejercicio supervisado es un complemento razonable del antipsicótico, sobre todo para los síntomas negativos. En análisis exploratorios, ni el tipo de ejercicio ni la duración cambiaron el efecto, y una mayor intensidad se asoció a más mejora de esos síntomas, con pocos datos. Para el riesgo cardiometabólico no basta: tensión, glucosa y lípidos hay que vigilarlos y tratarlos igual.",
+   "doi": "10.1016/j.jad.2026.122587",
+   "frase": [
+    "Antipsicóticos",
+    "el ejercicio supervisado mejora los síntomas negativos y, un poco, la grasa; no la tensión, la glucosa ni los lípidos."
+   ],
+   "img": [
+    "correo/revision/revision-n0-ficha-2.jpg",
+    "Ilustración: un bote de pastillas junto a unas zapatillas de deporte"
+   ],
+   "efecto": {
+    "t": "Mejora de los síntomas negativos frente al control (puntos de PANSS)",
+    "min": -1,
+    "max": 6,
+    "f": [
+     [
+      "Ejercicio supervisado",
+      3.1,
+      1.7,
+      4.5,
+      "3,1 (1,7 a 4,5)"
+     ]
+    ],
+    "m": [
+     [
+      0,
+      "nulo",
+      "0 = sin efecto"
+     ],
+     [
+      3,
+      "umbral",
+      "3 = umbral clínico de los autores"
+     ]
+    ],
+    "x": [
+     "−1",
+     "6"
+    ],
+    "nota": "El intervalo incluye valores por debajo y por encima del umbral de 3 puntos."
+   }
+  },
+  {
+   "nivel": "BAJA",
+   "tipo": "Ensayo aleatorizado",
+   "tema": "Hospital y mayores",
+   "titulo": "Ejercicio durante el ingreso: unas pocas sesiones mejoran la función al alta",
+   "fuente": "Age and Ageing · 2026 · Bandeira-Guimarães M et al. · Porto Alegre (Brasil)",
+   "tecnica": [
+    [
+     "Diseño",
+     "Ensayo aleatorizado"
+    ],
+    [
+     "Personas",
+     "47 pacientes de 70 años o más"
+    ],
+    [
+     "Duración",
+     "El ingreso: 4 sesiones de media"
+    ],
+    [
+     "Mide",
+     "Función al alta (SPPB)"
+    ]
+   ],
+   "cifra": "+3,2",
+   "cifra_txt": "puntos de SPPB al alta frente al cuidado habitual (escala de 0 a 12), en un ensayo pequeño",
+   "hicieron": "47 pacientes de 70 años o más (media 83) que aún caminaban, ingresados en una unidad geriátrica de agudos. Todos tenían fisioterapia por la mañana; al azar, unos añadieron por la tarde un programa basado en Vivifrail (fuerza y potencia, equilibrio y marcha) y otros siguieron con los cuidados habituales. El protocolo preveía una sesión supervisada al día hasta el alta; la media fue de 4 sesiones.",
+   "encontraron": "Al alta, el grupo de ejercicio tenía 3,2 puntos más de SPPB que el control (IC 95 % 1,3 a 5,1), tardaba menos en levantarse de la silla y tenía más potencia de piernas. También puntuó 2,2 puntos más en el MMSE.",
+   "fiarse": "BAJA para la cifra de este ensayo: 47 pacientes, un 30 % sin evaluación al alta y un registro hecho con el ensayo ya en marcha, que además daba once resultados principales en vez de uno (los evaluadores sí estaban cegados). MODERADA para la idea general. El ensayo navarro de 2019 (370 pacientes, que comparte autores con este) ganó 2,2 puntos de SPPB con el doble de sesiones ([Martínez-Velilla N et al., JAMA Internal Medicine](https://doi.org/10.1001/jamainternmed.2018.4869)), y otro ensayo navarro de 156 pacientes, también en Age and Ageing, sumó 1 punto frente al cuidado habitual (IC 95 % 0,3 a 1,8) ([Martínez-Velilla N et al., Age and Ageing](https://doi.org/10.1093/ageing/afag305)).",
+   "cambia": "En mayores ingresados que aún caminan, unas pocas sesiones supervisadas de fuerza, equilibrio y marcha mejoran la función al alta frente al cuidado habitual, aunque probablemente menos de lo que dice este ensayo. Tiene sentido pautar el ejercicio desde los primeros días, como cualquier otro tratamiento. Falta saber si se traduce en menos reingresos o caídas: el registro preveía seguir a los pacientes un año, pero este artículo solo mide hasta el alta.",
+   "doi": "10.1093/ageing/afag301",
+   "frase": [
+    "Ingreso hospitalario",
+    "unas cuatro sesiones tipo Vivifrail en mayores de 70 dejan el SPPB al alta 3 puntos por encima del cuidado habitual, en un ensayo pequeño."
+   ],
+   "img": [
+    "correo/revision/revision-n0-ficha-3.jpg",
+    "Ilustración: una cama de hospital con una banda elástica y un bastón"
+   ],
+   "efecto": {
+    "t": "Diferencia en SPPB al alta frente al cuidado habitual (puntos)",
+    "min": -1,
+    "max": 6,
+    "f": [
+     [
+      "Este ensayo · 47 pacientes",
+      3.2,
+      1.3,
+      5.1,
+      "3,2 (1,3 a 5,1)"
+     ],
+     [
+      "Navarra 2026 · 156 pacientes",
+      1.0,
+      0.3,
+      1.8,
+      "1,0 (0,3 a 1,8)"
+     ]
+    ],
+    "m": [
+     [
+      0,
+      "nulo",
+      "0 = sin diferencia"
+     ]
+    ],
+    "x": [
+     "−1",
+     "6"
+    ],
+    "nota": "El ensayo pequeño da más efecto y menos precisión. El navarro de 2019 (370 pacientes) ganó 2,2 puntos con el doble de sesiones."
+   }
+  },
+  {
+   "nivel": "ALTA",
+   "tipo": "Metaanálisis en red",
+   "tema": "Cardiovascular",
+   "titulo": "Tensión arterial: qué ejercicio y cuánto",
+   "fuente": "Maturitas · nov 2026 · Yuan Y et al.",
+   "tecnica": [
+    [
+     "Diseño",
+     "Metaanálisis en red"
+    ],
+    [
+     "Datos",
+     "284 ensayos, 18.750 adultos"
+    ],
+    [
+     "Compara",
+     "10 tipos de ejercicio"
+    ],
+    [
+     "Mide",
+     "Tensión sistólica y diastólica"
+    ]
+   ],
+   "cifra": "−6 mmHg",
+   "cifra_txt": "de sistólica con aeróbico o fuerza, los dos tipos de ejercicio más estudiados",
+   "hicieron": "Compararon 10 tipos de ejercicio en 284 ensayos aleatorizados con 18.750 adultos con prehipertensión o hipertensión (edad media 57 años), y modelizaron la dosis de cada uno.",
+   "encontraron": "Frente a no hacer ejercicio, los diez bajaron la sistólica, y nueve, la diastólica (la plataforma vibratoria no llegó a ser significativa). La mayor bajada de sistólica fue con ejercicio acuático (−10,3 mmHg) y la de diastólica, con ejercicio mente-cuerpo (−4,7 mmHg); el isométrico también destacó. Los dos más estudiados, el aeróbico (91 ensayos) y la fuerza (72), bajaron la sistólica 6,1 y 5,6 mmHg.",
+   "aparte": "En mayores hipertensos, otro metaanálisis (18 estudios, 712 personas, con algunos ensayos no aleatorizados) ve que el isométrico, en todos sus estudios prensión de mano, y la fuerza dinámica bajan la sistólica más de 6 mmHg ([Journal of Clinical Hypertension](https://doi.org/10.1111/jch.70386)).",
+   "fiarse": "ALTA para «el ejercicio baja la tensión»; BAJA para el orden entre modalidades y las dosis óptimas. El acuático encabeza la lista con 21 ensayos y 387 personas en total; la heterogeneidad es alta (I² del 78 %) y, con el método CINeMA, casi la mitad de las comparaciones salen con certeza muy baja. Las dosis «óptimas» cambian al quitar los ensayos de peor calidad.",
+   "cambia": "Lo que importa es el ejercicio que el paciente vaya a hacer. Con aeróbico o fuerza, los más estudiados, cabe esperar unos 5-6 mmHg menos de sistólica, en torno al umbral de 5 mmHg que los autores asocian a un 10 % menos de eventos cardiovasculares. El isométrico (sobre todo de prensión de mano) pide poco tiempo, y el agua es buena opción si duelen las articulaciones.",
+   "doi": "10.1016/j.maturitas.2026.109132",
+   "frase": [
+    "Tensión arterial",
+    "los diez tipos de ejercicio estudiados la bajan; destacan el acuático, el mente-cuerpo y el isométrico, pero el orden entre ellos es poco fiable."
+   ],
+   "img": [
+    "correo/revision/revision-n0-ficha-4.jpg",
+    "Ilustración: un manguito de tensión, un hand grip y una pesa rusa"
+   ],
+   "barras": {
+    "t": "Bajada de la sistólica frente a no hacer ejercicio (mmHg)",
+    "f": [
+     [
+      "Acuático (21)",
+      10.3,
+      "10,3",
+      "otra"
+     ],
+     [
+      "Vibración (9)",
+      9.5,
+      "9,5",
+      "otra"
+     ],
+     [
+      "Bicicleta (40)",
+      8.2,
+      "8,2",
+      "otra"
+     ],
+     [
+      "Mente-cuerpo (17)",
+      7.8,
+      "7,8",
+      "otra"
+     ],
+     [
+      "Isométrico (27)",
+      7.4,
+      "7,4",
+      "otra"
+     ],
+     [
+      "Aeróbico (91)",
+      6.1,
+      "6,1",
+      "dest"
+     ],
+     [
+      "Multicomponente (52)",
+      5.8,
+      "5,8",
+      "otra"
+     ],
+     [
+      "Fuerza (72)",
+      5.6,
+      "5,6",
+      "dest"
+     ],
+     [
+      "HIIT (39)",
+      4.5,
+      "4,5",
+      "otra"
+     ],
+     [
+      "Caminar (55)",
+      3.7,
+      "3,7",
+      "otra"
+     ]
+    ],
+    "nota": "Entre paréntesis, número de ensayos. En morado fuerte, los dos tipos de ejercicio más estudiados."
+   }
+  },
+  {
+   "nivel": "ALTA",
+   "tipo": "Ensayo aleatorizado",
+   "tema": "Actividad física",
+   "titulo": "Moverse más: el seguimiento de un fisio funciona mejor que los SMS",
+   "fuente": "BMJ · nov 2026 · Pearce LMN et al. · Australia (ensayo ComeBACK)",
+   "tecnica": [
+    [
+     "Diseño",
+     "Ensayo aleatorizado"
+    ],
+    [
+     "Personas",
+     "512 adultos, 69 años de media"
+    ],
+    [
+     "Duración",
+     "6 meses, seguimiento a 12"
+    ],
+    [
+     "Mide",
+     "Pasos al día (StepWatch)"
+    ]
+   ],
+   "cifra": "+931",
+   "cifra_txt": "pasos al día a los 6 meses con coaching telefónico, frente a lista de espera",
+   "hicieron": "512 adultos con dificultad para caminar 800 m (edad media 69, 76 % mujeres). Al azar: seis meses de coaching telefónico con fisioterapeuta cada dos semanas; una llamada inicial con un plan personalizado y seis meses de mensajes de texto; o lista de espera. Los pasos se midieron con un podómetro de investigación (StepWatch).",
+   "encontraron": "A los seis meses, el coaching sumó 931 pasos al día frente a la lista de espera (IC 95 % 409 a 1.452) y 571 frente a los SMS. El grupo de SMS, con su llamada inicial, añadió 359 pasos, sin llegar a ser significativos. Al año, la ventaja del coaching sobre los SMS ya no estaba clara. No hubo efectos adversos graves.",
+   "fiarse": "ALTA para que el coaching aumenta los pasos a los seis meses: ensayo grande, con evaluadores ciegos y pasos medidos con un dispositivo. MODERADA para el tamaño y la duración del efecto: su propio umbral de relevancia eran 1.000 pasos y la muestra tenía más estudios y renta que la media.",
+   "cambia": "Para que alguien con problemas de movilidad se mueva más, el seguimiento de un profesional funciona mejor que los mensajes automáticos. Cabe esperar de media unos 900 pasos más al día a los seis meses; al año, la ventaja sobre los SMS ya no está clara.",
+   "doi": "10.1136/bmj-2026-101157",
+   "frase": [
+    "Moverse más",
+    "el coaching telefónico quincenal de un fisio suma unos 900 pasos al día a los 6 meses; una llamada inicial con SMS, bastante menos."
+   ],
+   "img": [
+    "correo/revision/revision-n0-ficha-5.jpg",
+    "Ilustración: unas zapatillas, un móvil y un auricular de teléfono"
+   ],
+   "barras": {
+    "t": "Diferencia de pasos al día a los 6 meses",
+    "f": [
+     [
+      "Coaching frente a lista de espera",
+      931,
+      "+931",
+      "dest"
+     ],
+     [
+      "Coaching frente a SMS",
+      571,
+      "+571",
+      "dest"
+     ],
+     [
+      "SMS frente a lista de espera",
+      359,
+      "+359",
+      "ns"
+     ]
+    ],
+    "nota": "En gris claro, la diferencia que no llegó a ser significativa."
+   },
+   "efecto": {
+    "t": "Coaching frente a lista de espera, con su intervalo",
+    "min": -200,
+    "max": 1600,
+    "f": [
+     [
+      "Pasos al día a los 6 meses",
+      931,
+      409,
+      1452,
+      "+931 (409 a 1.452)"
+     ]
+    ],
+    "m": [
+     [
+      0,
+      "nulo",
+      "0 = sin efecto"
+     ],
+     [
+      1000,
+      "umbral",
+      "1.000 = su umbral de relevancia"
+     ]
+    ],
+    "x": [
+     "−200",
+     "1.600"
+    ],
+    "nota": "El intervalo queda por encima y por debajo de los 1.000 pasos que el propio ensayo consideraba relevantes."
+   }
+  },
+  {
+   "nivel": "MODERADA",
+   "tipo": "Ensayo aleatorizado",
+   "tema": "Oncología",
+   "titulo": "Prehabilitación en cáncer gastroesofágico: no llevó a más pacientes a quirófano",
+   "fuente": "JAMA Network Open · oct 2026 · Simonsen C et al. · Copenhague (ensayo PRESET)",
+   "tecnica": [
+    [
+     "Diseño",
+     "Ensayo aleatorizado"
+    ],
+    [
+     "Personas",
+     "202 pacientes, 65 años de media"
+    ],
+    [
+     "Duración",
+     "Del diagnóstico a la cirugía"
+    ],
+    [
+     "Mide",
+     "Llegar a operarse"
+    ]
+   ],
+   "cifra": "9,9 %",
+   "cifra_txt": "no llegaron a operarse con ejercicio, frente al 7,9 % sin él: sin diferencia",
+   "hicieron": "202 pacientes con adenocarcinoma gastroesofágico en neoadyuvancia con intención curativa (edad media 65). Al azar, entrenamiento aeróbico y de fuerza dos veces por semana desde el diagnóstico hasta la cirugía, o cuidados habituales.",
+   "encontraron": "No se operaron el 9,9 % con ejercicio y el 7,9 % sin él (OR 1,28; IC 95 % 0,48 a 3,38). Tampoco cambiaron el abandono de la neoadyuvancia ni las complicaciones. El ejercicio sí frenó la pérdida de forma física (potencia pico +15 W y prensa de piernas +12 kg frente al control). La supervivencia a 3 años fue menor con ejercicio (51 % frente a 65 %; HR 1,58; IC 95 % 1,02 a 2,45), pero era un resultado secundario.",
+   "fiarse": "MODERADA para el resultado principal, aunque es impreciso y el ensayo tuvo menos pacientes de los previstos; BAJA para la supervivencia, que puede deberse al azar o a diferencias entre grupos y necesita confirmación. Una cohorte de 907 pacientes publicada este mes ve lo contrario (más supervivencia con prehabilitación), pero es observacional ([Herbert GL et al., World Journal of Surgery](https://doi.org/10.1002/wjs.70600)).",
+   "cambia": "El ejercicio durante la neoadyuvancia no debe venderse como la forma de llegar mejor a la cirugía. Frena la pérdida de forma física, pero el dato de supervivencia, aunque frágil, pide prudencia hasta que haya más estudios.",
+   "doi": "10.1001/jamanetworkopen.2026.40136",
+   "frase": [
+    "Cáncer gastroesofágico",
+    "entrenar durante la neoadyuvancia no hizo que más pacientes llegaran a la cirugía, y la supervivencia, un resultado secundario, fue peor."
+   ],
+   "img": [
+    "correo/revision/revision-n0-ficha-6.jpg",
+    "Ilustración: una bicicleta estática, una mancuerna y una carpeta"
+   ],
+   "efecto": {
+    "t": "Ejercicio frente a cuidados habituales (escala logarítmica)",
+    "min": 0.25,
+    "max": 4,
+    "log": true,
+    "f": [
+     [
+      "No llegar a operarse · OR",
+      1.28,
+      0.48,
+      3.38,
+      "1,28 (0,48 a 3,38)"
+     ],
+     [
+      "Mortalidad (secundario) · HR",
+      1.58,
+      1.02,
+      2.45,
+      "1,58 (1,02 a 2,45)"
+     ]
+    ],
+    "m": [
+     [
+      1,
+      "nulo",
+      "1 = sin diferencia"
+     ]
+    ],
+    "x": [
+     "0,25",
+     "4"
+    ],
+    "lados": [
+     "← mejor con ejercicio",
+     "peor con ejercicio →"
+    ],
+    "nota": "El primer intervalo cruza el 1: no hay diferencia clara. El segundo no, pero es un resultado secundario. En cifras: no se operaron el 9,9 % frente al 7,9 %, y a los 3 años vivían el 51 % frente al 65 %."
+   }
+  }
+ ],
+ "glosario": [
+  [
+   "Ensayo aleatorizado",
+   "Estudio que reparte a los participantes al azar entre los grupos, para que lo único que los diferencie sea lo que se prueba."
+  ],
+  [
+   "Metaanálisis",
+   "Combina los resultados de varios estudios que se hicieron la misma pregunta."
+  ],
+  [
+   "Metaanálisis en red",
+   "Compara a la vez varias intervenciones, también las que ningún ensayo enfrentó directamente."
+  ],
+  [
+   "IC 95 %",
+   "Intervalo de confianza: el rango de efectos compatibles con los datos. Si incluye el «sin efecto», el resultado no es concluyente."
+  ],
+  [
+   "OR y HR",
+   "Odds ratio y hazard ratio. 1 es sin diferencia; por encima de 1, el suceso es más frecuente con ejercicio."
+  ],
+  [
+   "GRADE y CINeMA",
+   "Métodos para valorar cuánto fiarse de un metaanálisis: certeza alta, moderada, baja o muy baja."
+  ],
+  [
+   "Masa magra",
+   "Todo lo que no es grasa ni hueso: el músculo, pero también el agua, los órganos y la piel."
+  ],
+  [
+   "DXA",
+   "Densitometría que separa masa grasa, masa magra y hueso."
+  ],
+  [
+   "SPPB",
+   "Batería corta de rendimiento físico: equilibrio, velocidad de la marcha y levantarse de una silla. Puntúa de 0 a 12."
+  ],
+  [
+   "PANSS",
+   "Escala de síntomas de la esquizofrenia. La subescala negativa recoge, por ejemplo, la apatía, el aplanamiento afectivo o el retraimiento social."
+  ],
+  [
+   "Neoadyuvancia",
+   "Tratamiento, como la quimioterapia o la radioterapia, que se da antes de operar para reducir el tumor."
+  ]
+ ],
+ "hilo": "Este número tiene un hilo: el ejercicio empieza a tratarse como parte del tratamiento, no como un consejo al final de la consulta.",
+ "cierre": "Con tirzepatida, entrenar fuerza marca la diferencia entre perder fuerza o ganarla; con antipsicóticos, ayuda con los síntomas negativos, pero no sustituye a tratar la tensión y los lípidos. Y la prehabilitación en cáncer gastroesofágico recuerda que una buena idea también hay que probarla.",
+ "abierto": true
+}

@@ -18,6 +18,8 @@ Eso que estás viendo se puede medir. Una silla sin brazos, pegada a la pared. B
 
 **Seguridad:** la prueba no se hace con mareo, con dolor o después de una caída reciente. Y si sale por encima de quince, es cribado, no diagnóstico: un motivo para comentarlo en la próxima consulta.
 
+{{anim silla}}
+
 - **1 de 3:** mayores de 65 se cae cada año, al menos.
 - **108 ensayos:** y 23.407 personas.
 - **−23 %:** de caídas con programas de ejercicio.
