@@ -79,7 +79,9 @@ _4M4 = [('silla', 'Agacharte', 'Sentadilla con una mancuerna pegada al pecho.', 
         ('remo', 'Tirar', 'Remo con mancuerna, o jalón.', 'Remo con la garrafa, o colgarte de la barra del parque y aguantar.', 'la barra')]
 # Hueco para sus ilustraciones (prompts en el doc «claude/fuerza-45-imagenes-prompts.md»): entran solas cuando estén las cuatro en web-img/ (f45-silla, f45-bisagra, f45-empuje, f45-remo).
 _4IMG = _todas(*[f'f45-{x[0]}' for x in _4M4])
-def _4dib(k): return ilus(f'f45-{k}', 'f45-dib') if _4IMG else f'<svg class="hn-svg f45-svg" viewBox="0 0 100 84" aria-hidden="true">{_4SVG[k]}</svg>'
+_4ALT = {'silla': 'Un hombre a medio sentarse en una silla, con los brazos cruzados, la espalda recta y los talones en el suelo', 'bisagra': 'El mismo hombre inclinado desde la cadera, con la espalda plana, las rodillas casi rectas y una garrafa de agua en las manos',
+         'empuje': 'El mismo hombre haciendo una flexión con las manos en el borde de una mesa y el cuerpo en línea recta', 'remo': 'El mismo hombre apoyado con una mano en la mesa mientras sube una garrafa de agua hasta las costillas con la otra'}
+def _4dib(k): return ilus(f'f45-{k}', 'f45-dib').replace('alt=""', f'alt="{_4ALT[k]}"', 1) if _4IMG else f'<svg class="hn-svg f45-svg" viewBox="0 0 100 84" aria-hidden="true">{_4SVG[k]}</svg>'
 _4MOVS = ''.join(f'<li>{_4dib(k)}<h3>{t}</h3><dl><div><dt>Gimnasio</dt><dd>{g}</dd></div><div><dt>Casa</dt><dd>{c}</dd></div></dl><p>La prueba que mejora: {p}</p></li>' for k, t, g, c, p in _4M4)
 _4DOS = [('2 × 8-12', 'Dos series de 8 a 12 repeticiones de cada movimiento.'), ('2 en la recámara', 'Paras cuando aún podrías hacer dos repeticiones más.'),
          ('1-2 min', 'De descanso entre series. Con eso salen los cuarenta minutos.'), ('Al llegar a 12', 'El día que hagas 12 en las dos series, el siguiente subes un poco el peso y vuelves a 8.')]
@@ -136,7 +138,7 @@ pagina(F45, 'Fuerza a partir de los 45', 'Cuatro pruebas para saber cómo estás
   <div class="tool sube"><form class="tool-form" onsubmit="return false" novalidate>{_4FORM}</form><div class="tool-res" aria-live="polite">{_4RES}</div></div>
 </div></section>
 <section id="dos-dias"><div class="in"><div class="entrada sube"><h2>Dos días, cuatro movimientos</h2><p>Los dos días haces lo mismo: los cuatro, uno detrás de otro. Que no sean días seguidos.</p></div>
-  <ul class="f45-movs sube">{_4MOVS}</ul>
+  <ul class="f45-movs{" con-dib" if _4IMG else ""} sube">{_4MOVS}</ul>
   <ul class="f45-dosis sube">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in _4DOS)}</ul>
   <p class="f45-nota sube">Por cada empuje, un tirón. Si solo tienes tiempo para uno, tira.</p>
   <p class="tool-aviso sube">Con una enfermedad del corazón, una prótesis o una operación reciente, esto se adapta con quien te lleva. Si entrenando notas dolor en el pecho, mareo o una falta de aire que no cuadra, paras y consultas. <a href="revision-medica.html">¿Necesito revisión médica antes?</a></p>

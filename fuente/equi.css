@@ -400,6 +400,12 @@ main :is(p, li, dd) > a[href^="http"][href$=".pdf"]:not([class]):not([href*="fue
   .f45-pegas { grid-template-columns: minmax(0, 1fr); }
   .f45-movs { grid-template-columns: minmax(0, 1fr); }
   .f45-movs > li { grid-template-columns: 5.6rem minmax(0, 1fr); grid-template-rows: auto; gap: .5rem 1rem; align-items: start; }
-  .f45-svg, .f45-dib { width: 5.6rem; grid-row: span 3; }
+  .f45-svg { width: 5.6rem; grid-row: span 3; }
+  /* con las ilustraciones: dibujo y titulo arriba, y gimnasio y casa debajo, a todo el ancho */
+  .f45-movs.con-dib > li { grid-template-columns: 8.2rem minmax(0, 1fr); grid-template-areas: "dib tit" "dib pru" "que que"; grid-template-rows: auto 1fr auto; gap: .4rem 1.1rem; }
+  .f45-movs.con-dib .f45-dib { grid-area: dib; }
+  .f45-movs.con-dib h3 { grid-area: tit; align-self: end; }
+  .f45-movs.con-dib > li > p { grid-area: pru; padding-top: 0; border-top: 0; }
+  .f45-movs.con-dib dl { grid-area: que; margin-top: .8rem; }
 }
 @media (max-width: 420px) { .f45-plan > div { grid-template-columns: minmax(0, 1fr); } .f45-yo { grid-template-columns: 5rem minmax(0, 1fr); } .f45-foto { width: 5rem; height: 6.4rem; } }

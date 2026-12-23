@@ -22,5 +22,7 @@ ok(f(h) === f(g), 'el formulario es el mismo que el de la página de la guía');
 ok(/esencial/i.test(h.replace(/data-fbe-img="[^"]*"/, '')) === false || /id="app" data-cierra=/.test(h), 'FBE Esencial solo sale en su bloque, y solo si está encendido');
 if (/id="app" data-cierra=/.test(h)) ok(!/name="robots" content="noindex"/.test(fs.readFileSync(RAIZ + '/esencial.html', 'utf8')), 'si el bloque de FBE Esencial está encendido, su página ya no lleva noindex');
 ok(['empieza-aqui', 'tema-envejecer', 'boletin-volver-al-gimnasio-a-los-40', 'boletin-cuatro-pruebas-de-fuerza', 'boletin-fuerza-por-edad'].every(x => fs.readFileSync(`${RAIZ}/${x}.html`, 'utf8').includes('href="fuerza-45.html"')) && fs.readFileSync(RAIZ + '/sitemap.xml', 'utf8').includes('/fuerza-45.html'), 'se llega desde cinco páginas y está en el mapa del sitio');
+const im = await p.locator('.f45-movs .f45-dib').evaluateAll(l => l.map(e => { e.loading = 'eager'; return e.alt.length > 30; }));
+ok(im.length === 4 && im.every(Boolean), 'los cuatro movimientos llevan su ilustración, con su descripción');
 ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
 console.log(mal ? `FALLOS: ${mal}` : 'todo correcto'); await b.close(); s.close(); process.exit(mal ? 1 : 0);
