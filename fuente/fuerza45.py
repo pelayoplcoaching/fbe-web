@@ -77,7 +77,10 @@ _4M4 = [('silla', 'Agacharte', 'Sentadilla con una mancuerna pegada al pecho.', 
         ('bisagra', 'Doblarte por la cadera', 'Peso muerto con mancuernas.', 'El mismo gesto con una garrafa de agua: espalda recta, cadera atrás y vuelves apretando el glúteo.', 'las escaleras'),
         ('empuje', 'Empujar', 'Press con mancuernas, tumbado.', 'Flexiones con las manos en una mesa, luego en una silla y luego en el suelo.', 'las flexiones'),
         ('remo', 'Tirar', 'Remo con mancuerna, o jalón.', 'Remo con la garrafa, o colgarte de la barra del parque y aguantar.', 'la barra')]
-_4MOVS = ''.join(f'<li><svg class="hn-svg f45-svg" viewBox="0 0 100 84" aria-hidden="true">{_4SVG[k]}</svg><h3>{t}</h3><dl><div><dt>Gimnasio</dt><dd>{g}</dd></div><div><dt>Casa</dt><dd>{c}</dd></div></dl><p>La prueba que mejora: {p}</p></li>' for k, t, g, c, p in _4M4)
+# Hueco para sus ilustraciones (prompts en el doc «claude/fuerza-45-imagenes-prompts.md»): entran solas cuando estén las cuatro en web-img/ (f45-silla, f45-bisagra, f45-empuje, f45-remo).
+_4IMG = _todas(*[f'f45-{x[0]}' for x in _4M4])
+def _4dib(k): return ilus(f'f45-{k}', 'f45-dib') if _4IMG else f'<svg class="hn-svg f45-svg" viewBox="0 0 100 84" aria-hidden="true">{_4SVG[k]}</svg>'
+_4MOVS = ''.join(f'<li>{_4dib(k)}<h3>{t}</h3><dl><div><dt>Gimnasio</dt><dd>{g}</dd></div><div><dt>Casa</dt><dd>{c}</dd></div></dl><p>La prueba que mejora: {p}</p></li>' for k, t, g, c, p in _4M4)
 _4DOS = [('2 × 8-12', 'Dos series de 8 a 12 repeticiones de cada movimiento.'), ('2 en la recámara', 'Paras cuando aún podrías hacer dos repeticiones más.'),
          ('1-2 min', 'De descanso entre series. Con eso salen los cuarenta minutos.'), ('Al llegar a 12', 'El día que hagas 12 en las dos series, el siguiente subes un poco el peso y vuelves a 8.')]
 # --- las pegas, con su estudio (secciones 01 y 06) ---
@@ -91,8 +94,8 @@ _4gu = open(f'{SAL}/guia-volver-al-gimnasio-12-semanas.html', encoding='utf-8').
 _4gf = re.search(r'<div class="gw-caja sube" id="guia">(.*?</form>.*?</div>)\s*</div>', _4gu, re.S).group(1); assert _4gf.count('<form') == 1 and 'gw-ok' in _4gf
 _4gn = _GWP['volver']
 _4GUIA = f'''<section id="guia"><div class="in dos gw f45-gw">
-  <div class="sube"><div class="entrada"><h2>Las doce semanas, por escrito</h2><p>Guía gratuita en PDF, {_4gn["n"]} páginas. Lo de esta página, listo para imprimir y seguir.</p></div>
-    <ol class="gw-i"><li>Las doce semanas, una por una</li><li>Con qué peso y qué versión empiezas</li><li>Cuándo subir y cuándo cambiar de ejercicio</li><li>La rodilla y la lesión, con su estudio</li></ol></div>
+  <div class="sube"><div class="entrada"><h2>Las doce semanas, por escrito</h2><p>Es mi guía «Volver al gimnasio a los 40»: gratis, en PDF y con {_4gn["n"]} páginas para imprimir y seguir.</p></div>
+    <div class="f45-tap"><img src="pdf/guia-volver-al-gimnasio-12-semanas-0.webp" alt="Portada de la guía" width="640" height="{_4gn["alto"]}" loading="lazy" decoding="async"><ol class="gw-i"><li>Las doce semanas, una por una</li><li>Con qué peso y qué versión empiezas</li><li>Cuándo subir y cuándo cambiar de ejercicio</li><li>La rodilla y la lesión, con su estudio</li></ol></div></div>
   <div class="gw-caja sube">{_4gf}</div></div></section>'''
 # --- FBE Esencial (solo con F45_ESEN) ---
 _4APP = f'''<section class="hoja pa-movil-s es-app f45-app" id="app" data-cierra="{_es_cierra}"><div class="in">
