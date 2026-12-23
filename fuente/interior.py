@@ -53,7 +53,7 @@ def PF(nombre, alt, pie='', clase=''):
 #    o «sin animaciones» (html.quieto) se queda en el poster, y ni se descarga, hasta que la persona pulsa. El boton esta siempre: es la forma de pararlo.
 #  - No lleva ninguna frase a la vista; `etiqueta` es lo que oyen los lectores de pantalla y tiene que decir lo que de verdad se ve en ese video.
 #  - marco 'm': el de las capturas de la portada (.m), para la cabecera de «La app por dentro». marco 'tel': el de las capturas de FBE Esencial (.pa-tel).
-# Ojo: cada video ensena UNA app. app-bucle es FBE Equipo (se ve «Tu coach» y la pestana Mensajes): no va en FBE Esencial, que no lleva ninguna de las dos.
+# Ojo: cada video ensena UNA app. app-bucle es FBE Equipo (se ve «Tu coach» y la pestana Mensajes): no va en FBE Esencial, que no lleva ninguna de las dos y tiene el suyo (esencial-bucle, capturas-app/bucle.mjs).
 _VB_JS = ("<script>(function(){var C=document.getElementById('vb');if(!C)return;var v=C.querySelector('video'),b=C.querySelector('button'),R=document.documentElement,"
           "mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null,quiere=null,ve=false;"
           "function quieto(){return R.classList.contains('quieto')||!!(mq&&mq.matches)}"

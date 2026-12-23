@@ -21,6 +21,8 @@ Resulta que se ha medido cuánto es lo mínimo que hace falta para ganar fuerza.
 
 Es como exprimir una naranja: el primer apretón saca casi todo el zumo. Puedes seguir apretando y algo sale, pero cada vez menos.
 
+{{graf series}}
+
 ## Lo que cambia
 
 En el vídeo desarrollo el caso completo, pero te dejo las **tres cosas que cambian** cómo deberías mirar tus dos días:

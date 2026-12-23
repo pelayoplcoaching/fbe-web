@@ -65,6 +65,30 @@ GRAF['pasos'] = _gf('pasos', 'El salto grande está al principio', 'Riesgo de mo
     f'<path class="gf-l" d="M{" L".join(f"{_gf_sx(p):.1f} {_gf_sy(r):.1f}" for p, r, _ in _s)}"/>' + ''.join(f'<g class="gf-q" role="button" tabindex="0" data-p="{p}" data-r="{round(r * 100)}" aria-pressed="{str(i == 1).lower()}" aria-label="{p:,} pasos: riesgo del {round(r * 100)} por ciento"><circle class="gf-hit" cx="{_gf_sx(p):.1f}" cy="{_gf_sy(r):.1f}" r="20"/><circle class="gf-pt" cx="{_gf_sx(p):.1f}" cy="{_gf_sy(r):.1f}" r="7"/></g>'.replace(f'{p:,} pasos', f'{p:,}'.replace(',', '.') + ' pasos') for i, (p, r, _) in enumerate(_s))
     + '<g class="gf-ex" aria-hidden="true"><text x="65" y="156">4.000</text><text x="157.6" y="156">7.000</text><text x="250" y="156">10.000 pasos</text></g></svg></div><p class="gf-r" role="status"><b>5.801 pasos</b>: un 40 % menos de riesgo que con 3.553</p>',
     '15 estudios, 47.471 adultos. ' + _gf_doi('10.1016/S2468-2667(21)00302-9', 'Paluch y cols., 2022'), ('Pasos al día', 'Riesgo', 'Margen (95 %)'), [(f'{p:,}'.replace(',', '.'), f'{round(r * 100)} %', m) for p, r, m in _s], 'Es una asociación: quien está enfermo también anda menos.')
+# 11. Series por semana (Pelland 2026; 23/12/2026, punto 87 de las 150): tablas 3 y 4 del articulo, del PDF que mando Pelayo (no esta en abierto y no se sube).
+# Cada escalon es la mejora mas pequena que se puede medir: 2,05 % de tamano muscular y 3,96 % de fuerza. La tabla da las series que hacen falta para
+# el primero y cuantas mas para cada uno de los siguientes. En fuerza, desde 5 series, mas series no dan otro escalon de forma consistente.
+# Dos escaleras con la misma regla de abajo y no una encima de otra: un escalon de musculo y uno de fuerza no miden lo mismo.
+# (series que pide cada escalon, series en las que se llega a el segun la tabla, que mide)
+_es = {'Músculo': ([4, 6, 8.5, 10.75, 12.5], [4, 10, 18, 29, 42], 'cada escalón ronda el 2 %'), 'Fuerza': ([1, .75, 2.25], [1, 2, 4], 'cada escalón ronda el 4 %')}
+def _gf_ex(s): return 12 + s / 45 * 296
+def _gf_escalera(tit, y0, alto):  # y0: suelo del dibujo; alto: lo que sube cada escalon
+    pasos, en, sub = _es[tit]; x, y, d, pie, suma = _gf_ex(0), y0, f'M{_gf_ex(0):.1f} {y0}', '', 0
+    for i, n in enumerate(pasos):
+        suma += n; x2 = _gf_ex(suma); d += f'H{x2:.1f}V{y - alto:.1f}'; y -= alto
+        pie += f'<text class="gf-m" x="{x2 + (-3 if en[i] == 1 else 0 if len(pasos) == 3 else 4):.1f}" y="{y + 3 if en[i] == 1 else y - 5:.1f}"{" style=" + chr(34) + "text-anchor:end" + chr(34) if en[i] == 1 else ""}>{en[i]}{" series" if en[i] == 4 and len(pasos) == 3 else ""}</text>'
+        if i and len(pasos) > 3: pie += f'<text class="gf-mas" x="{(x + x2) / 2:.1f}" y="{y + alto + 12:.1f}">{_gf_n(n, 0 if n == int(n) else 2 if n == 10.75 else 1)} más</text>'
+        x = x2
+    fin = _gf_ex(45)
+    return (f'<text class="gf-tt" x="12" y="{y0 - alto * 5 - 2:.1f}">{tit}</text><text x="12" y="{y0 - alto * 5 + 11:.1f}">{sub}</text>' if len(pasos) > 3 else f'<text class="gf-tt" x="{fin}" y="{y0 - alto * 3 - 18:.1f}" text-anchor="end">{tit}</text><text x="{fin}" y="{y0 - alto * 3 - 5:.1f}" text-anchor="end">{sub}</text>') \
+        + f'<path class="gf-ar" d="{d}H{fin}V{y0}Z"/><path class="gf-l" d="{d}"/><path class="gf-l gf-du" d="M{x:.1f} {y:.1f}H{fin}"/>{pie}'
+GRAF['series'] = _gf('series', 'Cada serie suma, pero cada vez menos', 'Cada escalón es una mejora que ya se puede medir. Cuanto más largo, más series pide el siguiente',
+    '<div class="gf-c gf-escs"><svg viewBox="0 0 320 268" aria-hidden="true">' + ''.join(f'<path class="gf-g" d="M{_gf_ex(n):.1f} 10V238"/>' for n in (10, 20, 30, 40)) + _gf_escalera('Músculo', 140, 23) + '<path class="gf-eje" d="M12 140H308"/>'
+    + _gf_escalera('Fuerza', 238, 17) + '<path class="gf-eje" d="M12 238H308"/><text class="gf-mas" x="190" y="215">desde 5, más series no suman de forma clara</text>'
+    + '<g class="gf-ex">' + ''.join(f'<text x="{_gf_ex(n):.1f}" y="253">{n}</text>' for n in (10, 20, 30, 40)) + '<text x="160" y="266">series a la semana</text></g></svg></div>',
+    '67 estudios, 2.058 personas. ' + _gf_doi('10.1007/s40279-025-02344-w', 'Pelland y cols., 2026'), ('Mejora', 'Músculo', 'Fuerza'),
+    [('Primera', '4 series', '1 serie'), ('Segunda', '6 más', '0,75 más'), ('Tercera', '8,5 más', '2,25 más'), ('Cuarta', '10,75 más', 'sin mejora clara'), ('Quinta', '12,5 más', 'sin mejora clara')],
+    'Las series que trabajan un músculo de paso, como el bíceps en un remo, cuentan la mitad. Son medias de gente de unos 25 años en unas diez semanas, y por encima de 25 series hay pocos estudios. En fuerza, parte de la primera mejora puede ser aprender el gesto.')
 GRAF_JS = r"""<script>(function(){var c=function(x,d){return x.toFixed(d).replace('.',',').replace('-','\u2212')};[].forEach.call(document.querySelectorAll('.gf'),function(f){var g=f.dataset.g,q=function(s){return f.querySelector(s)},qa=function(s){return [].slice.call(f.querySelectorAll(s))};
 function pulsa(bs,b){bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})}
 if(g==='tension'){var B=qa('.gf-op button');B.forEach(function(b){b.addEventListener('click',function(){pulsa(B,b);var k=b.dataset.m==='1'?'b':'a';qa('.gf-b li').forEach(function(l){var v=+l.dataset[k];l.querySelector('.gf-v').style.setProperty('--w',Math.abs(v)/8.24*100+'%');l.querySelector('b').textContent=c(v,1)})})})}

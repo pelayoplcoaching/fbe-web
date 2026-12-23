@@ -315,3 +315,11 @@ main :is(p, li, dd) > a[href^="http"][href$=".pdf"]:not([class]):not([href*="fue
 /* El mismo video dentro del marco de las capturas de FBE Esencial (.pa-tel): el boton va por la izquierda, para no pisar el segundo movil */
 .vb-tel .vb-v { border-radius: var(--r-5); }
 .vb-tel .vb-b { z-index: 2; right: auto; left: -1rem; bottom: 2.2rem; }
+
+/* 87. Grafica "Cada serie suma, pero cada vez menos" (graficas.py, 23/12/2026): dos escaleras con la misma regla de abajo */
+.gf-ar { fill: color-mix(in srgb, var(--marca) 13%, transparent); stroke: none; }
+.gf-l.gf-du { stroke-dasharray: 3 5; }
+.gf-escs text { font-variant-numeric: tabular-nums; }
+.gf-escs text.gf-tt { font-size: 13px; font-weight: 750; fill: var(--tinta); }
+.gf-escs text.gf-mas { text-anchor: middle; }
+#graf-series tbody th { white-space: nowrap; }

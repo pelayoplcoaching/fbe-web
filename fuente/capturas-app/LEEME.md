@@ -34,3 +34,10 @@ Graba la pantalla con el screencast de Chromium (un fotograma cada vez que cambi
 - `clip5-demo-app-16x9.mp4` (montaje.mjs): 1920 × 1080, unos 13 s, los cuatro primeros trozos en un móvil con el rótulo «FBE Esencial · fuerzabasadaenevidencia.com/esencial» (dirección del clip 5 en el doc del proyecto «claude/esencial-lanzamiento-enero.md»), y `rotulo-transparente.png`.
 
 Hechos el 9/12/2026 con la app v0.306 y mandados a Pelayo para Dylan (en un zip, con una nota de qué trozo encaja con cada frase).
+
+## El bucle de la página de FBE Esencial (`bucle.mjs`, sale en /tmp/clips; 23/12/2026)
+`node /home/claude/fbe-web/fuente/capturas-app/bucle.mjs` desde la carpeta de la app (con `dist/` construido) hace `esencial-bucle.mp4` y `esencial-bucle.jpg` en un minuto; se copian a `fuente/web-vid/` y se genera la web.
+- Tomás, semana 5: Hoy, portada, una serie apuntada, Progreso y vuelta a Hoy. El último fotograma es igual que el primero (hay que dejar que Hoy acabe de escribir su rótulo).
+- 402 × 871 puntos (el ancho de los iPhone con isla) reducidos a 480 × 1040, 30 fps, sin sonido. La barra de estado y la raya de abajo las dibuja el guion.
+- Antes de grabar cierra, con sus propias equis, las ventanas y los consejos de primera vez y el aviso de muestra «Esta semana estoy en un congreso: os respondo por la tarde» (es de la demo; Esencial no lleva mensajes). Oculta el panel «No te está llegando ningún aviso»: sale porque el navegador de pruebas no tiene avisos.
+- `FBE_MIRA=1` dice cuánto le queda al título en la cabecera de la sesión («Día 1» se partía en dos líneas con la v0.368).
