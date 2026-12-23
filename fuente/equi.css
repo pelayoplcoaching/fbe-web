@@ -323,3 +323,79 @@ main :is(p, li, dd) > a[href^="http"][href$=".pdf"]:not([class]):not([href*="fue
 .gf-escs text.gf-tt { font-size: 13px; font-weight: 750; fill: var(--tinta); }
 .gf-escs text.gf-mas { text-anchor: middle; }
 #graf-series tbody th { white-space: nowrap; }
+
+/* ===== FUERZA A PARTIR DE LOS 45 (fuerza45.py, 23/12/2026) ===== */
+.f45-pq { align-items: center; }
+.f45-pq p { max-width: 38rem; }
+.f45-yo { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .5rem 1.2rem; align-items: center; margin: 0 0 1.4rem; }
+.f45-foto { grid-row: span 2; width: 6.5rem; height: 8.1rem; object-fit: cover; object-position: 50% 20%; border-radius: var(--r-4); }
+.f45-yo blockquote { margin: 0; align-self: end; font-size: clamp(1.08rem, 1.9vw, 1.28rem); font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.f45-yo figcaption { align-self: start; font-size: .9rem; color: var(--tinta-2); }
+.f45-yo figcaption b { display: block; color: var(--tinta); }
+#contenido .f45-fr { margin: 1.2rem 0 0; font-stretch: 112%; font-weight: 720; font-size: 1.15rem; color: var(--acento); }
+/* grafica: el punto de los 45 en oro; las mujeres, en gris con su linea de trazos (gf-vi) */
+.f45-g .gf-pt.f45-ya { fill: var(--oro); stroke: var(--marca); stroke-width: 2; }
+.f45-g text.f45-et { font-size: 11px; font-weight: 700; fill: var(--tinta); }
+.f45-g text.f45-n { font-size: 9.5px; font-weight: 600; fill: var(--tinta-2); }
+.f45-g text.gf-m { font-size: 11px; font-variant-numeric: tabular-nums; }
+#graf-edad45 tbody th { white-space: nowrap; }
+/* las cuatro pruebas */
+.tool-form .f45-q legend, .tool-form .f45-ano legend { font-family: inherit; font-size: 1.08rem; font-weight: 720; line-height: 1.3; font-stretch: 108%; letter-spacing: normal; text-transform: none; color: var(--tinta); }
+.tool-form .f45-q + .f45-q, .tool-form .f45-q + .f45-ano { margin-top: .9rem; padding-top: 1.3rem; border-top: 1px solid var(--linea); }
+.f45-como { margin: 0 0 .7rem; font-size: .93rem; color: var(--tinta-2); text-wrap: pretty; }
+.f45-q > div { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.f45-q > div > label:nth-child(3):last-child { grid-column: 1 / -1; }
+.f45-q label span { display: grid; place-items: center; height: 100%; min-height: 2.9rem; box-sizing: border-box; padding: .4rem .7rem; line-height: 1.2; }
+.f45-cr { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0 0 .8rem; }
+.f45-cr .cronom { min-height: 2.75rem; }
+.f45-cr .cronom span { display: inline; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font-weight: 700; }
+.f45-cr output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.f45-cr .cronom.va { background: var(--marca); color: #fff; }
+.f45-plan { margin: .2rem 0 0; display: grid; }
+.f45-plan > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .2rem 1rem; padding: .75rem 0; border-top: 1px solid color-mix(in srgb, var(--marca-clara) 28%, transparent); }
+.f45-plan > div[hidden] { display: none; }
+.f45-plan dt { font-weight: 700; color: #fff; }
+.f45-plan dd { margin: 0; color: var(--lavanda); }
+.f45-plan dd.f45-falta { opacity: .72; font-style: italic; }
+.f45-tool .tool-res .f45-ir { justify-self: start; color: #fff; font-weight: 650; text-underline-offset: .25em; padding: .5rem 0; }
+.f45-tool .res-veredicto { min-height: 0; }
+.f45-tool #f45-x { margin-top: .4rem; } .f45-tool #f45-x[hidden] { display: none; } .f45-tool #f45-x li.at { color: #fff; font-weight: 600; }
+/* los cuatro movimientos */
+.f45-movs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.f45-movs > li { display: grid; grid-template-rows: auto auto 1fr auto; gap: .8rem; padding: 1.3rem; border: 1px solid var(--linea); border-radius: var(--r-5); background: var(--sup); }
+.f45-svg { width: 7.5rem; height: auto; }
+.f45-svg path, .f45-svg circle { fill: none; stroke: var(--acento); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.f45-svg .s { stroke: color-mix(in srgb, var(--tinta-2) 55%, var(--sup)); stroke-width: 3; }
+.f45-svg .f { stroke: var(--oro); stroke-width: 3; }
+.f45-svg .b { fill: var(--lila); }
+.f45-movs h3 { margin: 0; font-size: 1.15rem; }
+.f45-movs dl { margin: 0; display: grid; gap: .7rem; align-content: start; }
+.f45-movs dt { font-size: .82rem; font-weight: 700; color: var(--acento); }
+.f45-movs dd { margin: .1rem 0 0; font-size: .97rem; }
+.f45-movs > li > p { margin: 0; padding-top: .7rem; border-top: 1px solid var(--linea); font-size: .9rem; color: var(--tinta-2); }
+.f45-dosis { list-style: none; margin: 1.6rem 0 0; padding: 1.4rem clamp(1.2rem, 3vw, 2rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem 1.6rem; border-radius: var(--r-5); background: var(--noche); color: #fff; }
+.f45-dosis b { display: block; margin-bottom: .3rem; font-stretch: 112%; font-weight: 740; font-size: 1.2rem; }
+.f45-dosis span { color: var(--lavanda); font-size: .95rem; }
+#contenido .f45-nota { margin: 1.4rem 0 0; font-weight: 700; font-size: 1.1rem; }
+/* las pegas */
+.f45-pegas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.6rem, 5vw, 4rem); }
+.f45-pegas li { padding: 1.3rem 0 1.5rem; border-top: 1px solid var(--linea); }
+.f45-pegas h3 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.f45-pegas p { margin: 0; text-wrap: pretty; }
+.f45-pegas .f45-f { margin-top: .6rem; font-size: .88rem; }
+@media (max-width: 760px) { .f45-gw .gw-caja { order: 0 !important; } }
+.f45-pre { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin: 1.6rem 0 1rem; }
+.f45-pre[hidden] { display: none; }
+.f45-pre p { margin: 0; flex: 1 1 15rem; }
+.f45-fu { margin-top: 2rem; }
+.f45-fu summary { cursor: pointer; padding: .6rem 0; font-weight: 650; color: var(--acento); }
+.f45-fl { margin: .6rem 0 0; padding-left: 1.4rem; display: grid; gap: .6rem; font-size: .9rem; color: var(--tinta-2); }
+.f45-fu a { overflow-wrap: anywhere; }
+@media (max-width: 1000px) { .f45-movs, .f45-dosis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .f45-pegas { grid-template-columns: minmax(0, 1fr); }
+  .f45-movs { grid-template-columns: minmax(0, 1fr); }
+  .f45-movs > li { grid-template-columns: 5.6rem minmax(0, 1fr); grid-template-rows: auto; gap: .5rem 1rem; align-items: start; }
+  .f45-svg { width: 5.6rem; grid-row: span 3; }
+}
+@media (max-width: 420px) { .f45-plan > div { grid-template-columns: minmax(0, 1fr); } .f45-yo { grid-template-columns: 5rem minmax(0, 1fr); } .f45-foto { width: 5rem; height: 6.4rem; } }

@@ -645,6 +645,7 @@ exec(open('revista.py', encoding='utf-8').read())  # archivo de la Revisión de 
 exec(open('animaciones_pag.py', encoding='utf-8').read())  # página de las animaciones (22/12/2026)
 exec(open('guias_web.py', encoding='utf-8').read())  # guías gratuitas de los vídeos anteriores, con su formulario (22/12/2026)
 exec(open('guias_gratis.py', encoding='utf-8').read())  # guias-gratis.html: todas las guías gratuitas juntas (22/12/2026)
+exec(open('fuerza45.py', encoding='utf-8').read())  # fuerza-45.html: «Fuerza a partir de los 45» (23/12/2026)
 exec(open('piezas_pag.py', encoding='utf-8').read())  # piezas.html: hoja interna con todas las piezas juntas; sin enlazar, noindex y fuera del sitemap y del buscador (22/12/2026)
 exec(open('cruces.py', encoding='utf-8').read())  # enlaces cruzados: glosario, herramientas, artículos y preguntas (22/12/2026)
 exec(open('ia.py', encoding='utf-8').read())  # llms.txt: la web contada a los buscadores con IA (22/12/2026)
@@ -809,7 +810,7 @@ _TAM = {'tool-tira-img': (100, 280), 'ilus': (360, 600), 'herr-mini-img': (320, 
         'herr-cap': (360, 600), 'pa-logo': (28, 28), 'foto-p': (360, 450), 'foto-c': (300, 230), 'pa-autor-foto': (110, 150), 'pro-logo': (66, 66),
         'pro-guia': (90, 115), 'pro-img': (360, 460), 'banner': (360, 1120), 'lema-fondo': (440, 1440), 'vid-fondo': (360, 1120), 'pase': (300, 330),
         'mr-vacio-img': (360, 420), 'instala-img': (150, 180), 'herr-img': (360, 620), 'ap-tema-img': (240, 240), 'ap-ruta-img': (96, 96), 'pn-cielo-img': (480, 960), 'ap-t-img': (240, 480), 'ap-t-foto': (190, 300), 'sec-ilus': (96, 144), 'du-img': (360, 760), 'qs-img': (360, 520), 'elige-img': (90, 104), 'medio-img': (360, 400), 'tray-img': (48, 48), 'encaje-img': (80, 80), 'glos-img': (72, 72), 'qz-ilus': (340, 480), 'rec-img': (360, 400),
-        'es-img': (340, 280), 'es-mini': (96, 96), 'gr-foto': (96, 96)}
+        'es-img': (340, 280), 'es-mini': (96, 96), 'gr-foto': (96, 96), 'f45-foto': (80, 104)}
 _TAM_P = {'retrato xl': (200, 370), 'retrato': (120, 180), 'tel atras': (310, 310), 'tel plano': (310, 310), 'tel': (310, 310), 'm dos': (80, 80), 'm': (240, 240), 'pos': (360, 900)}
 _PORTADA_HTML = [False]
 _VAR = {}

@@ -156,3 +156,13 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
   - wqcMLc2v2WM `estudiosalcohol2026` → `alcohol-los-dos-informes` (el que faltaba; su OK a las 13:13)
 - **25/12/2026, 12:10 (recordatorio puesto, con su OK):** en z-YvhaX1JMs, EmNY6KhbAUg, xd_PT3hMMFM y HsOL8cev4d4, «El número 1 sale el 25 de diciembre y es gratis para quien se apunte aquí:» pasa a «La suscripción se abre el 1 de enero, por 0,99 € al mes:», con el mismo enlace a `/revision/`.
 - En Studio, guardar puede tardar un minuto con la página en gris: esperar a «Changes saved» o a que el botón Save se apague antes de pasar al siguiente. Si el botón sigue activo, el clic no llegó: repetirlo.
+
+## «Fuerza a partir de los 45» (23/12/2026)
+- `fuerza-45.html` (`fuente/fuerza45.py`, después de guias_gratis.py; estilos al final de equi.css, prefijo `f45-`; prueba `fuerza45.mjs`). Encargo de Pelayo del 23/12 (16:04): «De momento empieza por la página de los 45». Por qué esa edad: en YouTube Studio (28 días), el 85 % de quien le ve tiene 45 años o más y el 94 % son hombres.
+- En la rama `pagina-45` hasta que él la vea; no publicarla en `main` sin su visto bueno.
+- No lleva contenido de salud nuevo: sale de «Volver al gimnasio a los 40», «Las 4 pruebas», «Cuánta fuerza deberías tener» y de sus guías (`guias-pdf/datos/volver.json`, secciones 01, 02, 03, 05 y 06; `pruebas.json`, secciones 05 y 06). La cita de la consulta está resumida de su artículo de las cuatro pruebas. Nuevo: la gráfica `edad45` (medianas por franjas de cinco años, tabla 2 de Tomkinson 2024, comprobadas en PubMed Central, PMC11863340).
+- «¿Por dónde empiezas tú?»: cada nota lleva a la versión de inicio de la tabla de la guía de las doce semanas. Sin prueba hecha no propone nada. Flexiones con rodillas: aparte, sin contar en la nota, con los cortes de mujeres que ya da la web (11 a los 40, 7 a los 50). Avisos de «coméntalo con tu médico»: no completar la silla y más de 1:30 en las escaleras.
+- Siguiente paso: la guía de las doce semanas, con el mismo formulario de su página (se copia de `guia-volver-al-gimnasio-12-semanas.html` al generar; la prueba comprueba que son iguales).
+- **Bloque de FBE Esencial, APAGADO**: `FBE_45_ESENCIAL=1` al generar (en `generar.sh`, cuando toque). Se enciende el 3/1/2027 con el visto bueno de Pelayo y a la vez que se quita el noindex de esencial.html (la prueba falla si no van juntos). Pasado `ESEN_CIERRE`, el bloque dice solo que las plazas están cerradas.
+- Imagen de cabecera: `web-fuerza-45.webp`, que es `art-banco-empuje` del banco de cabeceras (ya no está libre).
+- Se llega desde Empieza aquí, «Envejecer con fuerza» y los tres artículos de los que sale.

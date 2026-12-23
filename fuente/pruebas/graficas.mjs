@@ -2,7 +2,7 @@
 import { chromium, servir, RAIZ } from './comun.mjs';
 let mal = 0; const ok = (c, t) => { console.log((c ? '✔ ' : '✘ ') + t); if (!c) mal++; };
 const s = await servir(RAIZ, 8146), b = await chromium.launch(), U = 'http://localhost:8146/';
-const P = { tension: 'video-tension-alta-y-pesas', proteina: 'boletin-cuanta-proteina-necesitas', comer: 'boletin-diez-minutos-despues-de-comer', cama: 'video-salir-andando-del-hospital', agarre: 'boletin-fuerza-de-prension', pulso: 'video-220-menos-tu-edad', forma: 'video-cinco-numeros-de-longevidad', miostatina: 'boletin-anti-miostatina-y-fuerza', alcohol: 'boletin-alcohol-la-copita-no-es-medicina', series: 'boletin-solo-dos-dias-de-gimnasio', pasos: 'boletin-10000-pasos-no-hacen-falta' };
+const P = { edad45: 'fuerza-45', tension: 'video-tension-alta-y-pesas', proteina: 'boletin-cuanta-proteina-necesitas', comer: 'boletin-diez-minutos-despues-de-comer', cama: 'video-salir-andando-del-hospital', agarre: 'boletin-fuerza-de-prension', pulso: 'video-220-menos-tu-edad', forma: 'video-cinco-numeros-de-longevidad', miostatina: 'boletin-anti-miostatina-y-fuerza', alcohol: 'boletin-alcohol-la-copita-no-es-medicina', series: 'boletin-solo-dos-dias-de-gimnasio', pasos: 'boletin-10000-pasos-no-hacen-falta' };
 const ctx = await b.newContext({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' }); await ctx.route(/ytimg|youtube|umami/, r => r.abort());
 const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
 const G = '#contenido .gf', r = () => p.locator(G + ' .gf-r').innerText(), mueve = v => p.locator(G + ' input').evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);

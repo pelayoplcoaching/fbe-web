@@ -1,0 +1,26 @@
+// «Fuerza a partir de los 45» (fuerza45.py): cada nota lleva a la version de inicio de la guia de las doce semanas, los avisos salen cuando tocan y FBE Esencial no asoma antes de tiempo
+import { chromium, servir, RAIZ } from './comun.mjs'; import fs from 'fs';
+let mal = 0; const ok = (c, t) => { console.log((c ? '✔ ' : '✘ ') + t); if (!c) mal++; };
+const s = await servir(RAIZ, 8151), b = await chromium.launch(), U = 'http://localhost:8151/fuerza-45.html';
+const c = await b.newContext({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' }); await c.route(/ytimg|youtube|umami|mlcdn/, r => r.abort());
+const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto(U);
+const marca = async o => { for (const [k, v] of Object.entries(o)) await p.locator(`input[name="f45-${k}"][value="${v}"]`).evaluate(e => e.click()); }, t = i => p.locator('#f45-' + i).innerText();
+ok(await t('nota') === '–' && /Haz la silla/.test(await t('ag')) && await p.locator('#f45-co').isHidden(), 'sin marcar nada no inventa un punto de partida');
+await marca({ s: 'a' }); ok(/mancuerna pegada al pecho/.test(await t('ag')) && await t('nota') === '1' && /Sigue con las flexiones/.test(await t('v')) && /Te faltan las flexiones, las escaleras y la barra/.test(await t('x')), 'silla en menos de 10 s: mancuerna al pecho y dice cuáles faltan');
+await marca({ s: 'b' }); ok(/mochila ligera/.test(await t('ag')) && await t('nota') === '0', 'silla de 10 a 12 s: mochila ligera y sin punto');
+await marca({ s: 'c' }); ok(/silla alta, sin carga/.test(await t('ag')) && !/coméntalo/.test(await t('x')), 'silla de 12 s o más: silla alta');
+await marca({ s: 'n' }); ok(/silla alta/.test(await t('ag')) && /coméntalo con tu médico/.test(await t('x')), 'si no completa la silla, además lo comenta con su médico');
+await marca({ f: 'c', b: 'c', e: 'c' }); ok(/mesa/.test(await t('em')) && /garrafa.*10 segundos/.test(await t('ti')) && /cuestas/.test(await t('mo')) && /Más de minuto y medio/.test(await t('x')) && /por la silla y por el motor/.test(await t('v')), 'las tres peores: mesa, garrafa y cuestas, con el aviso de las escaleras');
+ok(/No acabas de suspender/.test(await t('x')), 'con cero o un punto, la frase de Pelayo');
+await marca({ s: 'a', f: 'b', b: 'b', e: 'b' }); ok(/en una silla/.test(await t('em')) && /15 segundos/.test(await t('ti')) && await p.locator('#f45-mas').isVisible() && !/Más de minuto/.test(await t('x')) && /Empieza por el motor/.test(await t('v')), 'notas intermedias: manos en una silla, tandas de 15 s y cuestas sin aviso');
+await marca({ f: 'a', b: 'a', e: 'a' }); ok(await t('nota') === '4' && /doce semanas/.test(await t('v')) && await p.locator('#f45-mas').isHidden() && await p.locator('#f45-x').isHidden(), 'las cuatro pasadas: cuatro puntos y nada más que añadir');
+await marca({ f: 'r' }); ok(/mesa/.test(await t('em')) && /de 3/.test(await t('de')) && /11 a los 40 años y en 7 a los 50/.test(await t('x')), 'flexiones con rodillas: aparte, sin contar en la nota');
+await marca({ p: 'si' }); const una = await t('se'); await marca({ p: 'no' }); ok(/^Una serie/.test(una) && /^Dos series/.test(await t('se')), 'más de un año parado: una serie la primera semana');
+await p.click('#f45-cr'); await p.waitForTimeout(600); await p.click('#f45-cr'); ok(/^0,\d segundos$/.test(await t('t')) && await p.locator('input[name="f45-s"][value="a"]').isChecked(), 'el cronómetro marca solo la respuesta de la silla');
+const h = fs.readFileSync(RAIZ + '/fuerza-45.html', 'utf8'), g = fs.readFileSync(RAIZ + '/guia-volver-al-gimnasio-12-semanas.html', 'utf8'), f = x => x.match(/<form id="gw-f"[\s\S]*?<\/form>/)[0].replace(/<\/?x-nb>/g, '');
+ok(f(h) === f(g), 'el formulario es el mismo que el de la página de la guía');
+ok(/esencial/i.test(h.replace(/data-fbe-img="[^"]*"/, '')) === false || /id="app" data-cierra=/.test(h), 'FBE Esencial solo sale en su bloque, y solo si está encendido');
+if (/id="app" data-cierra=/.test(h)) ok(!/name="robots" content="noindex"/.test(fs.readFileSync(RAIZ + '/esencial.html', 'utf8')), 'si el bloque de FBE Esencial está encendido, su página ya no lleva noindex');
+ok(['empieza-aqui', 'tema-envejecer', 'boletin-volver-al-gimnasio-a-los-40', 'boletin-cuatro-pruebas-de-fuerza', 'boletin-fuerza-por-edad'].every(x => fs.readFileSync(`${RAIZ}/${x}.html`, 'utf8').includes('href="fuerza-45.html"')) && fs.readFileSync(RAIZ + '/sitemap.xml', 'utf8').includes('/fuerza-45.html'), 'se llega desde cinco páginas y está en el mapa del sitio');
+ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
+console.log(mal ? `FALLOS: ${mal}` : 'todo correcto'); await b.close(); s.close(); process.exit(mal ? 1 : 0);
