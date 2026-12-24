@@ -6,7 +6,8 @@ Un servidor MCP de solo lectura. La persona pregunta en su asistente, el conecto
 - **Servidor:** `src/mcp.mjs` (cuatro herramientas) y `src/buscador.mjs` (busca). Lee la biblioteca de la web cada media hora, así que **publicar un vídeo o un artículo no obliga a tocar el conector**. Si la web no contesta, usa la copia que lleva dentro.
 - **Herramientas:** `search` y `fetch` (con el formato exacto que pide ChatGPT), `find_video_moment` y `list_recent`.
 - **No guarda nada.** No añadir registros con la pregunta: la nota de privacidad (`privacidad-conector.html`) dice que no se guarda, y los dos directorios lo comprueban.
-- **Dónde vive:** proyecto propio de Netlify (no en el de los formularios). Publicar de verdad gasta 15 créditos; las pruebas, ninguno.
+- **Dónde vive:** proyecto propio de Netlify, `fbe-conector` (id 57d5ca63-b119-46eb-9323-0eb31343b174), carpeta base `fuente/conector`, en https://conector.fuerzabasadaenevidencia.com/mcp (CNAME `conector` en IONOS → fbe-conector.netlify.app).
+- **Se publica solo desde la rama `conector`** del repositorio, no desde `main`: así los cambios de la web no gastan créditos de Netlify (15 por publicación). Versión nueva del servidor: `git push origin main:conector`. **Esa rama no se borra** ni se empuja sin necesidad.
 
 ## Órdenes
 ```
