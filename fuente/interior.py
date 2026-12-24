@@ -648,6 +648,7 @@ exec(open('guias_gratis.py', encoding='utf-8').read())  # guias-gratis.html: tod
 exec(open('fuerza45.py', encoding='utf-8').read())  # fuerza-45.html: «Fuerza a partir de los 45» (23/12/2026)
 exec(open('foto_espana.py', encoding='utf-8').read())  # fuerza-espana.html: «Radiografía de la fuerza en España» (24/12/2026)
 exec(open('noticias.py', encoding='utf-8').read())  # buenas-noticias-2026.html y las diez noticias (24/12/2026)
+exec(open('baraja.py', encoding='utf-8').read())  # baraja.html: «La baraja FBE», para jugar y para imprimir (24/12/2026)
 exec(open('piezas_pag.py', encoding='utf-8').read())  # piezas.html: hoja interna con todas las piezas juntas; sin enlazar, noindex y fuera del sitemap y del buscador (22/12/2026)
 exec(open('cruces.py', encoding='utf-8').read())  # enlaces cruzados: glosario, herramientas, artículos y preguntas (22/12/2026)
 exec(open('ia.py', encoding='utf-8').read())  # llms.txt: la web contada a los buscadores con IA (22/12/2026)

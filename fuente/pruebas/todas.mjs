@@ -8,6 +8,7 @@ const LISTA = [
   ['fuerza45.mjs', 'Fuerza a partir de los 45: cada nota, su punto de partida'],
   ['foto-espana.mjs', 'Radiografía de la fuerza en España: cifras y gráficas'],
   ['noticias.mjs', '10 buenas noticias de 2026: cifras, cautelas y gráficas'],
+  ['baraja.mjs', 'La baraja FBE: cartas, reparto y juego'],
   ['piezas.mjs', 'Piezas iguales: redondeos'],
   ['estrecho.mjs', 'Móviles de 320 px: nada ensancha la página'],
   ['portada-corta.mjs', 'Portada corta y «La app por dentro»'],

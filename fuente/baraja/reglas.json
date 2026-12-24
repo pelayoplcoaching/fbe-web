@@ -1,0 +1,18 @@
+{
+ "palos": {
+  "copas": {"mov": "Agacharte", "verbo": "Agáchate", "as_corto": "Aguanta 20 s", "as": "Baja y quédate ahí 20 segundos, casi rozando la silla.",
+   "por": "Es la sentadilla con el peso cogido como una copa.",
+   "v": [["De la silla, con ayuda", "Te levantas de una silla con reposabrazos, empujando también con las manos."], ["De la silla, sin manos", "Brazos cruzados. Te levantas del todo y te sientas despacio."], ["Con la garrafa al pecho", "Sin silla: bajas hasta donde llegues con los talones en el suelo."]]},
+  "oros": {"mov": "Empujar", "verbo": "Empuja", "as_corto": "Aguanta 20 s", "as": "Brazos estirados y cuerpo recto, 20 segundos sin moverte.",
+   "por": "Empujas la moneda.",
+   "v": [["En la pared", "A un paso de la pared, manos a la altura del pecho y cuerpo recto."], ["En una mesa firme", "Manos en el borde de una mesa que no se mueva. El pecho baja hasta ella."], ["En el suelo", "Flexión entera: el pecho baja de verdad y la cadera no se hunde."]]},
+  "espadas": {"mov": "Tirar", "verbo": "Tira", "as_corto": "Aguanta 20 s", "as": "Sube el peso y aguanta arriba con el codo atrás: 10 segundos con cada brazo.",
+   "por": "El codo va hacia atrás, como al desenvainar.",
+   "v": [["Con una botella", "Una mano en la mesa y la otra sube una botella de litro y medio hasta las costillas."], ["Con la garrafa", "El mismo gesto con una garrafa de agua. Espalda recta y codo pegado."], ["Con la mochila cargada", "El mismo gesto con una mochila llena de libros."]],
+   "lado": true},
+  "bastos": {"mov": "Doblarte por la cadera", "verbo": "Cadera atrás", "as_corto": "Aguanta 20 s", "as": "A la pata coja, 10 segundos con cada pierna y una mano cerca de una silla.",
+   "por": "Se aprende con un palo en la espalda.",
+   "v": [["Con el palo de la escoba", "El palo toca la cabeza, la espalda y la rabadilla todo el rato. Cadera atrás y vuelves."], ["Con una garrafa", "Espalda recta, cadera atrás, la garrafa pegada a las piernas y vuelves apretando el glúteo."], ["Con dos garrafas", "El mismo gesto, con una en cada mano."]]}
+ },
+ "comodines": [{"dibujo": "comodin-descansa", "nombre": "Descansa", "texto": "Un minuto de descanso y un trago de agua."}, {"dibujo": "comodin-manda", "nombre": "Tú eliges", "texto": "Elige quién repite su última carta."}]
+}

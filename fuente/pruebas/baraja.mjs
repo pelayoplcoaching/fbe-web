@@ -1,0 +1,23 @@
+// «La baraja FBE» (baraja.py): estan las 42 cartas y el PDF, el reparto es limpio, el as se cuenta en segundos y no suma repeticiones, y los jugadores se recuerdan
+import { chromium, servir, RAIZ } from './comun.mjs'; import fs from 'fs';
+let mal = 0; const ok = (c, t) => { console.log((c ? '✔ ' : '✘ ') + t); if (!c) mal++; };
+const P = ['oros', 'copas', 'espadas', 'bastos'], N = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12], F = P.flatMap(p => N.map(n => `${p}-${String(n).padStart(2, '0')}`)).concat('comodin-01', 'comodin-02', 'reverso');
+ok(F.every(f => fs.existsSync(`${RAIZ}/baraja/${f}.webp`)), 'las 40 cartas, los dos comodines y el reverso');
+ok(fs.existsSync(RAIZ + '/pdf/baraja-fbe.pdf') && fs.statSync(RAIZ + '/pdf/baraja-fbe.pdf').size > 5e4, 'la hoja para imprimir');
+const s = await servir(RAIZ, 8153), b = await chromium.launch(), c = await b.newContext({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' }); await c.route(/ytimg|youtube|umami|mlcdn/, r => r.abort());
+const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto('http://localhost:8153/baraja.html');
+const tit = () => p.locator('#ba-tit b').innerText(), sub = () => p.locator('#ba-sub').innerText();
+const partida = async (n, com) => { await p.locator(`input[name="ba-num"][value="${n}"]`).evaluate(e => e.click()); if (await p.locator('#ba-com').isChecked() !== com) await p.locator('#ba-com').evaluate(e => e.click()); await p.click('#ba-va'); const L = [];
+  for (let k = 0; k < 60; k++) { const im = await p.locator('#ba-carta').getAttribute('src'); L.push({ c: im.match(/baraja\/(.+)\.webp/)[1], t: await tit(), s: await sub(), r: await p.locator('#ba-reloj').isVisible() }); await p.click('#ba-sig'); if (await p.locator('#ba-fin').isVisible()) break; } return L; };
+let L = await partida(10, true); const re = async () => (await p.locator('#ba-re b').allInnerTexts()).reduce((a, x) => a + +x, 0), val = l => l.reduce((a, x) => a + (/^comodin|-01$/.test(x.c) ? 0 : +x.c.split('-')[1]), 0);
+ok(L.length === 10 && L.filter(x => /^comodin/.test(x.c)).length === 1, 'diez cartas, con un comodín'); ok(await re() === val(L), 'la suma del final cuadra con las cartas'); await p.locator('#ba-fin [data-ba-prep]').click();
+await p.click('#ba-mas'); await p.fill('#ba-n1', 'Mamá'); L = await partida(40, true); const nc = L.filter(x => !/^comodin/.test(x.c));
+ok(L.length === 42 && new Set(L.map(x => x.c)).size === 42, 'toda la baraja: 42 cartas y ninguna repetida'); ok(nc.every((x, i) => !i || x.c.split('-')[0] !== nc[i - 1].c.split('-')[0]), 'nunca dos cartas seguidas del mismo palo');
+ok(nc.filter(x => /-01$/.test(x.c)).every(x => x.r && /segundos/.test(x.s)) && nc.filter(x => !/-01$/.test(x.c)).every(x => !x.r && /repeticiones/.test(x.s)), 'el as se aguanta con cronómetro; las demás, repeticiones');
+ok(nc.filter(x => /^espadas-(0[2-7]|1)/.test(x.c)).every(x => /con cada brazo/.test(x.s)), 'espadas: con cada brazo'); ok(await re() === 240, 'la baraja entera suma 240 repeticiones');
+await p.reload(); ok(await p.inputValue('#ba-n1') === 'Mamá' && await p.inputValue('#ba-v1') === '0', 'recuerda a los jugadores y su versión, en este dispositivo');
+await p.click('[data-quita="1"]'); ok(await p.locator('#ba-jug li').count() === 1, 'se puede quitar a alguien');
+const al = await p.locator('#jugar button:visible').evaluateAll(l => l.filter(e => e.getBoundingClientRect().height < 43).map(e => e.textContent)); ok(!al.length, 'botones de 44 px' + (al.length ? ': ' + al : ''));
+ok(await p.locator('#palos img[alt=""]').count() === await p.locator('#palos .ba-sin img').count(), 'cartas y ejercicios, con su descripción');
+ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
+console.log(mal ? `FALLOS: ${mal}` : 'todo correcto'); await b.close(); s.close(); process.exit(mal ? 1 : 0);
