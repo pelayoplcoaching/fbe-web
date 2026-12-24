@@ -10,6 +10,7 @@ const LISTA = [
   ['noticias.mjs', '10 buenas noticias de 2026: cifras, cautelas y gráficas'],
   ['baraja.mjs', 'La baraja FBE: cartas, reparto y juego'],
   ['padres.mjs', 'Entrena con tus padres: el enlace y la sesion entera'],
+  ['gran-silla.mjs', 'La gran prueba de la silla: resultado, datos que viajan y album'],
   ['conector.mjs', 'El conector para ChatGPT y Claude: biblioteca, página y privacidad'],
   ['piezas.mjs', 'Piezas iguales: redondeos'],
   ['estrecho.mjs', 'Móviles de 320 px: nada ensancha la página'],

@@ -73,3 +73,13 @@ Pieza 2 de «Febrero de 28 días» (encargo de Pelayo del 24/12, 12:33). Públic
 - **Desde dónde se llega**: Novedades, buscador, Aprende, Herramientas («Para tus padres»), la baraja, la hoja de la nevera y el artículo de los padres. En Privacidad tiene su párrafo.
 - **Escenas de la sesión**: `ep-dos` al saludar, `ep-vuelve` tras diez días o más sin hacerlo y `ep-final` cada doce días. La letra es la de la web (`img/archivo.woff2`): la sesión no pide nada a nadie de fuera.
 - Prueba: `pruebas/padres.mjs` (hace la sesión entera con un reloj falso en tres tamaños de pantalla).
+
+## La gran prueba de la silla (24/12/2026)
+Pieza 1 de «Febrero de 28 días». `gran-prueba-silla.html`, de `fuente/silla.py`. **OCULTA**: con `GS_PUBLICA` en falso lleva `noindex`, sin enlaces y fuera del buscador y del mapa. Estreno previsto el 11/1/2027, con el OK de Pelayo: `FBE_GRAN_SILLA=1` (o cambiar la constante) enciende firma, buscador, mapa, enlaces y el párrafo de Privacidad; falta entonces añadirla a mano a `NOV_WEB` y quitar el `#k5-gran` de la silla con la cámara para que el botón «Llevarlo a la gran prueba» salga siempre.
+- **Qué se guarda** (OK de Pelayo a datos anónimos, 24/12/2026, 13:17): tramo de edad, sexo, provincia y segundos; además el mes, si contó la cámara y, si repite en el mismo móvil pasadas tres semanas, su tiempo de antes y los días. Ni IP, ni identificadores: una respuesta no se puede unir a otra. No añadir campos sin su OK.
+- **Dónde**: función `fuente/conector/funciones/silla.mjs` (lógica en `src/silla.mjs`), en el proyecto de Netlify `fbe-conector`, dirección `https://conector.fuerzabasadaenevidencia.com/silla`. Se publica empujando la rama `conector` (15 créditos cada vez). Los datos, en Netlify Blobs: almacén `gran-silla` (cada respuesta en `r/<mes>/…` y el recuento en `suma`); antes del 11/1/2027 (`ABRE`), todo va a `gran-silla-pruebas`. Si el recuento se torciera, `recuenta()` lo rehace desde las respuestas.
+- **Qué se enseña**: total (desde 100), respuestas por provincia (cada una enciende su silla con 10, `_GS_MIN`) y la mediana de un grupo de edad y sexo solo con 30 o más (`MIN_GRUPO`).
+- **Comparación por edad**: los percentiles de Grgic 2025, los mismos de la silla con la cámara (se leen de `herramientas5.py`). Por debajo de 50 no hay referencia y se dice. Nombres: cohete (percentil 80 o más), muelle (60), firme (40), tranquila (menos) y «que rebrota» (más de 15 s). Los nombres y los cortes son una propuesta, no un baremo.
+- **Imágenes**: entran solas en `web-img/` (`web-gran-prueba-silla`, `gs-*`, `pv-NN-*`).
+- Antes de una publicación científica: comité de ética ANTES de recoger el primer dato (se lo dije a Pelayo el 24/12).
+- Prueba: `pruebas/gran-silla.mjs`.

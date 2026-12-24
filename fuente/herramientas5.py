@@ -34,7 +34,7 @@ CAM_RES = f'''<p class="tool-et">Cinco levantadas</p>
 <div class="cur" id="k5-cur" hidden></div>
 <ol class="k5-reps" id="k5-reps" hidden></ol>
 <p class="res-texto" id="k5-txt"></p>
-{copiar_b("k5-copiar", "Copiar resultado")}'''
+{copiar_b("k5-copiar", "Copiar resultado")}<a class="btn" id="k5-gran" href="gran-prueba-silla.html" hidden>Llevarlo a la gran prueba</a>'''
 CAM_JS = r'''(function(){
 var $=function(i){return document.getElementById(i)},res=document.querySelector('.tool-res'),copia='';
 /* ---- La cuenta (sin camara ni pantalla: la prueba silla-camara.mjs la usa con posturas inventadas) ---- */
@@ -78,7 +78,7 @@ function pinta(s,rep){
     window.fbeCurva($('k5-cur'),{x:ED.map(function(a){return a+2}),lo:GR[Q.x].map(function(f){return f[8]}),me:GR[Q.x].map(function(f){return f[5]}),al:GR[Q.x].map(function(f){return f[2]}),px:Q.e,py:s,min:4,max:Math.max(22,s+1),ud:'s',cortes:[[12,'12 s'],[15,'15 s']],et:'Tu tiempo frente a '+Q.t+': '+t+' segundos',pie:'Más abajo, más rápido. La banda recoge al 60 % central de cada edad.'});$('k5-cur').hidden=false}else $('k5-cur').hidden=true;
   $('k5-tit').textContent=tit;$('k5-txt').textContent=txt;$('k5-chip').textContent=chip;$('k5-chip').hidden=false;
   var L=$('k5-reps');if(rep&&rep.length===5){var mx=Math.max.apply(null,rep);L.innerHTML=rep.map(function(x,i){return '<li><i style="height:'+Math.round(x/mx*100)+'%"></i><b>'+fmt(x/1000,1)+'</b><span>'+(i+1)+'.ª</span></li>'}).join('');L.hidden=false}else L.hidden=true;
-  copia='Cinco levantadas de la silla (FBE): '+t+' segundos. '+chip+' (12 s, guía EFIM 2026; más de 15 s, consenso europeo EWGSOP2).';$('k5-copiar').hidden=false}
+  copia='Cinco levantadas de la silla (FBE): '+t+' segundos. '+chip+' (12 s, guía EFIM 2026; más de 15 s, consenso europeo EWGSOP2).';$('k5-copiar').hidden=false;var gr=$('k5-gran');if(gr){gr.href='gran-prueba-silla.html#t='+(Math.round(s*10)/10);gr.hidden=location.hash!=='#k5-gran'}}
 $('k5-copiar').addEventListener('click',function(){copiar(this,copia)});window.fbeCopia=function(){return copia};
 function lee(){return parseFloat(String($('k5-s').value).replace(',','.'))}
 $('k5-s').addEventListener('input',function(){pinta(lee())});$('k5-edad').addEventListener('input',function(){pinta(lee(),ultRep)});[].forEach.call(document.querySelectorAll('input[name="k5-sexo"]'),function(x){x.addEventListener('change',function(){pinta(lee(),ultRep)})});

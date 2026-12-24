@@ -49,7 +49,7 @@ for v in VIDS:  # lo que digo en cada video: las ideas clave y la transcripcion,
         a += fr + ' '
     if a.strip(): P.append(['', a.strip(), t0])
     _co_pon('youtube-' + v['id'], 'Vídeo', v['t'], 'https://www.youtube.com/watch?v=' + v['id'], P, v['f'], v['id'])
-for u in ['fuerza-45.html', 'fuerza-espana.html', 'evidencia.html', 'baraja.html']:  # paginas con texto propio; las de tema y las listas no, que solo enlazan a lo demas
+for u in ['fuerza-45.html', 'fuerza-espana.html', 'evidencia.html', 'baraja.html', 'entrena-con-tus-padres.html']:  # paginas con texto propio; las de tema y las listas no, que solo enlazan a lo demas
     h = open(f'{SAL}/{u}', encoding='utf-8').read(); t = _co_txt(re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S).group(1)).rstrip('.'); m = re.search(r'<main[^>]*>(.*?)</main>', h, re.S).group(1); P = []
     m = re.sub(r'<section class="bol-cta-s.*?</section>|<section[^>]*id="jugar".*?</section>', '', m, flags=re.S)
     for s in re.split(r'(?=<section\b|<h2\b)', m):

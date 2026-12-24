@@ -17,3 +17,6 @@ npm run prueba             # 53 preguntas y el protocolo entero
 node pruebas/protocolo.mjs https://…/mcp   # lo mismo contra el que está publicado
 ```
 Si se cambia el nombre o la descripción de una herramienta, los directorios lo revisan otra vez: solo si hace falta.
+
+## La gran prueba de la silla
+Este proyecto lleva también la función `/silla` (24/12/2026), que recibe y suma las respuestas anónimas de la página. No es parte del conector: comparte proyecto para no gastar otro. Detalle en `fuente/notas/herramientas.md`. Prueba sin red: `node pruebas/silla.mjs`.

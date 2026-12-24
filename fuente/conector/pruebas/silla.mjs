@@ -1,0 +1,19 @@
+// La gran prueba de la silla, sin red: que entra, que no, que se guarda y que se ensena
+import { crea, limpia, suma, vacia, mediana, publica, recuenta, ORIGEN } from '../src/silla.mjs';
+let mal = 0; const ok = (c, t) => { console.log((c ? '✔ ' : '✘ ') + t); if (!c) mal++; };
+const D = {}; const almacen = n => { const M = (D[n] ||= new Map()); let v = 0; return { M, async get(k) { return M.has(k) ? structuredClone(M.get(k).d) : null; }, async getWithMetadata(k) { return M.has(k) ? { data: structuredClone(M.get(k).d), etag: M.get(k).e } : null; }, async setJSON(k, d, o = {}) { const a = M.get(k); if (o.onlyIfNew && a) return { modified: false }; if (o.onlyIfMatch && a?.e !== o.onlyIfMatch) return { modified: false }; M.set(k, { d: structuredClone(d), e: k + Math.random() }); return { modified: true }; }, async list({ prefix }) { return { blobs: [...M.keys()].filter(k => k.startsWith(prefix)).map(key => ({ key })) }; } }; };
+let hoy = '2027-01-15T10:00:00Z'; const f = crea(almacen, () => new Date(hoy)), manda = (b, h = { origin: ORIGEN }) => f(new Request('https://x/silla', { method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b), headers: h }));
+const bien = { e: 5, x: 'm', p: 33, s: 11.24, c: 1 };
+let r = await manda(bien), j = await r.json(); ok(r.status === 200 && j.n === 1 && j.p[33] === 1, 'una respuesta buena entra y suma');
+ok(JSON.stringify([...D['gran-silla']].find(([k]) => k.startsWith('r/'))[1].d) === '{"m":"2027-01","e":5,"x":"m","p":33,"s":11.2,"c":1}', 'se guardan los cuatro datos, el mes y si contó la cámara: nada más');
+r = await manda({ ...bien, nombre: 'Carmen', correo: 'a@b.es', ip: '1.2.3.4' }); ok(![...D['gran-silla'].values()].some(v => /Carmen|a@b|1\.2\.3/.test(JSON.stringify(v))), 'lo que sobra se tira');
+for (const [t, b] of [['edad', { ...bien, e: 9 }], ['sexo', { ...bien, x: 'z' }], ['provincia', { ...bien, p: 53 }], ['segundos', { ...bien, s: 1 }], ['segundos en texto', { ...bien, s: '11' }], ['vacío', {}], ['lista', []]]) ok((await manda(b)).status === 422, 'no entra: ' + t);
+ok((await manda('{mal')).status === 400 && (await manda('x'.repeat(900))).status === 413, 'ni basura ni textos largos');
+ok((await manda(bien, { origin: 'https://otra.com' })).status === 403 && (await manda(bien, {})).status === 403, 'solo desde la web de FBE');
+const n0 = (await (await f(new Request('https://x/silla'))).json()).n; await manda({ ...bien, web: 'http://spam' }); ok((await (await f(new Request('https://x/silla'))).json()).n === n0, 'la casilla trampa no suma');
+await Promise.all(Array.from({ length: 12 }, (_, i) => manda({ ...bien, p: 1 + i, s: 9 + i / 4 }))); j = await (await f(new Request('https://x/silla'))).json(); const t = await recuenta(almacen('gran-silla')); ok(t.n === n0 + 12, 'doce a la vez: no se pierde ninguna'); ok((await (await f(new Request('https://x/silla'))).json()).n === n0 + 12, 'el recuento se puede rehacer');
+ok(!Object.keys(j.g).length, 'con menos de 30 en un grupo no se enseña la mediana'); let q = vacia(); for (let i = 0; i < 31; i++) q = suma(q, limpia({ e: 4, x: 'h', p: 28, s: 8 + i * .2, c: 0 })); ok(Math.abs(mediana(q.g['4h']) - 11) < .35 && publica(q).g['4h'].n === 31, 'la mediana sale bien: ' + mediana(q.g['4h']));
+ok(limpia({ ...bien, a: { s: 13, d: 40 } }).a.s === 13 && !limpia({ ...bien, a: { s: 13, d: 5 } }).a, 'la segunda vez, con su tiempo de antes si han pasado tres semanas');
+hoy = '2027-01-10T10:00:00Z'; await manda(bien); ok(D['gran-silla-pruebas'].size === 2 && (await recuenta(almacen('gran-silla'))).n === n0 + 12, 'antes de abrir, todo va al almacén de pruebas');
+r = await f(new Request('https://x/silla', { method: 'OPTIONS' })); ok(r.status === 204 && r.headers.get('access-control-allow-origin') === ORIGEN, 'el permiso entre dominios es solo para la web');
+console.log(mal ? `FALLOS: ${mal}` : 'todo correcto'); process.exit(mal ? 1 : 0);
