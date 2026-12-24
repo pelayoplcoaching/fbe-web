@@ -1,5 +1,6 @@
-# ===== fuerza-espana.html (24/12/2026): «La foto de la fuerza en España» =====
-# Encargo de Pelayo (24/12, 07:33): «la página de la foto de la fuerza en España para nuestra página web a modo de artículo».
+# ===== fuerza-espana.html (24/12/2026): «Radiografía de la fuerza en España» =====
+# Encargo de Pelayo (24/12, 07:33): «la página de la foto de la fuerza en España para nuestra página web a modo de artículo». A las 08:13 le cambió el título:
+# «Radiografía de la fuerza», «que queda mucho mejor con nuestro punto de vista médico». Los nombres de los archivos siguen siendo foto-espana.
 # Todas las cifras salen de ext/esde-fuerza.json (tablas del INE de la Encuesta de Salud de España). El texto y las gráficas las leen de ahí: si salen datos
 # nuevos, se cambia ese archivo y se repasa el texto (los assert avisan de lo que deja de cuadrar).
 # Reglas del texto: nada de causas (la encuesta no las da), siempre «lo que la gente dice que hace», y las comunidades sin clasificación, por el margen de error.
@@ -80,8 +81,8 @@ _FG['cambio'] = _gf('cambio', 'En 2023 eran más, en todas las edades', 'De cada
     '<ul class="fe-ley fe-ley-d"><li data-t="a"><i aria-hidden="true"></i><span>2023</span></li><li data-t="b"><i aria-hidden="true"></i><span>2025</span></li></ul>',
     'INE y Ministerio de Sanidad, Encuesta de Salud de España 2023 y 2025. ' + _FTE.format(72833, 'Tabla 72833') + ' y ' + _FTE.format(81866, '81866'), ('Edad', '2023', '2025'), [(t, _fe_p(_F23[k]), _fe_p(_FA['t'][k][0])) for k, t in _FD])
 # --- imágenes del artículo (opcionales) ---
-_FIM = {'mancuernas': 'Dos mancuernas olvidadas debajo de una cama, con polvo y una telaraña', 'botas': 'Unas botas de trabajo gastadas y unas zapatillas de deporte sin estrenar, junto a la puerta de casa',
-        'silla': 'Una mujer mayor, de perfil y sin rasgos, se levanta de un sillón apoyando las dos manos en los brazos'}
+_FIM = {'mancuernas': 'Dos mancuernas debajo de una cama, con polvo y una telaraña entre las dos, y unas zapatillas de casa delante', 'botas': 'Unas botas de trabajo gastadas y unas zapatillas de deporte sin estrenar, en el felpudo de casa',
+        'silla': 'Una mujer mayor, de perfil, se levanta de un sillón apoyando las dos manos en los brazos'}
 for _k, _t in _FIM.items():
     _i = ilus(f'fe-{_k}', 'fe-img').replace('alt=""', f'alt="{_t}"', 1); _FG['img' + _k] = f'<figure class="fe-fig">{_i}</figure>' if _i else ''
 # --- las cifras del texto ---
@@ -162,12 +163,12 @@ También si empiezas tarde. En 47 estudios con mayores de 50 que empezaron de ce
 2. **Empieza por dos días.** Cuatro movimientos, en el gimnasio o en casa: [Fuerza a partir de los 45](fuerza-45.html).
 3. **Si es para tus padres,** [cuatro ejercicios en la cocina](boletin-la-fuerza-de-tus-padres.html), sin comprar nada.
 
-## Lo que esta foto no dice
+## Lo que esta radiografía no enseña
 
 - Es lo que cada persona dice que hace. Nadie lo ha medido.
 - No pregunta qué ejercicios, con cuánto peso ni cuánto rato.
 - Cuenta el tiempo libre, no la fuerza que se hace trabajando.
-- Solo entra quien vive en una casa. Quien vive en una residencia no sale en la foto.'''.format(**_FV)
+- Solo entra quien vive en una casa. Quien vive en una residencia no sale.'''.format(**_FV)
 GRAF.update({k: v for k, v in _FG.items()})
 _find = []; _fart = _art_html(_FMD, _find)
 for _k in _FG: del GRAF[_k]
@@ -189,7 +190,7 @@ open(f'{SAL}/{_FCSV}', 'w', encoding='utf-8-sig').write('\r\n'.join(_fl) + '\r\n
 _FPNG = 'prensa/fuerza-espana-2025.png'; _fpng = os.path.exists(_FPNG)  # la dibuja foto-espana-imagen.mjs y se guarda en fuente/prensa/
 if not _fpng: print('AVISO foto-espana: falta', _FPNG)
 _FPR = (f'<div class="fe-pr"><ul>{"".join(f"<li>{x}</li>" for x in _FCOP)}</ul><p class="fe-cita"><b>Cómo citarlo</b><span>{_FCITA}</span></p>'
-    f'<p class="fe-des"><button type="button" class="btn" id="fe-co"><span aria-live="polite">Copiar las cifras</span></button>' + (f'<a href="{_FPNG}" download>La foto, en imagen</a>' if _fpng else '') + f'<a href="{_FCSV}" download>Los datos, en CSV</a></p></div>')
+    f'<p class="fe-des"><button type="button" class="btn" id="fe-co"><span aria-live="polite">Copiar las cifras</span></button>' + (f'<a href="{_FPNG}" download>La radiografía, en imagen</a>' if _fpng else '') + f'<a href="{_FCSV}" download>Los datos, en CSV</a></p></div>')
 _find.append(('s-para-la-prensa', 'Si quieres usar estas cifras'))
 _FTL = [(81866, 'Días de fuerza por sexo y edad, 2025'), (81870, 'Por estudios, 2025'), (81867, 'Por clase social, 2025'), (81869, 'Por comunidad autónoma, 2025'), (81861, 'Días de ejercicio en el tiempo libre, 2025'), (72833, 'Días de fuerza por sexo y edad, 2023'), (81853, 'Sedentarismo por comunidad, 2025'), (81959, 'Error de muestreo del sedentarismo, 2025')]
 _FFU = ('<details class="f45-fu fe-fu" id="fuentes"><summary>De dónde sale cada número</summary><ol class="f45-fl">' + ''.join(f'<li>{t}. INE, {_FTE.format(n, f"tabla {n}")}.</li>' for n, t in _FTL)
@@ -225,13 +226,13 @@ _fcu = f'''<section class="art-s"><div class="in art-in">
 {_bc_bloque(next(t for t in TEMAS if t["id"] == "envejecer"))}{GRAF_JS}{FE_JS}'''
 SEC_SIG[FE] = (('aprende.html', 'Aprende'), ('fuerza-45.html', 'Fuerza a partir de los 45'))
 _FDES = f'{_FV["T"]} de cada 100 personas no entrenan la fuerza ningún día. Los datos oficiales de 2025, por edad, sexo, estudios y comunidad autónoma.'
-pagina(FE, 'La foto de la fuerza en España', _FDES, 'La foto de la fuerza en España.', 'Cuánta gente la entrena y quién la entrena menos. Los datos oficiales, en cinco gráficas.', _fcu, padre=('aprende.html', 'Aprende'))
+pagina(FE, 'Radiografía de la fuerza en España', _FDES, 'Radiografía de la fuerza en España.', 'Cuánta gente la entrena y quién la entrena menos. Los datos oficiales, en cinco gráficas.', _fcu, padre=('aprende.html', 'Aprende'))
 FECHAS[FE] = '2026-12-24'
 _h = open(f'{SAL}/{FE}', encoding='utf-8').read()
 if 'class="marca-agua"' in _h: _h = re.sub(r'<div class="marca-agua">.*?</svg></div>', ilus('art-banco-fuerza-3'), _h, count=1, flags=re.S)  # provisional, hasta que llegue web-fuerza-espana
 _m = re.search(r'(<header class="hero mini[^>]*>.*?<p class="sub">.*?</p>)', _h, re.S); _ff = FECHAS[FE]
 _h = _h[:_m.end()] + firma(FE, '#fuentes').replace('Actualizado el', 'Publicado el').replace(f'title="Comprobadas en PubMed el {fecha_es(_FU["comprobado"])}">Fuentes comprobadas', '>Fuentes') + _h[_m.end():]
-_ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': 'La foto de la fuerza en España', 'description': _FDES, 'url': WEB + FE, 'mainEntityOfPage': WEB + FE, 'datePublished': _ff, 'dateModified': _ff, 'inLanguage': 'es', 'author': PERSONA,
+_ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': 'Radiografía de la fuerza en España', 'description': _FDES, 'url': WEB + FE, 'mainEntityOfPage': WEB + FE, 'datePublished': _ff, 'dateModified': _ff, 'inLanguage': 'es', 'author': PERSONA,
         'image': f'{WEB}og/fuerza-espana.jpg', 'publisher': {'@type': 'Organization', 'name': 'Fuerza Basada en Evidencia', 'url': WEB, 'logo': {'@type': 'ImageObject', 'url': WEB + 'icono-512.png'}}},
        {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'Entrenamiento de fuerza en España, 2025', 'description': 'Porcentaje de personas de 15 años o más según los días a la semana que dedican a actividades para fortalecer los músculos en su tiempo libre, por sexo, edad, estudios y comunidad autónoma. Elaborado con las tablas de la Encuesta de Salud de España (INE y Ministerio de Sanidad).',
         'url': WEB + FE, 'inLanguage': 'es', 'temporalCoverage': '2025-04/2026-03', 'spatialCoverage': 'España', 'creator': {'@type': 'Organization', 'name': 'Fuerza Basada en Evidencia', 'url': WEB}, 'isBasedOn': 'https://www.ine.es/jaxi/Tabla.htm?tpx=81866&L=0', 'isAccessibleForFree': True,
@@ -239,14 +240,14 @@ _ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': 'La fo
 _h = _h.replace('</head>', ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in _ld) + '</head>', 1)
 _a = f'<meta property="og:image" content="{WEB}og.png">'; assert _h.count(_a) == 1
 open(f'{SAL}/{FE}', 'w', encoding='utf-8').write(_h.replace(_a, f'<meta property="og:image" content="{WEB}og/fuerza-espana.jpg">'))
-_ol = [x for x in json.load(open(_olf, encoding='utf-8')) if x['f'] != 'og/fuerza-espana.jpg'] + [{'f': 'og/fuerza-espana.jpg', 't': 'La foto de la fuerza en España', 's': f'{_FV["T"]} de cada 100 personas no la entrenan ningún día.', 'e': '', **({} if os.path.exists('web-img/web-fuerza-espana.webp') else {'i': 'art-banco-fuerza-3'})}]
+_ol = [x for x in json.load(open(_olf, encoding='utf-8')) if x['f'] != 'og/fuerza-espana.jpg'] + [{'f': 'og/fuerza-espana.jpg', 't': 'Radiografía de la fuerza en España', 's': f'{_FV["T"]} de cada 100 personas no la entrenan ningún día.', 'e': '', **({} if os.path.exists('web-img/web-fuerza-espana.webp') else {'i': 'art-banco-fuerza-3'})}]
 open(_olf, 'w', encoding='utf-8').write(json.dumps(_ol, ensure_ascii=False))
 _ix = json.load(open(f'{SAL}/buscar.json', encoding='utf-8'))
-_ix.append({'t': 'La foto de la fuerza en España', 'u': FE, 'd': _FDES, 'k': 'españa españoles encuesta salud ine datos cifras estadistica cuanta gente entrena fuerza comunidades autonomas edad mujeres hombres mapa informe prensa', 'y': 'Artículo'})
+_ix.append({'t': 'Radiografía de la fuerza en España', 'u': FE, 'd': _FDES, 'k': 'españa españoles encuesta salud ine datos cifras estadistica cuanta gente entrena fuerza comunidades autonomas edad mujeres hombres mapa informe prensa', 'y': 'Artículo'})
 open(f'{SAL}/buscar.json', 'w', encoding='utf-8').write(json.dumps(_ix, ensure_ascii=False, separators=(',', ':')))
 SEC_PAGS += [FE]
 # --- desde dónde se llega ---
-_fen = f'<a href="{FE}">La foto de la fuerza en España</a>'
+_fen = f'<a href="{FE}">Radiografía de la fuerza en España</a>'
 _parchea('prensa.html', '<ul class="prn-t sube">', f'<ul class="prn-t sube"><li>{_fen}</li>')
 _parchea('tema-envejecer.html', f'<b>Si aún no llegas a los 60</b>{_4en}</p>', f'<b>Si aún no llegas a los 60</b>{_4en}<b>Los datos</b>{_fen}</p>')
 _parchea(F45, '<p class="f45-fr">', f'<p class="f45-dato">Entre los 45 y los 64 años, {_fr(_FA["t"]["45"][0])} de cada 100 personas no hacen fuerza ningún día. {_fen}.</p>\n    <p class="f45-fr">')

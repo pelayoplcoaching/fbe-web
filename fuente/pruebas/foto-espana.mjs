@@ -1,4 +1,4 @@
-// «La foto de la fuerza en España» (foto_espana.py): las cifras de la pagina son las de ext/esde-fuerza.json, las graficas responden y nada promete mas de lo que dice la encuesta
+// «Radiografía de la fuerza en España» (foto_espana.py): las cifras de la pagina son las de ext/esde-fuerza.json, las graficas responden y nada promete mas de lo que dice la encuesta
 import { chromium, servir, RAIZ } from './comun.mjs'; import fs from 'fs';
 let mal = 0; const ok = (c, t) => { console.log((c ? '✔ ' : '✘ ') + t); if (!c) mal++; };
 const D = JSON.parse(fs.readFileSync(RAIZ + '/fuente/ext/esde-fuerza.json', 'utf8')), r = x => Math.floor(x + .5), A = D.edad;

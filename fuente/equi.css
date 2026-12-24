@@ -459,6 +459,6 @@ main :is(p, li, dd) > a[href^="http"][href$=".pdf"]:not([class]):not([href*="fue
 .fe-pr .fe-des { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 1.2rem 0 0; }
 .fe-pr .fe-des .btn { background-image: none; border: 0; font-family: inherit; }
 .fe-fu { margin-top: 2.2rem; border-top: 1px solid var(--linea); } .fe .fe-met { margin-top: 1rem; font-size: .9rem; line-height: 1.6; color: var(--tinta-2); }
-.f45-pq .f45-dato { color: var(--tinta-2); font-size: .97rem; }
+#contenido .f45-pq .f45-dato { margin-top: .9rem; color: var(--tinta-2); font-size: .97rem; }
 @media (prefers-reduced-motion: reduce) { .fe-cien use, .fe-c { transition: none; } .fe-c:hover { transform: none; } }
 @media (forced-colors: active) { .fe-cien, .fe-ley i, .fe-c, .fe-dz u { forced-color-adjust: none; } }
