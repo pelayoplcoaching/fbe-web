@@ -94,7 +94,7 @@ pagina(BAR, 'La baraja FBE', _BA_DES, 'La baraja FBE.', 'Cada palo es un movimie
     <p class="ba-desc"><a class="btn claro" href="pdf/baraja-fbe.pdf" download data-umami-event="Descargar la baraja">Descargar para imprimir</a><small>PDF gratis, sin correo</small></p></div>
   <div class="sube">{_ba_esc("baraja-reyes", "Tres pares de zapatos en una ventana la noche de Reyes y, apoyada en uno, una baraja con un lazo dorado").replace(" sube", "") or '<div class="ba-abanico">' + "".join(_ba_c(p, n) for p, n in (("bastos", 11), ("oros", 1), ("copas", 10), ("espadas", 12))) + "</div>"}</div>
 </div></section>
-<section id="vale"><div class="in dos"><div class="sube"><div class="entrada"><h2>¿Esto vale como entrenamiento?</h2></div><div class="prosa ba-prosa">
+<section id="vale"><div class="in dos"><div class="sube"><div class="entrada"><h2>¿Esto vale como entrenamiento?</h2></div>{_ba_esc("baraja-solo", "Un hombre aguanta la posición alta de la flexión en su salón, con la baraja boca abajo delante de las manos").replace(" sube", "")}<div class="prosa ba-prosa">
     <p>Vale para empezar y para moverse juntos. Están los cuatro movimientos que más importan y se hace en el salón.</p>
     <p>Un plan necesita algo que una baraja no tiene: saber con qué peso hiciste la última vez y subirlo. Si con tu versión el 12 ya te sale hablando, pasa a la siguiente. Cuando la fuerte se quede corta, toca entrenar con cargas de verdad.</p></div>
     <p class="sec-enl"><b>El paso siguiente</b><a href="fuerza-45.html">Fuerza a partir de los 45</a><a href="hoja-nevera.html">Cuatro ejercicios, para la nevera</a><a href="test-silla.html">La prueba de la silla</a></p></div>

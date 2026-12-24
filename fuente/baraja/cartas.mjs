@@ -25,7 +25,7 @@ export function carta(p, n) {
   if (n === 1) c = `<div class="fig as">${dib('as-' + p) || pip(p)}</div>`;
   else if (f) c = `<div class="fig">${dib(f + '-' + p) || `<div class="falta">${pip(p)}<em>${f[0].toUpperCase() + f.slice(1)}</em></div>`}</div>`;
   else c = '<div class="pips">' + POS[n].map(([x, y]) => `<i style="left:${x}%;top:${y}%;width:${TAM[n]}%">${pip(p)}</i>`).join('') + '</div>';
-  return `<div class="carta" style="--t:${INK[p].t}">${marco(p)}${idx(n, p)}<div class="ix ab"><b>${n}</b><i>${pip(p)}</i></div>${c}<p class="pie">${n === 1 ? v.as_corto : v.verbo}</p></div>`; }
+  return `<div class="carta" style="--t:${INK[p].t}">${marco(p)}${idx(n, n === 1 ? '' : p)}<div class="ix ab"><b>${n}</b>${n === 1 || f ? '' : `<i>${pip(p)}</i>`}</div>${c}<p class="pie">${n === 1 ? v.as_corto : v.verbo}</p></div>`; }
 const cab = `<svg viewBox="150 82 954 1092" class="lobo"><path fill-rule="evenodd" d="${LOBO}"/></svg>`;
 export const reverso = `<div class="carta rev"><div class="tr">${[...Array(54)].map((_, i) => `<i>${SVG[PALOS[(i + Math.floor(i / 6)) % 4]]}</i>`).join('')}</div><div class="ov">${cab}<span></span>${cab}</div></div>`;
 export const CSS = `@font-face{font-family:Archivo;src:url(${letra}) format('woff2');font-weight:100 900;font-stretch:62% 125%}
@@ -33,7 +33,7 @@ export const CSS = `@font-face{font-family:Archivo;src:url(${letra}) format('wof
 .carta{position:relative;width:620px;height:930px;background:#fff;overflow:hidden;color:#151423}.carta img,.carta svg{display:block;width:100%;height:100%;object-fit:contain}
 .marco{position:absolute;inset:0}.ix{position:absolute;left:46px;top:42px;width:96px;text-align:center;color:var(--t)}.ix b{display:block;font-size:84px;line-height:.92;font-weight:800;font-stretch:88%;letter-spacing:-3px;font-variant-numeric:lining-nums}.ix i{display:block;width:52px;height:52px;margin:8px auto 0}
 .ix.ab{left:auto;top:auto;right:46px;bottom:42px;rotate:180deg}.pips{position:absolute;left:110px;right:110px;top:118px;bottom:148px}.pips i{position:absolute;aspect-ratio:1;translate:-50% -50%}
-.fig{position:absolute;left:78px;right:78px;top:100px;bottom:132px}.fig.as{left:70px;right:70px}.falta{height:100%;display:grid;place-items:center;align-content:center;gap:24px}.falta svg,.falta img{width:300px;height:300px}.falta em{font-style:normal;font-size:60px;font-weight:800;font-stretch:116%;color:var(--t)}
+.fig{position:absolute;left:78px;right:78px;top:100px;bottom:132px}.fig.as{left:88px;right:88px;top:112px}.falta{height:100%;display:grid;place-items:center;align-content:center;gap:24px}.falta svg,.falta img{width:300px;height:300px}.falta em{font-style:normal;font-size:60px;font-weight:800;font-stretch:116%;color:var(--t)}
 .pie{position:absolute;left:150px;right:150px;bottom:52px;text-align:center;font-size:37px;line-height:1.05;font-weight:760;font-stretch:108%;letter-spacing:-.3px;color:var(--t);white-space:nowrap}
 .lobo{fill:#593EDE}.fig .lobo{padding:70px}
 .rev{background:#1E1548}.rev .tr{position:absolute;inset:40px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(9,1fr);place-items:center;border:5px solid #E9B949;border-radius:26px;padding:16px;background:#241a5e}.rev .tr i{width:52px;height:52px;opacity:.5;filter:grayscale(1) brightness(1.15) sepia(1) hue-rotate(205deg) saturate(2.2)}
