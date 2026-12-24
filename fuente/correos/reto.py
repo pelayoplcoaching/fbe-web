@@ -1,5 +1,5 @@
 # Correos de «Febrero de 28 dias» (reto del 1 al 28 de febrero de 2027), para quien se apunta en febrero-28-dias.html (grupo de MailerLite «Reto · Febrero de 28 dias (2027)»).
-# Pelayo aprobo el 24/12/2026 que haya correos, dos o tres por semana; los once TEXTOS, aprobados el 24/12/2026 (16:42): no cambiarlos sin su OK. En MailerLite, borradores sin programar y bienvenida apagada (identificadores en fuente/notas/herramientas.md). reto-0 es automatico (al apuntarse); del 1 al 10, campanas con fecha.
+# Pelayo aprobo el 24/12/2026 que haya correos, dos o tres por semana; los once TEXTOS, aprobados el 24/12/2026 (16:42): no cambiarlos sin su OK. En MailerLite, los diez programados el 24/12/2026 y la bienvenida apagada hasta el 18/1 (identificadores en fuente/notas/herramientas.md). reto-0 es automatico (al apuntarse); del 1 al 10, campanas con fecha.
 # Cabeceras: correo/febrero/reto-N.jpg (1200 x 600). Escribe html/reto-0.html … reto-10.html. Uso: python3 reto.py  (con «texto» imprime el texto para leerlo)
 import html, os, re, sys, importlib.util, io, contextlib
 BASE = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(BASE)); WEB = 'https://fuerzabasadaenevidencia.com/'
