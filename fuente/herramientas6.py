@@ -50,6 +50,6 @@ tool_pagina('hoja-nevera.html', 'Hoja para la nevera',
     '''<p>Son los cuatro ejercicios de mi vídeo <a href="videos.html#v-EmNY6KhbAUg">«Más de 60: 4 ejercicios de fuerza para hacer en casa»</a>: todos caben en la cocina y ocupan un cuarto de hora.</p>
 <p>Empieza por la primera variante de cada uno. Cuando salgan quince repeticiones con facilidad, vuelve aquí, sube una y saca otra hoja.</p>
 <p>Esto es <b>el arranque</b>. El objetivo es que dentro de unos meses entrenéis con cargas de verdad y con alguien que os enseñe.</p>
-<p>Lo difícil no son los ejercicios, es seguir haciéndolos. Hazlo con ellos la primera vez, y mídeles antes con <a href="silla-camara.html">la prueba de la silla</a>: ver que el tiempo baja es lo que engancha.</p>''',
+<p>Lo difícil no son los ejercicios, es seguir haciéndolos. Hazlo con ellos la primera vez. Si luego te vas lejos, <a href="entrena-con-tus-padres.html">mándales los ejercicios al móvil</a>, con dibujos y una voz que cuenta. Y mídeles antes con <a href="silla-camara.html">la prueba de la silla</a>: ver que el tiempo baja es lo que engancha.</p>''',
     [], HN_JS, slug='hoja')
 HERR_MAS.append(('hoja-nevera.html', 'hoja', 'hoja', 'Hoja para la nevera', 'Cuatro ejercicios en casa, con tus días y casillas para marcar. Para imprimir.'))

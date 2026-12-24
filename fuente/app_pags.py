@@ -152,7 +152,7 @@ pagina('mi-panel.html', 'Mi panel', 'Tu inicio personal en Fuerza Basada en Evid
 
 # ---------------------------------------------------------------------------------------------
 # novedades.html y feed.xml
-NOV_WEB = [('2026-12-24', 'Pregúntale a FBE desde ChatGPT o Claude, con el enlace de dónde sale cada respuesta', 'chatgpt-y-claude.html'), ('2026-12-24', 'La baraja FBE: cada palo, un movimiento. Para jugar en el móvil o imprimirla', 'baraja.html'), ('2026-12-24', 'Radiografía de la fuerza en España', 'fuerza-espana.html'), ('2026-12-24', 'Las 10 buenas noticias de 2026, con su letra pequeña', 'buenas-noticias-2026.html'),
+NOV_WEB = [('2026-12-24', 'Entrena con tus padres: elige los ejercicios y mándaselos por WhatsApp', 'entrena-con-tus-padres.html'), ('2026-12-24', 'Pregúntale a FBE desde ChatGPT o Claude, con el enlace de dónde sale cada respuesta', 'chatgpt-y-claude.html'), ('2026-12-24', 'La baraja FBE: cada palo, un movimiento. Para jugar en el móvil o imprimirla', 'baraja.html'), ('2026-12-24', 'Radiografía de la fuerza en España', 'fuerza-espana.html'), ('2026-12-24', 'Las 10 buenas noticias de 2026, con su letra pequeña', 'buenas-noticias-2026.html'),
            ('2026-12-22', 'Tu año en FBE: lo que has apuntado, en una tarjeta para compartir', 'tu-ano.html'),
            ('2026-12-22', '49 preguntas de los comentarios, cada una con su respuesta y su estudio', 'preguntas.html'),
            ('2026-12-21', 'Tu cuerpo, por partes: toca una zona y mira qué le hace el ejercicio', 'cuerpo.html'),
