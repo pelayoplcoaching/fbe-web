@@ -1,0 +1,5 @@
+# Proyecto de Netlify «fbe-conector»: la biblioteca de FBE para ChatGPT y Claude. En Netlify: base directory = fuente/conector.
+[build]
+  publish = "publico"
+  functions = "funciones"
+  command = "npm run construye"

@@ -1,0 +1,4 @@
+// Las preguntas de ejemplo que se mandan a los directorios, con lo que contesta de verdad el conector. node pruebas/fichas.mjs
+import { readFileSync } from 'node:fs'; import { prepara, busca, minuto, enVideo } from '../src/buscador.mjs';
+const ind = prepara(JSON.parse(readFileSync(new URL('../../../conector-indice.json', import.meta.url), 'utf8')));
+for (const [q, o] of [['creatina con café'], ['pesas con la tensión alta'], ['colágeno'], ['proteína a partir de los 65'], ['caminar después de comer'], ['prueba de la silla', { tope: 6, tipos: ['Vídeo'] }], ['ashwagandha'], ['criptomonedas']]) { const { lista, faltan } = busca(ind, q, o); console.log(q, '→', lista.slice(0, 3).map((x) => `${x.d.i}${x.d.v && o ? ' ' + minuto(x.t.s || 0) + ' ' + enVideo(x.d.v, x.t.s) : ''}`).join(' | ') || 'nada', faltan.length ? `(no aparece: ${faltan})` : ''); }

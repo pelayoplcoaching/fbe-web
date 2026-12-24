@@ -20,6 +20,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 - `interior.py`: Quién soy, Programas, Puesta a punto, Guías, Newsletter, Dudas, 404, favicon, sitemap, robots.
 - `portada_corta.py` (22/12/2026): al final, saca siete bloques de la portada, enteros, a `la-app-por-dentro.html`. Si cambias un bloque de la portada, mira ahí (detalle: «Tanda 4» en `fuente/notas/diseno.md`). Desde el 23/12/2026 pone también en su cabecera el vídeo en bucle de la app (`fuente/web-vid/` → `vid/`; detalle: «Vídeo en bucle de la app» en la misma nota). FBE Esencial lleva el suyo (`esencial-bucle`, se graba con `fuente/capturas-app/bucle.mjs`); el de FBE Equipo (`app-bucle`) no va ahí.
 - `orto.py` (22/12/2026): lo último; une cada cifra con su unidad (`<x-nb>`) sin cambiar el texto.
+- `conector.py` (24/12/2026): después de `ia.py`, escribe `conector-indice.json`, lo que busca el conector para ChatGPT y Claude (`fuente/conector/`). Se actualiza solo con cada publicación; no hay que tocar el conector.
 - `piezas_pag.py` (22/12/2026): `piezas.html`, hoja interna con todas las piezas juntas (sin enlazar, noindex). Si creas una pieza nueva, añádela ahí (detalle: «Balance de las 150 y los once añadidos» en `fuente/notas/diseno.md`).
 - `sitio.css` y `mini.js`: estilos y guion comunes de las interiores (se añaden por tandas al final).
 - `ext/`: el trazo del lobo (copiado de la app) y 10 recetas de muestra.
@@ -54,6 +55,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 - `revision/pago.css`: lo carga la página de pago de la Revisión en MailerLite.
 - `baraja/` y `pdf/baraja-fbe.pdf`: las cartas y la hoja para imprimir. No las escribe `generar.sh`, sino `node fuente/baraja/haz.mjs`.
 - `pdf/`: las guías gratuitas y sus muestras. No la escribe `generar.sh` (sale de `fuente/guias-pdf/publica.py`) y los correos enlazan a sus archivos.
+- `conector-indice.json`, `chatgpt-y-claude.html` y `privacidad-conector.html`: la biblioteca, la ayuda y la privacidad del conector para ChatGPT y Claude; los directorios guardan esas direcciones (detalle en `fuente/notas/herramientas.md` y `fuente/conector/LEEME.md`).
 - `postura/`: el detector de la prueba de la silla con la cámara (silla-camara.html). Va en la propia web para que el vídeo no salga del móvil.
 - `img/foto-pelayo.webp` (retrato principal, 720×900): la cargan también la página de pago de la Revisión en MailerLite y las landings de guías. Para cambiar la foto se sustituye `fuente/web-img/foto-pelayo.webp` con el mismo tamaño (ver «Retrato principal y cabecera de la portada» en `fuente/notas/diseno.md`).
 

@@ -1,0 +1,14 @@
+{
+  "name": "fbe-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Biblioteca de Fuerza Basada en Evidencia para ChatGPT y Claude (servidor MCP de solo lectura)",
+  "scripts": {
+    "construye": "cp ../../conector-indice.json src/indice.json 2>/dev/null; esbuild src/mcp.mjs --bundle --platform=node --format=esm --target=node20 --outfile=funciones/mcp.mjs",
+    "prueba": "node pruebas/preguntas.mjs && node pruebas/protocolo.mjs"
+  },
+  "engines": { "node": ">=20.3" },
+  "dependencies": { "@modelcontextprotocol/server": "2.6.0", "snowball-stemmers": "0.6.0", "zod": "^4.2.0" },
+  "devDependencies": { "@modelcontextprotocol/client": "^2.3.1", "esbuild": "^0.28.2" }
+}

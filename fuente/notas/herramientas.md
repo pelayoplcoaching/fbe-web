@@ -53,3 +53,11 @@ Notas de trabajo de fbe-web. El índice, las reglas que valen siempre y el mapa 
 - Chequeo: «Mi chequeo, en una hoja» (impresión con `#inf-print` y la clase `imprime-inf`).
 - La tarjeta `.tool-res` es siempre oscura: dentro, `--lavanda` y `#fff`.
 - Pruebas: `silla-camara.mjs` y `hojas-y-sensores.mjs`.
+
+## El conector para ChatGPT y Claude (24/12/2026)
+Idea 6 de la propuesta de Navidad («FBE dentro de ChatGPT y Claude: contesta solo con tu contenido, y la IA la paga quien pregunta»). Tres piezas:
+- `fuente/conector.py` → `conector-indice.json` (la biblioteca; lo último que ejecuta interior.py, después de ia.py). Nada comercial, oculto ni personal: lo vigila `pruebas/conector.mjs`.
+- `fuente/conector/` → el servidor (Netlify, proyecto propio). Todo en su LEEME.md.
+- `fuente/conector_pag.py` → `chatgpt-y-claude.html` (cómo se añade) y `privacidad-conector.html` (noindex). Son la dirección de ayuda y la de privacidad de las fichas de los dos directorios: **no se borran ni cambian de dirección**, y llevan un resumen en inglés para quien revisa. Estilos al final de `equi.css`, prefijo `cg-`.
+La dirección del conector sale de `FBE_CONECTOR_URL` (por defecto, https://conector.fuerzabasadaenevidencia.com/mcp). El botón de Claude es un enlace oficial con el nombre y la dirección ya puestos.
+Riesgo conocido: ChatGPT retiró en 2026 una app de entrenamiento por parecerle de salud. Por eso se presenta como biblioteca de divulgación, no pide datos y no recomienda nada a nadie.
