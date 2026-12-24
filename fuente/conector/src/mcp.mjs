@@ -84,4 +84,3 @@ export default async (req) => {
   const r = await mcp.fetch(req), h = new Headers(r.headers); for (const [k, v] of Object.entries(CORS)) h.set(k, v);
   return new Response(r.body, { status: r.status, headers: h });
 };
-export const config = { path: '/mcp', rateLimit: { windowSize: 60, windowLimit: 300, aggregateBy: ['ip', 'domain'] } };

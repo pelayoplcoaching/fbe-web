@@ -1,4 +1,4 @@
 node_modules/
-funciones/
+dist/
 src/indice.json
 .netlify/

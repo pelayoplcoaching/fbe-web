@@ -11,7 +11,7 @@ Un servidor MCP de solo lectura. La persona pregunta en su asistente, el conecto
 ## Órdenes
 ```
 npm install
-npm run construye          # funciones/mcp.mjs (no se guarda en el repositorio)
+npm run construye          # dist/servidor.mjs (no se guarda en el repositorio; lo usa funciones/mcp.mjs)
 npm run prueba             # 53 preguntas y el protocolo entero
 node pruebas/protocolo.mjs https://…/mcp   # lo mismo contra el que está publicado
 ```
