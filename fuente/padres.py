@@ -50,7 +50,7 @@ function pon(c){if(!c)return;if(c.n)$('ep-n').value=c.n;if(c.d)$('ep-yo').value=
 var h=location.hash,c0=null;if(/[#&]e=\d{4}/.test(h)){c0={};h.slice(1).split('&').forEach(function(p){var i=p.indexOf('=');try{c0[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))}catch(e){}});for(var kk in NO)if(!c0[kk])c0[kk]=NO[kk];if(/^\d$/.test(c0.a))c0.a=AN[+c0.a]||'';try{history.replaceState(null,'',location.pathname)}catch(e){}}
 try{var g=JSON.parse(localStorage.getItem(K)||'null');if(c0){if(g&&g.t&&!c0.t)c0.t=g.t;pon(c0)}else pon(g)}catch(e){pon(c0)}
 F.addEventListener('input',pinta);F.addEventListener('change',pinta);F.addEventListener('submit',function(e){e.preventDefault()});
-$('ep-wa').addEventListener('click',function(e){if(this.classList.contains('no')){e.preventDefault();var q=sano()?$('ep-dias'):$('ep-salud');q.scrollIntoView({block:'center'});return}try{umami.track('Padres: mandar por WhatsApp')}catch(x){}});
+$('ep-wa').addEventListener('click',function(e){if(this.classList.contains('no')){e.preventDefault();var q=sano()?$('ep-dias'):$('ep-salud');q.scrollIntoView({block:'center'});return}try{localStorage.setItem('fbe-padres-mandado','1')}catch(x){}try{umami.track('Padres: mandar por WhatsApp')}catch(x){}});
 $('ep-copia').addEventListener('click',function(){var b=this.querySelector('span'),t=texto(lee());function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el mensaje'},1600)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){})});
 pinta()})();'''
 pagina(EP, 'Entrena con tus padres', _EP_DES, 'Entrena con tus padres.', 'Tú eliges los ejercicios y mandas un enlace. Ellos lo abren y siguen los dibujos, con letra enorme y una voz que cuenta.', f'''

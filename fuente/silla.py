@@ -92,8 +92,8 @@ pagina(GS, 'La gran prueba de la silla', _GS_DES, 'La gran prueba de la silla.',
     <div class="ep-fin gs-gr" id="gs-gr" tabindex="-1" hidden><div id="gs-gi"></div><p class="ep-res"><b>Sumado. Gracias.</b></p><p id="gs-gt"></p><div class="ep-bt"><button type="button" class="btn claro" id="gs-otra">Ahora, otra persona</button><a class="enl" href="#sillas">Ver las 52 sillas</a></div></div>
   </form>
 </div></section>
-<section class="hoja" id="sillas"><div class="in"><div class="entrada sube"><h2>Las 52 sillas</h2><p>Cada provincia enciende la suya con {_GS_MIN} respuestas.</p></div>
-  <p class="gs-cu" id="gs-cu" role="status">Leyendo el recuento…</p><div class="gs-poc" id="gs-poc" hidden>{_ep_foto("gs-pocas", "ep-esc")}</div>
+<section class="hoja" id="sillas"><div class="in"><div class="gs-rcab sube"><div class="entrada"><h2>Las 52 sillas</h2><p>Cada provincia enciende la suya con {_GS_MIN} respuestas.</p></div>{_ep_foto("pv-todas", "ep-esc")}</div>
+  <div class="gs-cl">{(lambda x: f'<img class="f28-lb" src="{x}" alt="" width="512" height="512" loading="lazy" decoding="async">' if x else "")(_ep_i("lobo-28-viaje"))}<p class="gs-cu" id="gs-cu" role="status">Leyendo el recuento…</p></div><div class="gs-poc" id="gs-poc" hidden>{_ep_foto("gs-pocas", "ep-esc")}</div>
   <ul class="gs-al" id="gs-al">{"".join(f'<li data-p="{i}">{(f"<img src={chr(34)}{_GS_PI[i - 1]}{chr(34)} alt={chr(34)}{chr(34)} width={chr(34)}480{chr(34)} height={chr(34)}600{chr(34)} loading={chr(34)}lazy{chr(34)} decoding={chr(34)}async{chr(34)}>") if _GS_PI[i - 1] else f"<i>{ico(chr(114)+chr(101)+chr(108)+chr(111)+chr(106))}</i>"}<b>{_PV[i - 1][1]}</b><small></small></li>' for i in sorted(range(1, 53), key=lambda i: _gs_nom(_PV[i - 1][1])))}</ul>
   <div class="gs-med" id="gs-med" hidden><h3>Lo que va saliendo</h3><p>El tiempo del medio de cada grupo, cuando pasa de 30 respuestas.</p><ul id="gs-ml"></ul></div>
 </div></section>

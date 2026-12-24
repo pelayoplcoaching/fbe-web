@@ -83,3 +83,17 @@ Pieza 1 de «Febrero de 28 días». `gran-prueba-silla.html`, de `fuente/silla.p
 - **Imágenes**: entran solas en `web-img/` (`web-gran-prueba-silla`, `gs-*`, `pv-NN-*`).
 - Antes de una publicación científica: comité de ética ANTES de recoger el primer dato (se lo dije a Pelayo el 24/12).
 - Prueba: `pruebas/gran-silla.mjs`.
+
+## Febrero de 28 días (24/12/2026)
+Pieza 3 del mismo encargo. `febrero-28-dias.html`, de `fuente/febrero.py`. **OCULTA** hasta el OK de Pelayo (`FBE_FEBRERO=1` o la constante `F28_PUBLICA`; al publicarla, además, `NOV_WEB`).
+- **Qué hace**: cuenta atrás, el día de hoy (su gesto y, si toca, la sesión), un calendario de 28 casillas, los avisos para el móvil (.ics) y las cuatro semanas. Quien llega tarde empieza el lunes que quiera.
+- **La sesión** es la de `a-moverse/`, con `q=1` en el enlace: sin «avisar a tu familia» y con «Volver al calendario». El día queda marcado solo, porque las dos páginas leen `fbe-padres`; los días marcados a mano van en `fbe-febrero`.
+- **Progresión**: la de su guía de las primeras cuatro semanas (1 serie; 2; 2 con una variante más difícil; 3-3-2-2). En el enlace, `s` admite cuatro cifras, una por ejercicio.
+- **Insignias** (`f28-pin-*`, diez): se ganan solas; las reglas están en `insignias()` del guion. La de «Con tus padres» la da el botón de WhatsApp de esa página, que apunta `fbe-padres-mandado`.
+- **Tus segundos**: antes y después con la silla. Lo que se escribe manda; si no, coge lo guardado por la cámara (`fbe-resultados`) o por la gran prueba (`fbe-gran-silla`).
+- **El lobo** (`lobo-28-*`, catorce): recortado como pegatina con `trabajo/coloca-lobo.py`. Sale en los avisos y en «Las pegatinas», que se mandan con el menú de compartir. Ojo: las imágenes llevan `srcset`; si un guion les cambia el `src`, hay que quitárselo.
+- **Los 28 textos** (`fuente/febrero/dias.json`) son una propuesta: los tiene que leer Pelayo antes de publicar.
+- **Imágenes** (archivo 4, 75, entraron el 24/12/2026 con `trabajo/coloca-febrero.py`): cabecera, los 28 días, las cuatro semanas y la rama, que abre una flor por día (`fuente/febrero/flores.json`: posición, giro, tamaño y flor; la 28, de oro). Al acabar sale el almendro según las semanas hechas (`f28-arbol-0…4`) y un diploma que se dibuja en el móvil con el nombre. En `web-img/` quedan sin usar, para los correos: `f28-mitad`, `f28-ultimo`, `f28-lluvia`, `f28-cierre`, `f28-pareja` y `f28-remide`.
+- **Calendario de papel**: `pdf/febrero-28-dias.pdf`. No lo escribe `generar.sh`: `node fuente/febrero/cartel.mjs`.
+- **Correos**: en MailerLite, solo con el OK de Pelayo.
+- Prueba: `pruebas/febrero.mjs`.

@@ -656,6 +656,7 @@ exec(open('baraja.py', encoding='utf-8').read())  # baraja.html: «La baraja FBE
 exec(open('conector_pag.py', encoding='utf-8').read())  # chatgpt-y-claude.html y privacidad-conector.html (24/12/2026)
 exec(open('padres.py', encoding='utf-8').read())  # entrena-con-tus-padres.html y a-moverse/ (24/12/2026)
 exec(open('silla.py', encoding='utf-8').read())  # gran-prueba-silla.html, oculta hasta el OK de Pelayo (24/12/2026)
+exec(open('febrero.py', encoding='utf-8').read())  # febrero-28-dias.html, oculta hasta el OK de Pelayo (24/12/2026)
 exec(open('piezas_pag.py', encoding='utf-8').read())  # piezas.html: hoja interna con todas las piezas juntas; sin enlazar, noindex y fuera del sitemap y del buscador (22/12/2026)
 exec(open('cruces.py', encoding='utf-8').read())  # enlaces cruzados: glosario, herramientas, artículos y preguntas (22/12/2026)
 exec(open('ia.py', encoding='utf-8').read())  # llms.txt: la web contada a los buscadores con IA (22/12/2026)
