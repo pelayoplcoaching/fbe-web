@@ -569,3 +569,6 @@ main :is(p, li, dd) > a[href^="http"][href$=".pdf"]:not([class]):not([href*="fue
 [data-theme="dark"] .ba-palos { --ba-oros: #EFC35F; --ba-copas: #F08BA1; --ba-espadas: #8FBDF0; --ba-bastos: #74C9A4; } [data-theme="dark"] .ba-c { filter: brightness(.92); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ba-palos { --ba-oros: #EFC35F; --ba-copas: #F08BA1; --ba-espadas: #8FBDF0; --ba-bastos: #74C9A4; } :root:not([data-theme="light"]) .ba-c { filter: brightness(.92); } }
 @media (prefers-reduced-motion: reduce) { .ba-giro.sale img { animation: none; } .ba-bar i { transition: none; } }
+/* La cabecera de la baraja en pantallas estrechas: las cartas son blancas y tapaban el texto; van debajo, enteras */
+@media (max-width: 760px) { .hero.mini.t-baraja { padding-bottom: min(74vw, 32rem); } .hero.mini.t-baraja .ilus { left: 0; right: 0; bottom: 0; width: 100%; max-width: 36rem; height: auto; margin-inline: auto; opacity: 1; -webkit-mask-image: linear-gradient(transparent 4%, #000 22%); mask-image: linear-gradient(transparent 4%, #000 22%); } }
+@media (min-width: 760.1px) and (max-width: 980px) { .hero.mini.t-baraja .ilus { max-width: 40%; } }
