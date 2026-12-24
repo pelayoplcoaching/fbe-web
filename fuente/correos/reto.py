@@ -1,5 +1,5 @@
 # Correos de «Febrero de 28 dias» (reto del 1 al 28 de febrero de 2027), para quien se apunta en febrero-28-dias.html (grupo de MailerLite «Reto · Febrero de 28 dias (2027)»).
-# Pelayo aprobo el 24/12/2026 que haya correos, dos o tres por semana; los TEXTOS los tiene que aprobar antes de programar nada. reto-0 es automatico (al apuntarse); del 1 al 10, campanas con fecha.
+# Pelayo aprobo el 24/12/2026 que haya correos, dos o tres por semana; los once TEXTOS, aprobados el 24/12/2026 (16:42): no cambiarlos sin su OK. En MailerLite, borradores sin programar y bienvenida apagada (identificadores en fuente/notas/herramientas.md). reto-0 es automatico (al apuntarse); del 1 al 10, campanas con fecha.
 # Cabeceras: correo/febrero/reto-N.jpg (1200 x 600). Escribe html/reto-0.html … reto-10.html. Uso: python3 reto.py  (con «texto» imprime el texto para leerlo)
 import html, os, re, sys, importlib.util, io, contextlib
 BASE = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(BASE)); WEB = 'https://fuerzabasadaenevidencia.com/'
@@ -73,7 +73,7 @@ if __name__ == '__main__':
     if 'texto' in sys.argv:
         for n, c in enumerate(C): print(f'\n## {n}. {c["cuando"]}\n\n**Asunto:** {c["asunto"]}\n**Entradilla:** {c["pre"]}\n\n' + '\n\n'.join(c['cuerpo']) + f'\n\n**Botón:** {c["boton"][0]}' + (f'\n\nP. D.: {c["pd"]}' if c.get('pd') else ''))
         sys.exit()
-    PL = open(os.path.join(BASE, 'plantilla.html'), encoding='utf-8').read(); RELLENO = '&#847;&zwnj;&nbsp;' * 40
+    PL = open(os.path.join(BASE, 'plantilla.html'), encoding='utf-8').read(); RELLENO = '&#847;&zwnj;&nbsp;' * 8
     def inline(t):
         t = html.escape(t, quote=False); t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
         return re.sub(r'\[(.+?)\]\((.+?)\)', lambda m: f'<a href="{m.group(2)}" style="color:#593EDE; font-weight:bold;">{m.group(1)}</a>', t)

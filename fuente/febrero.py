@@ -6,7 +6,7 @@
 # La rama: febrero/flores.json [x %, y %, giro, tamano %, flor], sobre los brotes de f28-rama. El cartel (pdf/febrero-28-dias.pdf) no lo escribe generar.sh: node fuente/febrero/cartel.mjs
 # Insignias (f28-pin-*) y lobo (lobo-28-*): entraron el 24/12/2026 con trabajo/coloca-lobo.py. Se ganan solas: ver insignias() en el guion.
 # Estilos al final de equi.css, prefijo f28-, mas las piezas ep-. Prueba: pruebas/febrero.mjs.
-F28 = 'febrero-28-dias.html'; F28_F = '2027-01-11'; F28_PUBLICA = os.environ.get('FBE_FEBRERO') == '1'; F28_INI = '2027-02-01'; F28_FORM = '207748535577216272'  # formulario de MailerLite «Reto · Febrero de 28 días (web)», grupo propio 207748482711160294: NO mete a nadie en «Atletas PL coaching» (alli saltaria la bienvenida)
+F28 = 'febrero-28-dias.html'; F28_F = '2027-01-18'; F28_PUBLICA = os.environ.get('FBE_FEBRERO') == '1'; F28_INI = '2027-02-01'; F28_FORM = '207754193744692955'  # formulario de MailerLite «Reto · Febrero de 28 días (web)», grupo propio 207748482711160294: NO mete a nadie en «Atletas PL coaching» (alli saltaria la bienvenida)
 _F28_D = json.load(open('febrero/dias.json', encoding='utf-8')); assert len(_F28_D) == 28
 _F28_S = [('Aprender el gesto', 'Una serie de cada ejercicio.', 'Te sobran 4 o 5 repeticiones.', '1111'), ('Repetir', 'Dos series de cada uno.', 'Te sobran 3.', '2222'), ('Un poco más difícil', 'Dos series, y sube una variante donde te sobren muchas.', 'Te sobran 2.', '2222'), ('Tu mejor semana', 'Tres series en los dos primeros y dos en los otros.', 'Te sobran 2.', '3322')]
 _F28_DES = 'Febrero de 2027 tiene cuatro semanas justas. Cuatro ejercicios en casa, dos o tres días por semana, con un calendario y una sesión guiada. Gratis.'
