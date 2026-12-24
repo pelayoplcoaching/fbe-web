@@ -6,7 +6,7 @@
 # La rama: febrero/flores.json [x %, y %, giro, tamano %, flor], sobre los brotes de f28-rama. El cartel (pdf/febrero-28-dias.pdf) no lo escribe generar.sh: node fuente/febrero/cartel.mjs
 # Insignias (f28-pin-*) y lobo (lobo-28-*): entraron el 24/12/2026 con trabajo/coloca-lobo.py. Se ganan solas: ver insignias() en el guion.
 # Estilos al final de equi.css, prefijo f28-, mas las piezas ep-. Prueba: pruebas/febrero.mjs.
-F28 = 'febrero-28-dias.html'; F28_F = '2027-01-11'; F28_PUBLICA = os.environ.get('FBE_FEBRERO') == '1'; F28_INI = '2027-02-01'
+F28 = 'febrero-28-dias.html'; F28_F = '2027-01-11'; F28_PUBLICA = os.environ.get('FBE_FEBRERO') == '1'; F28_INI = '2027-02-01'; F28_FORM = '207748535577216272'  # formulario de MailerLite «Reto · Febrero de 28 días (web)», grupo propio 207748482711160294: NO mete a nadie en «Atletas PL coaching» (alli saltaria la bienvenida)
 _F28_D = json.load(open('febrero/dias.json', encoding='utf-8')); assert len(_F28_D) == 28
 _F28_S = [('Aprender el gesto', 'Una serie de cada ejercicio.', 'Te sobran 4 o 5 repeticiones.', '1111'), ('Repetir', 'Dos series de cada uno.', 'Te sobran 3.', '2222'), ('Un poco más difícil', 'Dos series, y sube una variante donde te sobren muchas.', 'Te sobran 2.', '2222'), ('Tu mejor semana', 'Tres series en los dos primeros y dos en los otros.', 'Te sobran 2.', '3322')]
 _F28_DES = 'Febrero de 2027 tiene cuatro semanas justas. Cuatro ejercicios en casa, dos o tres días por semana, con un calendario y una sesión guiada. Gratis.'
@@ -83,6 +83,7 @@ $('f28-peg').addEventListener('click',function(z){var b=z.target.closest('button
   function baja(){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fi.name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
   if(navigator.canShare&&navigator.canShare({files:[fi]})&&matchMedia('(pointer:coarse)').matches)navigator.share({files:[fi]}).catch(function(q){if(q&&q.name!=='AbortError')baja()});else baja()},'image/png')}).catch(function(){})});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pinta()});addEventListener('pageshow',pinta);
+var AP=$('apuntarse');if(AP&&hoy()>new Date(2027,1,7))AP.hidden=true;
 pon();pinta()})();'''
 ilus('f28-diploma')
 _F28_RAMA = all(os.path.exists(f'web-img/{n}.webp') for n in ('f28-rama', 'f28-flor-1', 'f28-flor-oro')) and os.path.exists('febrero/flores.json')
@@ -108,8 +109,16 @@ pagina(F28, 'Febrero de 28 días', _F28_DES, 'Febrero de 28 días.', 'Empieza en
     <div class="ep-cs f28-cs"><div class="ep-c"><label for="f28-i">¿Cuándo empiezas?</label><select id="f28-i"><option value="{F28_INI}">Con todos: el lunes 1 de febrero</option></select></div><div class="ep-c"><label for="f28-h">Hora del aviso</label><input type="time" id="f28-h"></div></div></fieldset>
   <div class="ep-b ep-ejs"><h3>Los cuatro ejercicios</h3><p>Empieza por lo marcado. Si te cuesta, elige el más suave; si te sobran cinco repeticiones, el siguiente.</p>{"".join(_f28_v(q) for q in _EPO)}</div>
   <div class="ep-fin f28-fin">{_f28_lobo("movil")}<p class="ep-res" id="f28-res" aria-live="polite"></p><div class="ep-bt"><button type="button" class="btn claro" id="f28-ics">Al calendario del móvil</button><a class="enl" id="f28-wa" href="#" target="_blank" rel="noopener">Hacerlo con alguien</a></div><small>Un aviso por sesión, otro para medirte antes y otro para medirte después.</small></div>
+  </form>
+  <div class="gw-caja f28-ap" id="apuntarse"><form id="gw-f" action="https://assets.mailerlite.com/jsonp/1626427/forms/{F28_FORM}/subscribe" method="post" target="_blank" novalidate data-guia="reto-febrero">
+      <div><h3>¿Te escribo durante el reto?</h3><p>Dos correos por semana, los lunes y los jueves: lo que toca y qué hacer si fallas.</p></div>
+      <div><label for="gw-m">Tu correo</label><input id="gw-m" type="email" name="fields[email]" autocomplete="email" inputmode="email" required aria-describedby="gw-e gw-n" placeholder="nombre@correo.com">
+      <p class="gw-web" aria-hidden="true"><label>No rellenes esto<input type="text" name="web" tabindex="-1" autocomplete="off"></label></p><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+      <p class="gw-mal" id="gw-e" role="alert" hidden></p><button class="btn" type="submit">Apuntarme</button>
+      <p class="gw-n" id="gw-n">También te llega el boletín de los domingos. Te das de baja cuando quieras. <a href="{PRIV}">Privacidad</a>.</p></div></form>
+    <div id="gw-ok" class="gw-ok" tabindex="-1" hidden><h3>Mira tu correo</h3><p>Si es la primera vez que te apuntas, te pido un clic para confirmar que eres tú; sin él no te puedo escribir. Si no lo ves, busca en Spam o en Promociones.</p></div></div>
   <p class="ep-n f28-ca">¿Prefieres papel? <a href="pdf/febrero-28-dias.pdf" target="_blank">El calendario para la nevera (PDF)</a></p>
-</form></div></section>
+</div></section>
 <section id="semanas"><div class="in"><div class="entrada sube"><h2>Las cuatro semanas</h2><p>Los ejercicios son los mismos. Cambia cuánto haces y cuánto aprietas.</p></div>
   <ol class="ep-como f28-w">{"".join(f'<li class="sube">{_ep_foto(f"f28-semana-{i + 1}", "ep-ci")}<h3>{a}</h3><p>{b} {c}</p><p class="f28-mi" id="f28-m{i}"></p></li>' for i, (a, b, c, _s) in enumerate(_F28_S))}</ol>
   <p class="ep-n f28-no">«Te sobran» son las repeticiones que podrías haber hecho de más al acabar la serie. Es la misma progresión de mi guía de <a href="guia-primeras-semanas/">las primeras cuatro semanas</a>, sin gimnasio.</p>
@@ -124,7 +133,7 @@ pagina(F28, 'Febrero de 28 días', _F28_DES, 'Febrero de 28 días.', 'Empieza en
 </div></section>
 <section id="despues"><div class="in"><div class="ep-jun sube">{_ep_foto("f28-semana-5", "ep-esc")}<div><div class="entrada"><h2>¿Y en la semana 5?</h2></div><div class="prosa"><p>Febrero es el arranque. Desde ahí toca meter peso de verdad, y que alguien o algo te lo vaya subiendo.</p></div><p class="sec-enl"><b>Para seguir</b><a href="guia-dos-dias/">Dos días de gimnasio</a><a href="fuerza-45.html">Fuerza a partir de los 45</a><a href="programas.html">Mis programas</a></p></div></div></div></section>
 {_bc_bloque(None)}
-<script>{F28_JS.replace("__D__", json.dumps(_F28_D, ensure_ascii=False, separators=(",", ":"))).replace("__LB__", json.dumps({k: _F28_LB[k] for k in ("crono", "medalla", "descanso")})).replace("__IM__", json.dumps({k: v for k, v in _F28_IM.items() if v}, separators=(",", ":"))).replace("__DI__", json.dumps(_f28_i)).replace("__S__", json.dumps(_F28_S, ensure_ascii=False)).replace("__EJ__", json.dumps({q: {k: v for k, v in e.items() if k in ("v", "lados")} for q, e in _EJ.items()}, ensure_ascii=False, separators=(",", ":"))).replace("__INI__", F28_INI)}</script>''',
+<script>{F28_JS.replace("__D__", json.dumps(_F28_D, ensure_ascii=False, separators=(",", ":"))).replace("__LB__", json.dumps({k: _F28_LB[k] for k in ("crono", "medalla", "descanso")})).replace("__IM__", json.dumps({k: v for k, v in _F28_IM.items() if v}, separators=(",", ":"))).replace("__DI__", json.dumps(_f28_i)).replace("__S__", json.dumps(_F28_S, ensure_ascii=False)).replace("__EJ__", json.dumps({q: {k: v for k, v in e.items() if k in ("v", "lados")} for q, e in _EJ.items()}, ensure_ascii=False, separators=(",", ":"))).replace("__INI__", F28_INI)}</script><script>{GW_JS.replace("'Guía gratuita',{guia:f.getAttribute('data-guia')}", "'Febrero: apuntarse'")}</script>''',
   cta='<div class="cta"><a class="btn claro" href="#preparar">Prepararlo</a><a class="enl" href="#semanas">Las cuatro semanas</a></div>' + datos(('4 semanas', 'del 1 al 28 de febrero'), ('4 ejercicios', 'en casa'), ('0 €', 'y sin cuentas')),
   cierre_t=('¿Y si quieres un plan de verdad?', 'Uno a tu medida, revisado cada semana. Cuéntame tu caso en el formulario y te respondo yo.'), padre=('herramientas.html', 'Herramientas'), extra='' if F28_PUBLICA else '<meta name="robots" content="noindex">')
 _ol = [x for x in json.load(open(_olf, encoding='utf-8')) if x['f'] != 'og/febrero-28-dias.jpg'] + [{'f': 'og/febrero-28-dias.jpg', 't': 'Febrero de 28\u00a0días', 's': 'Cuatro semanas justas. Cuatro ejercicios, en casa.', 'e': 'Del 1 al 28 de febrero', 'i': 'web-febrero-28-dias'}]
