@@ -1,0 +1,24 @@
+{
+ "_nota": "Ejercicios de «Entrena con tus padres». Los cuatro y sus variantes son los del video del 20/12/2026 y su guia (guia-la-fuerza-de-tus-padres.pdf); las dos mas suaves (con las manos y en la pared) son las de la baraja. Tipos: rep (repeticiones), aguanta (segundos, cada lado). t = [segundos del primer gesto, del segundo]. f = dibujos en orden (a, b y, si lo hay, m en medio de la bajada). s = dibujo de reserva mientras no esten los suyos.",
+ "silla": {"n": "La silla", "t": "Sentarte y levantarte", "por": "Es el gesto de levantarse de la cama, del váter y del coche.", "g": ["Arriba", "Siéntate"], "v": [
+  {"id": "manos", "n": "Con ayuda de las manos", "suave": 1, "d": "En una silla con reposabrazos, pegada a la pared. Empuja con las manos, levántate del todo y vuelve a sentarte despacio.", "f": ["silla-manos-a", "silla-manos-b"], "s": "ba-ej-copas-suave"},
+  {"id": "sin", "n": "Sin usar las manos", "empieza": 1, "d": "Silla sin brazos, pegada a la pared. Cruza los brazos sobre el pecho, levántate del todo y vuelve a sentarte.", "f": ["silla-a", "silla-b"], "s": "f45-silla"},
+  {"id": "lento", "n": "Bajando despacio", "d": "Brazos cruzados. Levántate del todo y tarda tres segundos en bajar, hasta tocar el asiento.", "f": ["silla-a", "silla-b", "silla-m"], "t": [2, 3], "s": "f45-silla"},
+  {"id": "baja", "n": "En una silla más baja", "d": "Igual, con una silla más baja. Brazos cruzados y arriba del todo.", "f": ["silla-baja-a", "silla-baja-b"], "s": "f45-silla"},
+  {"id": "peso", "n": "Con una garrafa abrazada", "d": "Abraza una garrafa de agua contra el pecho. Levántate del todo y vuelve a sentarte despacio.", "f": ["silla-peso-a", "silla-peso-b"], "s": "ba-ej-copas-fuerte"}]},
+ "empuje": {"n": "Empujar", "t": "Empujar", "por": "Trabaja el pecho y los brazos sin tener que tirarse al suelo.", "g": ["Baja", "Empuja"], "v": [
+  {"id": "pared", "n": "En la pared", "suave": 1, "d": "A un paso de la pared, con las manos a la altura del pecho. Dobla los codos hasta acercarte y empuja.", "f": ["pared-a", "pared-b"], "s": "ba-ej-oros-suave"},
+  {"id": "encimera", "n": "En la encimera", "empieza": 1, "d": "Manos en el borde de la encimera y el cuerpo recto como una tabla. Baja el pecho hasta el borde y empuja.", "f": ["encimera-a", "encimera-b"], "s": "f45-empuje"},
+  {"id": "mesa", "n": "En la mesa", "d": "Lo mismo en una mesa firme, que está más baja. El cuerpo sigue recto.", "f": ["mesa-a", "mesa-b"], "s": "f45-empuje"},
+  {"id": "asiento", "n": "En una silla", "d": "Manos en el borde del asiento, con la silla pegada a la pared para que no se mueva. Cuerpo recto.", "f": ["asiento-a", "asiento-b"], "s": "f45-empuje"},
+  {"id": "suelo", "n": "En el suelo", "d": "Flexión entera: el pecho baja de verdad y la cadera no se hunde.", "f": ["suelo-a", "suelo-b"], "s": "ba-ej-oros-fuerte"}]},
+ "remo": {"n": "Tirar", "t": "Tirar hacia ti", "por": "Es la espalda y es el agarre: las bolsas de la compra.", "g": ["Tira", "Suelta"], "lados": ["Con el brazo derecho", "Con el brazo izquierdo"], "v": [
+  {"id": "botella", "n": "Con una botella", "suave": 1, "d": "Apoya una mano en la mesa, con la espalda recta. Con la otra, sube una botella de agua hasta las costillas.", "f": ["botella-a", "botella-b"], "s": "ba-ej-espadas-suave"},
+  {"id": "garrafa", "n": "Con una garrafa", "empieza": 1, "d": "Apoya una mano en la mesa, con la espalda recta. Con la otra, sube la garrafa hasta las costillas, con el codo pegado.", "f": ["garrafa-a", "garrafa-b"], "s": "f45-remo"},
+  {"id": "mochila", "n": "Con una mochila con libros", "d": "El mismo gesto, con una mochila cargada. Espalda recta y codo pegado.", "f": ["mochila-a", "mochila-b"], "s": "ba-ej-espadas-fuerte"},
+  {"id": "goma", "n": "Con una goma", "d": "Pisa la goma con el pie y apoya la otra mano en la mesa. Tira de ella hasta las costillas. Comprueba que está bien pisada.", "f": ["goma-a", "goma-b"], "s": "f45-remo"}]},
+ "equilibrio": {"n": "Equilibrio", "t": "Talones y equilibrio", "por": "Es lo que funcionó contra las caídas. Siempre junto a la encimera.", "g": ["Talones arriba", "Baja"], "v": [
+  {"id": "puntillas", "n": "De puntillas", "empieza": 1, "d": "Junto a la encimera, con los dedos en el borde. Sube los talones todo lo que puedas y baja despacio.", "f": ["puntillas-a", "puntillas-b"], "s": ""},
+  {"id": "linea", "n": "Un pie delante del otro", "aguanta": 10, "lados": ["Con el pie derecho delante", "Con el pie izquierdo delante"], "d": "Junto a la encimera, con la mano cerca del borde. Pon un pie justo delante del otro, en línea, y aguanta.", "f": ["linea"], "s": ""},
+  {"id": "pie", "n": "Sobre un solo pie", "aguanta": 10, "lados": ["Sobre el pie derecho", "Sobre el pie izquierdo"], "d": "Junto a la encimera, con la mano cerca del borde. Levanta un pie y aguanta mirando al frente.", "f": ["un-pie"], "s": "ba-ej-as-bastos"}]}
+}
