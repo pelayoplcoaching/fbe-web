@@ -811,7 +811,7 @@ _TAM = {'tool-tira-img': (100, 280), 'ilus': (360, 600), 'herr-mini-img': (320, 
         'herr-cap': (360, 600), 'pa-logo': (28, 28), 'foto-p': (360, 450), 'foto-c': (300, 230), 'pa-autor-foto': (110, 150), 'pro-logo': (66, 66),
         'pro-guia': (90, 115), 'pro-img': (360, 460), 'banner': (360, 1120), 'lema-fondo': (440, 1440), 'vid-fondo': (360, 1120), 'pase': (300, 330),
         'mr-vacio-img': (360, 420), 'instala-img': (150, 180), 'herr-img': (360, 620), 'ap-tema-img': (240, 240), 'ap-ruta-img': (96, 96), 'pn-cielo-img': (480, 960), 'ap-t-img': (240, 480), 'ap-t-foto': (190, 300), 'sec-ilus': (96, 144), 'du-img': (360, 760), 'qs-img': (360, 520), 'elige-img': (90, 104), 'medio-img': (360, 400), 'tray-img': (48, 48), 'encaje-img': (80, 80), 'glos-img': (72, 72), 'qz-ilus': (340, 480), 'rec-img': (360, 400),
-        'es-img': (340, 280), 'es-mini': (96, 96), 'gr-foto': (96, 96), 'f45-foto': (80, 104), 'f45-dib': (140, 280), 'fe-img': (330, 700)}
+        'es-img': (340, 280), 'es-mini': (96, 96), 'gr-foto': (96, 96), 'f45-foto': (80, 104), 'f45-dib': (140, 280), 'fe-img': (330, 700), 'fe-ic': (52, 60), 'fe-gi': (96, 128)}
 _TAM_P = {'retrato xl': (200, 370), 'retrato': (120, 180), 'tel atras': (310, 310), 'tel plano': (310, 310), 'tel': (310, 310), 'm dos': (80, 80), 'm': (240, 240), 'pos': (360, 900)}
 _PORTADA_HTML = [False]
 _VAR = {}
