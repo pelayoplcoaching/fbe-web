@@ -1,0 +1,22 @@
+{
+ "_": "Encuesta de Salud de España (INE y Ministerio de Sanidad). Porcentaje de personas de 15 y mas anos segun los dias a la semana de actividades de fortalecimiento de los musculos en su tiempo libre: [ninguno, 1 o 2, 3 o 4, 5 o 6, 7]. Leido en www.ine.es el 24/12/2026. Tablas: 81866 (sexo y edad, 2025), 81867 (clase social, 2025), 81869 (comunidad, 2025), 81870 (estudios, 2025), 81861 (ejercicio en el tiempo libre, 2025) y 72833 (sexo y edad, 2023).",
+ "edad": {
+  "t": {"total": [55.40, 15.57, 16.88, 7.40, 4.76], "15": [40.46, 16.94, 24.50, 14.18, 3.92], "25": [47.84, 18.57, 22.09, 7.77, 3.73], "45": [57.54, 16.13, 15.61, 6.68, 4.03], "65": [69.30, 10.36, 8.41, 4.39, 7.54]},
+  "h": {"total": [51.46, 14.07, 18.85, 10.06, 5.56], "15": [31.06, 15.34, 28.64, 20.44, 4.52], "25": [43.00, 17.39, 23.99, 10.74, 4.89], "45": [56.72, 13.60, 16.74, 8.33, 4.61], "65": [67.32, 9.42, 9.02, 5.47, 8.77]},
+  "m": {"total": [59.10, 16.97, 15.03, 4.89, 4.01], "15": [50.39, 18.63, 20.13, 7.57, 3.28], "25": [52.77, 19.78, 20.15, 4.75, 2.56], "45": [58.34, 18.58, 14.52, 5.08, 3.48], "65": [70.81, 11.09, 7.95, 3.56, 6.59]}
+ },
+ "edad2023": {"total": 67.26, "15": 49.08, "25": 61.19, "45": 69.17, "65": 81.57, "h": 63.37, "m": 70.95},
+ "ejercicio": {"total": 40.53, "65": 55.15},
+ "estudios": {"basicos": [69.51, 9.69, 10.73, 5.96, 4.11], "intermedios": [56.96, 14.42, 16.73, 7.22, 4.67], "superiores": [40.27, 23.71, 24.68, 7.97, 3.37]},
+ "clase": {"I": 37.98, "II": 44.14, "III": 49.89, "IV": 57.19, "V": 64.15, "VI": 70.38},
+ "silla": {"sentarse": 12.7, "vestirse": 11.2, "asearse": 10.7},
+ "_ccaa": "[sigla, nombre, columna, fila, total, hombres, mujeres, sedentarismo (tabla 81853), coeficiente de variacion del sedentarismo (tabla 81959)]. Con las dos ultimas se calcula el tamano efectivo de la muestra de cada comunidad y, con el, el margen aproximado (95 %) de la cifra de fuerza.",
+ "ccaa": [
+  ["GAL", "Galicia", 0, 0, 59.75, 58.49, 60.87, 23.40, 5.99], ["AST", "Asturias", 1, 0, 60.99, 57.71, 63.93, 24.81, 8.69], ["CTB", "Cantabria", 2, 0, 50.38, 47.43, 53.17, 24.09, 8.27],
+  ["PVA", "País Vasco", 3, 0, 45.86, 43.82, 47.72, 23.93, 7.01], ["NAV", "Navarra", 4, 0, 46.87, 43.63, 49.98, 17.79, 9.25],
+  ["CYL", "Castilla y León", 2, 1, 62.06, 59.39, 64.59, 22.44, 6.97], ["RIO", "La Rioja", 3, 1, 56.76, 55.44, 58.05, 22.76, 11.02], ["ARA", "Aragón", 4, 1, 57.14, 56.43, 57.85, 28.10, 6.56], ["CAT", "Cataluña", 5, 1, 55.17, 51.02, 59.07, 24.09, 4.60],
+  ["EXT", "Extremadura", 1, 2, 62.43, 56.40, 68.04, 22.01, 7.93], ["MAD", "Comunidad de Madrid", 2, 2, 48.45, 42.67, 53.58, 20.70, 5.37], ["CLM", "Castilla-La Mancha", 3, 2, 59.04, 57.87, 60.20, 25.62, 5.89], ["VAL", "Comunidad Valenciana", 4, 2, 54.64, 49.09, 59.99, 27.20, 5.01], ["BAL", "Baleares", 5, 2, 45.74, 42.71, 48.62, 19.25, 11.13],
+  ["AND", "Andalucía", 2, 3, 60.56, 55.80, 65.14, 27.20, 4.21], ["MUR", "Región de Murcia", 3, 3, 58.98, 56.01, 61.93, 35.11, 5.74],
+  ["CAN", "Canarias", 0, 4, 53.07, 49.36, 56.63, 27.64, 6.96], ["CEU", "Ceuta", 2, 4, 54.51, 50.40, 58.53, 23.15, 21.98], ["MEL", "Melilla", 3, 4, 56.93, 56.03, 57.81, 22.42, 20.90]
+ ]
+}
