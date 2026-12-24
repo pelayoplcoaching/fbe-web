@@ -475,3 +475,62 @@ main :is(p, li, dd) > a[href^="http"][href$=".pdf"]:not([class]):not([href*="fue
 #contenido .f45-pq .f45-dato { margin-top: .9rem; color: var(--tinta-2); font-size: .97rem; }
 @media (prefers-reduced-motion: reduce) { .fe-cien use, .fe-z { transition: none; } }
 @media (forced-colors: active) { .fe-cien, .fe-ley i, .fe-mapa, .fe-dz u { forced-color-adjust: none; } }
+
+/* ===== LAS BUENAS NOTICIAS (24/12/2026): noticias.py, prefijo no- ===== */
+.no .gf { margin: 1.8rem 0 2.2rem; }
+/* la ficha del estudio, arriba del todo */
+.no-ficha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem 1.4rem; margin: 0 0 1.8rem; padding: 1.1rem 1.2rem; border-radius: var(--r-4); background: color-mix(in srgb, var(--marca) 7%, var(--sup)); }
+.no-ficha div { min-width: 0; } .no-ficha dt { margin: 0 0 .2rem; font-size: .86rem; font-weight: 650; color: var(--acento); } .no-ficha dd { margin: 0; font-size: .97rem; line-height: 1.4; color: var(--tinta); }
+@media (max-width: 620px) { .no-ficha { grid-template-columns: minmax(0, 1fr); gap: .7rem; } }
+.no-pan[hidden] { display: none; }
+/* 2. la guia: lo que ayuda y lo que no cambia el resultado */
+#contenido .gf .no-si { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; } #contenido .gf .no-si li { position: relative; margin: 0; padding: 0 0 0 1.7rem; color: var(--tinta); }
+#contenido .gf .no-si li::before { content: ""; display: block; position: absolute; left: .1rem; top: .42em; width: .95rem; height: .45rem; border: solid var(--marca); border-width: 0 0 3px 3px; border-radius: 0; background: none; transform: rotate(-45deg); }
+.gf .no-tt { margin: 1.5rem 0 .6rem; font-weight: 700; font-size: 1rem; color: var(--tinta); }
+#contenido .gf .no-no { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; } #contenido .gf .no-no li { margin: 0; padding: .35rem .8rem; border-radius: 99px; background: color-mix(in srgb, var(--tinta) 8%, var(--sup)); color: var(--tinta-2); font-size: .92rem; } #contenido .gf .no-no li::before { display: none; }
+/* 3. la dosis */
+.no-mar { fill: none; stroke: color-mix(in srgb, var(--marca) 45%, var(--sup)); stroke-width: 4; stroke-linecap: round; } .gf-l.no-hilo { stroke-width: 1.6; stroke: color-mix(in srgb, var(--marca) 55%, var(--sup)); } .gf-pt.no-oro { fill: var(--oro); stroke: var(--marca); }
+/* 4. intervalos con la linea de «sin diferencia» en medio */
+#contenido .gf .no-i { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.05rem; } #contenido .gf .no-i li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: baseline; margin: 0; padding: 0; } #contenido .gf .no-i li::before { display: none; }
+.no-i .gf-e { margin: 0; } .no-i b { font-size: .95rem; color: var(--tinta-2); font-weight: 650; } .no-i .alto b { color: var(--acento); }
+.no-z { grid-column: 1 / -1; position: relative; height: 1.5rem; background: linear-gradient(color-mix(in srgb, var(--tinta) 12%, transparent), color-mix(in srgb, var(--tinta) 12%, transparent)) center / 100% 1px no-repeat; }
+.no-z::before { content: ""; position: absolute; left: var(--o); top: 0; bottom: 0; width: 2px; margin-left: -1px; background: color-mix(in srgb, var(--tinta) 45%, transparent); }
+.no-z i { position: absolute; left: var(--a); width: calc(var(--b) - var(--a)); top: 50%; height: 4px; margin-top: -2px; border-radius: 99px; background: color-mix(in srgb, var(--tinta) 32%, var(--sup)); } .no-z em { position: absolute; left: var(--x); top: 50%; width: .95rem; height: .95rem; margin: -.475rem 0 0 -.475rem; border-radius: 50%; background: color-mix(in srgb, var(--tinta) 60%, var(--sup)); box-shadow: 0 0 0 2px var(--sup); }
+.no-i .alto i { background: color-mix(in srgb, var(--marca) 50%, var(--sup)); } .no-i .alto em { background: var(--marca); }
+@media (max-width: 420px) { #contenido .gf .no-i li { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
+/* 6. de mas y de menos: dos barras desde el centro */
+#contenido .gf .no-dv { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; } #contenido .gf .no-dv li { margin: 0; padding: 0; display: grid; gap: .3rem; background: linear-gradient(color-mix(in srgb, var(--tinta) 35%, transparent), color-mix(in srgb, var(--tinta) 35%, transparent)) 42% 100% / 2px calc(100% - 1.9rem) no-repeat; } #contenido .gf .no-dv li::before { display: none; }
+.no-db { display: flex; align-items: center; gap: .5rem; min-height: 1.5rem; } .no-db i { flex: none; height: 1.15rem; } .no-db b { white-space: nowrap; font-size: 1rem; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.no-mas { margin-left: 42%; } .no-mas i { width: calc(var(--w) * .62); border-radius: 0 .4rem .4rem 0; background: var(--marca); }
+.no-menos { margin-right: 58%; flex-direction: row-reverse; } .no-menos i { width: calc(var(--w) * .85); border-radius: .4rem 0 0 .4rem; background: color-mix(in srgb, var(--tinta) 38%, var(--sup)); } .no-menos b { color: var(--tinta-2); }
+#contenido .gf .no-ley { margin: 1.1rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; font-size: .92rem; } #contenido .gf .no-ley li { margin: 0; padding: 0; display: inline-flex; align-items: center; gap: .45rem; color: var(--tinta-2); } #contenido .gf .no-ley li::before { display: none; } #contenido .gf .no-ley-l { margin: 0 0 .9rem; }
+.no-ley i { width: .85rem; height: .85rem; border-radius: var(--r-1); } .no-ley [data-t="a"] i { background: color-mix(in srgb, var(--tinta) 42%, var(--sup)); } .no-ley [data-t="b"] i { background: var(--marca); }
+/* 8. los tres cambios */
+#contenido .gf .no-tres { margin: 0 0 1.4rem; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; } #contenido .gf .no-tres li { margin: 0; padding: .8rem .8rem .9rem; border-radius: var(--r-3); background: color-mix(in srgb, var(--marca) 8%, var(--sup)); display: grid; align-content: start; gap: .2rem; } #contenido .gf .no-tres li::before { display: none; }
+.no-tres b { font-size: clamp(1.02rem, 4.6vw, 1.35rem); line-height: 1.1; font-weight: 800; color: var(--acento); white-space: nowrap; } .no-tres span { font-size: .9rem; line-height: 1.3; color: var(--tinta-2); }
+/* escena, siguiente y las diez */
+.no-fig { margin: 2rem 0; } .no-esc { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-4); background: var(--noche); }
+.no .no-pie { margin: 1.6rem 0 0; } .no-pie .btn { background-image: none; border: 0; font-family: inherit; cursor: pointer; }
+.art-sig.no-sig { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; } .no-sig .no-mini { width: 100%; height: auto; border-radius: var(--r-3); } .no-sig-t { display: grid; gap: .2rem; min-width: 0; }
+@media (max-width: 480px) { .art-sig.no-sig { grid-template-columns: 6rem minmax(0, 1fr); gap: .9rem; } }
+#contenido .no-nums ol { margin: 1.2rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .4rem; } #contenido .no-nums li { margin: 0; padding: 0; } #contenido .no-nums li::before { display: none; }
+.no-nums a { display: grid; place-items: center; min-height: 2.75rem; border-radius: var(--r-3); border: 1px solid var(--linea); background: var(--sup); color: var(--tinta); font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; } #contenido .no-nums a[aria-current] { background: var(--marca); border-color: var(--marca); color: var(--sobre); }
+@media (hover: hover) { .no-nums a:not([aria-current]):hover { border-color: var(--marca); color: var(--acento); } }
+@media (max-width: 560px) { #contenido .no-nums ol { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* la portada de las diez */
+.no-lead { max-width: 44rem; margin: 0 0 2.2rem; font-size: clamp(1.08rem, 1.6vw, 1.25rem); line-height: 1.6; color: var(--tinta); }
+.no-lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.no-lista a { display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: var(--r-5); overflow: hidden; border: 1px solid var(--linea); background: var(--sup); color: var(--tinta); text-decoration: none; transition: transform .25s ease, border-color .25s ease; }
+.no-lista .no-mini { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; background: #EAE2FE; } .no-t { display: grid; align-content: start; gap: .35rem; padding: 1.1rem 1.25rem 1.35rem; } .no-t small { font-size: .88rem; color: var(--tinta-2); }
+.no-tit { font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.2; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; } .no-dato { font-size: 1rem; line-height: 1.45; color: var(--tinta-2); } .no-dato strong { color: var(--acento); font-weight: 800; white-space: nowrap; }
+.no-lista a:focus-visible, .no-nums a:focus-visible { outline: 3px solid var(--marca); outline-offset: 3px; }
+@media (hover: hover) { .no-lista a:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--marca) 45%, var(--linea)); } }
+@media (max-width: 720px) { .no-lista { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1100px) { .no-lista { gap: 1.5rem; } }
+.no-nota { margin: 1.8rem 0 0; font-size: .92rem; color: var(--tinta-2); }
+[data-theme="dark"] .no-mini { filter: brightness(.88); }
+[data-theme="dark"] .no-mar { stroke: color-mix(in srgb, var(--marca-clara) 62%, var(--sup)); } [data-theme="dark"] .gf-l.no-hilo { stroke: color-mix(in srgb, var(--marca-clara) 70%, var(--sup)); } [data-theme="dark"] .no-i .alto i { background: color-mix(in srgb, var(--marca-clara) 60%, var(--sup)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .no-mar { stroke: color-mix(in srgb, var(--marca-clara) 62%, var(--sup)); } :root:not([data-theme="light"]) .gf-l.no-hilo { stroke: color-mix(in srgb, var(--marca-clara) 70%, var(--sup)); } :root:not([data-theme="light"]) .no-i .alto i { background: color-mix(in srgb, var(--marca-clara) 60%, var(--sup)); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .no-mini { filter: brightness(.88); } }
+@media (prefers-reduced-motion: reduce) { .no-lista a { transition: none; } .no-lista a:hover { transform: none; } }
+@media (forced-colors: active) { .no-db i, .no-z i, .no-z em, .no-z::before, .no-ley i { forced-color-adjust: none; } }
