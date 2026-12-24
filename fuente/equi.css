@@ -572,3 +572,5 @@ main :is(p, li, dd) > a[href^="http"][href$=".pdf"]:not([class]):not([href*="fue
 /* La cabecera de la baraja en pantallas estrechas: las cartas son blancas y tapaban el texto; van debajo, enteras */
 @media (max-width: 760px) { .hero.mini.t-baraja { padding-bottom: min(74vw, 32rem); } .hero.mini.t-baraja .ilus { left: 0; right: 0; bottom: 0; width: 100%; max-width: 36rem; height: auto; margin-inline: auto; opacity: 1; -webkit-mask-image: linear-gradient(transparent 4%, #000 22%); mask-image: linear-gradient(transparent 4%, #000 22%); } }
 @media (min-width: 760.1px) and (max-width: 980px) { .hero.mini.t-baraja .ilus { max-width: 40%; } }
+/* El bloque del boletin, cuando es lo ultimo de la pagina, no se pega al pie */
+main > .bol-cta-s:not(:has(~ section)) { padding-bottom: clamp(2rem, 5vw, 3.5rem); }

@@ -100,6 +100,7 @@ pagina(BAR, 'La baraja FBE', _BA_DES, 'La baraja FBE.', 'Cada palo es un movimie
     <p class="sec-enl"><b>El paso siguiente</b><a href="fuerza-45.html">Fuerza a partir de los 45</a><a href="hoja-nevera.html">Cuatro ejercicios, para la nevera</a><a href="test-silla.html">La prueba de la silla</a></p></div>
   <aside class="pegada ba-pinta sube"><h3>¿Te has fijado en el marco?</h3><p>Las líneas de arriba y de abajo tienen cortes: ninguno en oros, uno en copas, dos en espadas y tres en bastos. Se llama la pinta y está en las barajas españolas desde el siglo XVII. Sirve para saber el palo sin enseñar la carta. De ahí viene «conocer a alguien por la pinta».</p></aside>
 </div></section>
+{_bc_bloque(None)}
 <script>{BA_JS}</script>''',
   cta='<div class="cta"><a class="btn claro" href="#jugar">Jugar</a><a class="enl" href="#imprimir">Imprimirla</a></div>' + datos(('40 cartas', 'y dos comodines'), ('4 palos', 'cuatro movimientos'), ('3 niveles', 'suave, normal y fuerte')),
   cierre_t=('¿Y si quieres un plan de verdad?', 'Uno a tu medida, revisado cada semana. Cuéntame tu caso en el formulario y te respondo yo.'), padre=('herramientas.html', 'Herramientas'))
@@ -107,7 +108,8 @@ pagina(BAR, 'La baraja FBE', _BA_DES, 'La baraja FBE.', 'Cada palo es un movimie
 FECHAS[BAR] = BAR_F
 _h = open(f'{SAL}/{BAR}', encoding='utf-8').read(); _m = re.search(r'(<header class="hero mini[^>]*>.*?<p class="sub">.*?</p>)', _h, re.S)
 _h = _h[:_m.end()] + firma(BAR) + _h[_m.end():]
-_h = _h.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'Game', 'name': 'La baraja FBE', 'description': _BA_DES, 'url': WEB + BAR, 'image': f'{WEB}og/baraja.jpg', 'inLanguage': 'es', 'isAccessibleForFree': True, 'datePublished': BAR_F, 'dateModified': BAR_F, 'author': PERSONA,
+_h = _h.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'La baraja FBE', 'description': _BA_DES, 'url': WEB + BAR, 'image': f'{WEB}og/baraja.jpg', 'inLanguage': 'es', 'isAccessibleForFree': True, 'datePublished': BAR_F, 'dateModified': BAR_F, 'author': PERSONA,
+    'mainEntity': {'@type': 'Game', 'name': 'La baraja FBE', 'description': _BA_DES, 'url': WEB + BAR, 'author': PERSONA},
     'publisher': {'@type': 'Organization', 'name': 'Fuerza Basada en Evidencia', 'url': WEB}}, ensure_ascii=False) + '</script></head>', 1)
 _a = f'<meta property="og:image" content="{WEB}og.png">'; assert _h.count(_a) == 1
 _h, _k = re.subn(r'(<nav class="sigue".*?<a class="der" href=")[^"]*("><small>Siguiente</small><b>)[^<]*', r'\g<1>hoja-nevera.html\g<2>Hoja para la nevera', _h, count=1, flags=re.S); assert _k == 1
