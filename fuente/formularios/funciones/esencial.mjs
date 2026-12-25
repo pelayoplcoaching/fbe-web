@@ -66,7 +66,8 @@ export async function ocupadas(clave, v, ahora) {
     const q = new URLSearchParams({ query: `metadata['tanda']:'${TANDA}' AND metadata['ventana']:'${v}'`, limit: '100' });
     if (pagina) q.set('page', pagina);
     const r = await stripe(clave, 'GET', '/v1/subscriptions/search?' + q);
-    for (const s of r.data || []) (MUERTAS.includes(s.status) ? muertas : vivas).add(s.id);
+    // Quien se da de baja antes del primer cobro deja su plaza libre: el portal no borra la suscripción en el acto, le pone fecha de fin
+    for (const s of r.data || []) (MUERTAS.includes(s.status) || s.cancel_at_period_end || s.cancel_at ? muertas : vivas).add(s.id);
     pagina = r.has_more ? r.next_page : null;
   } while (pagina);
   let abiertos = 0;
@@ -84,9 +85,13 @@ export async function ocupadas(clave, v, ahora) {
 
 // Con plaza: null. Sin plaza: el aviso que enseña la página. «lleno-lista»: llena la lista de espera (el 3/1 se abren las
 // del vídeo); «lleno»: llenas las del vídeo; «casi»: solo faltan pagos a medias, que pueden dejar la plaza libre.
+// Los pagos a medias solo cuentan en las ULTIMAS plazas (25/12/2026, simulacro del lanzamiento): el pago se abre al cargar
+// esencial-reserva.html, así que veinte curiosos en media hora habrían dejado la página en «no quedan plazas» sin ninguna reserva.
+export const ULTIMAS = 5;
 export function sinPlaza(o, v) {
-  if (o.vivas >= PLAZAS[v]) return v === 'lista' ? 'lleno-lista' : 'lleno';
-  return o.vivas + o.abiertos >= PLAZAS[v] ? 'casi' : null;
+  const libres = PLAZAS[v] - o.vivas;
+  if (libres <= 0) return v === 'lista' ? 'lleno-lista' : 'lleno';
+  return libres <= ULTIMAS && o.abiertos >= libres ? 'casi' : null;
 }
 
 export function datosPago(n, p, v, ahora, cond = CONDICIONES) {
@@ -99,6 +104,7 @@ export function datosPago(n, p, v, ahora, cond = CONDICIONES) {
     'subscription_data[proration_behavior]': 'none',
     'subscription_data[description]': `FBE Esencial · ${NOMBRES[n]} · precio de fundador`,
     payment_method_collection: 'always',
+    'payment_method_types[0]': 'card',
     locale: 'es',
     success_url: WEB + 'esencial-gracias.html' + (cond ? '?s={CHECKOUT_SESSION_ID}' : ''),
     cancel_url: WEB + 'esencial.html#precios',
@@ -144,6 +150,10 @@ export function datosPagoWeb(n, p, v, ahora, modo = 'elements') {
     'subscription_data[proration_behavior]': 'none',
     'subscription_data[description]': `FBE Esencial · ${NOMBRES[n]} · precio de fundador`,
     payment_method_collection: 'always',
+    // Solo tarjeta (con Apple Pay y Google Pay), que es lo que dicen la página y las condiciones; sin esto, Stripe ofrece también
+    // Klarna y Amazon Pay, y el recuadro de Link pide otra vez el correo (25/12/2026)
+    'payment_method_types[0]': 'card',
+    'wallet_options[link][display]': 'never',
     locale: 'es',
     return_url: WEB + 'esencial-gracias.html?s={CHECKOUT_SESSION_ID}',
     expires_at: String(Math.floor(ahora / 1000) + 31 * 60),
@@ -179,15 +189,18 @@ export async function sesionWeb(clave, n, p, v, ahora, prueba) {
 // misma clave de idempotencia (24 h), así que recargar la página no manda dos correos.
 const PORTAL = 'https://billing.stripe.com/p/login/9B6bJ0ccQ4exeMxcsKbV601';
 const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// El código lo manda la app (función stripe-esencial de fbe-equipo) en cuanto Stripe avisa de la reserva; este es su asunto
+export const ASUNTO_CODIGO = 'Tu plaza en FBE Esencial: tu código para entrar';
 export function correoReserva(s) {
   const m = s.metadata || {}, k = `${m.nivel}-${m.pago}`, imp = IMPORTES[k], cada = m.pago === 'm' ? 'mes' : 'año';
-  const nom = ((s.customer_details && s.customer_details.name) || '').trim().split(/\s+/)[0];
+  let nom = ((s.customer_details && s.customer_details.name) || '').trim().split(/\s+/)[0];
+  if (nom.length > 1 && nom === nom.toUpperCase()) nom = nom[0] + nom.slice(1).toLowerCase();   // como va en la tarjeta: «PELAYO»
   const lineas = [
     `Tu reserva de FBE Esencial (${NOMBRES[m.nivel]}, pago ${m.pago === 'm' ? 'mensual' : 'anual'}) está hecha. Hoy no se te ha cobrado nada.`,
     `Primer cobro: lunes 11 de enero de 2027, ${imp}. Después, ${imp} cada ${cada}, con el precio de fundador, hasta que te des de baja.`,
     `Puedes cancelar sin ningún coste antes del primer cobro desde el portal de clientes: ${PORTAL}`,
     'Garantía de 14 días desde el primer cobro: si en esos días decides que no es para ti, te devuelvo el primer cobro entero.',
-    'Antes del 11 de enero te escribo a este correo con el acceso a la app.',
+    `Tu código para entrar en la app va en otro correo, con el asunto «${ASUNTO_CODIGO}». Si no lo ves en unos minutos, mira en el correo no deseado; si tampoco está, contesta a este correo.`,
     'Te adjunto las condiciones de contratación en PDF. También están en ' + WEB + 'condiciones.html',
   ];
   const texto = `Hola${nom ? ', ' + nom : ''}:\n\n${lineas.join('\n\n')}\n\nPelayo Fernández Cidón\nMédico internista · Fuerza Basada en Evidencia\n${WEB}\n`;

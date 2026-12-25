@@ -32,6 +32,11 @@ ok(/11 de enero de 2027/.test(c.get('custom_text[submit][message]')) && c.get('c
 ok(Math.max(F.FECHAS.abre, D('2026-12-11T09:00:00+01:00')) + 31 * 864e5 >= F.FECHAS.ancla, 'desde que se puede reservar el mensual (11/12, 9:00), el 11/1 está a menos de un mes');
 ok(F.sinPlaza({ vivas: 20, abiertos: 0 }, 'lista') === 'lleno-lista' && F.sinPlaza({ vivas: 20, abiertos: 0 }, 'video') === 'lleno' && F.sinPlaza({ vivas: 19, abiertos: 1 }, 'video') === 'casi' && F.sinPlaza({ vivas: 19, abiertos: 0 }, 'lista') === null, 'llenas, casi (pagos a medias) o con plaza');
 
+ok(F.sinPlaza({ vivas: 0, abiertos: 40 }, 'video') === null && F.sinPlaza({ vivas: 14, abiertos: 40 }, 'video') === null && F.sinPlaza({ vivas: 15, abiertos: 5 }, 'video') === 'casi' && F.sinPlaza({ vivas: 15, abiertos: 4 }, 'video') === null, 'quien solo mira la página de reserva no bloquea plazas: los pagos a medias cuentan en las cinco últimas');
+{ const w = F.datosPagoWeb('ent', 'm', 'lista', ahora); ok(w.get('payment_method_types[0]') === 'card' && w.get('wallet_options[link][display]') === 'never' && !w.has('payment_method_types[1]') && c.get('payment_method_types[0]') === 'card', 'solo tarjeta, como dicen la página y las condiciones (sin Klarna, Amazon Pay ni el recuadro de Link)'); }
+{ const k = F.correoReserva({ metadata: { nivel: 'ent', pago: 'm' }, customer_details: { name: 'PELAYO FERNANDEZ' } }), n = F.correoReserva({ metadata: { nivel: 'nut', pago: 'a' }, customer_details: { name: null } });
+  ok(/^Hola, Pelayo:/.test(k.texto) && /^Hola:/.test(n.texto) && [k.texto, k.html, n.texto].every(t => /Tu plaza en FBE Esencial: tu código para entrar/.test(t) && !/te escribo a este correo/.test(t)) && /199 € cada año/.test(n.texto), 'correo de la reserva: el nombre sin mayúsculas de tarjeta y dónde llega el código para entrar'); }
+
 let llamadas = [];
 function stripeFalso({ subs = [], completas = [], abiertas = [], falla = false, sinElements = false } = {}) {
   llamadas = [];
@@ -76,6 +81,8 @@ ok(a(await llama('?n=ent&p=m', '2027-01-05T10:00:00+01:00')).endsWith('esencial=
 // la búsqueda de Stripe aún no ve la suscripción recién creada: la cuenta por el pago terminado, sin repetirla
 stripeFalso({ subs: [sub('sub_1', 'video')], completas: [{ id: 'cs_1', subscription: 'sub_1', metadata: { ...M, ventana: 'video' } }, { id: 'cs_2', subscription: 'sub_2', metadata: { ...M, ventana: 'video' } }, { id: 'cs_3', subscription: 'sub_9', metadata: { tanda: 'otra', ventana: 'video' } }] });
 ok(JSON.stringify(await F.ocupadas('rk', 'video', D('2027-01-05T10:00:00+01:00'))) === '{"vivas":2,"abiertos":0}', 'suma los pagos terminados que la búsqueda aún no ve, sin contar dos veces');
+stripeFalso({ subs: [sub('sub_1', 'video'), { ...sub('sub_2', 'video'), cancel_at_period_end: true }, { ...sub('sub_3', 'video'), cancel_at: 1799654400 }], completas: [{ id: 'cs_3', subscription: 'sub_3', metadata: { ...M, ventana: 'video' } }] });
+ok(JSON.stringify(await F.ocupadas('rk', 'video', D('2027-01-05T10:00:00+01:00'))) === '{"vivas":1,"abiertos":0}', 'quien se da de baja antes del primer cobro deja su plaza libre');
 stripeFalso({ falla: true });
 ok(a(await llama('?n=ent&p=m', '2027-01-05T10:00:00+01:00')).endsWith('esencial=error#precios'), 'si Stripe falla: «error»');
 stripeFalso({ subs: [sub('sub_1', 'lista')] });
@@ -144,7 +151,7 @@ ok(e.e === '' && e.bs.every(x => !x.dis), '?esencial=abierto enseña los botones
 p = await pagina('', { w: 390, fecha: '2026-12-20T10:00:00+01:00' });
 await p.locator('#precios').screenshot({ path: `${SALIDA}/esencial-movil.png` }); await p.context().close();
 // Página de reserva (pago en la web), con la función y Stripe.js simulados
-const STRIPE_FALSO = `window.Stripe=function(pk,o){window.__pk=pk;return{initCheckoutElementsSdk:function(op){window.__op=op;return{createPaymentElement:function(){return{mount:function(s){document.querySelector(s).innerHTML='<div class="falso">tarjeta</div>'},on:function(e,f){if(e==='ready')setTimeout(f,20)}}},
+const STRIPE_FALSO = `window.Stripe=function(pk,o){window.__pk=pk;return{initCheckoutElementsSdk:function(op){window.__op=op;return{createPaymentElement:function(o){window.__pe=o;return{mount:function(s){document.querySelector(s).innerHTML='<div class="falso">tarjeta</div>'},on:function(e,f){if(e==='ready')setTimeout(f,20)}}},
 loadActions:function(){return Promise.resolve({type:'success',actions:{updateEmail:function(e){window.__email=e;return Promise.resolve({type:'success'})},confirm:function(){window.__conf=(window.__conf||0)+1;return Promise.resolve(window.__rechaza?{type:'error',error:{message:'Tu tarjeta ha sido rechazada.'}}:{type:'success'})}}})}}}}};`;
 async function reserva(q, { fn = { ok: true, cs: 'cs_prueba_secret_x' }, pk = 'pk_live_falsa', w = 1280 } = {}) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' }); const pedidas = [];
@@ -162,6 +169,7 @@ const rs = (p) => p.evaluate(() => ({ e: document.getElementById('reserva').getA
 p = await reserva('?n=ent&p=m'); let rr = await rs(p);
 ok(rr.form && rr.tarjeta && !rr.dis && rr.boton === 'Reservar con obligación de pago' && rr.imp.split('|').every(x => x === '14,99 €') && rr.cada === 'mes' && !rr.anual && rr.robots === 'noindex', 'reserva: formulario de Stripe montado, botón «Reservar con obligación de pago», 14,99 € al mes, noindex');
 ok(p.pedidas.length === 1 && /\?sesion=1&n=ent&p=m$/.test(p.pedidas[0]) && await p.evaluate(() => window.__pk === 'pk_live_falsa' && window.__op.clientSecret === 'cs_prueba_secret_x'), 'reserva: pide la sesión a la función y arranca Stripe con su client_secret');
+ok(await p.evaluate(() => window.__pe && window.__pe.fields.billingDetails.name === 'always' && window.__pe.wallets.link === 'never'), 'reserva: el formulario pide el nombre (con él saluda la app) y no enseña Link');
 await p.click('#r-boton'); rr = await rs(p); ok(/correo válido/.test(rr.err) && !(await p.evaluate(() => window.__conf)), 'sin correo: lo pide y no paga');
 await p.fill('#r-correo', 'ana@ejemplo.es'); await p.click('#r-boton'); rr = await rs(p);
 ok(/aceptar las condiciones/.test(rr.err) && !(await p.evaluate(() => window.__conf)), 'sin la casilla: pide aceptar las condiciones y no paga');
@@ -185,6 +193,7 @@ p = await reserva('?n=ent&p=a&prueba=1'); rr = await rs(p); ok(rr.prueba && /&pr
 const ctx = await b.newContext({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' }); await ctx.route(/umami/, rr => rr.abort());
 p = await ctx.newPage(); p.on('pageerror', x => errs.push(x.message)); await p.goto('http://localhost:4431/esencial-gracias.html'); await p.waitForTimeout(400);
 const g = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent, portal: !!document.querySelector('a[href^="https://billing.stripe.com/p/login/"]'), robots: document.querySelector('meta[name=robots]')?.content, pasos: document.querySelectorAll('.pasitos li').length, tabs: document.body.classList.contains('con-tabs') }));
+ok(await p.evaluate(() => /código para entrar en la app/.test(document.body.textContent) && !/te escribo al correo/.test(document.body.textContent)), 'gracias: dice que el código llega por correo en unos minutos');
 ok(g.h1 === 'Plaza reservada.' && g.portal && g.robots === 'noindex' && g.pasos === 4 && !g.tabs, 'gracias: título, enlace a la suscripción, noindex, cuatro pasos y sin pestañas de abajo');
 await p.evaluate(() => document.querySelectorAll('.sube').forEach(x => x.classList.add('ya'))); await p.screenshot({ path: `${SALIDA}/esencial-gracias.png`, fullPage: true });
 ok(errs.length === 0, 'sin errores de guion ' + errs.join(' | '));
