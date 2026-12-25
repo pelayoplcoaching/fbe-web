@@ -47,6 +47,7 @@ node fuente/pruebas/todas.mjs          # todas (también desbordes, tarjetas y a
 - Boletines: el botón de la guía va siempre directo al PDF. Remitente de todos los correos de MailerLite (campañas y automáticos), desde el 22/12/2026 con el OK de Pelayo: **newsletter@pelayoplcoaching.com**, con «responder a» pelayofbe@fuerzabasadaenevidencia.com (del 18 al 22/12 salieron de pelayofbe@ y caían en spam en Hotmail, Outlook y Yahoo; detalle en `fuente/notas/correos.md`).
 - La web antigua de MailerLite (sitio 177580634923861136) se borró el 18/12/2026. Si aun así entrara alguna alta por ella, se da de baja sin preguntar (detalle en `fuente/notas/correos.md`).
 - FBE Esencial (esencial.html) sigue oculta hasta el vídeo del 3/1/2027 y el botón del App Store, apagado: los dos se encienden solo con su OK (detalle en `fuente/notas/esencial.md`).
+- «Recomienda FBE Esencial» (recomienda.html) y el curso para sanitarios (curso-sanitarios.html), del 25/12/2026, están ocultos y con condiciones por decidir (comisión, tope, precio, mínimo de alumnos, fechas): no se encienden ni se rellenan sin su OK (detalle al final de `fuente/notas/esencial.md` y de `fuente/notas/secciones.md`).
 
 ## Archivos que no se borran ni se renombran
 - `google81c653d59577a92c.html` (verificación de Search Console) y `CNAME` (dominio).

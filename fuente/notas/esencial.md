@@ -74,3 +74,10 @@ Recorrido entero como cliente, pedido por Pelayo («Ponte con 1»). Lo que se en
 - Ojo con la fecha: el boletín del **27/12** ya lleva el enlace a FBE Esencial, así que las primeras reservas de verdad pueden llegar ese día, no el 3/1. La reserva de prueba, antes.
 - La reserva de prueba no puede llevar `?prueba=1` (tanda `prueba-web`): la app la ignora a propósito. Tiene que ser una reserva normal con un correo que no esté ya en la app (vale un alias `+prueba`), y después darse de baja. Comprobado sin reservar: el webhook está encendido con sus cuatro avisos y la función contesta y tiene su secreto (devuelve «firma» a un aviso sin firmar).
 - P. D. de los correos del 6 y el 8/1 (25/12/2026, OK de Pelayo a las 17:23): ya no dice «no tienes que hacer nada. Antes del día 11 te escribo con el acceso a la app», sino «activa tu cuenta con el código que te llegó por correo. Si no lo encuentras, contéstame» (desde que el código sale solo al reservar). Cambiado en `lanzamiento.py` y en las dos campañas de MailerLite (se pasaron a borrador, se cambió el texto y se volvieron a programar a la misma hora: 6 y 8/1 a las 10:00 de Madrid; comprobado). El del 10/1 no se tocó.
+
+## «Recomienda FBE Esencial» (25/12/2026)
+- Encargo de Pelayo (25/12/2026, 17:15): «Un mes gratis para quien traiga a alguien, y una comisión para entrenadores. Decidir las condiciones. Preparado en enero; se abre tras los primeros cobros».
+- `recomienda.html` (`fuente/recomienda.py`, se ejecuta tras febrero.py): **oculta hasta su OK** (noindex, sin enlazar, fuera del mapa y del buscador, con un aviso de «Borrador sin publicar» arriba). Se enciende con `FBE_RECOMIENDA=1`, solo cuando él lo diga y nunca entre el 3 y el 10/1.
+- Las reglas que enseña son una propuesta mía. Sin decidir, y por eso en `None` (la página dice «Por decidir»): `REC_COMISION`, `REC_TOPE`, `REC_PAGO`. No inventar esas cifras.
+- No hay nada montado: ni códigos, ni cupones en Stripe, ni cambios en la función de reservas, ni en la app (otro repositorio). Propuesta entera, decisiones y pasos: doc del proyecto «claude/recomienda-esencial-estado.md».
+- Sin estilos nuevos: usa `calc`, `tf-pasos`, `ay-lista`.
