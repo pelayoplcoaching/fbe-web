@@ -31,6 +31,12 @@ ESEN_FN = 'https://fbe-formularios.netlify.app/.netlify/functions/esencial'
 # Pago en la propia web (11/12/2026): «Reservar plaza» lleva a esencial-reserva.html, que pone la casilla de las condiciones y el
 # botón «Reservar con obligación de pago» y usa los Elements de Stripe para la tarjeta (ver datosPagoWeb en la función).
 ESEN_PAGO = {(k, p): f'esencial-reserva.html?n={k}&amp;p={p}' for k in ('ent', 'nut') for p in ('m', 'a')}
+# Cabecera de las tres paginas de FBE Esencial (25/12/2026): en el ordenador, el boton blanco «Pedir plaza» lleva a la asesoria y se
+# confunde con «Reservar plaza». En la de venta lleva a los precios; en la reserva y en gracias no sale.
+_ES_BT = f'<a class="btn peq claro" href="{FORM}">Pedir plaza</a>'
+assert cabecera().count(_ES_BT) == 1, 'esencial.py: ha cambiado el boton de la cabecera'
+_ES_CAB_V = cabecera().replace(_ES_BT, '<a class="btn peq claro" href="#precios">Ver precios</a>')
+_ES_CAB_R = cabecera().replace('  ' + _ES_BT + '\n', '')
 # Clave PUBLICABLE de Stripe (empieza por pk_live_): es pública por diseño, va en la página para cargar el formulario de la tarjeta.
 # Nunca la secreta (sk_) ni la restringida (rk_), que solo están en Netlify. Sin ella, esencial-reserva.html enseña «No se ha podido
 # abrir el pago».
@@ -168,7 +174,7 @@ _es_cta = (f'<div class="cta"><a class="btn claro" href="#precios">Ver precios</
            + datos((_es_eur(ESEN_NIV[0][3]), 'al mes, precio de fundador'), (str(ESEN_PLAZAS), 'plazas'), (_ES_ABRE, 'empezamos todos')))
 FIJO_ES = f'<a class="arriba" id="arriba" href="#contenido" aria-label="Volver arriba">{ico("sube")}</a>\n<div class="fijo" id="fijo"><a class="sec" href="#como">Cómo funciona</a><a class="btn claro" href="#precios">Ver precios</a></div>'
 open(f'{SAL}/esencial.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial.html', 'FBE Esencial', 'La app de Fuerza Basada en Evidencia sin seguimiento personal: tu plan de fuerza, preparado cada semana con las reglas de progresión de Pelayo. Plazas de fundador.', '<meta name="robots" content="noindex">')}
-{cabecera()}
+{_ES_CAB_V}
 <header class="hero mini t-esencial foto" id="inicio">{ANILLOS}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / FBE Esencial</span><h1>Entrena por tu cuenta, con mis reglas de progresión.</h1><p class="sub">FBE Esencial es la app con la que trabajo con mis atletas, sin seguimiento personal: te dice qué toca cada día, apuntas lo que haces y cada semana te prepara la siguiente. Plazas de fundador para empezar todos el {_es_f(ESEN_INICIO)}.</p>{_es_cta}</div><div class="pa-hero">{_ES_HOY.replace(' loading="lazy"', ' fetchpriority="high"')}</div></div></header>
 <main id="contenido">{_es_cuerpo}</main>
 <section class="cierre">{ANILLOS}<div class="marca-agua">{LOBO}</div><div class="in sube"><h2>¿Empezamos el {_es_f(ESEN_INICIO, False)}?</h2><p>Plazas de fundador hasta el {_es_f(ESEN_CIERRE)}, o hasta que se llenen.</p><a class="btn claro" href="#precios">Ver precios</a></div></section>
@@ -218,7 +224,7 @@ ocupado(true);acciones().then(function(a){return Promise.resolve(a.updateEmail?a
 .then(function(r){if(r&&r.type==='error')throw r.error})["catch"](function(e){ocupado(false);err((e&&e.message)||'No se ha podido completar la reserva. Revisa los datos de la tarjeta y vuelve a probar.')})});
 })();</script>"""
 open(f'{SAL}/esencial-reserva.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial-reserva.html', 'Reservar plaza', 'Reserva tu plaza de FBE Esencial: hoy no pagas nada.', '<meta name="robots" content="noindex">')}
-{cabecera()}
+{_ES_CAB_R}
 <header class="hero mini t-esencial" id="inicio">{ANILLOS}{AGUA}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / <a href="esencial.html">FBE Esencial</a> / Reservar plaza</span><h1>Reserva tu plaza.</h1><p class="sub">Hoy no pagas nada: dejas tu tarjeta y el primer cobro es el {_es_f(ESEN_INICIO)}, el día que empezamos todos.</p></div></div></header>
 <main id="contenido">
 <section class="hoja" id="reserva"><div class="in">
@@ -253,7 +259,7 @@ _ES_CONF_JS = ("<script>(function(){var m=location.search.match(/[?&]s=(cs_(?:te
                f"try{{fetch('{ESEN_FN}?confirmar='+m[1],{{mode:'no-cors',keepalive:true}})}}catch(e){{}}"
                "try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}})();</script>")
 open(f'{SAL}/esencial-gracias.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial-gracias.html', 'Plaza reservada', 'Tu plaza de FBE Esencial está reservada.', '<meta name="robots" content="noindex">')}
-{cabecera()}
+{_ES_CAB_R}
 <header class="hero mini t-esencial" id="inicio">{ANILLOS}{ilus("web-esencial-gracias") or AGUA}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / <a href="esencial.html">FBE Esencial</a> / Plaza reservada</span>{SELLO}<h1>Plaza reservada.</h1><p class="sub">Gracias por apuntarte a FBE Esencial. Hoy no se te ha cobrado nada: el primer cobro es el {_es_f(ESEN_INICIO)}, el día que empezamos todos.</p></div></div></header>
 <main id="contenido">
 <section><div class="in"><div class="entrada sube"><h2>Cómo sigue</h2></div><div class="caja-s sube"><ol class="pasitos hecho1"><li>Has reservado tu plaza con tu tarjeta. Hoy no se ha cobrado nada.</li><li>En unos minutos te llegan dos correos: la confirmación, con las condiciones en PDF, y tu código para entrar en la app. Si no los ves, mira en el correo no deseado; si tampoco están, escríbeme a {_CCM}.</li><li>Con el código activas tu cuenta y rellenas el cuestionario: tu objetivo, tus días, tu material y unas preguntas de salud.</li><li>El {_es_f(ESEN_INICIO)} se cobra la primera cuota y empiezas la semana 1.</li></ol></div></div></section>
