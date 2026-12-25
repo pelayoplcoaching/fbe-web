@@ -155,7 +155,7 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
   - DY3y0rTOQqc `10minutosdespuesdecomer` → `10-minutos-despues-de-comer` · lupvpmTEgWE `guiagrasavisceral` → `mide-tu-grasa-visceral` · x-Jve7a5kH8 `llegafuertealhospital` → `llegar-fuerte-al-hospital` · QXWCjuXYvIg `creatinafaq` → `creatina-doce-respuestas`
   - VuhvlDsYH1w `guiasuplementosfinal` → `12-suplementos` · mM7urfzBtO4 `tunumerodeproteina` → `tu-numero-de-proteina` · OGkpWToqQhA `guiasarcopenia2026` → `sarcopenia-traducida`
   - wqcMLc2v2WM `estudiosalcohol2026` → `alcohol-los-dos-informes` (el que faltaba; su OK a las 13:13)
-- **25/12/2026, 12:10 (recordatorio puesto, con su OK):** en z-YvhaX1JMs, EmNY6KhbAUg, xd_PT3hMMFM y HsOL8cev4d4, «El número 1 sale el 25 de diciembre y es gratis para quien se apunte aquí:» pasa a «La suscripción se abre el 1 de enero, por 0,99 € al mes:», con el mismo enlace a `/revision/`.
+- **Hecho el 25/12/2026, 12:15 (con su OK del 22/12), comprobado en la página pública de los cuatro:** en z-YvhaX1JMs, EmNY6KhbAUg, xd_PT3hMMFM y HsOL8cev4d4, «El número 1 sale el 25 de diciembre y es gratis para quien se apunte aquí:» pasa a «La suscripción se abre el 1 de enero, por 0,99 € al mes:», con el mismo enlace a `/revision/`. Pasado el 1 de enero, «se abre» se queda viejo: proponerle «La suscripción cuesta 0,99 € al mes:». En los vídeos con prueba de título en marcha hay dos recuadros `#textbox` (el primero es el título): la descripción es el que empieza por «Tell viewers».
 - En Studio, guardar puede tardar un minuto con la página en gris: esperar a «Changes saved» o a que el botón Save se apague antes de pasar al siguiente. Si el botón sigue activo, el clic no llegó: repetirlo.
 
 ## «Fuerza a partir de los 45» (23/12/2026)
