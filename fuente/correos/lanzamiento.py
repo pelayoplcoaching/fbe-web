@@ -28,7 +28,7 @@ CORREOS = [
          'Hay dos modalidades. **Entrenamiento**, por 14,99 € al mes o 149 € al año. **Entrenamiento y nutrición**, por 19,99 € al mes o 199 € al año: añade un plan de nutrición que se ajusta cada semana y un menú con las recetas del recetario. Es el precio de fundador y lo mantienes mientras sigas suscrito; después será de 19,99 € y 29,99 € al mes.',
          'Empezamos todos juntos el lunes 11 de enero. Hay 20 plazas y las reservas cierran el domingo 10 a las 23:59, o antes si se llenan. Hoy no pagas nada: el primer cobro es el día 11.'],
      'boton': 'Ver FBE Esencial',
-     'pd': 'si ya has reservado, no tienes que hacer nada. Antes del día 11 te escribo con el acceso a la app.'},
+     'pd': 'si ya has reservado, activa tu cuenta con el código que te llegó por correo. Si no lo encuentras, contéstame.'},
     {'n': 2, 'asunto': 'Seis preguntas antes de reservar FBE Esencial',
      'pre': 'Qué incluye, qué no, cuándo pagas y qué pasa si no te convence.',
      'cuerpo': [
@@ -41,7 +41,7 @@ CORREOS = [
          '**¿Y si no me convence?** Si en los 14 días siguientes al primer cobro no te convence, te devuelvo el dinero entero. Y puedes darte de baja cuando quieras: sigues dentro hasta el final del periodo pagado.',
          'Quedan dos días: las reservas cierran el domingo 10 a las 23:59.'],
      'boton': 'Reservar mi plaza',
-     'pd': 'si ya has reservado, no tienes que hacer nada. Antes del día 11 te escribo con el acceso a la app.'},
+     'pd': 'si ya has reservado, activa tu cuenta con el código que te llegó por correo. Si no lo encuentras, contéstame.'},
     {'n': 3, 'asunto': 'Hoy a las 23:59 cierran las plazas de FBE Esencial',
      'pre': 'Mañana empezamos todos. El precio de fundador se queda mientras sigas.',
      'cuerpo': [
