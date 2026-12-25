@@ -200,3 +200,9 @@ Lista enviada a Pelayo tras su «otras 20 mejoras». Archivos nuevos: `fuente/ap
 - El juego reparte por rondas de los cuatro palos, para que no salga dos veces seguidas el mismo movimiento. Guarda en el dispositivo solo los jugadores y su versión (`fbe-baraja`; sale en «Mis datos»).
 - Hojas del PDF: cinco de cartas (40, dos comodines y tres de reglas), el reverso y la faja para regalarla. Cartas de 62 × 93 mm.
 - Prueba: `pruebas/baraja.mjs`. Prefijo de estilos, `ba-`.
+
+## Pegatinas del lobo (25/12/2026)
+- `pegatinas.html`, de `fuente/pegatinas.py` (después de `padres.py`). Pedido de Pelayo del 25/12/2026 (15:53). Las 200 pegatinas de la app, gratis y sin correo: se filtran por grupo o por palabra, se eligen hasta 30 y se guardan o se comparten. Estilos al final de `equi.css`, prefijo `pgt-`. Prueba: `pruebas/pegatinas.mjs`.
+- Las imágenes van en `pegatinas-lobo/` (512 × 512, webp, menos de 100 KB: la medida de WhatsApp) y `pegatinas-lobo/m/` (256, las de la rejilla). Con el catálogo (`fuente/pegatinas/catalogo.json`) y la cabecera las pone `python3 fuente/pegatinas/coloca.py <carpeta con la app>`, a mano: **no lo hace `generar.sh`**. La app solo se lee. La carpeta no se llama `pegatinas/` para que la dirección corta /pegatinas abra la página.
+- Los veinte grupos de la app van en trece, para que cada uno quepa en un paquete de WhatsApp (de 3 a 30). Del 20/12 al 6/1 la página empieza por «Fechas».
+- «Guardar»: en el iPhone abre el menú del sistema con los PNG («Guardar imagen»); en Android los baja uno a uno; en el ordenador, un PNG o un zip (lo hace el navegador). «Compartir» (solo en móviles) manda el webp. No hay forma de meter un paquete en WhatsApp desde una web: por eso la página explica cómo hacerlo con el creador de stickers de WhatsApp (pasos de su ayuda, comprobados el 25/12/2026).

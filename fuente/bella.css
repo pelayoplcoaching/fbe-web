@@ -1393,6 +1393,7 @@ html.contraste .es-img, html.contraste .es-mini { box-shadow: 0 0 0 1px currentC
 .res-dl div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .6rem; padding: .6rem .8rem; border-radius: 1rem; background: var(--fondo); border: 1px solid var(--linea); }
 .res-dl dt { font-weight: 700; color: var(--tinta-2); font-size: .92rem; }
 .res-dl dd { margin: 0; }
+.r-imp { white-space: nowrap; }
 .res-li { margin: 0 0 1rem; padding-left: 1.1rem; color: var(--tinta-2); font-size: .95rem; line-height: 1.5; }
 .res-li li { margin: 0 0 .35rem; }
 .res-cambia { font-size: .95rem; font-weight: 600; }

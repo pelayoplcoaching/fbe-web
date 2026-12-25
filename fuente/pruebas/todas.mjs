@@ -9,6 +9,7 @@ const LISTA = [
   ['foto-espana.mjs', 'Radiografía de la fuerza en España: cifras y gráficas'],
   ['noticias.mjs', '10 buenas noticias de 2026: cifras, cautelas y gráficas'],
   ['baraja.mjs', 'La baraja FBE: cartas, reparto y juego'],
+  ['pegatinas.mjs', 'Pegatinas del lobo: buscar, guardar y compartir'],
   ['padres.mjs', 'Entrena con tus padres: el enlace y la sesion entera'],
   ['gran-silla.mjs', 'La gran prueba de la silla: resultado, datos que viajan y album'],
   ['febrero.mjs', 'Febrero de 28 dias: calendario, sesiones y marcas'],
