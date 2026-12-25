@@ -10,6 +10,7 @@ const LISTA = [
   ['noticias.mjs', '10 buenas noticias de 2026: cifras, cautelas y gráficas'],
   ['baraja.mjs', 'La baraja FBE: cartas, reparto y juego'],
   ['pegatinas.mjs', 'Pegatinas del lobo: buscar, guardar y compartir'],
+  ['recomienda.mjs', 'Recomienda FBE Esencial: códigos, cuentas y página oculta'], ['curso.mjs', 'Curso para sanitarios, oculto'],
   ['padres.mjs', 'Entrena con tus padres: el enlace y la sesion entera'],
   ['gran-silla.mjs', 'La gran prueba de la silla: resultado, datos que viajan y album'],
   ['febrero.mjs', 'Febrero de 28 dias: calendario, sesiones y marcas'],

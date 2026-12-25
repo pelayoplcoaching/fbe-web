@@ -1,0 +1,64 @@
+diff --git a/fuente/formularios/funciones/esencial.mjs b/fuente/formularios/funciones/esencial.mjs
+index fde5c53..4ba039f 100644
+--- a/fuente/formularios/funciones/esencial.mjs
++++ b/fuente/formularios/funciones/esencial.mjs
+@@ -39,6 +39,16 @@ export const PLAZAS = { lista: 20, video: 20 };
+ export const TANDA = 'fundador-2027-01';
+ const MUERTAS = ['canceled', 'incomplete_expired'];
+ 
++// Código de «Recomienda FBE Esencial» (?de=ANA7K2): si es bueno, se guarda en la suscripción (metadata «de») y en la sesión. Uno mal escrito no
++// estropea la reserva: se ignora. Copia de limpia, control y vale de fuente/recomienda/codigo.mjs (pruebas/recomienda.mjs mira que digan lo mismo).
++const COD_S = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', COD_T = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ23456789';
++export function codigo(t) {
++  const c = String(t || '').normalize('NFD').toUpperCase().replace(/0/g, 'O').replace(/1/g, 'I').replace(/[^A-Z2-9]/g, '');
++  if (c.length < 5 || c.length > 10) return '';
++  let s = 0; for (let i = 0; i < c.length - 1; i++) s += (COD_T.indexOf(c[i]) + 1) * (i + 2);
++  return COD_S[s % 31] === c.slice(-1) ? c : '';
++}
++
+ export function ventana(ahora) {
+   if (ahora < FECHAS.abre) return 'pronto';
+   if (ahora >= FECHAS.cierra) return 'cerrado';
+@@ -139,9 +149,9 @@ export function datosPago(n, p, v, ahora, cond = CONDICIONES) {
+ // (no cuenta como plaza ni manda correo). Apagarlo (false) en cuanto Pelayo haya visto el formulario.
+ export const PRUEBA_WEB = false;   // apagado el 11/12/2026, tras la reserva de prueba de Pelayo (hecha y cancelada)
+ export const API_ELEMENTS = '2026-03-25.dahlia';
+-export function datosPagoWeb(n, p, v, ahora, modo = 'elements') {
++export function datosPagoWeb(n, p, v, ahora, modo = 'elements', de = '') {
+   const tanda = v === 'prueba' ? 'prueba-web' : TANDA;
+-  const meta = { programa: 'esencial', tanda, ventana: v, nivel: n, pago: p, alta: 'web' };
++  const meta = { programa: 'esencial', tanda, ventana: v, nivel: n, pago: p, alta: 'web', ...(de ? { de } : {}) };
+   const c = new URLSearchParams({
+     mode: 'subscription', ui_mode: modo,
+     'line_items[0][price]': PRECIOS[`${n}-${p}`],
+@@ -162,7 +172,7 @@ export function datosPagoWeb(n, p, v, ahora, modo = 'elements') {
+   return c;
+ }
+ const jsonWeb = (o) => new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': WEB.replace(/\/$/, '') } });
+-export async function sesionWeb(clave, n, p, v, ahora, prueba) {
++export async function sesionWeb(clave, n, p, v, ahora, prueba, de = '') {
+   if (!PRECIOS[`${n}-${p}`]) return jsonWeb({ ok: false, estado: 'error' });
+   if (!prueba && (v === 'pronto' || v === 'cerrado')) return jsonWeb({ ok: false, estado: v });
+   if (!clave) { console.error('Falta la variable STRIPE_KEY'); return jsonWeb({ ok: false, estado: 'error' }); }
+@@ -170,10 +180,10 @@ export async function sesionWeb(clave, n, p, v, ahora, prueba) {
+     if (!prueba) { const falta = sinPlaza(await ocupadas(clave, v, ahora), v); if (falta) return jsonWeb({ ok: false, estado: falta }); }
+     const vv = prueba ? 'prueba' : v;
+     let s;
+-    try { s = await stripe(clave, 'POST', '/v1/checkout/sessions', datosPagoWeb(n, p, vv, ahora), API_ELEMENTS); }
++    try { s = await stripe(clave, 'POST', '/v1/checkout/sessions', datosPagoWeb(n, p, vv, ahora, 'elements', de), API_ELEMENTS); }
+     catch (e) {   // por si la cuenta no acepta esa versión: el nombre antiguo del mismo modo
+       if (!/ui_mode|version/i.test(e.message)) throw e;
+-      s = await stripe(clave, 'POST', '/v1/checkout/sessions', datosPagoWeb(n, p, vv, ahora, 'custom'));
++      s = await stripe(clave, 'POST', '/v1/checkout/sessions', datosPagoWeb(n, p, vv, ahora, 'custom', de));
+     }
+     return jsonWeb({ ok: true, cs: s.client_secret, modo: s.ui_mode, prueba: !!prueba });
+   } catch (e) {
+@@ -260,7 +270,7 @@ export default async (req) => {
+   const clave = Netlify.env.get('STRIPE_KEY');
+   if (u.searchParams.has('comprobar')) return comprobar(clave, v, ahora);
+   if (u.searchParams.has('confirmar')) return confirmar(clave, u.searchParams.get('confirmar'), ahora);
+-  if (u.searchParams.has('sesion')) return sesionWeb(clave, u.searchParams.get('n'), u.searchParams.get('p'), v, ahora, PRUEBA_WEB && u.searchParams.get('prueba') === '1');
++  if (u.searchParams.has('sesion')) return sesionWeb(clave, u.searchParams.get('n'), u.searchParams.get('p'), v, ahora, PRUEBA_WEB && u.searchParams.get('prueba') === '1', codigo(u.searchParams.get('de')));
+   const ir = (estado) => new Response(null, { status: 303, headers: { Location: `${WEB}esencial.html?esencial=${estado}#precios` } });
+   const n = u.searchParams.get('n'), p = u.searchParams.get('p');
+   if (!PRECIOS[`${n}-${p}`]) return ir('error');

@@ -93,6 +93,11 @@ def _es_plan(n):
             f'<p class="tf-mas"><span>Precio normal: <span class="es-n">{_es_eur(nm)} al mes</span></span><span>IVA incluido</span></p>'
             f'<ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>{b}</article>')
 
+# Código de «Recomienda FBE Esencial» (25/12/2026): APAGADO. Con FBE_RECOMIENDA=1 la reserva enseña un campo para ponerlo (recomienda/campo.py). Apagado, no cambia ni una letra.
+if os.environ.get('FBE_RECOMIENDA') == '1': exec(open('recomienda/campo.py', encoding='utf-8').read())
+else:
+    _DE_GUARDA = _DE_CAMPO = _DE_JS = ''
+    def _de_fn(js): return js
 ES_JS = '''<script>(function(){var D=document,g=D.getElementById('es-per'),s=D.getElementById('precios');if(!g||!s)return;
 var T=Date.now(),A=new Date(s.getAttribute('data-abre')).getTime(),C=new Date(s.getAttribute('data-cierra')).getTime(),
 q=(location.search.match(/[?&]esencial=([a-z-]+)/)||[])[1]||'',
@@ -169,7 +174,7 @@ _es_cuerpo = f'''
 <section class="hoja" id="preguntas"><div class="in"><div class="entrada sube"><h2>Preguntas</h2></div>
   <div class="faq sube"><details><summary>¿Necesito experiencia?</summary><p>No. Si empiezas de cero o vuelves tras mucho tiempo, las cuatro primeras semanas son las de la guía «Cómo empezar», en la app. Si ya entrenas, empiezas con la plantilla de tu nivel.</p></details><details><summary>¿Cuántos días a la semana?</summary><p>Si empiezas de cero, dos: las cuatro semanas de la guía y, desde la quinta, una plantilla de dos días. Si ya entrenas, los que pongas en el cuestionario.</p></details><details><summary>¿Qué material necesito?</summary><p>La plantilla se elige con el material que pongas en el cuestionario. Las cuatro semanas de la guía son de gimnasio, y cada ejercicio trae su alternativa.</p></details><details><summary>¿Hablo contigo?</summary><p>No hay chat conmigo ni reviso tu semana: eso lo llevan los <a href="programas.html">programas con seguimiento</a>. Para las dudas, la app trae respuestas a las más frecuentes, con buscador, y la comunidad.</p></details><details><summary>¿Y si tengo una enfermedad o tomo medicación?</summary><p>Antes de empezar contestas unas preguntas de salud. Si sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo. Si quieres saberlo ya, tienes la herramienta <a href="revision-medica.html">¿Necesito revisión médica antes de entrenar?</a></p></details><details><summary>¿Y si me duele algo?</summary><p>La app no valora el dolor. Si con el esfuerzo notas dolor u opresión en el pecho, falta de aire que no cuadra con lo que estás haciendo, mareos o palpitaciones, para y habla con tu médico. Para las molestias al entrenar tienes el <a href="semaforo-dolor.html">semáforo del dolor</a>.</p></details><details><summary>¿Es lo mismo que la guía gratis?</summary><p>La guía son las cuatro semanas en papel. En la app, además, apuntas kilos y repeticiones, guarda tus marcas en la cuarta semana y, desde la quinta, te prepara cada semana la siguiente.</p></details><details><summary>¿Cuándo se me cobra?</summary><p>Al reservar dejas tu tarjeta, pero no se cobra nada. La primera cuota se cobra el {_es_f(ESEN_INICIO)} y, desde ahí, cada mes o cada año, según lo que elijas, con el mismo precio de fundador.</p></details><details><summary>¿Puedo darme de baja?</summary><p>Sí, cuando quieras, desde <a href="{ESEN_PORTAL}" rel="noopener">tu suscripción</a>, con el correo con el que reservaste. Sigues dentro hasta el final del periodo que hayas pagado, y si te das de baja antes del {_es_f(ESEN_INICIO, False)}, no se cobra nada. Si vuelves más adelante, pagas el precio normal.</p></details><details><summary>¿Y si se llenan las plazas?</summary><p>Aviso en el <a href="newsletter.html#alta">boletín</a> cuando abra la siguiente tanda.</p></details></div>
 </div></section>
-{ES_JS}'''
+{ES_JS}{_DE_GUARDA}'''
 _es_cta = (f'<div class="cta"><a class="btn claro" href="#precios">Ver precios</a><a class="enl" href="#como">Cómo funciona</a></div>'
            + datos((_es_eur(ESEN_NIV[0][3]), 'al mes, precio de fundador'), (str(ESEN_PLAZAS), 'plazas'), (_ES_ABRE, 'empezamos todos')))
 FIJO_ES = f'<a class="arriba" id="arriba" href="#contenido" aria-label="Volver arriba">{ico("sube")}</a>\n<div class="fijo" id="fijo"><a class="sec" href="#como">Cómo funciona</a><a class="btn claro" href="#precios">Ver precios</a></div>'
@@ -236,7 +241,7 @@ open(f'{SAL}/esencial-reserva.html', 'w', encoding='utf-8').write(f'''{cabeza('e
     <ul class="res-li"><li>Mantienes el precio de fundador mientras sigas suscrito.</li><li>Puedes cancelar sin coste antes del primer cobro.</li><li>{ESEN_GAR}</li><li class="r-anual" hidden>{ESEN_ANUAL}</li></ul>
     <a class="res-cambia" href="esencial.html#precios">Cambiar el nivel o la forma de pago</a></aside>
   <form class="res-form" id="r-form" novalidate aria-busy="false">
-    <div class="res-campo"><label for="r-correo">Tu correo</label><input id="r-correo" name="correo" type="email" autocomplete="email" inputmode="email" required aria-describedby="r-correo-a"><p class="res-ayuda" id="r-correo-a">Ahí te llegan la confirmación de la reserva y tu código para entrar en la app.</p></div>
+    {_DE_CAMPO}<div class="res-campo"><label for="r-correo">Tu correo</label><input id="r-correo" name="correo" type="email" autocomplete="email" inputmode="email" required aria-describedby="r-correo-a"><p class="res-ayuda" id="r-correo-a">Ahí te llegan la confirmación de la reserva y tu código para entrar en la app.</p></div>
     <div class="res-campo"><p class="res-lab" id="r-pago-t">Tu tarjeta</p><div class="res-pago-el" id="r-pago-el" aria-labelledby="r-pago-t"></div><p class="res-carga" id="r-carga">Cargando el formulario de pago…</p></div>
     <label class="res-casilla"><input type="checkbox" id="r-acepto" name="acepto" required><span>He leído y acepto las <a href="condiciones.html" target="_blank" rel="noopener">condiciones de contratación</a>. Entiendo que hoy no pago nada, que el {_RES_PRIMER} se me cobrarán <b class="r-imp">14,99 €</b> y que la suscripción se renovará sola cada <span class="r-cada">mes</span> hasta que me dé de baja.<span class="r-anual" hidden> En el plan anual, si me doy de baja no se devuelven los meses que quedan.</span></span></label>
     <p class="res-error" id="r-error" role="alert" hidden></p>
@@ -250,7 +255,7 @@ open(f'{SAL}/esencial-reserva.html', 'w', encoding='utf-8').write(f'''{cabeza('e
 </main>
 {PIE}
 <script type="application/json" id="r-datos">{_RES_DATOS}</script>
-<script src="fbe.js"></script>{RES_JS}</body></html>''')
+<script src="fbe.js"></script>{_DE_JS}{_de_fn(RES_JS)}</body></html>''')
 
 # ===== esencial-gracias.html: aquí vuelve Stripe tras reservar. noindex, fuera del sitemap, del buscador y de la caché. =====
 # Correo de confirmación (8/12/2026): con las condiciones activas (CONDICIONES en esencial.mjs), Stripe vuelve con ?s=<id de la

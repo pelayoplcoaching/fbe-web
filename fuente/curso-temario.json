@@ -1,0 +1,51 @@
+[
+ {"n": 1, "ficha": "Indicaciones", "t": "Si fuera un fármaco", "d": "Qué resultados cambia el ejercicio, cuánto y en quién. Lo que está probado y lo que solo se asocia.", "c": [
+  ["Por qué «haga ejercicio» no es una prescripción", "Cambiar una frase vaga por una receta de una línea."],
+  ["Mortalidad y diabetes", "Comparar el ejercicio con los fármacos sin exagerar en ninguna dirección."],
+  ["El corazón", "Saber quién tiene que esperar antes de empezar."],
+  ["La curva de dosis y respuesta", "Decir cuánto es lo mínimo que ya se nota."],
+  ["La receta, con sus campos", "Rellenar los seis campos de una receta de ejercicio."]]},
+ {"n": 2, "ficha": "Posología", "t": "La dosis", "d": "Frecuencia, series, intensidad y progresión. Cuánto es poco, cuánto basta y cómo se escribe para el paciente.", "c": [
+  ["El objetivo de la semana", "Montar una semana que cumpla con lo que ya hace."],
+  ["Otras formas de llegar", "Ofrecer escaleras y ratos cortos a quien rechaza el ejercicio."],
+  ["La dosis mínima de fuerza", "Montar una sesión de veinte minutos con tres gestos."],
+  ["Series y edad", "Prescribir fuerza a una persona de 85 años sin miedo."],
+  ["Mantener y progresar", "Dar tres reglas para que un paciente suba el peso él solo."]]},
+ {"n": 3, "ficha": "Interacciones", "t": "Fármacos y ejercicio", "d": "Betabloqueantes, insulina, anticoagulantes, diuréticos, estatinas y quinolonas: qué vigilar y qué ajustar.", "c": [
+  ["El paciente polimedicado", "Pasar una lista de fármacos por cinco preguntas en dos minutos."],
+  ["Betabloqueantes y antihipertensivos", "Guiar la intensidad sin mirar el pulso."],
+  ["Hipoglucemia", "Saber qué antidiabéticos obligan a vigilar y cuáles no."],
+  ["iSGLT2, metformina y GLP-1", "Decir cuándo se para un iSGLT2 y cuándo se vuelve."],
+  ["Anticoagulantes y fármacos que favorecen las caídas", "Decir qué ejercicio puede hacer un anticoagulado y cuál no."],
+  ["Músculo y tendón", "Contestar a quien culpa a la estatina de sus agujetas."]]},
+ {"n": 4, "ficha": "Uso hospitalario", "t": "El hospital y la cama", "d": "Lo que quita un ingreso y cómo se evita: levantar, sentar, caminar y un alta con plan.", "c": [
+  ["Lo que quita un ingreso", "Separar lo que hizo la enfermedad de lo que hizo la cama."],
+  ["Ejercicio durante el ingreso", "Dar una dosis de paseo por el pasillo."],
+  ["Otra forma de ingresar", "Prevenir un delirium con seis cosas baratas."],
+  ["La planta y el alta", "Dejar una pauta de ejercicio en el informe de alta."],
+  ["Guardias y cuándo no pedir", "Revisar por la mañana lo que se ordenó de madrugada."]]},
+ {"n": 5, "ficha": "Edad avanzada", "t": "Mayores: fuerza, fragilidad y caídas", "corto": "Fuerza, fragilidad y caídas", "d": "Cómo medir con una silla y un cronómetro, qué pronostica y por dónde empezar.", "c": [
+  ["Sarcopenia y la prueba de la silla", "Sospechar una sarcopenia sin aparatos."],
+  ["Agarre, velocidad y fragilidad", "Reconocer la fragilidad con cinco preguntas."],
+  ["Nunca es tarde", "Empezar con alguien que casi no se levanta."],
+  ["Caídas", "Recetar el ejercicio que evita caídas, y no solo caminar."],
+  ["Cadera y cirugía", "Usar la lista de espera para entrenar."]]},
+ {"n": 6, "ficha": "Advertencias", "t": "Dolor, miedo y reposo", "d": "Cuándo parar y cuándo no: semáforo del dolor, señales de alarma y lo que el reposo no arregla.", "c": [
+  ["Lumbago agudo: cama e imagen", "Contestar a quien pide cama o resonancia."],
+  ["El miedo a moverse", "Cambiar las palabras que asustan."],
+  ["Semáforo y señales de alarma", "Decidir la próxima sesión con dos números."],
+  ["Artrosis y dolor lumbar crónico", "Contestar a «con artrosis no debo cargar»."]]},
+ {"n": 7, "ficha": "Interrupción", "t": "Quitar también es recetar", "d": "Revisar la lista entera: cascadas de prescripción, fármacos que favorecen las caídas y cómo se retiran.", "c": [
+  ["El daño por fármacos y la cascada", "Encontrar la primera pastilla de la cadena."],
+  ["Tres ejemplos: benzodiacepinas, diabetes y tensión", "Retirar una benzodiacepina poco a poco y con un papel."],
+  ["Cuando retirar tiene un coste", "Decir qué fármacos no se paran nunca de golpe."],
+  ["Retirar en cinco pasos", "Escribir un plan de retirada que otro pueda seguir."]]},
+ {"n": 8, "ficha": "Casos", "t": "Siete casos", "d": "Siete pacientes inventados, de la consulta a la planta, resueltos paso a paso y con una segunda visita.", "c": [
+  ["El reloj dice que no se esfuerza", "Dar la intensidad con palabras."],
+  ["Cuarenta y cinco minutos antes de cenar", "Mover el paseo a la hora que más rinde."],
+  ["Duerme mal y se ha caído", "Buscar por qué se cayó antes de cambiar nada."],
+  ["La rodilla, el calor y el ibuprofeno", "Reconocer la triple combinación que daña el riñón."],
+  ["«Mi hija no quiere que levante pesas»", "Contestar si una persona anticoagulada puede ir al gimnasio."],
+  ["Neumonía, cama y un tendón", "Ver el riesgo del tendón antes de que duela."],
+  ["Doce kilos menos y no se levanta del sofá", "Medir algo más que el peso."]]}
+]
