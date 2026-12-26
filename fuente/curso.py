@@ -39,10 +39,10 @@ _cur_vis = ''.join(f'<li{" class=\"si\"" if i == 1 else ""}><button type="button
     f'<a href="img/csn-clase-{i}.webp" aria-label="Ver grande la diapositiva: {a}">{_cur_img(f"csn-clase-{i}", "csn-lam", c)}</a></li>' for i, (a, b, c) in enumerate(_CUR_VIS, 1))
 def _cur_mod(m):
     li = ''.join(f'<li><i>{m["n"]}.{k}</i><b>{a}</b><span>{b}</span></li>' for k, (a, b) in enumerate(m['c'], 1))
-    return (f'<details class="csn-mod" id="modulo-{m["n"]}"{" open" if m["n"] == 1 else ""}><summary><i>{m["n"]}</i><span><small>{m["ficha"]}</small><b>{m["t"]}</b></span><em>{len(m["c"])} clases</em></summary>'
+    return (f'<details class="csn-mod" id="modulo-{m["n"]}"{" open" if m["n"] == 1 else ""}><summary>{ilus("csn-mod-" + str(m["n"]), "csn-mini")}<i>{m["n"]}</i><span><small>{m["ficha"]}</small><b>{m["t"]}</b></span><em>{len(m["c"])} clases</em></summary>'
             f'<p>{m["d"]}</p><ol>{li}</ol></details>')
 _CUR_EMP = [('Medicina de Familia o Interna', '1.5'), ('Enfermería', '4.4'), ('Fisioterapia', '6.3'), ('Farmacia', '3.1'), ('Residentes', '4.5')]
-_cur_emp = ''.join(f'<li><span>{a}</span><a href="#modulo-{k[0]}"><i>{k}</i>{_cur_num(k)}</a></li>' for a, k in _CUR_EMP)
+_cur_emp = ''.join(f'<li>{ilus(f"csn-rol-{i}", "csn-mini")}<span>{a}</span><a href="#modulo-{k[0]}"><i>{k}</i>{_cur_num(k)}</a></li>' for i, (a, k) in enumerate(_CUR_EMP, 1))
 _CUR_SILLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12.5v-9M16.5 12.5v-9M7.5 4.5h9M7.5 8.5h9M5.5 12.5h13v3h-13zM7 15.5v5.5M17 15.5v5.5"/></svg>'
 _CUR_PASOS = [('El día que reservas', 'No pagas nada', 'Dejas tu tarjeta. Hasta el día del cobro puedes anular la reserva.'),
               (f'Con {CUR_MINIMO} alumnos', f'Se cobran {CUR_PRECIO} € y empiezo a grabar', 'Si no se llega, no se cobra a nadie.'),
@@ -89,14 +89,14 @@ pagina(CUR, 'Curso para sanitarios', _CUR_DES, 'Fuerza en el paciente crónico y
 <section id="empieza"><div class="in csn-em2"><div class="entrada sube"><h2>¿Por dónde empiezas?</h2><p>Se puede ver en orden o ir directo a lo que más usas. Yo empezaría por aquí.</p></div>
   <ul class="csn-emp sube">{_cur_emp}</ul>
 </div></section>
-<section class="hoja" id="preventa"><div class="in"><div class="entrada sube"><h2>Cómo funciona la preventa</h2><p>Las {_cur_tot} clases ya están escritas. Se graban cuando haya {CUR_MINIMO} alumnos.</p></div>
+<section class="hoja" id="preventa"><div class="in"><div class="csn-ab"><div class="entrada sube"><h2>Cómo funciona la preventa</h2><p>Las {_cur_tot} clases ya están escritas. Se graban cuando haya {CUR_MINIMO} alumnos.</p></div>{ilus("csn-preventa", "csn-esc")}</div>
   <div class="csn-pre"><div class="csn-precio sube"><p class="csn-pv"><small>Precio de preventa</small><b>{CUR_PRECIO} €</b><span>IVA incluido. Cuando esté grabado, {CUR_DESPUES} €.</span></p>
     <ul><li>Las {_cur_tot} clases en vídeo</li><li>Las {_cur_tot} guías en PDF</li><li>El test de entrada y el de salida</li></ul>
     <div class="csn-sillas" role="img" aria-label="{CUR_MINIMO} sillas por ocupar">{_CUR_SILLA * CUR_MINIMO}</div><p class="csn-sp">Con las {CUR_MINIMO} sillas ocupadas, empiezo a grabar.</p>{_cur_btn}</div>
-    <ol class="es-fechas sube">{"".join(f'<li><span class="es-cuando">{a}</span><b>{b}</b><span>{c}</span></li>' for a, b, c in _CUR_PASOS)}</ol></div>
+    <div>{ilus("csn-grabar", "csn-esc csn-gr")}<ol class="es-fechas sube">{"".join(f'<li><span class="es-cuando">{a}</span><b>{b}</b><span>{c}</span></li>' for a, b, c in _CUR_PASOS)}</ol></div></div>
 </div></section>
 <section id="antes"><div class="in"><div class="entrada sube"><h2>Antes de reservar</h2><p>Lo que conviene saber, en una lista.</p></div>
-  <dl class="csn-dl sube">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in _CUR_FICHA)}</dl>
+  <div class="csn-an"><dl class="csn-dl sube">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in _CUR_FICHA)}</dl>{ilus("csn-reserva", "csn-esc")}</div>
 </div></section>
 <section class="hoja" id="quien"><div class="in csn-yo"><div>{PF('foto-pelayo-consulta', 'Pelayo Fernández Cidón con pijama sanitario negro y fonendo, sonriendo con los brazos cruzados; al fondo, una camilla, un ordenador y un rack de pesas')}</div>
   <div class="sube"><div class="entrada"><h2>Quién lo da</h2></div><div class="prosa"><p>Soy Pelayo Fernández Cidón, médico internista y entrenador.</p><p>Trabajo en un hospital de alta complejidad, con pacientes con enfermedad crónica, varias patologías a la vez, dolor persistente y limitación funcional. Ahí aprendí algo que no viene en los libros: todo el mundo sabe que el ejercicio es bueno, pero casi nunca se prescribe bien. Y la fuerza, menos todavía, sobre todo en quien ya tiene una enfermedad.</p></div>
@@ -111,7 +111,8 @@ pagina(CUR, 'Curso para sanitarios', _CUR_DES, 'Fuerza en el paciente crónico y
   cierre_t=('¿Lo quieres para tu servicio?', 'Escríbeme con cuántos sois y qué necesitáis. Te respondo yo.'), fijo=_CUR_FIJO, lado=_CUR_FT, padre=('profesionales.html', 'Profesionales'),
   extra=_CUR_LD if CUR_PUBLICA else '<meta name="robots" content="noindex">')
 # Sus botones: el de arriba y el del cierre llevaban a «Pedir plaza», que es la asesoria (a Pelayo le paso en FBE Esencial: se confundio con la reserva).
-_t = open(f'{SAL}/{CUR}', encoding='utf-8').read(); _bt = f'<a class="btn peq claro" href="{FORM}">Pedir plaza</a>'; _bc = f'<a class="btn claro" href="{FORM}">Pedir plaza</a></div></section>'
+_t = open(f'{SAL}/{CUR}', encoding='utf-8').read(); assert _t.count('<section class="cierre">') == 1, 'curso.py: ha cambiado el cierre'; _t = _t.replace('<section class="cierre">', '<section class="cierre">' + ilus('csn-servicio', 'csn-fondo'))
+_bt = f'<a class="btn peq claro" href="{FORM}">Pedir plaza</a>'; _bc = f'<a class="btn claro" href="{FORM}">Pedir plaza</a></div></section>'
 assert _t.count(_bt) == 1 and _t.count(_bc) == 1, 'curso.py: ha cambiado el boton de la cabecera o el del cierre'
 open(f'{SAL}/{CUR}', 'w', encoding='utf-8').write(_t.replace(_bt, '<a class="btn peq claro" href="#preventa">Ver la preventa</a>').replace(_bc, f'<a class="btn claro" href="{ESCRIBE}">Escribirme</a></div></section>'))
 if CUR_PUBLICA:   # al encenderla entra sola en el mapa, en el buscador y en la pagina para profesionales

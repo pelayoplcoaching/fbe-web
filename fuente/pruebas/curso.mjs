@@ -7,7 +7,7 @@ ok(pub || (!lee('sitemap.xml').includes('curso-sanitarios') && !lee('buscar.json
 ok(/149 ?€ en la preventa\. 199 ?€ cuando esté grabado/.test(txt) && /IVA incluido/.test(txt) && /cuando haya 20 alumnos/.test(txt) && /Si no se llega, no se cobra a nadie/.test(txt) && /Un módulo al mes/.test(txt), 'precio, mínimo y ritmo: los que decidió Pelayo');
 ok((h.match(/class="csn-pp"/g) || []).length > 0 === !pub, pub ? 'sin etiquetas de borrador' : 'lo que falta por confirmar va marcado');
 ok(!/href="[^"]*(pedir-plaza|newsletter\.html#alta)[^"]*"[^>]*>(Pedir plaza|Avisarme)/.test(h.slice(h.indexOf('<header class="hero'), h.indexOf('<footer'))) , 'ningún botón de la página lleva a la asesoría ni promete un aviso que no existe');
-ok([1, 2, 3, 4, 5, 6].every(i => fs.existsSync(`${RAIZ}/img/csn-clase-${i}.webp`)) && !/alt=""[^>]*csn-|csn-[^>]*alt=""/.test(h.replace(/<a [^>]*>/g, '')), 'las seis diapositivas y las hojas de la guía están y tienen descripción');
+ok([1, 2, 3, 4, 5, 6].every(i => fs.existsSync(`${RAIZ}/img/csn-clase-${i}.webp`)) && !/<img[^>]*csn-(?:clase|guia)[^>]*alt=""|<img[^>]*alt=""[^>]*csn-(?:clase|guia)/.test(h) && ['mod-1', 'mod-8', 'rol-5', 'preventa', 'grabar', 'reserva', 'servicio'].every(n => h.includes(`img/csn-${n}.webp`)), 'las seis diapositivas y las hojas de la guía están y tienen descripción; y salen las ilustraciones');
 ok(!fs.readdirSync(RAIZ).some(f => /^guia-\d-\d/.test(f)) && !fs.readdirSync(`${RAIZ}/pdf`).some(f => /^guia-\d-\d/.test(f)), 'el material de pago no está en la web');
 const s = await servir(RAIZ, 8172), b = await chromium.launch(), er = [];
 for (const [w, movil] of [[1280, false], [390, true]]) {

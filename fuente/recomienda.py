@@ -51,15 +51,15 @@ _REC_FIJO = f'<a class="arriba" id="arriba" href="#contenido" aria-label="Volver
 pagina(RCO_PAG, 'Recomienda FBE Esencial', _REC_DES, 'Trae a alguien y tu mes siguiente es gratis.', 'Cada persona que se suscribe a FBE Esencial con tu código te da un mes. Y si eres entrenador, cobras una comisión.', f'''
 {_rec_borr}
 <section id="como"><div class="in"><div class="entrada sube"><h2>Cómo funciona</h2></div>
-  <ol class="tf-pasos sube">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in _REC_PASOS)}</ol>
+  <ol class="tf-pasos con-img sube">{"".join(f"<li>{ilus('rcm-paso-' + str(i), 'es-img')}<b>{a}</b><span>{b}</span></li>" for i, (a, b) in enumerate(_REC_PASOS, 1))}</ol>
 </div></section>
 <section class="hoja" id="reglas"><div class="in"><div class="entrada sube"><h2>Las reglas, enteras</h2><p>Sin letra pequeña.</p></div>
   {_rec_dl(_REC_REGLAS)}
 </div></section>
-<section id="entrenadores"><div class="in"><div class="entrada sube"><h2>Si eres entrenador</h2><p>Hay clientes que no pueden pagar un seguimiento, o que lo dejan una temporada. FBE Esencial es para ellos: apuntan sus kilos y sus repeticiones, y la app les prepara cada semana la siguiente.</p></div>
+<section id="entrenadores"><div class="in"><div class="csn-ab"><div class="entrada sube"><h2>Si eres entrenador</h2><p>Hay clientes que no pueden pagar un seguimiento, o que lo dejan una temporada. FBE Esencial es para ellos: apuntan sus kilos y sus repeticiones, y la app les prepara cada semana la siguiente.</p></div>{ilus("rcm-entrenador", "csn-esc")}</div>
   <div class="rcm-e"><div class="sube"><h3>El {REC_COMISION} % de cada cuota, durante un año</h3><p>Cuenta desde el primer cobro de cada cliente. Se calcula sobre la cuota sin el IVA.</p>
     <div class="rcm-tb"><table><thead><tr><th scope="col">Plan</th><th scope="col">Cuota, con IVA</th><th scope="col">Tu comisión</th></tr></thead><tbody>{_rc_tab}</tbody></table></div></div>
-    <figure class="rcm-f sube"><figcaption>Lo que les dices</figcaption><blockquote id="rcm-fr">{_REC_FRASE}</blockquote><button type="button" class="btn peq" id="rcm-co"><span>Copiar la frase</span></button><p>Decir que cobras una comisión es una condición del programa.</p></figure></div>
+    <figure class="rcm-f sube">{ilus("rcm-frase", "csn-esc")}<figcaption>Lo que les dices</figcaption><blockquote id="rcm-fr">{_REC_FRASE}</blockquote><button type="button" class="btn peq" id="rcm-co"><span>Copiar la frase</span></button><p>Decir que cobras una comisión es una condición del programa.</p></figure></div>
   {_rec_dl(_REC_ENT)}
   <p class="sube" style="margin-top:1.8rem"><a class="btn" href="{ESCRIBE}">Quiero entrar como entrenador</a></p>
 </div></section>
