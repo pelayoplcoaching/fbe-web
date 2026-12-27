@@ -25,6 +25,7 @@ ESEN_ABRE = _dt.date(2026, 12, 11)   # abiertas el 11/12/2026 (Pelayo: abrir ant
 # la función). Al publicar las condiciones: la fecha nueva aquí (_dt.date(...)) y en la función, las dos juntas.
 ESEN_VIDEO = _dt.date(2027, 1, 3)        # domingo del vídeo: abren las 20 plazas del vídeo
 ESEN_PLAZAS = 20                         # por ventana: 20 para la lista de espera y 20 para el vídeo (las cuenta la función)
+ESEN_SIG = _dt.date(2027, 3, 1)          # siguiente tanda en la web, al precio normal (27/12/2026; Pelayo: «Puedes decidir tu o proponer la fecha»). Se confirma con la revision de la semana 6 (15 al 21/2)
 ESEN_LLENO = False                       # True si se llenan antes del cierre
 # Si cambian estas fechas, cambiarlas también en FECHAS de fuente/formularios/funciones/esencial.mjs
 ESEN_FN = 'https://fbe-formularios.netlify.app/.netlify/functions/esencial'
@@ -91,6 +92,7 @@ def _es_plan(n):
             f'data-mn="{_es_eur(nm)}" data-an="{_es_eur(na)}" data-hm="{hm}" data-ha="{ha}"><h3>{nom}</h3><p class="tf-para">{para}</p>'
             f'<p class="tf-eur es-ab"><b class="es-v">{_es_eur(fm)}</b><small class="es-u">al mes</small></p>'
             f'<p class="tf-mas es-ab"><span>Precio normal: <span class="es-n">{_es_eur(nm)} al mes</span></span><span>IVA incluido</span></p>'
+            f'<p class="tf-eur es-ce"><b>{_es_eur(nm)}</b><small>al mes</small></p><p class="tf-mas es-ce"><span>O {_es_eur(na)} al año. IVA incluido</span></p>'
             f'<ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>{b}</article>')
 
 # Código de «Recomienda FBE Esencial» (25/12/2026): APAGADO. Con FBE_RECOMIENDA=1 la reserva enseña un campo para ponerlo (recomienda/campo.py). Apagado, no cambia ni una letra.
@@ -119,7 +121,7 @@ pinta('m')})();</script>'''
 # esencial?esencial=apuntado#precios. Vista previa: ?esencial=cerrado, ?esencial=lleno y ?esencial=apuntado.
 ESEN_LISTA = '208017601319667149'
 _ES_LISTA = f'''<div class="gw-caja es-lista" id="avisame" hidden><form id="es-f" action="https://assets.mailerlite.com/jsonp/1626427/forms/{ESEN_LISTA}/subscribe" method="post" target="_blank" novalidate>
-    <div><h3>Déjame tu correo</h3><p>Te escribo el día que abra, y así no tienes que estar pendiente.</p></div>
+    <div><h3>Déjame tu correo</h3><p>Te escribo el día que se abran las reservas, y así no tienes que estar pendiente.</p></div>
     <div><label for="es-m">Tu correo</label><input id="es-m" type="email" name="fields[email]" autocomplete="email" inputmode="email" required aria-describedby="es-e es-nl" placeholder="nombre@correo.com">
     <p class="gw-web" aria-hidden="true"><label>No rellenes esto<input type="text" name="web" tabindex="-1" autocomplete="off"></label></p><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
     <p class="gw-mal" id="es-e" role="alert" hidden></p><button class="btn" type="submit">Avísame cuando abra</button>
@@ -142,15 +144,15 @@ _ES_BOL = '<a class="btn peq" href="newsletter.html#alta">Apuntarme al boletín<
 _ES_ABRE_ISO = f'{ESEN_ABRE.isoformat()}T00:00:00+01:00' if ESEN_ABRE else '9999-12-31T00:00:00+01:00'   # sin fecha: nunca se activan los botones
 _ES_PRONTO = f'Desde el {_es_f(ESEN_ABRE, False)}' if ESEN_ABRE else 'Muy pronto'
 def _es_avisos(lista): return ''.join([   # lista: el boton de «cerrado» y «lleno» (en esencial.html va el formulario debajo; en la reserva, un enlace a el)
-    _es_aviso('cerrado', 'Las plazas de esta tanda están cerradas.', 'Te aviso por correo cuando abra la siguiente.', lista('cerrado')),
+    _es_aviso('cerrado', 'Las plazas de esta tanda están cerradas.', f'La siguiente está prevista para el {_es_f(ESEN_SIG)}. Te aviso por correo cuando se abran las reservas.', lista('cerrado')),
     _es_aviso('pronto', f'Las reservas abren el {_es_f(ESEN_ABRE)}.' if ESEN_ABRE else 'Las reservas abren muy pronto.',
               f'Ese día ya puedes reservar tu plaza. Empezamos todos el {_es_f(ESEN_INICIO)}.' if ESEN_ABRE else f'Cuando abran, podrás reservar tu plaza en esta misma página. Empezamos todos el {_es_f(ESEN_INICIO)}.'),
     _es_aviso('casi', 'Ahora mismo no quedan plazas libres.', 'Hay reservas a medias: si alguna no se termina, su plaza vuelve a quedar libre en media hora.', '<a class="btn peq" href="esencial.html#precios">Volver a probar</a>'),
-    _es_aviso('lleno', f'Las {ESEN_PLAZAS} plazas ya están reservadas.', 'Te aviso por correo cuando abra la siguiente tanda.', lista('lleno')),
+    _es_aviso('lleno', f'Las {ESEN_PLAZAS} plazas ya están reservadas.', f'La siguiente tanda está prevista para el {_es_f(ESEN_SIG)}. Te aviso por correo cuando se abran las reservas.', lista('lleno')),
     _es_aviso('lleno-lista', f'Las {ESEN_PLAZAS} plazas de la lista de espera ya están reservadas.', f'El {_es_f(ESEN_VIDEO)}, con el vídeo, se abren {ESEN_PLAZAS} plazas más para empezar el mismo día. Lo aviso en el boletín.', _ES_BOL),
     _es_aviso('error', 'No se ha podido abrir el pago.', f'Vuelve a probar en unos minutos. Si sigue sin ir, escríbeme a {_CCM}.'),
 ])
-_ES_AVISOS = _es_avisos(lambda k: '') + _es_aviso('apuntado', 'Ya estás en la lista.', 'Te escribo en cuanto abra la siguiente tanda.')
+_ES_AVISOS = _es_avisos(lambda k: '') + _es_aviso('apuntado', 'Ya estás en la lista.', f'Te escribo cuando se abran las reservas de la siguiente tanda, prevista para el {_es_f(ESEN_SIG)}.')
 # Imágenes de la tanda 1 (11/12/2026): encima de cada paso y de cada freno, y junto a cada fecha. Cada grupo solo sale si están
 # todas sus imágenes en web-img/ (es-paso-1..4, es-freno-1..4, es-fecha-1..3, 720 x 720); si falta una, ese grupo queda como antes.
 _ES4 = T4('es-no-lleva', 'es-para-ti', 'es-no-para-ti')  # tanda 4 de imagenes
@@ -161,7 +163,8 @@ def _ES_IMG(n, clase='es-img'): return ilus(n, clase) if _ES_GR[n.split('-')[1]]
 # Boton del App Store bajo las capturas (18/12/2026; apagado hasta el 3/1 con TIENDAS de sitio-cab.py). Lleva a la pagina de
 # producto «FBE Esencial». En la app de iPhone se compra al precio normal (decision de Pelayo del 15/12/2026), de ahi la ultima frase.
 _ES_TIENDA = (f'\n  <div class="tienda-fila sube">{tiendas(APP_IOS_ESEN, "esencial", True)}<p>La app se llama FBE Equipo y está en el App Store y en Google Play. '
-              'Si reservas aquí, entras en ella con tu misma cuenta. El precio de fundador solo está en esta página.</p></div>') if TIENDAS else ''
+              '<span class="es-ab">Si reservas aquí, entras en ella con tu misma cuenta. El precio de fundador solo está en esta página.</span>'
+              '<span class="es-ce">En el iPhone no hace falta esperar a la siguiente tanda: puedes suscribirte dentro de la app y empiezas el lunes siguiente.</span></p></div>') if TIENDAS else ''
 _es_cuerpo = f'''
 <section id="como"><div class="in"><div class="entrada sube"><h2>Cómo funciona</h2><p>Cuatro pasos. Desde ahí, cada semana la prepara la app.</p></div>
   <ol class="tf-pasos sube{_ES_PASO_C}"><li>{_ES_IMG("es-paso-1")}<b>Reservas tu plaza</b><span>Eliges nivel y si pagas al mes o al año, y dejas tu tarjeta.<span class="es-ab"> No se cobra nada hasta el {_es_f(ESEN_INICIO)}, cuando empezamos todos.</span></span></li><li>{_ES_IMG("es-paso-2")}<b>Rellenas el cuestionario</b><span>Tu objetivo, tus días, tu material y unas preguntas de salud. Si en ellas sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo.</span></li><li>{_ES_IMG("es-paso-3")}<b>Empiezas<span class="es-ab"> el {_es_f(ESEN_INICIO)}</span></b><span>Si no entrenas, con las cuatro semanas de la guía <a href="guia-primeras-semanas/">«Cómo empezar»</a>. Si ya entrenas, con la plantilla de tu nivel.</span></li><li>{_ES_IMG("es-paso-4")}<b>Cada semana, la siguiente</b><span>Apuntas kilos y repeticiones y, con eso, la app te prepara la semana siguiente con mis reglas de progresión.</span></li></ol>
@@ -207,7 +210,7 @@ open(f'{SAL}/esencial.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial.
 {_ES_CAB_V}
 <header class="hero mini t-esencial foto" id="inicio">{ANILLOS}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / FBE Esencial</span><h1>Entrena por tu cuenta, con mis reglas de progresión.</h1><p class="sub">FBE Esencial es la app con la que trabajo con mis atletas, sin seguimiento personal: te dice qué toca cada día, apuntas lo que haces y cada semana te prepara la siguiente.<span class="es-ab"> Plazas de fundador para empezar todos el {_es_f(ESEN_INICIO)}.</span></p>{_es_cta}</div><div class="pa-hero">{_ES_HOY.replace(' loading="lazy"', ' fetchpriority="high"')}</div></div></header>
 <main id="contenido">{_es_cuerpo}</main>
-<section class="cierre">{ANILLOS}<div class="marca-agua">{LOBO}</div><div class="in sube"><div class="es-ab"><h2>¿Empezamos el {_es_f(ESEN_INICIO, False)}?</h2><p>Plazas de fundador hasta el {_es_f(ESEN_CIERRE)}, o hasta que se llenen.</p><a class="btn claro" href="#precios">Ver precios</a></div><div class="es-ce"><h2>¿Te aviso de la siguiente tanda?</h2><p>Déjame tu correo y te escribo el día que abra.</p><a class="btn claro" href="#avisame">Avísame cuando abra</a></div></div></section>
+<section class="cierre">{ANILLOS}<div class="marca-agua">{LOBO}</div><div class="in sube"><div class="es-ab"><h2>¿Empezamos el {_es_f(ESEN_INICIO, False)}?</h2><p>Plazas de fundador hasta el {_es_f(ESEN_CIERRE)}, o hasta que se llenen.</p><a class="btn claro" href="#precios">Ver precios</a></div><div class="es-ce"><h2>¿Te aviso de la siguiente tanda?</h2><p>Está prevista para el {_es_f(ESEN_SIG)}. Déjame tu correo y te escribo cuando se abran las reservas.</p><a class="btn claro" href="#avisame">Avísame cuando abra</a></div></div></section>
 {PIE}
 {FIJO_ES}
 <script src="fbe.js"></script></body></html>''')
