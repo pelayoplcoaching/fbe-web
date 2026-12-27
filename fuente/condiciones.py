@@ -9,7 +9,8 @@
 # y la casilla de la reserva de FBE Esencial (CONDICIONES en fuente/formularios/funciones/esencial.mjs).
 # No inventar datos: lo que falta va como pendiente.
 COND_BORRADOR = False   # publicadas el 11/12/2026 con el OK de Pelayo (seguro aceptado, plan anual confirmado por un profesional, sin pendientes)
-COND_VERSION = 'Versión del 18 de diciembre de 2026'
+COND_VERSION = 'Versión del 27 de diciembre de 2026'
+# 27/12/2026 (OK de Pelayo, 11:14): «Donde funciona» nombra tambien la app de Google Play (en produccion desde el 24/12). Solo cambia esa frase.
 # 18/12/2026 (OK de Pelayo a sacar una version nueva): «Donde funciona» ya no dice «sin instalar nada de ninguna tienda» (la app
 # FBE Equipo esta en el App Store y quien reserva en la web entra en ella con su cuenta) y punto nuevo «Si te suscribes desde la app
 # de iPhone» con lo que decidio el 15/12/2026: desde el 3/1, precio normal, cobra Apple, sin la garantia de 14 dias. Nadie habia
@@ -20,7 +21,7 @@ COND_VERSION = 'Versión del 18 de diciembre de 2026'
 # garantía, aviso por correo si falla un cobro, primer párrafo según los servicios incluidos y la baja del anual «a confirmar».
 # Cuestionario de salud decidido por Pelayo ese mismo día: si no puede empezar porque el médico no da el visto bueno, se devuelve
 # lo pagado y se da de baja, aunque hayan pasado los 14 días de la garantía.
-COND_FECHA = '2026-12-18'   # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
+COND_FECHA = '2026-12-27'   # fecha de la version publicada, 'AAAA-MM-DD' (C14: condiciones-pdf.mjs guarda condiciones-<fecha>.pdf y no la borra nunca)
 COND_TEL = '623 762 105'   # C1: linea de Pepephone en eSIM en su movil (la contrato Pelayo el 9/12/2026; solo para FBE)
 COND_HORARIO = 'de lunes a viernes, de 17:00 a 19:00, hora de Madrid'   # el que dio Pelayo el 9/12/2026
 _C_TEL = f'<a href="tel:+34{COND_TEL.replace(" ", "")}">{COND_TEL}</a> ({COND_HORARIO})' if COND_TEL else None
@@ -153,7 +154,7 @@ _COND_TXT = f"""<section class="cond"><div class="in"><div class="prosa">
 _C_DISP = ('FBE Esencial funciona como app web: se abre en el navegador y se puede añadir a la pantalla de inicio. '
            'Funciona en iPhone y iPad con iOS 15 o posterior, en Safari; en Android, con Chrome u otro navegador actualizado; y en el ordenador, '
            'con Chrome, Edge, Firefox o Safari actualizados. En iPhone y iPad, los avisos al móvil necesitan iOS 16.4 o posterior y la app añadida a la pantalla de inicio. '
-           'En iPhone también puedes usarla con la app FBE Equipo del App Store, entrando con tu misma cuenta.')
+           'En iPhone y en Android también puedes usarla con la app FBE Equipo, del App Store o de Google Play, entrando con tu misma cuenta.')
 # Lo que no incluye FBE Esencial: lo mismo que «Lo que no lleva» de su página (ESEN_NO, esencial.py)
 _C_ESEN_NO = _c_items(f'{t} ({_c_min(d).rstrip(".")})' for t, d in ESEN_NO)
 # Apartado de cada servicio. Los que no entran en COND_SERV no se publican; en el borrador salen plegados al final.

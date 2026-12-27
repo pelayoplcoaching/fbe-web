@@ -42,8 +42,8 @@ def tienda_ap(url, desde):
 # igual de alto o mas que los de otras tiendas, y un cuarto de su alto libre alrededor. En Android la app es solo para usarla: no vende nada.
 APP_AND = 'https://play.google.com/store/apps/details?id=com.fuerzabasadaenevidencia.equipo&hl=es'
 # TIENDAS_APP: los dos botones donde se habla de la app en general (Programas, La app por dentro y la duda de la portada). Va aparte de
-# FBE Esencial para poder encenderlo antes. TIENDAS enciende los dos.
-TIENDAS_APP = TIENDAS or os.environ.get('FBE_TIENDAS_APP') == '1'
+# FBE Esencial para poder encenderlo antes. Encendido el 27/12/2026 con el OK de Pelayo ("Sube y anade si"); FBE Esencial espera al 3/1 (TIENDAS).
+TIENDAS_APP = True
 def tienda_gp(desde):
     return (f'<a class="tienda-ap tienda-gp" href="{APP_AND.replace("&", "&amp;")}" target="_blank" rel="noopener" data-umami-event="Google Play" data-umami-event-desde="{desde}">'
             '<img src="img/google-play-es.svg" width="135" height="40" alt="Descargar en Google Play" loading="lazy" decoding="async"></a>')
