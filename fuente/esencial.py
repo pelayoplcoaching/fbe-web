@@ -89,8 +89,8 @@ def _es_plan(n):
          if hm else '<a class="btn peq es-b" role="link" aria-disabled="true">Muy pronto</a>')
     return (f'<article class="plan tf es-plan n{1 if k == "ent" else 2} sube" id="{"entrenamiento" if k == "ent" else "nutricion"}" data-nivel="{k}" data-m="{_es_eur(fm)}" data-a="{_es_eur(fa)}" '
             f'data-mn="{_es_eur(nm)}" data-an="{_es_eur(na)}" data-hm="{hm}" data-ha="{ha}"><h3>{nom}</h3><p class="tf-para">{para}</p>'
-            f'<p class="tf-eur"><b class="es-v">{_es_eur(fm)}</b><small class="es-u">al mes</small></p>'
-            f'<p class="tf-mas"><span>Precio normal: <span class="es-n">{_es_eur(nm)} al mes</span></span><span>IVA incluido</span></p>'
+            f'<p class="tf-eur es-ab"><b class="es-v">{_es_eur(fm)}</b><small class="es-u">al mes</small></p>'
+            f'<p class="tf-mas es-ab"><span>Precio normal: <span class="es-n">{_es_eur(nm)} al mes</span></span><span>IVA incluido</span></p>'
             f'<ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>{b}</article>')
 
 # Código de «Recomienda FBE Esencial» (25/12/2026): APAGADO. Con FBE_RECOMIENDA=1 la reserva enseña un campo para ponerlo (recomienda/campo.py). Apagado, no cambia ni una letra.
@@ -101,8 +101,11 @@ else:
 ES_JS = '''<script>(function(){var D=document,g=D.getElementById('es-per'),s=D.getElementById('precios');if(!g||!s)return;
 var T=Date.now(),A=new Date(s.getAttribute('data-abre')).getTime(),C=new Date(s.getAttribute('data-cierra')).getTime(),
 q=(location.search.match(/[?&]esencial=([a-z-]+)/)||[])[1]||'',
-est=/^(pronto|casi|lleno|lleno-lista|cerrado|error)$/.test(q)?q:q==='abierto'?'':(s.getAttribute('data-lleno')==='1'||T>C)?'cerrado':T<A?'pronto':'';
-if(est){s.setAttribute('data-estado',est);var av=s.querySelector('[data-aviso="'+est+'"]');if(av)av.hidden=false}
+est=/^(pronto|casi|lleno|lleno-lista|cerrado|error)$/.test(q)?q:q==='abierto'?'':(s.getAttribute('data-lleno')==='1'||T>C)?'cerrado':T<A?'pronto':'',ap=q==='apuntado',L=D.getElementById('avisame');
+if(est){s.setAttribute('data-estado',est);var av=s.querySelector('[data-aviso="'+est+'"]');if(av&&!(ap&&est==='cerrado'))av.hidden=false}
+if(ap)s.querySelector('[data-aviso="apuntado"]').hidden=false;
+if(est==='cerrado'){D.documentElement.setAttribute('data-esen','cerrado');D.addEventListener('DOMContentLoaded',function(){[].forEach.call(D.querySelectorAll('a[href="#precios"]'),function(a){a.setAttribute('href','#avisame');a.textContent='Avísame'})})}
+if(L&&!ap&&(est==='cerrado'||est==='lleno')){L.hidden=false;if(location.hash==='#avisame')L.scrollIntoView()}
 function pinta(p){[].forEach.call(g.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===p?'true':'false')});
 [].forEach.call(s.querySelectorAll('.es-plan'),function(c){var d=c.dataset,b=c.querySelector('.es-b'),h=d['h'+p],u=p==='m'?'al mes':'al año';
 c.querySelector('.es-v').textContent=d[p];c.querySelector('.es-u').textContent=u;c.querySelector('.es-n').textContent=d[p+'n']+' '+u;
@@ -110,6 +113,26 @@ if(h&&est!=='pronto'){b.setAttribute('href',h);b.removeAttribute('aria-disabled'
 else{b.removeAttribute('href');b.setAttribute('role','link');b.setAttribute('aria-disabled','true');b.textContent=h?s.getAttribute('data-pronto'):'Muy pronto';b.removeAttribute('data-umami-event')}})}
 g.addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)pinta(b.getAttribute('data-p'))});
 pinta('m')})();</script>'''
+# ---- Lista de espera (27/12/2026; Pelayo: «Haz los 4»). Con las plazas cerradas o llenas, la pagina ensena un formulario propio que envia al
+# de MailerLite «FBE Esencial · Avísame cuando abra (web)» (208017601319667149, copia del de febrero, doble confirmacion) y mete en el
+# grupo del mismo nombre (208017320874870222). No entra en «Atletas PL coaching», para que no salte la bienvenida. Al confirmar se vuelve a
+# esencial?esencial=apuntado#precios. Vista previa: ?esencial=cerrado, ?esencial=lleno y ?esencial=apuntado.
+ESEN_LISTA = '208017601319667149'
+_ES_LISTA = f'''<div class="gw-caja es-lista" id="avisame" hidden><form id="es-f" action="https://assets.mailerlite.com/jsonp/1626427/forms/{ESEN_LISTA}/subscribe" method="post" target="_blank" novalidate>
+    <div><h3>Déjame tu correo</h3><p>Te escribo el día que abra, y así no tienes que estar pendiente.</p></div>
+    <div><label for="es-m">Tu correo</label><input id="es-m" type="email" name="fields[email]" autocomplete="email" inputmode="email" required aria-describedby="es-e es-nl" placeholder="nombre@correo.com">
+    <p class="gw-web" aria-hidden="true"><label>No rellenes esto<input type="text" name="web" tabindex="-1" autocomplete="off"></label></p><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+    <p class="gw-mal" id="es-e" role="alert" hidden></p><button class="btn" type="submit">Avísame cuando abra</button>
+    <p class="gw-n" id="es-nl">También te llega el boletín de los domingos. Te das de baja cuando quieras. <a href="{PRIV}">Privacidad</a>.</p></div></form>
+  <div id="es-ok" class="gw-ok" tabindex="-1" hidden><h3>Mira tu correo</h3><p>Si es la primera vez que te apuntas, te pido un clic para confirmar que eres tú; sin él no te puedo escribir. Si no lo ves, busca en Spam o en Promociones.</p></div></div>'''
+ES_LJS = '''<script>(function(){var D=document,f=D.getElementById('es-f');if(!f||!window.fetch||!window.FormData)return;var b=f.querySelector('button'),e=D.getElementById('es-e'),c=f.elements['fields[email]'],t=b.textContent;
+function mal(x){e.textContent=x;e.hidden=false;c.setAttribute('aria-invalid','true');c.focus();b.disabled=false;b.textContent=t}
+c.addEventListener('input',function(){e.hidden=true;c.removeAttribute('aria-invalid')});
+f.addEventListener('submit',function(ev){ev.preventDefault();if(f.elements.web.value)return;var v=c.value.trim();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v))return mal('Revisa el correo: falta algo o sobra un espacio.');
+b.disabled=true;b.textContent='Enviando…';var d=new FormData(f);d.delete('web');d.set('fields[email]',v);
+fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(r){if(!r.success)return mal('MailerLite no ha aceptado ese correo. Revísalo o prueba con otro.');
+f.hidden=true;var s=D.getElementById('es-ok');s.hidden=false;s.focus();if(window.umami)umami.track('FBE Esencial: avísame')
+}).catch(function(){mal('No he podido enviarlo. Comprueba la conexión y vuelve a probar.')})})})();</script>'''
 
 _es_cierra = f'{ESEN_CIERRE.isoformat()}T23:59:59+01:00'
 # Avisos de #precios: los enseña ES_JS según el estado (data-aviso). Ver la cabecera de este archivo.
@@ -118,15 +141,16 @@ def _es_aviso(k, t, u, boton=''):
 _ES_BOL = '<a class="btn peq" href="newsletter.html#alta">Apuntarme al boletín</a>'
 _ES_ABRE_ISO = f'{ESEN_ABRE.isoformat()}T00:00:00+01:00' if ESEN_ABRE else '9999-12-31T00:00:00+01:00'   # sin fecha: nunca se activan los botones
 _ES_PRONTO = f'Desde el {_es_f(ESEN_ABRE, False)}' if ESEN_ABRE else 'Muy pronto'
-_ES_AVISOS = ''.join([
-    _es_aviso('cerrado', 'Las plazas de esta tanda están cerradas.', 'Aviso en el boletín cuando abra la siguiente.', _ES_BOL),
+def _es_avisos(lista): return ''.join([   # lista: el boton de «cerrado» y «lleno» (en esencial.html va el formulario debajo; en la reserva, un enlace a el)
+    _es_aviso('cerrado', 'Las plazas de esta tanda están cerradas.', 'Te aviso por correo cuando abra la siguiente.', lista('cerrado')),
     _es_aviso('pronto', f'Las reservas abren el {_es_f(ESEN_ABRE)}.' if ESEN_ABRE else 'Las reservas abren muy pronto.',
               f'Ese día ya puedes reservar tu plaza. Empezamos todos el {_es_f(ESEN_INICIO)}.' if ESEN_ABRE else f'Cuando abran, podrás reservar tu plaza en esta misma página. Empezamos todos el {_es_f(ESEN_INICIO)}.'),
     _es_aviso('casi', 'Ahora mismo no quedan plazas libres.', 'Hay reservas a medias: si alguna no se termina, su plaza vuelve a quedar libre en media hora.', '<a class="btn peq" href="esencial.html#precios">Volver a probar</a>'),
-    _es_aviso('lleno', f'Las {ESEN_PLAZAS} plazas ya están reservadas.', 'Aviso en el boletín cuando abra la siguiente tanda.', _ES_BOL),
+    _es_aviso('lleno', f'Las {ESEN_PLAZAS} plazas ya están reservadas.', 'Te aviso por correo cuando abra la siguiente tanda.', lista('lleno')),
     _es_aviso('lleno-lista', f'Las {ESEN_PLAZAS} plazas de la lista de espera ya están reservadas.', f'El {_es_f(ESEN_VIDEO)}, con el vídeo, se abren {ESEN_PLAZAS} plazas más para empezar el mismo día. Lo aviso en el boletín.', _ES_BOL),
     _es_aviso('error', 'No se ha podido abrir el pago.', f'Vuelve a probar en unos minutos. Si sigue sin ir, escríbeme a {_CCM}.'),
 ])
+_ES_AVISOS = _es_avisos(lambda k: '') + _es_aviso('apuntado', 'Ya estás en la lista.', 'Te escribo en cuanto abra la siguiente tanda.')
 # Imágenes de la tanda 1 (11/12/2026): encima de cada paso y de cada freno, y junto a cada fecha. Cada grupo solo sale si están
 # todas sus imágenes en web-img/ (es-paso-1..4, es-freno-1..4, es-fecha-1..3, 720 x 720); si falta una, ese grupo queda como antes.
 _ES4 = T4('es-no-lleva', 'es-para-ti', 'es-no-para-ti')  # tanda 4 de imagenes
@@ -140,7 +164,7 @@ _ES_TIENDA = (f'\n  <div class="tienda-fila sube">{tiendas(APP_IOS_ESEN, "esenci
               'Si reservas aquí, entras en ella con tu misma cuenta. El precio de fundador solo está en esta página.</p></div>') if TIENDAS else ''
 _es_cuerpo = f'''
 <section id="como"><div class="in"><div class="entrada sube"><h2>Cómo funciona</h2><p>Cuatro pasos. Desde ahí, cada semana la prepara la app.</p></div>
-  <ol class="tf-pasos sube{_ES_PASO_C}"><li>{_ES_IMG("es-paso-1")}<b>Reservas tu plaza</b><span>Eliges nivel y si pagas al mes o al año, y dejas tu tarjeta. No se cobra nada hasta el {_es_f(ESEN_INICIO)}, cuando empezamos todos.</span></li><li>{_ES_IMG("es-paso-2")}<b>Rellenas el cuestionario</b><span>Tu objetivo, tus días, tu material y unas preguntas de salud. Si en ellas sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo.</span></li><li>{_ES_IMG("es-paso-3")}<b>Empiezas el {_es_f(ESEN_INICIO)}</b><span>Si no entrenas, con las cuatro semanas de la guía <a href="guia-primeras-semanas/">«Cómo empezar»</a>. Si ya entrenas, con la plantilla de tu nivel.</span></li><li>{_ES_IMG("es-paso-4")}<b>Cada semana, la siguiente</b><span>Apuntas kilos y repeticiones y, con eso, la app te prepara la semana siguiente con mis reglas de progresión.</span></li></ol>
+  <ol class="tf-pasos sube{_ES_PASO_C}"><li>{_ES_IMG("es-paso-1")}<b>Reservas tu plaza</b><span>Eliges nivel y si pagas al mes o al año, y dejas tu tarjeta.<span class="es-ab"> No se cobra nada hasta el {_es_f(ESEN_INICIO)}, cuando empezamos todos.</span></span></li><li>{_ES_IMG("es-paso-2")}<b>Rellenas el cuestionario</b><span>Tu objetivo, tus días, tu material y unas preguntas de salud. Si en ellas sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo.</span></li><li>{_ES_IMG("es-paso-3")}<b>Empiezas<span class="es-ab"> el {_es_f(ESEN_INICIO)}</span></b><span>Si no entrenas, con las cuatro semanas de la guía <a href="guia-primeras-semanas/">«Cómo empezar»</a>. Si ya entrenas, con la plantilla de tu nivel.</span></li><li>{_ES_IMG("es-paso-4")}<b>Cada semana, la siguiente</b><span>Apuntas kilos y repeticiones y, con eso, la app te prepara la semana siguiente con mis reglas de progresión.</span></li></ol>
 </div></section>
 <section class="hoja pa-movil-s es-app"><div class="in">
   <div class="sube"><div class="entrada" style="text-align:left;margin-inline:0"><h2>Lo que ves en la app</h2><p>Qué toca hoy, con cada ejercicio, y al acabar, tu progreso: sale solo de lo que apuntas en cada sesión, sin rellenar nada aparte.</p></div>
@@ -151,19 +175,20 @@ _es_cuerpo = f'''
   <ol class="es-frenos sube{_ES_FRENO_C}"><li>{_ES_IMG("es-freno-1")}<b>Parte de lo que hiciste</b><span>Si un día mueves menos peso del previsto, la semana siguiente parte de lo que hiciste, no de lo previsto.</span></li><li>{_ES_IMG("es-freno-2")}<b>Pregunta si ve una errata</b><span>Si un dato parece mal apuntado, te pregunta antes de preparar la semana. Si lo confirmas, se usa.</span></li><li>{_ES_IMG("es-freno-3")}<b>No sube a costa de repeticiones</b><span>Si al subir el peso fueras a quedarte por debajo de tu mínimo de repeticiones, no lo sube: antes suma repeticiones.</span></li><li>{_ES_IMG("es-freno-4")}<b>Baja si te atascas</b><span>Si dos semanas seguidas te quedas por debajo de tu rango, baja un escalón el peso para volver a él.</span></li></ol>
 </div></section>
 <section class="hoja" id="precios" data-abre="{_ES_ABRE_ISO}" data-cierra="{_es_cierra}" data-pronto="{_ES_PRONTO}"{' data-lleno="1"' if ESEN_LLENO else ''}><div class="in">
-  <div class="tf-barra sube"><div><h2>Precio de fundador</h2><p>Lo mantienes mientras sigas suscrito. Si te das de baja y vuelves, pagas el normal.</p></div>
+  <div class="tf-barra sube"><div><h2><span class="es-ab">Precio de fundador</span><span class="es-ce">Los dos niveles</span></h2><p class="es-ab">Lo mantienes mientras sigas suscrito. Si te das de baja y vuelves, pagas el normal.</p></div>
     <div class="tf-per" id="es-per" role="group" aria-label="Forma de pago"><button type="button" data-p="m" aria-pressed="true">Mensual</button><button type="button" data-p="a" aria-pressed="false">Anual<small>2 meses gratis</small></button></div></div>
   {_ES_AVISOS}
+  {_ES_LISTA}
   <div class="planes es-planes">{"".join(_es_plan(n) for n in ESEN_NIV)}</div>
-  <div class="es-seguros sube"><div class="es-garantia es-hoy"><i>{ico("candado")}</i><div><b>Hoy no pagas nada</b><span>Reservas con tu tarjeta y el primer cobro es el {_es_f(ESEN_INICIO)}. Si te das de baja antes, no se cobra nada.</span></div></div>
+  <div class="es-seguros sube"><div class="es-garantia es-hoy es-ab"><i>{ico("candado")}</i><div><b>Hoy no pagas nada</b><span>Reservas con tu tarjeta y el primer cobro es el {_es_f(ESEN_INICIO)}. Si te das de baja antes, no se cobra nada.</span></div></div>
     <div class="es-garantia"><i>{ico("medalla")}</i><div><b>Garantía de 14 días</b><span>{ESEN_GAR}</span></div></div></div>
-  <p class="tf-nota sube" style="text-align:center">Todos los precios llevan el IVA incluido. {ESEN_ANUAL} {ESEN_PLAZAS} plazas, hasta el {_es_f(ESEN_CIERRE)} o hasta que se llenen. Para mayores de 18 años que vivan en España o en otro país de la UE.</p>
+  <p class="tf-nota sube es-ab" style="text-align:center">Todos los precios llevan el IVA incluido. {ESEN_ANUAL} {ESEN_PLAZAS} plazas, hasta el {_es_f(ESEN_CIERRE)} o hasta que se llenen. Para mayores de 18 años que vivan en España o en otro país de la UE.</p>
 </div></section>
 <section id="no-lleva"><div class="in"><div class="entrada sube">{ENT_IMG("es-no-lleva", _ES4)}<h2>Lo que no lleva</h2><p>Para que sepas desde el principio qué es y qué no es.</p></div>
   <ul class="es-no sube">{_ES_NO_LI}</ul>
   <div class="calc sube" style="margin-top:2rem"><div><h3>¿Prefieres que lo revise yo cada semana?</h3><p>Eso son los programas con seguimiento: plan a medida, revisión semanal y contacto conmigo por la app. <b>Desde {DESDE} € al trimestre.</b></p></div><div><a class="btn claro" href="programas.html">Ver los programas</a></div></div>
 </div></section>
-<section class="hoja" id="fechas"><div class="in dos">
+<section class="hoja es-ab" id="fechas"><div class="in dos">
   <div class="entrada sube" style="text-align:left;margin-inline:0"><h2>Las fechas</h2><p>Empezamos todos a la vez: en la comunidad vais por la misma semana.</p></div>
   <ol class="es-fechas sube{_ES_FECHA_C}"><li>{_ES_IMG("es-fecha-1", "es-mini")}<span class="es-cuando">Hasta el {_es_f(ESEN_CIERRE)}</span><b>Reservas</b><span>O hasta que se llenen las {ESEN_PLAZAS} plazas.</span></li><li>{_ES_IMG("es-fecha-2", "es-mini")}<span class="es-cuando">{_es_f(ESEN_INICIO).capitalize()}</span><b>Semana 1</b><span>Todos empezamos el mismo día. Ese día se cobra la primera cuota.</span></li><li>{_ES_IMG("es-fecha-3", "es-mini")}<span class="es-cuando">Cada semana</span><b>Tu semana siguiente</b><span>La prepara la app con lo que apuntas, con mis reglas de progresión y los cuatro frenos.</span></li></ol>
 </div></section>
@@ -172,17 +197,17 @@ _es_cuerpo = f'''
   <div class="no">{ilus("es-no-para-ti", "encaje-img") if _ES4 else ""}<h3>No es para ti si…</h3><ul><li>Quieres que alguien revise tu técnica o tu semana: para eso están los <a href="programas.html">programas</a></li><li>Necesitas que alguien supervise tus sesiones por una enfermedad o una lesión</li><li>Ya entrenas conmigo: ya tienes la app y mi seguimiento</li></ul></div>
 </div></div></section>
 <section class="hoja" id="preguntas"><div class="in"><div class="entrada sube"><h2>Preguntas</h2></div>
-  <div class="faq sube"><details><summary>¿Necesito experiencia?</summary><p>No. Si empiezas de cero o vuelves tras mucho tiempo, las cuatro primeras semanas son las de la guía «Cómo empezar», en la app. Si ya entrenas, empiezas con la plantilla de tu nivel.</p></details><details><summary>¿Cuántos días a la semana?</summary><p>Si empiezas de cero, dos: las cuatro semanas de la guía y, desde la quinta, una plantilla de dos días. Si ya entrenas, los que pongas en el cuestionario.</p></details><details><summary>¿Qué material necesito?</summary><p>La plantilla se elige con el material que pongas en el cuestionario. Las cuatro semanas de la guía son de gimnasio, y cada ejercicio trae su alternativa.</p></details><details><summary>¿Hablo contigo?</summary><p>No hay chat conmigo ni reviso tu semana: eso lo llevan los <a href="programas.html">programas con seguimiento</a>. Para las dudas, la app trae respuestas a las más frecuentes, con buscador, y la comunidad.</p></details><details><summary>¿Y si tengo una enfermedad o tomo medicación?</summary><p>Antes de empezar contestas unas preguntas de salud. Si sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo. Si quieres saberlo ya, tienes la herramienta <a href="revision-medica.html">¿Necesito revisión médica antes de entrenar?</a></p></details><details><summary>¿Y si me duele algo?</summary><p>La app no valora el dolor. Si con el esfuerzo notas dolor u opresión en el pecho, falta de aire que no cuadra con lo que estás haciendo, mareos o palpitaciones, para y habla con tu médico. Para las molestias al entrenar tienes el <a href="semaforo-dolor.html">semáforo del dolor</a>.</p></details><details><summary>¿Es lo mismo que la guía gratis?</summary><p>La guía son las cuatro semanas en papel. En la app, además, apuntas kilos y repeticiones, guarda tus marcas en la cuarta semana y, desde la quinta, te prepara cada semana la siguiente.</p></details><details><summary>¿Cuándo se me cobra?</summary><p>Al reservar dejas tu tarjeta, pero no se cobra nada. La primera cuota se cobra el {_es_f(ESEN_INICIO)} y, desde ahí, cada mes o cada año, según lo que elijas, con el mismo precio de fundador.</p></details><details><summary>¿Puedo darme de baja?</summary><p>Sí, cuando quieras, desde <a href="{ESEN_PORTAL}" rel="noopener">tu suscripción</a>, con el correo con el que reservaste. Sigues dentro hasta el final del periodo que hayas pagado, y si te das de baja antes del {_es_f(ESEN_INICIO, False)}, no se cobra nada. Si vuelves más adelante, pagas el precio normal.</p></details><details><summary>¿Y si se llenan las plazas?</summary><p>Aviso en el <a href="newsletter.html#alta">boletín</a> cuando abra la siguiente tanda.</p></details></div>
+  <div class="faq sube"><details><summary>¿Necesito experiencia?</summary><p>No. Si empiezas de cero o vuelves tras mucho tiempo, las cuatro primeras semanas son las de la guía «Cómo empezar», en la app. Si ya entrenas, empiezas con la plantilla de tu nivel.</p></details><details><summary>¿Cuántos días a la semana?</summary><p>Si empiezas de cero, dos: las cuatro semanas de la guía y, desde la quinta, una plantilla de dos días. Si ya entrenas, los que pongas en el cuestionario.</p></details><details><summary>¿Qué material necesito?</summary><p>La plantilla se elige con el material que pongas en el cuestionario. Las cuatro semanas de la guía son de gimnasio, y cada ejercicio trae su alternativa.</p></details><details><summary>¿Hablo contigo?</summary><p>No hay chat conmigo ni reviso tu semana: eso lo llevan los <a href="programas.html">programas con seguimiento</a>. Para las dudas, la app trae respuestas a las más frecuentes, con buscador, y la comunidad.</p></details><details><summary>¿Y si tengo una enfermedad o tomo medicación?</summary><p>Antes de empezar contestas unas preguntas de salud. Si sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo. Si quieres saberlo ya, tienes la herramienta <a href="revision-medica.html">¿Necesito revisión médica antes de entrenar?</a></p></details><details><summary>¿Y si me duele algo?</summary><p>La app no valora el dolor. Si con el esfuerzo notas dolor u opresión en el pecho, falta de aire que no cuadra con lo que estás haciendo, mareos o palpitaciones, para y habla con tu médico. Para las molestias al entrenar tienes el <a href="semaforo-dolor.html">semáforo del dolor</a>.</p></details><details><summary>¿Es lo mismo que la guía gratis?</summary><p>La guía son las cuatro semanas en papel. En la app, además, apuntas kilos y repeticiones, guarda tus marcas en la cuarta semana y, desde la quinta, te prepara cada semana la siguiente.</p></details><details class="es-ab"><summary>¿Cuándo se me cobra?</summary><p>Al reservar dejas tu tarjeta, pero no se cobra nada. La primera cuota se cobra el {_es_f(ESEN_INICIO)} y, desde ahí, cada mes o cada año, según lo que elijas, con el mismo precio de fundador.</p></details><details><summary>¿Puedo darme de baja?</summary><p>Sí, cuando quieras, desde <a href="{ESEN_PORTAL}" rel="noopener">tu suscripción</a>, con el correo con el que reservaste. Sigues dentro hasta el final del periodo que hayas pagado<span class="es-ab">, y si te das de baja antes del {_es_f(ESEN_INICIO, False)}, no se cobra nada</span>. Si vuelves más adelante, pagas el precio normal.</p></details><details><summary>¿Y si se llenan las plazas?</summary><p>Aviso en el <a href="newsletter.html#alta">boletín</a> cuando abra la siguiente tanda.</p></details></div>
 </div></section>
-{ES_JS}{_DE_GUARDA}'''
+{ES_JS}{ES_LJS}{_DE_GUARDA}'''
 _es_cta = (f'<div class="cta"><a class="btn claro" href="#precios">Ver precios</a><a class="enl" href="#como">Cómo funciona</a></div>'
            + datos((_es_eur(ESEN_NIV[0][3]), 'al mes, precio de fundador'), (str(ESEN_PLAZAS), 'plazas'), (_ES_ABRE, 'empezamos todos')))
 FIJO_ES = f'<a class="arriba" id="arriba" href="#contenido" aria-label="Volver arriba">{ico("sube")}</a>\n<div class="fijo" id="fijo"><a class="sec" href="#como">Cómo funciona</a><a class="btn claro" href="#precios">Ver precios</a></div>'
 open(f'{SAL}/esencial.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial.html', 'FBE Esencial', 'La app de Fuerza Basada en Evidencia sin seguimiento personal: tu plan de fuerza, preparado cada semana con las reglas de progresión de Pelayo. Plazas de fundador.', '<meta name="robots" content="noindex">')}
 {_ES_CAB_V}
-<header class="hero mini t-esencial foto" id="inicio">{ANILLOS}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / FBE Esencial</span><h1>Entrena por tu cuenta, con mis reglas de progresión.</h1><p class="sub">FBE Esencial es la app con la que trabajo con mis atletas, sin seguimiento personal: te dice qué toca cada día, apuntas lo que haces y cada semana te prepara la siguiente. Plazas de fundador para empezar todos el {_es_f(ESEN_INICIO)}.</p>{_es_cta}</div><div class="pa-hero">{_ES_HOY.replace(' loading="lazy"', ' fetchpriority="high"')}</div></div></header>
+<header class="hero mini t-esencial foto" id="inicio">{ANILLOS}<div class="in"><div class="txt"><span class="miga"><a href="index.html">Inicio</a> / FBE Esencial</span><h1>Entrena por tu cuenta, con mis reglas de progresión.</h1><p class="sub">FBE Esencial es la app con la que trabajo con mis atletas, sin seguimiento personal: te dice qué toca cada día, apuntas lo que haces y cada semana te prepara la siguiente.<span class="es-ab"> Plazas de fundador para empezar todos el {_es_f(ESEN_INICIO)}.</span></p>{_es_cta}</div><div class="pa-hero">{_ES_HOY.replace(' loading="lazy"', ' fetchpriority="high"')}</div></div></header>
 <main id="contenido">{_es_cuerpo}</main>
-<section class="cierre">{ANILLOS}<div class="marca-agua">{LOBO}</div><div class="in sube"><h2>¿Empezamos el {_es_f(ESEN_INICIO, False)}?</h2><p>Plazas de fundador hasta el {_es_f(ESEN_CIERRE)}, o hasta que se llenen.</p><a class="btn claro" href="#precios">Ver precios</a></div></section>
+<section class="cierre">{ANILLOS}<div class="marca-agua">{LOBO}</div><div class="in sube"><div class="es-ab"><h2>¿Empezamos el {_es_f(ESEN_INICIO, False)}?</h2><p>Plazas de fundador hasta el {_es_f(ESEN_CIERRE)}, o hasta que se llenen.</p><a class="btn claro" href="#precios">Ver precios</a></div><div class="es-ce"><h2>¿Te aviso de la siguiente tanda?</h2><p>Déjame tu correo y te escribo el día que abra.</p><a class="btn claro" href="#avisame">Avísame cuando abra</a></div></div></section>
 {PIE}
 {FIJO_ES}
 <script src="fbe.js"></script></body></html>''')
@@ -196,7 +221,7 @@ open(f'{SAL}/esencial.html', 'w', encoding='utf-8').write(f'''{cabeza('esencial.
 _RES_PRIMER = f'{_es_f(ESEN_INICIO)} de {ESEN_INICIO.year}'
 _RES_DATOS = json.dumps({'fn': ESEN_FN, 'pk': ESEN_PK, 'anual': ESEN_ANUAL,
                          'niv': {n[0]: {'nom': n[1], 'm': _es_eur(n[3]), 'a': _es_eur(n[4])} for n in ESEN_NIV}}, ensure_ascii=False)
-_RES_AVISOS = _ES_AVISOS + _es_aviso('elige', 'Elige primero tu plaza.', 'Escoge el nivel y la forma de pago en la página de FBE Esencial.', '<a class="btn peq" href="esencial.html#precios">Ver precios</a>')
+_RES_AVISOS = _es_avisos(lambda k: f'<a class="btn peq" href="esencial.html?esencial={k}#avisame">Avísame cuando abra</a>') + _es_aviso('elige', 'Elige primero tu plaza.', 'Escoge el nivel y la forma de pago en la página de FBE Esencial.', '<a class="btn peq" href="esencial.html#precios">Ver precios</a>')
 RES_JS = """<script>(function(){var D=document,f=D.getElementById('r-form'),R=D.getElementById('reserva');if(!f||!R)return;
 var X=JSON.parse(D.getElementById('r-datos').textContent),q=new URLSearchParams(location.search),n=q.get('n'),p=q.get('p'),prueba=q.get('prueba')==='1',CO=null,listo=false;
 function aviso(k){R.setAttribute('data-estado',k);var a=R.querySelector('[data-aviso="'+k+'"]')||R.querySelector('[data-aviso="error"]');if(a){a.hidden=false;a.classList.add('ya')}f.hidden=true;var r=D.getElementById('r-resumen');if(r)r.hidden=true}

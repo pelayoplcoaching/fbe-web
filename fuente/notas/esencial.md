@@ -86,3 +86,12 @@ Recorrido entero como cliente, pedido por Pelayo («Ponte con 1»). Lo que se en
 - Cómo funciona por dentro (códigos, campo en la reserva, cambio de la función sin aplicar y cuentas de cada mes): `fuente/recomienda/LEEME.md`. Todo apagado: `esencial.html` y `esencial-reserva.html` salen igual que sin esto.
 - Solo sirve con plazas a la venta en la web, y las de fundador se cierran el 10/1. Lo comprado en el iPhone lo cobra Apple: sin código y sin mes gratis.
 - Estilos al final de `equi.css`, prefijo `rcm-`. Prueba: `pruebas/recomienda.mjs`. Decisiones, correos y pregunta para el gestor: doc del proyecto «claude/recomienda-esencial-estado.md».
+
+## Lista de espera «Avísame cuando abra» (27/12/2026, con el OK de Pelayo, «Haz los 4»)
+- Con las plazas cerradas (desde el 10/1 a las 23:59) o llenas, `esencial.html` enseña bajo el aviso un formulario propio (`#avisame`, `_ES_LISTA` y `ES_LJS` de esencial.py). Envía al formulario de MailerLite «FBE Esencial · Avísame cuando abra (web)» (208017601319667149, copia del de febrero, doble confirmación) → grupo «FBE Esencial · Avísame cuando abra» (208017320874870222). No entra en «Atletas PL coaching», para que no salte la bienvenida; el boletín del domingo sí le llega, y el formulario lo dice.
+- Correo de confirmación, cambiado en el panel: asunto «Un clic y te aviso cuando abra FBE Esencial», título, texto y botón («Sí, avísame»). Al confirmar vuelve a `esencial?esencial=apuntado#precios`, que dice «Ya estás en la lista».
+- Vista previa: `?esencial=cerrado`, `?esencial=lleno` y `?esencial=apuntado`. Probado con un envío simulado; falta uno de verdad con un correo suyo.
+- Página cerrada: `ES_JS` pone `data-esen="cerrado"` en `<html>`; `.es-ab` (precio de fundador, plazas, fechas del 11/1, «¿Cuándo se me cobra?») se esconde y `.es-ce` sale. Los botones «Ver precios» pasan a «Avísame». Así no se enseña un precio que ya no se puede coger. Al abrir otra tanda se cambian las constantes de arriba, como siempre.
+- También en `guia-primeras-semanas/` (página y gracias): cerrado, el bloque «¿Y en la semana 5?» lleva a `../esencial.html#avisame`. En la reserva, los avisos de cerrado y lleno llevan al formulario.
+- Falta de Pelayo: cuándo abre la siguiente tanda y a qué precio. Ese día, un correo a este grupo.
+- Botón «Reservar con obligación de pago»: sin el borde gris del navegador y con la letra de la web (`.res-boton`).

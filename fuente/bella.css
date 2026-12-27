@@ -815,6 +815,14 @@ html.cv-todo section.lenta { content-visibility: visible; }
 .es-cerrado b { font-weight: 740; }
 .es-cerrado span { color: var(--tinta-2); flex: 1 1 14rem; }
 #precios[data-estado="cerrado"] .es-b, #precios[data-estado="cerrado"] .tf-per { display: none; }
+/* Lista de espera de FBE Esencial (27/12/2026): formulario bajo el aviso y lo que caduca al cerrar (.es-ab) o sale entonces (.es-ce) */
+.es-lista { position: static; box-sizing: border-box; max-width: 56.6rem; margin: 0 auto 1.6rem; }
+.es-lista form { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1rem 2rem; align-items: start; }
+.es-lista h3 { margin: 0 0 .4rem; }
+.es-lista form > div > p:last-child { margin-bottom: 0; }
+.es-ce, [data-esen="cerrado"] .es-ab, [data-esen="cerrado"] .hero .datos { display: none; }
+[data-esen="cerrado"] .es-ce { display: block; }
+@media (max-width: 760px) { .es-lista form { grid-template-columns: 1fr; } }
 .es-no { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; max-width: 62rem; }
 .es-no li { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; align-items: start; padding: 1.1rem 1.2rem; border-radius: 1rem; border: 1px dashed var(--linea); background: color-mix(in srgb, var(--sup) 70%, transparent); }
 .es-no li > i { grid-row: span 2; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--tinta) 8%, transparent); color: var(--tinta-2); }
@@ -1408,7 +1416,7 @@ html.contraste .es-img, html.contraste .es-mini { box-shadow: 0 0 0 1px currentC
 .res-casilla input { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--marca); }
 .res-casilla:has(input:checked) { border-color: var(--marca); }
 .res-error { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: 1rem; border: 1.5px solid var(--rojo); background: color-mix(in srgb, var(--rojo) 8%, transparent); color: var(--tinta); }
-.res-boton { width: 100%; justify-content: center; }
+.res-boton { width: 100%; justify-content: center; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .res-boton[disabled] { opacity: .55; cursor: not-allowed; }
 .res-form[aria-busy="true"] .res-boton { cursor: progress; }
 .res-bajo { margin: .8rem 0 1rem; font-size: .92rem; color: var(--tinta-2); line-height: 1.5; }
