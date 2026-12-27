@@ -47,6 +47,13 @@ def _pc_uno(bl, cond, que):
     return r[0]
 
 
+# La duda «¿Tengo que descargar algo?» (27/12/2026): la app ya esta en las dos tiendas. Cambia en la portada y en sus datos para buscadores.
+_PC_DUDA = ('No hace falta ir a ninguna tienda de aplicaciones. La app se abre desde el navegador del móvil y se añade a la pantalla de inicio en dos toques; funciona en iPhone y en Android.',
+            'Como prefieras. La app, FBE Equipo, está en el App Store y en Google Play. Y si no quieres instalar nada, se abre igual desde el navegador del móvil, en iPhone y en Android.')
+if TIENDAS_APP:
+    assert _PC_DUDA[0] in p, 'portada corta: no encuentro la duda de descargar algo'
+    p = p.replace(*_PC_DUDA)
+
 _pc_cab, _pc_bl, _pc_pie = _pc_bloques(p)
 _pc_mov = [_pc_uno(_pc_bl, lambda b, t=t: _pc_tit(b) == t, t) for t in _PC_FUERA]
 _pc_cierre = _pc_uno(_pc_bl, lambda b: b.startswith('<section class="cierre"'), 'cierre')
@@ -77,7 +84,7 @@ _pc_an = _rp.search(r'<svg class="anillos".*?</svg>', _pc_cab[_pc_ih:_pc_im], _r
 # El video en bucle de la app (23/12/2026): lo arma VIDEO_BUCLE (interior.py) con web-vid/app-bucle.mp4 y .jpg. Si faltan, la pagina sale sin video.
 _PC_VID = VIDEO_BUCLE('app-bucle', 'La app en marcha: el día, la sesión, apuntar una serie, el progreso y las comidas')
 _PC_HERO = ('<div role="region" aria-labelledby="titulo" class="hero mini t-app' + (' foto' if _PC_VID else '') + '" id="inicio">' + (_pc_an.group(0) if _pc_an else '') + '<div class="in"><div class="txt"><span class="miga"><a href="./">Inicio</a> / '
-            + 'La app por dentro</span><h1 id="titulo">' + _PC_TIT + '.</h1><p class="sub" id="sub">' + _PC_SUB + '</p><div class="cta"><a class="btn claro" href="pedir-plaza.html">Pedir plaza</a></div></div>' + _PC_VID + '</div></div>\n')
+            + 'La app por dentro</span><h1 id="titulo">' + _PC_TIT + '.</h1><p class="sub" id="sub">' + _PC_SUB + '</p><div class="cta"><a class="btn claro" href="pedir-plaza.html">Pedir plaza</a></div>' + tiendas(APP_IOS, 'la-app', TIENDAS_APP) + '</div>' + _PC_VID + '</div></div>\n')
 _pc_doc = _pc_cab[:_pc_ih] + _PC_HERO + _pc_cab[_pc_im:] + ' '.join(_pc_mov + [_pc_cierre]) + _pc_pie
 _pc_url = WEB + _PC_PAG
 _pc_doc = _rp.sub(r'<title>.*?</title>', '<title>La app por dentro · FBE</title>', _pc_doc, count=1, flags=_rp.S)

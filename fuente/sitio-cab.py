@@ -35,9 +35,20 @@ TIENDAS = os.environ.get('FBE_TIENDAS') == '1'
 APP_IOS = 'https://apps.apple.com/es/app/fbe-equipo/id6845258120'  # ficha de FBE Equipo en el App Store de Espana
 APP_IOS_ESEN = APP_IOS + '?ppid=bcab1c23-a15a-46e5-9be1-c09d493820bc'  # su pagina de producto «FBE Esencial» (aprobada el 17/12/2026)
 def tienda_ap(url, desde):
-    if not TIENDAS: return ''
     return (f'<a class="tienda-ap" href="{url}" target="_blank" rel="noopener" data-umami-event="App Store" data-umami-event-desde="{desde}">'
             '<img src="img/app-store-es.svg" width="120" height="40" alt="Consíguelo en el App Store" loading="lazy" decoding="async"></a>')
+# Google Play (27/12/2026): aprobada y en produccion desde el 24/12/2026. Boton oficial en espanol («Descargar en Google Play»), el ultimo
+# de Partner Marketing Hub (ext/google-play-es.svg -> img/google-play-es.svg). Normas de Google: no se retoca, 28 px de alto como poco,
+# igual de alto o mas que los de otras tiendas, y un cuarto de su alto libre alrededor. En Android la app es solo para usarla: no vende nada.
+APP_AND = 'https://play.google.com/store/apps/details?id=com.fuerzabasadaenevidencia.equipo&hl=es'
+# TIENDAS_APP: los dos botones donde se habla de la app en general (Programas, La app por dentro y la duda de la portada). Va aparte de
+# FBE Esencial para poder encenderlo antes. TIENDAS enciende los dos.
+TIENDAS_APP = TIENDAS or os.environ.get('FBE_TIENDAS_APP') == '1'
+def tienda_gp(desde):
+    return (f'<a class="tienda-ap tienda-gp" href="{APP_AND.replace("&", "&amp;")}" target="_blank" rel="noopener" data-umami-event="Google Play" data-umami-event-desde="{desde}">'
+            '<img src="img/google-play-es.svg" width="135" height="40" alt="Descargar en Google Play" loading="lazy" decoding="async"></a>')
+def tiendas(url, desde, si):
+    return f'<div class="tiendas">{tienda_ap(url, desde)}{tienda_gp(desde)}</div>' if si else ''
 # Correo publico aprobado por Pelayo el 20/11/2026 (buzon de IONOS). Se puede cambiar con la variable FBE_CORREO.
 os.environ.setdefault('FBE_CORREO', 'pelayofbe@fuerzabasadaenevidencia.com')
 def _ent(t): return ''.join('&#%d;' % ord(ch) if ch in '@.' else ch for ch in t)

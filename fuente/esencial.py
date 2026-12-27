@@ -136,8 +136,8 @@ _ES_PASO_C, _ES_FRENO_C, _ES_FECHA_C = (' con-img' if _ES_GR[g] else '' for g in
 def _ES_IMG(n, clase='es-img'): return ilus(n, clase) if _ES_GR[n.split('-')[1]] else ''
 # Boton del App Store bajo las capturas (18/12/2026; apagado hasta el 3/1 con TIENDAS de sitio-cab.py). Lleva a la pagina de
 # producto «FBE Esencial». En la app de iPhone se compra al precio normal (decision de Pelayo del 15/12/2026), de ahi la ultima frase.
-_ES_TIENDA = (f'\n  <div class="tienda-fila sube">{tienda_ap(APP_IOS_ESEN, "esencial")}<p>En iPhone, también está en el App Store: la app se llama '
-              'FBE Equipo. Si reservas aquí, entras en ella con tu misma cuenta. El precio de fundador solo está en esta página.</p></div>') if TIENDAS else ''
+_ES_TIENDA = (f'\n  <div class="tienda-fila sube">{tiendas(APP_IOS_ESEN, "esencial", True)}<p>La app se llama FBE Equipo y está en el App Store y en Google Play. '
+              'Si reservas aquí, entras en ella con tu misma cuenta. El precio de fundador solo está en esta página.</p></div>') if TIENDAS else ''
 _es_cuerpo = f'''
 <section id="como"><div class="in"><div class="entrada sube"><h2>Cómo funciona</h2><p>Cuatro pasos. Desde ahí, cada semana la prepara la app.</p></div>
   <ol class="tf-pasos sube{_ES_PASO_C}"><li>{_ES_IMG("es-paso-1")}<b>Reservas tu plaza</b><span>Eliges nivel y si pagas al mes o al año, y dejas tu tarjeta. No se cobra nada hasta el {_es_f(ESEN_INICIO)}, cuando empezamos todos.</span></li><li>{_ES_IMG("es-paso-2")}<b>Rellenas el cuestionario</b><span>Tu objetivo, tus días, tu material y unas preguntas de salud. Si en ellas sale que conviene consultar, no empiezas sin el visto bueno de tu médico o una <a href="puesta-a-punto.html">Puesta a punto</a> conmigo.</span></li><li>{_ES_IMG("es-paso-3")}<b>Empiezas el {_es_f(ESEN_INICIO)}</b><span>Si no entrenas, con las cuatro semanas de la guía <a href="guia-primeras-semanas/">«Cómo empezar»</a>. Si ya entrenas, con la plantilla de tu nivel.</span></li><li>{_ES_IMG("es-paso-4")}<b>Cada semana, la siguiente</b><span>Apuntas kilos y repeticiones y, con eso, la app te prepara la semana siguiente con mis reglas de progresión.</span></li></ol>
