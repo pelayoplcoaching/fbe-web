@@ -1,0 +1,35 @@
+[
+ {"n": 1, "t": "Antes de medir", "d": "Para qué sirve un número, quién tiene que preguntar antes y qué sabes ya de ti.", "c": [
+  ["Para qué sirve un número, y para qué no", "¿Qué cambia por saber cuánto tardas en levantarte de una silla?", "La fecha de hoy"],
+  ["Quién tiene que hablar antes con su médico", "¿Puedes empezar hoy o te falta una llamada?", "Tres respuestas"],
+  ["Lo que ya sabes de ti y no has apuntado", "¿De qué murieron tus abuelos, y a qué edad?", "Familia, tabaco, alcohol y lo que tomas"]]},
+ {"n": 2, "t": "Tu fuerza", "d": "La silla, la mano, el equilibrio, el suelo y la barra. Cuatro de las cinco se hacen en casa.", "c": [
+  ["La silla: cinco veces", "¿Cuánto tardas en levantarte cinco veces sin usar las manos?", "Segundos"],
+  ["La mano y los brazos", "¿Por qué un apretón dice algo de tu corazón?", "Kilos de agarre y flexiones"],
+  ["El equilibrio: diez segundos a una pierna", "¿Te pones los calcetines de pie?", "Segundos a una pierna"],
+  ["Del suelo a de pie", "¿Cuántos apoyos necesitas para levantarte del suelo?", "Puntos sobre diez"],
+  ["Tus marcas en el gimnasio", "¿Cuánta fuerza deberías tener a tu edad?", "Peso y repeticiones"]]},
+ {"n": 3, "t": "Tu motor", "d": "El fondo, el pulso, la tensión y los pasos. Con unas escaleras y un tensiómetro.", "c": [
+  ["Tu fondo: cuatro pisos y una conversación", "¿Llegas arriba hablando o llegas callado?", "Segundos en cuatro pisos"],
+  ["Tu pulso, y lo que te dice el reloj", "¿Hay que hacer caso al reloj?", "Pulsaciones en reposo"],
+  ["La tensión, bien tomada en casa", "¿Tienes la tensión alta o te la han tomado mal?", "Media de siete días"],
+  ["Cuánto te mueves de verdad", "¿Andas lo que crees que andas?", "Pasos y horas sentado"]]},
+ {"n": 4, "t": "Tu cuerpo por fuera", "d": "Dónde está la grasa, qué se puede creer de la báscula, qué comes y cómo duermes.", "c": [
+  ["La cintura", "¿Dónde guardas la grasa?", "Centímetros"],
+  ["El peso, el IMC y la báscula que habla", "¿Cuánto hay que creer a la báscula?", "Media semanal de peso"],
+  ["Lo que comes, sin contarlo todo", "¿Cuánta proteína comes al día?", "Gramos de proteína, a ojo"],
+  ["Dormir, beber y fumar", "¿Cuántas copas bebes a la semana, contadas?", "Horas de sueño y copas"]]},
+ {"n": 5, "t": "Tu analítica y tu chequeo", "d": "Cómo se lee una analítica sin asustarse, y qué revisiones cambian algo.", "c": [
+  ["Cómo se lee una analítica", "¿Qué significa un asterisco?", "Tus valores de siempre"],
+  ["El azúcar", "¿Qué quiere decir «en el límite»?", "Glucosa y hemoglobina glicosilada"],
+  ["El colesterol", "¿Qué número de colesterol importa de verdad?", "LDL y lipoproteína (a)"],
+  ["Riñón, hígado y músculo", "¿Es el hígado o es la sesión del martes?", "Creatinina, filtrado y transaminasas"],
+  ["Hierro, tiroides, vitamina D y testosterona", "Estás cansado: ¿qué análisis sirve?", "Los que tengan una pregunta detrás"],
+  ["El chequeo que merece la pena", "¿Qué pruebas te tocan a tu edad?", "Tus revisiones y su fecha"]]},
+ {"n": 6, "t": "Tu plan", "d": "Qué atacas primero, cómo lo haces y cuándo te vuelves a medir.", "c": [
+  ["Junta tus números y elige uno", "¿Cuál de tus números mueve a los demás?", "Un objetivo, con fecha"],
+  ["Doce semanas de fuerza", "¿Qué haces el lunes, si es la fuerza?", "Dos días por semana"],
+  ["Bajar la cintura y la tensión, y subir el fondo", "¿Y si lo que falla es todo lo demás?", "Un plan para los tres"],
+  ["Tu consulta: diez minutos bien usados", "¿Qué le dices a tu médico en diez minutos?", "Una hoja con tres preguntas"],
+  ["Volver a medirte", "¿Cuánto tiene que cambiar un número para que sea de verdad?", "Los mismos números, tres meses después"]]}
+]
