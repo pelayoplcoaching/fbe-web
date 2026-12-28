@@ -1,6 +1,11 @@
 # «En un minuto»: lo esencial de cada vídeo en tres o cuatro frases, con el minuto en que lo dice.
 # Sale en el artículo del vídeo y en su ficha de la página Vídeos (lo lee videos.py).
 # Formato: @@id del vídeo y, debajo, una línea por idea: m:ss texto. Solo lo que Pelayo dice en ese vídeo.
+@@iaoQgF74YcI
+1:21 A las tres semanas el músculo había crecido casi un 3 %, pero buena parte era hinchazón por el daño de las primeras sesiones.
+2:09 Hacia las 18 sesiones lo que se mide ya es músculo real: a dos o tres días por semana, entre mes y medio y dos meses.
+4:51 Juntando más de 100 ensayos en hombres, la ganancia media fue de kilo y medio de masa magra.
+5:40 Sin tocar la alimentación, las pesas solas quitaron de media medio kilo de grasa: la báscula marca lo mismo o más.
 @@EmNY6KhbAUg
 1:08 Cinco levantadas de una silla, sin manos: más de 15 segundos es la señal de fuerza baja del consenso europeo.
 2:35 Los programas de ejercicio redujeron las caídas en torno a una cuarta parte. De caminar solo, no se pudo concluir que las reduzca.
