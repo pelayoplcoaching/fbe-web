@@ -12,6 +12,8 @@ Estas dos guías salieron de ReportLab el 19/11/2026 y su generador no está en 
   - `python3 futuro_pdf.py texto <antes.pdf> <despues.pdf>`: comprueba que páginas, texto y enlaces son los mismos y están en el mismo sitio.
 - `publica.py`: lo hace todo: pinta desde `original/`, comprueba el texto, deja el PDF en su carpeta con el mismo nombre y rehace lo que sale de él: las hojas de la landing (`<carpeta>/img/portada-guia.webp` y `calendario-guia.webp` o `hoja-sesiones.webp`), la portada de «Guías gratis» (`fuente/guias-pdf/portadas/`) y la portada del boletín (`correo/boletin/<fecha>-guia.jpg`). Después, `bash fuente/generar.sh`.
 
+Corrección del 29/12/2026 en «primeras semanas», para que diga lo mismo que el vídeo del 3/1/2027: página 3, «en mayo» en lugar de «en marzo» (dos veces); página 5, descanso «al menos minuto y medio o dos» y plancha «entre quince y veinte segundos». Está hecha dentro del PDF de `original/` y del publicado, sin mover nada más: volver a pintar la capa la conserva.
+
 A 22/12/2026: mes a mes, entre 51 y 69 mejoras por página; primeras semanas, entre 51 y 68. 3.000 y 2.382 palabras, 32 y 15 enlaces: los mismos. Cada PDF pesa 868 KB (antes, unos 980).
 
 Reglas que se siguieron:
