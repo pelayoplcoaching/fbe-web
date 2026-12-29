@@ -705,12 +705,21 @@ Y una forma rápida de ponerme a prueba a mí: en cada artículo tienes los estu
 - ¿Es peligrosa la sentadilla profunda? Con buena técnica y carga progresiva, no aumentó el riesgo de lesión en rodillas sanas. Ojo: Revisión de estudios de biomecánica, sobre todo. (Hartmann, 2013, https://doi.org/10.1007/s40279-013-0073-6)
 - ¿El trabajo físico protege como el ejercicio? No: los hombres con trabajos muy físicos tuvieron un 18 % más de riesgo de morir antes. Ojo: En mujeres no se vio. También pesan el tabaco, los turnos o el sueldo. (Coenen, 2018, https://doi.org/10.1136/bjsports-2017-098540)
 - ¿Qué dice subir cuatro pisos? Por debajo de 45 segundos, buena capacidad de esfuerzo. Por encima de minuto y medio, más pruebas alteradas. Ojo: Personas con síntomas y sin seguimiento: es una pista, no un diagnóstico. (Peteiro, 2021, https://doi.org/10.1016/j.rec.2020.09.017)
+- ¿Las flexiones dicen algo del corazón? Los que pasaban de 40 seguidas tuvieron un 96 % menos de problemas cardiovasculares que los que no llegaban a 10. Ojo: Bomberos varones, en forma, y solo 37 eventos en diez años. Es una asociación. (Yang, 2019, https://doi.org/10.1001/jamanetworkopen.2018.8341)
 - ¿Tiene picos de glucosa la gente sana? Sí: una media hora al día por encima de 140. Ojo: Sin diabetes ni obesidad, con un sensor durante diez días. (Shah, 2019, https://doi.org/10.1210/jc.2018-02763)
+- ¿Báscula o cinta métrica? La cintura dividida entre la altura separó mejor que el índice de masa corporal y que la cintura sola a quien tenía hipertensión, diabetes o enfermedad cardiovascular. Ojo: 31 estudios. La ventaja sobre el índice de masa corporal es modesta: entre un 4 y un 5 %. (Ashwell, 2012, https://doi.org/10.1111/j.1467-789X.2011.00952.x)
 - ¿El omega-3 provoca cáncer de próstata? Hubo más casos entre quienes tenían el omega-3 más alto en la sangre. Ojo: Es una asociación: no miró si tomaban cápsulas ni demuestra la causa. (Brasky, 2013, https://doi.org/10.1093/jnci/djt174)
 - ¿Lo que crece las primeras semanas ya es músculo? En la semana 3 la sección del músculo había subido un 2,7 %, pero con hinchazón y daño; al final de las 10 semanas, un 10,4 %. Ojo: Diez hombres jóvenes que no entrenaban, medidos con ecografía. (Damas, 2016, https://doi.org/10.1007/s00421-015-3243-4)
 - ¿Cuándo empieza a crecer el músculo de verdad? Hasta unas 4 sesiones, sobre todo hinchazón; hacia las 10, algo de músculo; a partir de unas 18, músculo de verdad. Ojo: Es una propuesta de los autores, no una cifra medida en población. (Damas, 2018, https://doi.org/10.1007/s00421-017-3792-9)
 
 # Lo esencial de cada vídeo
+
+## 10 cosas de salud que me gustaría que supieras en 2027 (médico explica) (2026-12-29)
+https://www.youtube.com/watch?v=zg5KNpPHqds
+- 0:36 Con 14 bebidas a la semana, el riesgo de morir a lo largo de la vida por una causa atribuible al alcohol es de 1 entre 25.
+- 2:40 Tu cintura, menos de la mitad de tu altura: ese corte sale una y otra vez en cualquier país, en hombres y en mujeres.
+- 5:58 Creatina monohidrato, entre 3 y 5 g al día, todos los días. También los que no entrenas.
+- 7:20 Cinco levantadas de la silla: entre los 50 y los 65 años, la persona media tarda 9 o 10 segundos. Por encima de 15, fuerza baja.
 
 ## Un año entrenando fuerza: qué cambia en tu cuerpo mes a mes (2026-12-27)
 https://www.youtube.com/watch?v=iaoQgF74YcI

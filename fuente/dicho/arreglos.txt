@@ -464,3 +464,32 @@ srEyEaiMisE|\bprobando todas las\b|aprobando todas las
 srEyEaiMisE|\bganar a fuerza\b|ganar fuerza
 x-Jve7a5kH8|\bpersonas de 77 años\b|personas de 67 años
 iaoQgF74YcI|\bcastilla\b|casilla
+zg5KNpPHqds|\bes de 1 / 25\b|es de 1 entre 25
+zg5KNpPHqds|\bA 24 no les pasa y aún no sí\b|A 24 no les pasa y a uno sí
+zg5KNpPHqds|\bomega3\b|omega 3
+zg5KNpPHqds|\bpara prevenir infartos\.|para prevenir infartos [corrección que sale en el vídeo: bajaron un 28 %, como resultado secundario].
+zg5KNpPHqds|\bpescado azul\. un par\b|pescado azul un par
+zg5KNpPHqds|\bel sipelayo\b|el sí, Pelayo
+zg5KNpPHqds|\bseparaba, quien tenía\b|separaba a quien tenía
+zg5KNpPHqds|\bmal controlado de qui sale una\b|mal controlado de quien lo tenía normal. Y el corte que sale una
+zg5KNpPHqds|\bque utilizamos\. tu cintura\b|que utilizamos: tu cintura
+zg5KNpPHqds|\bHaciendo esto no empeoro\.|¿Haciendo esto no empeoro?
+zg5KNpPHqds|\brevisión cocrein\b|revisión Cochrane
+zg5KNpPHqds|\bEl ejercicio entrenamiento de fuerza incluido,|El ejercicio, entrenamiento de fuerza incluido,
+zg5KNpPHqds|\bvacíé en mi cajón\b|vacié mi cajón
+zg5KNpPHqds|\bAnalítica adelante\b|Analítica delante
+zg5KNpPHqds|\bEl estudio Pure publicado\b|El estudio PURE, publicado
+zg5KNpPHqds|\bMi cifra rondó\b|Mi cifra ronda
+zg5KNpPHqds|\balgunas personas le sientan\b|a algunas personas les sienta
+zg5KNpPHqds|\bg al día\. En tres o cu semanas\b|g al día, en tres o cuatro semanas
+zg5KNpPHqds|\bLevantarte la silla\b|Levantarte de la silla
+zg5KNpPHqds|\b45000 europeos\b|45.000 europeos
+zg5KNpPHqds|\bApitegromap\b|apitegromab
+zg5KNpPHqds|\bIsenbil\b|Isembyld
+zg5KNpPHqds|\bte la pone en profesional en hospital\b|te la pone un profesional en hospital
+zg5KNpPHqds|\blo ha probado para\b|lo ha aprobado para
+zg5KNpPHqds|\bprobobado\b|probado
+zg5KNpPHqds|\ba 100\.000 bomberos de unos 40 años los que\b|a 1.104 bomberos de unos 40 años. Los que
+zg5KNpPHqds|\bapoyadas vale apuntada\b|apoyadas vale, apuntada
+zg5KNpPHqds|\bFuerza Basada en evidencia\b|Fuerza Basada en Evidencia
+zg5KNpPHqds|\b10 píloras\b|10 píldoras

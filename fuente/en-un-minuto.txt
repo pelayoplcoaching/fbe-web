@@ -1,6 +1,11 @@
 # «En un minuto»: lo esencial de cada vídeo en tres o cuatro frases, con el minuto en que lo dice.
 # Sale en el artículo del vídeo y en su ficha de la página Vídeos (lo lee videos.py).
 # Formato: @@id del vídeo y, debajo, una línea por idea: m:ss texto. Solo lo que Pelayo dice en ese vídeo.
+@@zg5KNpPHqds
+0:36 Con 14 bebidas a la semana, el riesgo de morir a lo largo de la vida por una causa atribuible al alcohol es de 1 entre 25.
+2:40 Tu cintura, menos de la mitad de tu altura: ese corte sale una y otra vez en cualquier país, en hombres y en mujeres.
+5:58 Creatina monohidrato, entre 3 y 5 g al día, todos los días. También los que no entrenas.
+7:20 Cinco levantadas de la silla: entre los 50 y los 65 años, la persona media tarda 9 o 10 segundos. Por encima de 15, fuerza baja.
 @@iaoQgF74YcI
 1:21 A las tres semanas el músculo había crecido casi un 3 %, pero buena parte era hinchazón por el daño de las primeras sesiones.
 2:09 Hacia las 18 sesiones lo que se mide ya es músculo real: a dos o tres días por semana, entre mes y medio y dos meses.

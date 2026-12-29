@@ -13,6 +13,8 @@ En su Chrome: abrir el vídeo, «Mostrar transcripción», copiar las líneas co
 |---|---|---|---|
 | Padres (20/12) | 145.000 europeos | 45.000 | Su teleprompter y el estudio (SHARE, más de 45.000) |
 | Cuatro pruebas | 100.000 bomberos | 1.100 | Yang 2019: 1.104 bomberos |
+| 10 píldoras (29/12) | 100.000 bomberos | 1.104 | Lo corrige él en pantalla y en la descripción del vídeo |
+| 10 píldoras (29/12) | omega 3, «en nada para prevenir infartos» | se deja y se añade su corrección entre corchetes | Lo corrige él en pantalla: bajaron un 28 %, como resultado secundario |
 | Suplementos (2.ª parte) | 100 pacientes | 1.500 | GAIT (Clegg 2006): 1.583 |
 | Hospital | 1700 mayores | 1.600 | LIFE (Pahor 2014): 1.635 |
 | Proteína | 13 personas | 1.300 | Devries 2018: 1.358 |

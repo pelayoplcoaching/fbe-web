@@ -128,7 +128,7 @@ const X = JSON.parse(fs.readFileSync(RAIZ + '/fuente/videos-extra.json', 'utf8')
 c = await ctx(1280, 900); p = await abre(c, 'videos.html');
 const x0 = X[V[0].id];
 ok(await p.locator('#vid-ficha .vf-caps button').count() === x0.c.length && (await p.textContent('#vid-ficha .vf-caps button >> nth=1')).includes(x0.c[1].split(' ').slice(1).join(' ')), `ficha del último vídeo: ${x0.c.length} capítulos`);
-ok((await p.getAttribute('#vid-ficha .vf-guia', 'href')) === (x0.g.startsWith('https://') ? x0.g : `https://${x0.g}.fuerzabasadaenevidencia.com/`) && await p.locator('#vid-ficha .vf-chip').count() === x0.r.length, 'con su guía y sus páginas relacionadas');
+ok((await p.getAttribute('#vid-ficha .vf-guia', 'href')) === (x0.g.startsWith('http') || x0.g.includes('/') || x0.g.endsWith('.html') ? x0.g : `https://${x0.g}.fuerzabasadaenevidencia.com/`) && await p.locator('#vid-ficha .vf-chip').count() === x0.r.length, 'con su guía y sus páginas relacionadas');
 await p.evaluate(() => { document.querySelector('#vid-ficha .vf-caps').open = true; }); await p.click('#vid-ficha .vf-caps button >> nth=2'); await p.waitForTimeout(150);
 const seg = x0.c[2].split(' ')[0].split(':').reduce((a, n) => a * 60 + +n, 0);
 ok((await p.evaluate(() => document.querySelector('#vid-dest iframe').src)).includes('start=' + seg), 'pulsar un capítulo reproduce desde ese segundo (' + seg + ')');
