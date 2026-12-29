@@ -31,19 +31,19 @@ Ten a mano el móvil, para el cronómetro y para **apuntar los tres números**:
 
 **Ashwell M, Gunn P, Gibson S (2012). Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors: systematic review and meta-analysis. Obesity Reviews, 13(3):275-286.**
 
-Más de 300.000 adultos de varios países. La cintura dividida entre la altura separó mejor que el índice de masa corporal y que la cintura sola a quien tenía hipertensión, diabetes o enfermedad cardiovascular. La ventaja sobre el índice de masa corporal es modesta: entre un 4 y un 5 %.
+Metaanálisis de 31 estudios. Más de 300.000 adultos de varios países. La cintura dividida entre la altura separó mejor que el índice de masa corporal y que la cintura sola a quien tenía hipertensión, diabetes o enfermedad cardiovascular. La ventaja sobre el índice de masa corporal es modesta: entre un 4 y un 5 %.
 
 [doi:10.1111/j.1467-789X.2011.00952.x](https://doi.org/10.1111/j.1467-789X.2011.00952.x)
 
 **Grgic J, Schoenfeld BJ, Maier AB, Pedisic Z (2025). Reference values for the five-times-sit-to-stand test: a pooled analysis including 45,470 participants from 14 countries. GeroScience.**
 
-Personas de 50 años o más de 14 países europeos, España incluida. Da los tiempos por edad y sexo. No sigue a nadie en el tiempo: sirve para compararte, no para predecir.
+n = 45.470. Personas de 50 años o más de 14 países europeos, España incluida. Da los tiempos por edad y sexo. No sigue a nadie en el tiempo: sirve para compararte, no para predecir.
 
 [doi:10.1007/s11357-025-01863-8](https://doi.org/10.1007/s11357-025-01863-8)
 
 **Yang J, Christophi CA, Farioli A, et al. (2019). Association Between Push-up Exercise Capacity and Future Cardiovascular Events Among Active Adult Men. JAMA Network Open, 2(2):e188341.**
 
-Bomberos varones de unos 40 años, seguidos 10 años, con solo 37 eventos. Los que pasaban de 40 flexiones tuvieron un 96 % menos de problemas cardiovasculares que los que no llegaban a 10. Es una asociación en un grupo muy concreto: hombres y en forma.
+n = 1.104. Bomberos varones de unos 40 años, seguidos 10 años, con solo 37 eventos. Los que pasaban de 40 flexiones tuvieron un 96 % menos de problemas cardiovasculares que los que no llegaban a 10. Es una asociación en un grupo muy concreto: hombres y en forma.
 
 [doi:10.1001/jamanetworkopen.2018.8341](https://doi.org/10.1001/jamanetworkopen.2018.8341)
 
