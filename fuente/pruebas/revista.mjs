@@ -21,6 +21,8 @@ const pub = fs.readdirSync(`${RAIZ}/fuente/revision-numeros`).filter(f => f.ends
 const html = fs.readFileSync(`${RAIZ}/revision-archivo.html`, 'utf8');
 ok(pub.every(f => { const n = parseInt(f); return fs.existsSync(`${RAIZ}/revision-numeros/${n}.cif`) }), `${pub.length} números cerrados, cada uno con su archivo cifrado`);
 ok(!/"(hicieron|fiarse|cambia)"/.test(html) && !fs.readdirSync(`${RAIZ}/fuente/revision-numeros`).some(f => /^[1-9]\d*\.json$|clave/.test(f)), 'ni el texto de los números de pago ni sus claves están en el repositorio');
+if (pub.length) { await p.locator('#rv-abre').scrollIntoViewIfNeeded(); await p.waitForTimeout(600); ok(await p.locator('#rv-k').isVisible(), 'sin enlace, el recuadro para pegarlo se ve (y no se esconde al bajar)');
+  await p.fill('#rv-k', 'hola'); await p.click('#rv-abre button'); ok(/enlace entero/.test(await p.innerText('#rv-est')), 'si se pega otra cosa, explica qué pegar'); }
 const abre = async (n, prev) => { const k = wc.getRandomValues(new Uint8Array(16)), iv = wc.getRandomValues(new Uint8Array(12)), c = await wc.subtle.importKey('raw', k, 'AES-GCM', false, ['encrypt']);
   const carga = { n, mes: 'Mes ' + n, k: prev || null, fichas: `<article class="rv-f" id="n${n}-f1"><h2>Secreto ${n}</h2></article>`, tarjetas: `<li class="rv-ta" data-c="alta" data-b="secreto${n}"><a href="#n${n}-f1"><b>Secreto ${n}</b></a></li>` };
   const x = Buffer.concat([iv, Buffer.from(await wc.subtle.encrypt({ name: 'AES-GCM', iv }, c, new TextEncoder().encode(JSON.stringify(carga))))]); return { k: Buffer.from(k).toString('base64url'), x } };

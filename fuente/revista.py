@@ -39,13 +39,13 @@ function ve(){var m=/^#n(\d+)(-f\d+)?$/.exec(location.hash);if(!m)return;var s=D
 addEventListener('hashchange',ve);
 if(A&&window.crypto&&crypto.subtle){var k=lee(location.hash),g;try{g=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
 if(k)history.replaceState(null,'',location.pathname);if(g&&k&&g.n>k.n)k=g;k=k||g;
-var prueba=function(x,aviso){return abre(x).then(function(){try{localStorage.setItem(LS,JSON.stringify(x))}catch(e){}A.classList.add('ya');dice('Abierto hasta el número '+x.n+' en este dispositivo.');ve()},function(){dice(aviso)})};
+var prueba=function(x,aviso){return abre(x).then(function(){try{localStorage.setItem(LS,JSON.stringify(x))}catch(e){}A.classList.add('rv-hecho');dice('Abierto hasta el número '+x.n+' en este dispositivo.');ve()},function(){dice(aviso)})};
 if(k)prueba(k,'Ese enlace no ha abierto nada. Usa el del último número que te llegó.');
 A.addEventListener('submit',function(e){e.preventDefault();var x=lee(A.querySelector('input').value);if(!x){dice('Pega el enlace entero, tal como viene en el correo.');return}prueba(x,'Ese enlace no abre ningún número. Usa el del último que te llegó.')})}
 filtra()})();"""
 # las clases de las fichas cerradas, a la vista de estilos.mjs (el CSS por página quita las que no encuentra)
 _rv_cl = '<!-- fichas cerradas: ' + ' '.join(sorted({c for x in re.findall(r'class="([^"{]+)"', open(f'{SAL}/revision-numero-0.html', encoding='utf-8').read().partition('<main')[2].partition('</main>')[0]) for c in x.split()} | {'rv-ma', 'rv-ap', 'rv-igual', 'rv-otra', 'rv-ns'})) + ' dl dt dd article strong em blockquote summary details h2 h3 h4 ul ol li p i u s b small span div img -->'
-_rv_suscr = f'''<section class="hoja" id="numeros"><div class="in"><div class="entrada sube"><h2>Para suscriptores</h2><p>El correo de cada mes lleva un enlace que abre ese número y todos los anteriores.</p></div>
+_rv_suscr = f'''<section class="hoja" id="numeros"><div class="in"><div class="entrada sube"><h2>Para suscriptores</h2><p>Desde el número 2, el correo de cada mes lleva un enlace que abre ese número y todos los anteriores.</p></div>
 <form class="rv-abre sube" id="rv-abre"><label for="rv-k">¿Lo abres en otro dispositivo? Pega aquí el enlace del último número</label><div><input id="rv-k" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Abrir</button></div><p id="rv-est" role="status"></p></form>
 <div class="rv-ces">{_rv_cerr}</div></div></section>''' if _RVC else ''
 pagina('revision-archivo.html', 'Archivo de la Revisión de evidencia', 'Busca en los estudios de la Revisión de evidencia FBE: qué hicieron, qué encontraron, cuánto fiarse y qué cambia en consulta y en el gimnasio.',
