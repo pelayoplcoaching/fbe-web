@@ -80,6 +80,6 @@ Notas de trabajo de fbe-web. El índice, las reglas que valen siempre y el mapa 
 - Es una prueba, no una mejora demostrada: el 29/12 había un enlace pequeño al vídeo en la parte alta y se pulsó cuatro veces. Lo que más se pulsa en casi todos los boletines es la guía gratuita. Comparar con `get_campaign_links` los clics de los dos botones a partir del lunes 4/1.
 - Comprobación de entrega del 3/1 con el botón arriba (99659): igual que sin él (97728): Gmail, bandeja de entrada; Microsoft, Microsoft 365, spam.
 - Los del 17, 24 y 31 van ya al segmento «Lee los correos (todos menos «Sin abrir en 90 días»)»: los cinco de enero van solo a quien lee.
-- El del 3/1 lleva además la guía arriba (`guia_arriba: si`), debajo del vídeo (Pelayo, 1/1, 21:33). Programado de nuevo para el domingo 3 a las 17:00 por Claude, con su encargo expreso. Comprobación de entrega de esa versión: 99680.
+- Los cinco llevan además la guía arriba (`guia_arriba: si`), debajo del vídeo (Pelayo, 1/1: el del 3 a las 21:33 y los otros cuatro a las 21:45, «Creo que va a funcionar»). El del 3/1: Programado de nuevo para el domingo 3 a las 17:00 por Claude, con su encargo expreso. Comprobación de entrega de esa versión: 99680.
 - Al llegar el vídeo de cada semana hay que cambiar **dos** enlaces, o poner `video:` en el .md, generar con `--siempre` y subirlo entero.
 - Arreglado de paso en `semana.py`: una cifra larga en las tres cajas («80 % o 20 %», el 24/1) ensanchaba el correo 10 px en el móvil; con más de nueve letras, parte en dos líneas (`.st2`).
