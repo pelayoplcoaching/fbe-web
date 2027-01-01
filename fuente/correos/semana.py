@@ -33,7 +33,13 @@ def seccion(n, t): return T.format('') + f'''<tr>
 def video_arriba(m, osc):  # 1/1/2027: el boton del video tambien en la primera pantalla (`boton_arriba: si`); dorado sobre la cabecera oscura
     if m.get('boton_arriba') != 'si': return ''
     v = 'https://youtu.be/' + m['video'] if m.get('video') else CANAL; f, t, s = ('#FFB347', '#17120F', 'rgba(0,0,0,.35)') if osc else ('#6B21A8', '#FFFFFF', 'rgba(107,33,168,.30)')
-    return f'<p style="margin:6px 0 18px 0;"><a href="{v}" style="display:block;background:{f};color:{t};text-decoration:none;font-size:17px;line-height:26px;font-weight:800;letter-spacing:0.6px;padding:16px 20px;border-radius:999px;text-align:center;box-shadow:0 12px 24px {s};"><span style="display:inline-block;width:26px;height:26px;line-height:26px;border-radius:50%;background:{t};color:{f};font-size:11px;text-align:center;vertical-align:middle;margin-right:10px;">►</span><span style="vertical-align:middle;">VER EL VÍDEO{N}{N}→</span></a></p>\n'
+    g = guia_arriba(m, osc)
+    return f'<p style="margin:6px 0 {12 if g else 18}px 0;"><a href="{v}" style="display:block;background:{f};color:{t};text-decoration:none;font-size:17px;line-height:26px;font-weight:800;letter-spacing:0.6px;padding:16px 20px;border-radius:999px;text-align:center;box-shadow:0 12px 24px {s};"><span style="display:inline-block;width:26px;height:26px;line-height:26px;border-radius:50%;background:{t};color:{f};font-size:11px;text-align:center;vertical-align:middle;margin-right:10px;">►</span><span style="vertical-align:middle;">VER EL VÍDEO{N}{N}→</span></a></p>\n' + g
+def guia_arriba(m, osc):  # 1/1/2027: la guia gratis justo debajo del boton del video de arriba (`guia_arriba: si`), directa al PDF; en hueco, para que mande el video
+    if m.get('guia_arriba') != 'si': return ''
+    pdf = m['guia'].split(' | ')[0].strip(); assert pdf.endswith('.pdf'), 'el boton de la guia va siempre directo al PDF'
+    f, c, l = ('#131118', '#FFFFFF', '#FFB347') if osc else ('#FFFFFF', '#6B21A8', '#6B21A8')
+    return f'<p style="margin:0 0 20px 0;"><a href="{WEB}{pdf}" style="display:block;background:{f};border:2px solid {l};color:{c};text-decoration:none;font-size:15.5px;line-height:24px;font-weight:800;padding:12px 18px;border-radius:999px;text-align:center;">Descargar la guía gratis (PDF){N}{N}↓</a></p>\n'
 def cabecera(m):
     osc = m.get('cabecera', 'clara') == 'oscura'; bg, h, p, s = ('#131118', '#FFFFFF', '#B9B4C4', '#3D0F68') if osc else ('#FFFFFF', '#131118', '#4A4653', '#131118'); g = '#9C97A8' if osc else '#6E6A78'
     a, b = [x.strip() for x in m['h1'].split('|')]; tj = [x.strip() for x in m['tarjetas'].split(';')]; w = {3: 32, 4: 24}[len(tj)]
