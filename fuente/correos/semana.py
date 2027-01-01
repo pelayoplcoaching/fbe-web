@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Una sola fuente por semana (22/12/2026). De semanas/<fecha>.md salen el correo del domingo, el articulo de la web y la linea del archivo.
   python3 fuente/correos/semana.py 2026-12-27            escribe correos/boletines/<fecha>-semana.html (el correo, listo para MailerLite)
+  python3 fuente/correos/semana.py 2026-12-27 --siempre  lo mismo con el diseno de siempre, aunque el .md lleve `diseno: 2` o 3: <fecha>-siempre.html (es lo que se envia en enero de 2027)
   python3 fuente/correos/semana.py 2026-12-27 --web      ademas, articulos/<nombre>.md y la linea de boletin.json (cuando el correo ya ha salido: hace falta `u:`)
 El texto es el de los articulos (markdown sencillo). En la cabecera van tambien las piezas que solo lleva el correo (ver LEEME de semanas/).
   - primer parrafo: entrada grande · «**Etiqueta:** texto» a solas: recuadro negro · «- **cifra** texto» (tres): las tres cifras · «> »: cita
@@ -29,6 +30,10 @@ def seccion(n, t): return T.format('') + f'''<tr>
 <td valign="middle" style="white-space:nowrap;padding-left:10px;font-size:11px;line-height:14px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#6B21A8;">{e(t)}</td>
 <td valign="middle" width="100%" style="padding-left:12px;"><div style="height:2px;line-height:2px;font-size:0;background:#E9E6EF;background-image:linear-gradient(90deg,#D8C5F1 0%,#FFFFFF 100%);border-radius:2px;">{N}</div></td>
 </tr></table>'''
+def video_arriba(m, osc):  # 1/1/2027: el boton del video tambien en la primera pantalla (`boton_arriba: si`); dorado sobre la cabecera oscura
+    if m.get('boton_arriba') != 'si': return ''
+    v = 'https://youtu.be/' + m['video'] if m.get('video') else CANAL; f, t, s = ('#FFB347', '#17120F', 'rgba(0,0,0,.35)') if osc else ('#6B21A8', '#FFFFFF', 'rgba(107,33,168,.30)')
+    return f'<p style="margin:6px 0 18px 0;"><a href="{v}" style="display:block;background:{f};color:{t};text-decoration:none;font-size:17px;line-height:26px;font-weight:800;letter-spacing:0.6px;padding:16px 20px;border-radius:999px;text-align:center;box-shadow:0 12px 24px {s};"><span style="display:inline-block;width:26px;height:26px;line-height:26px;border-radius:50%;background:{t};color:{f};font-size:11px;text-align:center;vertical-align:middle;margin-right:10px;">►</span><span style="vertical-align:middle;">VER EL VÍDEO{N}{N}→</span></a></p>\n'
 def cabecera(m):
     osc = m.get('cabecera', 'clara') == 'oscura'; bg, h, p, s = ('#131118', '#FFFFFF', '#B9B4C4', '#3D0F68') if osc else ('#FFFFFF', '#131118', '#4A4653', '#131118'); g = '#9C97A8' if osc else '#6E6A78'
     a, b = [x.strip() for x in m['h1'].split('|')]; tj = [x.strip() for x in m['tarjetas'].split(';')]; w = {3: 32, 4: 24}[len(tj)]
@@ -47,7 +52,7 @@ def cabecera(m):
 <td valign="middle" style="padding-right:14px;"><p style="margin:0;font-size:16px;line-height:1.55;color:{p};">{inl(m['entradilla'])}</p></td>
 ''' + (f'''<td width="132" valign="middle" align="right"><img class="hi" src="{m['foto'].split(' | ')[0]}" width="124" height="124" alt="{html.escape(m['foto'].split(' | ')[1])}" style="display:block;border-radius:50%;border:4px solid #FFFFFF;box-shadow:5px 6px 0 {s};"></td>
 ''' if m.get('foto') else '') + f'''</tr></table>
-<p style="margin:0 0 22px 0;"><span style="display:inline-block;border:1px solid {g};border-radius:999px;padding:5px 12px;font-size:10.5px;line-height:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{g};white-space:nowrap;">⏱{N} Lectura de {m.get('minutos', '3')} minutos</span></p>
+{video_arriba(m, osc)}<p style="margin:0 0 22px 0;"><span style="display:inline-block;border:1px solid {g};border-radius:999px;padding:5px 12px;font-size:10.5px;line-height:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{g};white-space:nowrap;">⏱{N} Lectura de {m.get('minutos', '3')} minutos</span></p>
 {T.format('')}<tr>
 ''' + f'\n<td width="1%">{N}</td>\n'.join(map(t, tj)) + f'''
 </tr></table>
@@ -58,7 +63,7 @@ def cabecera(m):
 def cifras(L):
     est = [('#ECE2F9', 'border:1px solid #DCCBF3;', '#6B21A8', '#4A3A5A', '#6B21A8'), ('#131118', 'box-shadow:0 10px 22px rgba(19,17,24,.22);', '#FFFFFF', '#B9B4C4', '#FFB347'), ('#F3F2F6', 'border:1px solid #E4E1EA;', '#131118', '#4A4653', '#131118')]
     return fila(T.format('') + '<tr>\n' + f'\n<td width="2%">{N}</td>\n'.join(f'''<td width="32%" height="126" align="center" valign="middle" style="background:{b};border-radius:20px;{x}padding:14px 10px;">
-<div class="stat" style="font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-0.6px;white-space:nowrap;color:{c};">{inl(v)}</div>
+<div class="stat{" st2" if len(v) > 9 else ""}" style="font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-0.6px;white-space:nowrap;color:{c};">{inl(v)}</div>
 <div style="width:22px;height:3px;line-height:3px;font-size:0;background:{r};border-radius:3px;margin:8px auto 0 auto;">{N}</div>
 <div style="font-size:12px;line-height:1.4;color:{d};padding-top:7px;">{inl(t)}</div></td>''' for (v, t), (b, x, c, d, r) in zip(L, est)) + '\n</tr></table>')
 def caja(t, x, sg='!'): return fila(T.format('') + f'''<tr>
@@ -93,12 +98,12 @@ def pasos(m):
 def medico(t): return T.format(' style="margin-top:14px;"') + f'''<tr><td width="44" valign="top" style="background:#FFF6EA;border:1px solid #F6DDB8;border-right:0;border-radius:16px 0 0 16px;padding:15px 0 15px 16px;font-size:20px;line-height:24px;">🩺</td>
 <td valign="top" style="background:#FFF6EA;border:1px solid #F6DDB8;border-left:0;border-radius:0 16px 16px 0;padding:14px 16px 14px 8px;font-size:15px;line-height:1.6;color:#3A2A14;">{inl(t)}</td></tr></table>'''
 def promo(t):  # etiqueta | sobretitulo | titulo | parrafo // parrafo | boton | enlace | pie
-    a, b, c, ps, bt, u, pie = [x.strip() for x in t.split(' | ')]
+    a, b, c, ps, bt, u, pie = [x.strip() for x in t.split(' | ')][:7]  # el octavo (imagen) solo lo pinta el diseno 2
     return fila(T.format(' bgcolor="#6B21A8" style="background:#6B21A8;border-radius:22px;box-shadow:0 14px 30px rgba(78,21,128,.26);"') + f'''<tr><td class="rvp" style="padding:24px 26px 26px 26px;">
 <p class="revl" style="margin:0 0 14px 0;font-size:11px;line-height:1.4;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#E3CFF7;"><span style="display:inline-block;background:#FFB347;color:#17120F;padding:4px 10px;border-radius:999px;">{e(a)}</span>{N}{N} {e(b)}</p>
 <p class="rev" style="margin:0 0 12px 0;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-0.4px;color:#FFFFFF;">{e(c)}</p>
-''' + '\n'.join(f'<p style="margin:0 0 12px 0;font-size:15px;line-height:1.6;color:#F4E9FB;">{inl(x, " style=" + chr(34) + "color:#FFFFFF;" + chr(34))}</p>' for x in ps.split(' // ')) + f'\n{boton(u, e(bt) + " →")}\n<p style="margin:14px 0 0 0;font-size:12.5px;line-height:1.5;color:#D9C2EE;">{e(pie)}</p>\n</td></tr></table>', '30px 36px 0 36px')
-MOVIL = '.px{padding-left:20px !important;padding-right:20px !important;}.h1{font-size:27px !important;}.day{font-size:9px !important;}.dayb{font-size:14px !important;}.lead{font-size:17px !important;}.hi{width:96px !important;height:96px !important;}.hand{font-size:10.5px !important;padding:4px 7px !important;white-space:nowrap !important;}.sg1{width:60px !important;padding-left:14px !important;}.sg2{padding-left:10px !important;padding-right:10px !important;}.sgi{width:56px !important;height:56px !important;}.evb{padding:18px 14px 20px 14px !important;}.evc{padding:14px 14px 16px 14px !important;}.doi{font-size:11px !important;padding:8px 12px !important;overflow-wrap:anywhere !important;}.stat{font-size:22px !important;}.blk{font-size:10px !important;width:24% !important;}.arr{display:none !important;width:0 !important;}.mz1{width:78px !important;padding:14px 4px !important;}.rev{font-size:21px !important;}.revl{font-size:10px !important;letter-spacing:0.8px !important;}.rvp{padding:22px 18px 24px 18px !important;}.gcv{display:block !important;width:auto !important;padding:20px 20px 0 20px !important;}.gcvi{width:64px !important;}.gtx{display:block !important;width:auto !important;padding:14px 20px 0 20px !important;font-size:14.5px !important;}.gbt{display:block !important;width:auto !important;text-align:left !important;padding:14px 20px 20px 20px !important;}.spec{font-size:11px !important;}.evt{display:block !important;width:auto !important;}.evp{display:block !important;width:auto !important;text-align:left !important;padding-top:8px !important;}'
+''' + '\n'.join(f'<p style="margin:0 0 12px 0;font-size:15px;line-height:1.6;color:#F4E9FB;">{inl(x, " style=" + chr(34) + "color:#FFFFFF;" + chr(34))}</p>' for x in ps.split(' // ')) + f'\n{boton(u, e(bt) + " →")}\n' + (f'<p style="margin:14px 0 0 0;font-size:12.5px;line-height:1.5;color:#D9C2EE;">{e(pie)}</p>\n' if pie else '') + '</td></tr></table>', '30px 36px 0 36px')
+MOVIL = '.px{padding-left:20px !important;padding-right:20px !important;}.h1{font-size:27px !important;}.day{font-size:9px !important;letter-spacing:.2px !important;padding:8px 2px !important;}.dayb{font-size:14px !important;}.lead{font-size:17px !important;}.hi{width:96px !important;height:96px !important;}.hand{font-size:10.5px !important;padding:4px 7px !important;white-space:nowrap !important;}.sg1{width:60px !important;padding-left:14px !important;}.sg2{padding-left:10px !important;padding-right:10px !important;}.sgi{width:56px !important;height:56px !important;}.evb{padding:18px 14px 20px 14px !important;}.evc{padding:14px 14px 16px 14px !important;}.doi{font-size:11px !important;padding:8px 12px !important;overflow-wrap:anywhere !important;}.stat{font-size:22px !important;}.st2{white-space:normal !important;}.blk{font-size:10px !important;width:24% !important;}.arr{display:none !important;width:0 !important;}.mz1{width:78px !important;padding:14px 4px !important;}.rev{font-size:21px !important;}.revl{font-size:10px !important;letter-spacing:0.8px !important;}.rvp{padding:22px 18px 24px 18px !important;}.gcv{display:block !important;width:auto !important;padding:20px 20px 0 20px !important;}.gcvi{width:64px !important;}.gtx{display:block !important;width:auto !important;padding:14px 20px 0 20px !important;font-size:14.5px !important;}.gbt{display:block !important;width:auto !important;text-align:left !important;padding:14px 20px 20px 20px !important;}.spec{font-size:11px !important;}.evt{display:block !important;width:auto !important;}.evp{display:block !important;width:auto !important;text-align:left !important;padding-top:8px !important;}'
 def correo(m, b, fecha):
     o, L = '', [x.strip() for x in re.split(r'\n\s*\n', b)]; L = [x for x in L if not x.startswith('[web] ')]; sec, k = '', 0; intro = True; lead = False; ps = []; ev = []; hacer = []
     def suelta():
@@ -199,7 +204,7 @@ def articulo(m, b):
     return '---\n' + ''.join(f'{k}: {m[k]}\n' for k in ART if m.get(k)) + '---\n' + '\n\n'.join(ls) + '\n'
 if __name__ == '__main__':
     f = sys.argv[1]; m, b = lee(os.path.join(F, 'semanas', f + '.md')); m.setdefault('fecha', f); m.setdefault('titulo', m['asunto'])
-    h = (__import__('semana' + m['diseno']).correo if m.get('diseno') in ('2', '3') else correo)(m, b, f); sal = os.path.join(AQUI, 'boletines', f + '-semana.html'); open(sal, 'w', encoding='utf-8').write(h); print('correo:', os.path.relpath(sal, F), len(h.encode()), 'bytes', '· OJO, Gmail corta a partir de 102 KB' if len(h.encode()) > 95000 else '')
+    h = (__import__('semana' + m['diseno']).correo if m.get('diseno') in ('2', '3') and '--siempre' not in sys.argv else correo)(m, b, f); sal = os.path.join(AQUI, 'boletines', f + ('-siempre.html' if '--siempre' in sys.argv else '-semana.html')); open(sal, 'w', encoding='utf-8').write(h); print('correo:', os.path.relpath(sal, F), len(h.encode()), 'bytes', '· OJO, Gmail corta a partir de 102 KB' if len(h.encode()) > 95000 else '')
     if not os.path.exists(os.path.join(os.path.dirname(F), 'correo', 'boletin', f + '-guia.jpg')) and m.get('guia'): print(f'AVISO: falta la portada de la guía, correo/boletin/{f}-guia.jpg (240 px de ancho)')
     if not m.get('video'): print('AVISO: sin `video:`, el botón lleva al canal')
     if '--web' in sys.argv:
