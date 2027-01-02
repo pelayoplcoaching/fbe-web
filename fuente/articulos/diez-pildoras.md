@@ -43,7 +43,7 @@ n = 45.470. Personas de 50 años o más de 14 países europeos, España incluida
 
 **Yang J, Christophi CA, Farioli A, et al. (2019). Association Between Push-up Exercise Capacity and Future Cardiovascular Events Among Active Adult Men. JAMA Network Open, 2(2):e188341.**
 
-n = 1.104. Bomberos varones de unos 40 años, seguidos 10 años, con solo 37 eventos. Los que pasaban de 40 flexiones tuvieron un 96 % menos de problemas cardiovasculares que los que no llegaban a 10. Es una asociación en un grupo muy concreto: hombres y en forma.
+n = 1.104. Bomberos varones de unos 40 años, seguidos 10 años, con solo 37 eventos. Los que pasaban de 40 flexiones tuvieron un 96 % menos de problemas cardiovasculares que los que no llegaban a 10. Es una asociación en un grupo muy concreto: hombres y en forma. Y otro matiz: los de más de 40 tenían 35 años de media y los de 10 o menos, 48. Al tener en cuenta la edad, la diferencia entre esos dos grupos deja de ser estadísticamente clara.
 
 [doi:10.1001/jamanetworkopen.2018.8341](https://doi.org/10.1001/jamanetworkopen.2018.8341)
 
